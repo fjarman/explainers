@@ -9,83 +9,99 @@
 <style>
 :root {
   color-scheme: light dark;
-  --bg: #f8f7f3;
-  --ink: #23221f;
-  --ink-2: #5a5852;
-  --muted: #8f8c84;
-  --grid: #e3e1d9;
-  --axis: #c6c3b8;
-  --wash: #efede7;
-  /* Shading: the highlight and shadow of drawn spheres, pale beads, raised controls. */
+  --bg: #fff9ec;
+  --paper: #fffef8;
+  --ink: #1a2829;
+  --ink-2: #364941;
+  --muted: #5d695f;
+  --grid: #e2e2d1;
+  --axis: #98a79a;
+  --wash: #eeeedf;
   --hi: #ffffff;
-  --shade: #2b2540;
+  --shade: #1b2222;
+  --edge: #263332;
   --bead-hi: #ffffff;
-  --bead-lo: #d9d6cc;
-  --lift: #ffffff;
-  --knob: #7c848c;
-  --c-blue: #3b82de;
-  --c-orange: #f07f2e;
-  --c-aqua: #1fae8b;
-  --c-yellow: #e9a400;
-  --c-magenta: #e0719f;
-  --c-green: #4e9f2a;
-  --c-violet: #7563df;
-  --c-red: #e24e4a;
+  --bead-lo: #d3d4c9;
+  --lift: #fffdf6;
+  --knob: #146956;
+  --c-blue: #1374ba;
+  --c-orange: #d26611;
+  --c-aqua: #00816b;
+  --c-yellow: #bd8400;
+  --c-magenta: #b8457c;
+  --c-green: #45802c;
+  --c-violet: #794bb4;
+  --c-red: #bf3746;
+  --sky: #81c3dc;
+  --sunset: #ffc596;
+  --sun: #fff79c;
+  --hill: #e08363;
+  --field: #294637;
   --font: system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
-
-/* Dark colours: when the system asks for them and the reader has not picked the light theme,
-   or when the reader picked the dark theme with the button in the corner. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #19191b;
-    --ink: #edece8;
-    --ink-2: #bdbbb2;
-    --muted: #85837c;
-    --grid: #2d2d2e;
-    --axis: #3f3e3d;
-    --wash: #262627;
-    --hi: #ffffff;
-    --shade: #000000;
-    --bead-hi: #9a9995;
-    --bead-lo: #4c4c4d;
-    --lift: #3b3b3d;
-    --knob: #9aa1a8;
-    --c-blue: #5a9cf2;
-    --c-orange: #f08b47;
-    --c-aqua: #33bf99;
-    --c-yellow: #d9a520;
-    --c-magenta: #e27aa8;
-    --c-green: #6dbb48;
-    --c-violet: #9d8ff5;
-    --c-red: #ee6b68;
-  }
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #19191b;
-  --ink: #edece8;
-  --ink-2: #bdbbb2;
-  --muted: #85837c;
-  --grid: #2d2d2e;
-  --axis: #3f3e3d;
-  --wash: #262627;
+  --bg: #181e23;
+  --paper: #212a2d;
+  --ink: #f9f7e8;
+  --ink-2: #d5dfd4;
+  --muted: #a5b3a6;
+  --grid: #364049;
+  --axis: #697b7c;
+  --wash: #283336;
   --hi: #ffffff;
   --shade: #000000;
-  --bead-hi: #9a9995;
-  --bead-lo: #4c4c4d;
-  --lift: #3b3b3d;
-  --knob: #9aa1a8;
-  --c-blue: #5a9cf2;
-  --c-orange: #f08b47;
-  --c-aqua: #33bf99;
-  --c-yellow: #d9a520;
-  --c-magenta: #e27aa8;
-  --c-green: #6dbb48;
-  --c-violet: #9d8ff5;
-  --c-red: #ee6b68;
+  --edge: #0a0f12;
+  --bead-hi: #9ca59f;
+  --bead-lo: #525c58;
+  --lift: #304040;
+  --knob: #7ce3ba;
+  --c-blue: #6abfff;
+  --c-orange: #ffab65;
+  --c-aqua: #58dda9;
+  --c-yellow: #ffc758;
+  --c-magenta: #e984ab;
+  --c-green: #9ad16e;
+  --c-violet: #c69fff;
+  --c-red: #ff8580;
+  --sky: #2d416d;
+  --sunset: #ce7180;
+  --sun: #fdeca5;
+  --hill: #7e537a;
+  --field: #142b34;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #181e23;
+  --paper: #212a2d;
+  --ink: #f9f7e8;
+  --ink-2: #d5dfd4;
+  --muted: #a5b3a6;
+  --grid: #364049;
+  --axis: #697b7c;
+  --wash: #283336;
+  --hi: #ffffff;
+  --shade: #000000;
+  --edge: #0a0f12;
+  --bead-hi: #9ca59f;
+  --bead-lo: #525c58;
+  --lift: #304040;
+  --knob: #7ce3ba;
+  --c-blue: #6abfff;
+  --c-orange: #ffab65;
+  --c-aqua: #58dda9;
+  --c-yellow: #ffc758;
+  --c-magenta: #e984ab;
+  --c-green: #9ad16e;
+  --c-violet: #c69fff;
+  --c-red: #ff8580;
+  --sky: #2d416d;
+  --sunset: #ce7180;
+  --sun: #fdeca5;
+  --hill: #7e537a;
+  --field: #142b34;
 }
 
 :root[data-theme="light"] { color-scheme: light; }
@@ -430,6 +446,143 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   .demo .control.stepper .label { display: none; }
 }
 
+.explainer main { max-width: 682px; padding: 78px 20px 120px; }
+.explainer p, .explainer li { text-wrap: pretty; letter-spacing: -.01em; }
+.explainer h1, .explainer h2, .explainer h3 { text-wrap: balance; color: var(--ink); letter-spacing: -.045em; }
+.explainer h1 { font-size: clamp(45px, 6vw, 69px); line-height: .99; letter-spacing: -.048em; font-weight: 740; margin-bottom: 20px; }
+.explainer h2 { font-size: clamp(31px, 4vw, 45px); line-height: 1.08; margin: 15px 0 22px; }
+.explainer h3 { font-size: 1.35rem; margin-top: 2.4em; line-height: 1.3; }
+.explainer [id="00-intro"] > p:first-child { font-size: 1.1em; line-height: 1.4; }
+.explainer section, .explainer figure { scroll-margin-top: 58px; }
+.explainer section + section { margin-top: clamp(68px, 8vw, 100px); }
+.explainer a.act { color: var(--c-aqua); text-decoration-line: underline; text-decoration-style: solid; font-weight: 600; }
+.explainer a.act:hover { color: var(--ink); background: var(--grid); }
+.explainer a:focus-visible, .explainer button:focus-visible { outline: 2px dashed var(--knob); outline-offset: 4px; }
+.explainer figure.demo {
+  background: var(--paper);
+  box-shadow: 0 0 0 1.5px var(--ink), 5px 5px 0 1px color-mix(in srgb, var(--ink) 86%, transparent);
+  margin-block: 40px;
+}
+.explainer figure[data-demo="hero-os"] { margin-top: 26px; }
+.explainer .demo .note {
+  font-family: var(--font);
+  padding: 13px 14px 15px;
+  color: var(--ink);
+  max-width: 745px;
+  margin: 0 auto;
+  font-size: 15px;
+  letter-spacing: 0;
+  line-height: 1.42;
+}
+.explainer .demo[data-demo="hero-os"] .note { font-family: var(--mono); font-size: 14px; color: var(--ink-2); padding-block: 8px 11px; }
+.demo .controls {
+  max-width: none;
+  background: var(--wash);
+  gap: 12px 20px;
+  padding: 14px;
+  margin: 0;
+  border-top: 1px solid var(--axis);
+  box-shadow: inset 0 2px 0 var(--paper);
+}
+.demo .control { min-width: 0; max-width: 100%; }
+.demo .control .label { text-wrap: balance; }
+.demo .control.slider input { min-width: 92px; }
+.demo .control output { font-weight: 650; white-space: nowrap; }
+.demo button, .demo .segmented {
+  background: var(--lift);
+  border-radius: 2px;
+  font-weight: 580;
+  box-shadow: inset 0 0 0 1px var(--ink-2), 1.5px 1.5px 0 var(--ink-2);
+}
+.demo .segmented { padding: 2px; background: var(--grid); flex-wrap: wrap; justify-content: center; }
+.demo .control.select { flex-wrap: wrap; justify-content: center; gap: 6px 12px; }
+.demo .segmented button { flex: 1 1 auto; white-space: normal; box-shadow: none; background: transparent; font-weight: 500; border-radius: 1px; }
+.demo .segmented button[aria-pressed="true"] { color: var(--bg); background: var(--ink); box-shadow: none; }
+.demo button:not(:disabled):hover { background: var(--ink-2); color: var(--paper); }
+.demo button:not(:disabled):active { transform: translate(1px,1px); }
+.demo input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 1px;
+  box-shadow: inset 0 0 0 1px var(--ink-2);
+  background: linear-gradient(to right, var(--accent) var(--p,0%),var(--paper) var(--p,0%));
+}
+.demo input[type="range"]::-webkit-slider-thumb {
+  width: 16px;
+  height: 24px;
+  border-radius: 0;
+  margin-top: -8px;
+  box-shadow: inset 1.5px 1.5px var(--paper), 0 0 0 1px var(--ink), 1px 2px 0 1px var(--ink-2);
+}
+.demo input[type="range"]::-moz-range-thumb { width: 16px; height: 24px; border-radius: 0; border: 1px solid var(--ink); }
+.demo .control.toggle input, .demo .control.toggle input::after { border-radius: 2px; }
+.demo .control.toggle input { background: var(--muted); }
+.demo .control.toggle input:checked { background: var(--accent); }
+.demo .controls[hidden], .demo .note[hidden] { display: none; }
+@media(min-width:561px) {
+  .demo .control.slider, .demo .control.stepper { min-width: min-content; }
+  .demo .control.slider .label { white-space: normal; min-width: 8ch; }
+}
+@media(max-width:560px) {
+  .explainer main { padding: 64px 18px 92px; }
+  .explainer h1 { font-size: clamp(31px,9vw,46px); letter-spacing: -.038em; line-height: 1.04; }
+  .explainer h2 { font-size: clamp(28px,7.6vw,34px); }
+  .explainer .demo .controls { padding: 12px 9px; gap: 8px 12px; }
+  .demo .control.select .label { white-space: normal; text-align: center; }
+  .demo .control.select { flex-direction: column; align-items: center; }
+  .demo .segmented button { padding: 6px 10px; }
+  .demo .control button { min-height: 35px; font-size: 14px; }
+  .demo .control.slider input { min-width: 64px; }
+  .explainer figure.demo { margin-block: 32px; box-shadow: 0 0 0 1px var(--ink), 3px 3px var(--ink); }
+  .explainer .demo .note { font-size: 14px; padding: 9px 12px 12px; }
+}
+.demo .segmented { max-width: 100%; box-sizing: border-box; }
+.os-title { color: var(--knob); }
+.explainer h1::after { content: ''; display: inline-block; width: .09em; height: .8em; margin-left: .09em; background: currentColor; transform: translateY(.065em); }
+.taskbar { display: flex; position: fixed; z-index: 12; inset: 0 0 auto; gap: 3px; height: 43px; padding: 0 13px; align-items: center; font-size: 14px; line-height: 1.2; border-block-end: 1px solid var(--ink); background: var(--wash); box-shadow: inset 0 1px var(--lift), inset 0 -2px var(--axis); }
+.explainer .page-switches { position: static; margin-left: auto; flex-shrink: 0; gap: 3px; }
+.taskbar > button, .taskbar .page-switches > *, .dir-head button { display: flex; align-items: center; gap: 8px; height: 32px; border: 0; border-radius: 0; box-sizing: border-box; color: var(--ink); padding: 0 10px; background: transparent; font: inherit; font-weight: 570; letter-spacing: -.025em; cursor: pointer; }
+.taskbar .open-index, .dir-head button { background: var(--paper); box-shadow: inset 1px 1px var(--paper), inset -1px -1px var(--axis), 0 0 0 1px var(--ink); font-weight: 730; margin-right: 7px; }
+.taskbar .group-tab.current { background: var(--grid); box-shadow: inset 1px 1px var(--axis), inset -1px -1px var(--paper); }
+.taskbar button:hover, .taskbar .page-switches > *:hover, .dir-head button:hover { background: var(--ink); color: var(--paper); }
+.chapter-now { display: none; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.track { position: absolute; inset: auto 0 -2px; height: 3px; transform-origin: left; background: var(--knob); }
+.chapter-sign, .dir-head { display: flex; align-items: center; gap: 14px; }
+.chapter-sign { margin-block: 0 10px; font: 600 13px var(--mono); color: var(--ink-2); text-transform: uppercase; letter-spacing: .065em; }
+.chapter-sign::after { content:''; height: 6px; margin-left: auto; flex: 1; background: repeating-linear-gradient(var(--axis), var(--axis) 1px, transparent 1px, transparent 3px); }
+.chapter-sign svg, .directory svg, .taskbar svg { display: block; width: 20px; height: 20px; flex-shrink: 0; }
+.chapter-sign svg { width: 36px; height: 36px; padding: 3px; border: 1px solid var(--ink); box-shadow: 2px 2px var(--ink); background: color-mix(in srgb, var(--tab-color) 14%, var(--paper)); color: var(--tab-color); }
+.directory { box-sizing: border-box; width: min(835px, 95vw); max-width: none; padding: 0; background: var(--paper); box-shadow: 6px 6px var(--ink); border: 2px solid var(--ink); color: var(--ink); font-size: 15px; line-height: 1.3; }
+.directory::backdrop { background: rgba(7,18,23,.62); }
+.dir-head { padding: 9px 7px 9px 16px; background: var(--ink); color: var(--paper); font: bold 15px var(--font); }
+.dir-head button { margin-left: auto; width: 32px; font: 600 21px var(--font); padding: 0; justify-content: center; }
+.dir-list { display: grid; grid-auto-flow: column; grid-template-rows: repeat(11, auto); grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px 12px; padding: 9px; max-height: 73dvh; overflow: auto; }
+.dir-list a { display: flex; align-items: center; text-decoration: none; font-weight: 540; padding: 9px; gap: 12px; color: var(--ink); }
+.dir-list a svg { color: var(--tab-color); }
+.dir-list a[aria-current] { background: var(--grid); }
+.dir-list a:hover { background: var(--ink); color: var(--paper); }
+.dir-list a:hover svg { color: var(--paper); }
+.explainer .dir-list a:focus-visible { outline-offset: -2px; }
+.explainer section:focus { outline: none; }
+@media(max-width:1020px) {
+  .taskbar .group-tab { display: none; }
+  .chapter-now { display: block; }
+}
+@media(max-width:710px) {
+  .dir-list { display: flex; flex-direction: column; }
+  .taskbar { padding-inline: 8px 3px; }
+  .taskbar .page-switches > * { padding: 0 8px; }
+  .dir-list a { min-height: 24px; }
+}
+@media(max-width:550px) { .chapter-now { display: none; } }
+
+@media(max-width:368px) {
+  .demo .control.stepper { min-width: 0; gap: 6px; }
+  .demo .control.stepper input[type=range] { min-width: 40px; }
+  .demo .control.stepper button { padding-inline: 6px; font-size: 14px; }
+  .demo .control.stepper output { font-size: 13px; min-width: 3.3em; }
+  .demo .control.button button { max-width: 100%; white-space: normal; line-height: 1.25; text-wrap: balance; }
+}
+
 :root{--role-sum:var(--c-blue);--role-primes:var(--c-orange);--role-editor:var(--c-aqua);--role-kernel:var(--c-violet);--role-device:var(--c-green);--role-lost:var(--c-red)}
 .role-sum{--c:var(--role-sum)}
 .role-primes{--c:var(--role-primes)}
@@ -443,18 +596,20 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <main>
 <h1>Как работает операционная система</h1>
 <section id="00-intro">
-<p>Прямо сейчас на вашем компьютере работают браузер, редактор, терминал и длинный список программ, которых вы никогда не запускали. Каждая ведёт себя так, будто машина принадлежит ей одной: считает, когда ей вздумается, хранит данные, где ей удобно, и читает свои файлы, не спрашивая, кто ещё есть рядом. А между тем у машины всего несколько ядер процессора, одна память и один диск. Эта страница&nbsp;— о том, благодаря чему всё это работает: об операционной системе и об одной программе в самой её сердцевине.</p>
-<p>Она начинается там, где заканчивается страница <a href="../../how-cpus-work/ru/index.html">«Как работает процессор»</a>. Если команды, регистры, счётчик команд и такт вам в новинку, начните с неё.</p>
-<p>Ниже&nbsp;— маленькая машина с одним процессором и тремя программами. Программа <span class="role-sum">sum</span> складывает список из восьми чисел, который она читает с ленты. <span class="role-primes">primes</span> подсчитывает, сколько простых чисел меньше 100. Редактор <span class="role-editor">editor</span> показывает то, что кто-то набирает на клавиатуре. Меняйте скорость ползунком, <a class="act" data-act="hero-os" data-set="run=false">поставьте машину на паузу</a> и продвигайте её по одному такту (такт&nbsp;— это один удар тактового генератора машины, и за такт эта машина выполняет одну команду) или сами нажмите клавишу&nbsp;— для этого есть кнопка:</p>
+<p>Три окна делят один процессор. Первая буква слова <code>hello</code> появляется через семь тактов. Вторая — через три. Куда ушли четыре лишних такта?</p>
+<p><a class="act" data-act="hero-os" data-call="at11">Остановите машину при первом нажатии клавиши.</a> Клавиатура уже отправила <code>h</code>. Взгляните на редактор. У кого сейчас процессор?</p>
 <figure class="demo" data-demo="hero-os" data-ratio="16:9"></figure>
-<p>Все три продвигаются: появляются буквы, растёт сумма, прибавляются найденные простые числа. Но на полосе внизу, где записано, кому достался процессор на каждом такте, никогда не бывает двух программ сразу. Процессор выполняет одну команду <span class="role-sum">sum</span>, или <span class="role-primes">primes</span>, или <span class="role-editor">редактора</span>, а сменяют они друг друга так быстро, что кажется, будто каждая работает без перерыва.</p>
-<p>Некоторые такты не принадлежат ни одной из трёх. Они нарисованы <span class="role-kernel">фиолетовым</span> и приходятся на те места, где одна программа уступает процессор другой или где о себе даёт знать устройство. В эти такты работает четвёртая программа, на иллюстрации она подписана «ядро». Она хозяйка машины: одалживает её остальным по нескольку тактов, и только она прикасается к <span class="role-device">устройствам</span>&nbsp;— ленте и клавиатуре. Если не нажимать клавиш, то через 133&nbsp;такта у <span class="role-sum">sum</span> готова сумма, 31, <span class="role-primes">primes</span> насчитал 25&nbsp;простых чисел, а четвёртая программа забрала себе 26&nbsp;тактов.</p>
-<p>Эту четвёртую программу мы и построим. Начнём в начале 1950-х с машины, на которой её нет, и будем добавлять её части в том порядке, в каком людям пришлось их изобретать. Машина и три программы останутся теми же до самого конца.</p>
-<p>Но сначала запустим на машине одну программу, в одиночестве.</p>
+<p>Редактор готов к работе, а в окне пока пусто. Под окнами видно, что процессор занят четвёртой программой. Это <span class="role-kernel">ядро</span>, та часть операционной системы, которая принимает сигнал клавиатуры и решает, кто получит процессор дальше. Наступит ли очередь редактора на следующем такте?</p>
+<p><a class="act" data-act="hero-os" data-call="step">Сделайте шаг на один такт.</a> Каждый квадрат на нижней полосе показывает, кому достался один такт часов. За это время наша маленькая машина выполняет одну команду. Ведите по полосе влево и вправо или <a class="act" data-act="hero-os" data-call="at17">перейдите к появлению первой буквы</a>. Затем <a class="act" data-act="hero-os" data-call="at41">поймайте следующее нажатие</a> и сосчитайте такты до появления <code>e</code>.</p>
+<p>Процессор нужен ещё двум программам. <span class="role-sum">sum</span> читает с ленты восемь чисел и складывает их. <span class="role-primes">primes</span> считает простые числа меньше 100. Пока они работают, щёлкните по окну <span class="role-editor">editor</span>, чтобы отправить ещё одну букву. Можно и нажать кнопку под полосой.</p>
+<p><a class="act" data-act="hero-os" data-call="at133">Загляните в конец прогона без дополнительных нажатий.</a> Сумма равна 31, простых чисел нашлось 25, в окне пять букв. Из 133 тактов на программы ушло 106, на ядро 26, один такт процессор простаивал.</p>
+<p>Разберём этот рабочий стол и соберём заново. Начнём с машинного зала начала 1950-х. А когда вернёмся к трём окнам, заглянем в ядро, проследим за его решениями и найдём все четыре лишних такта.</p>
+<p>Если вы ещё не знакомы с регистрами, счётчиком команд и тактами, начните со страницы <a href="../../how-cpus-work/ru/index.html">«Как работает процессор»</a>.</p>
 </section>
 <section id="01-bare">
 <h2>1. Одна программа, одна машина</h2>
-<p>Начало 1950-х. Операционной системы нет, потому что до неё ещё никто не додумался. Есть машина, и есть вы с программой. Машина&nbsp;— та самая, к которой в итоге пришла страница о процессоре: память из 256&nbsp;пронумерованных ячеек и процессор с четырьмя регистрами и счётчиком команд. Для этой страницы я сделал одно упрощение: на каждом такте машина выполняет ровно одну команду. В её памяти лежит программа <span class="role-primes">primes</span>:</p>
+<p>Уберём рабочий стол. В машинном зале ваша смена, до прихода следующего программиста вся машина в вашем распоряжении. Начните с <span class="role-primes">primes</span>. Этой программе под силу дойти до ответа без вашей помощи.</p>
+<p>В нашей модели 256 пронумерованных ячеек памяти, четыре регистра и счётчик команд. Часы для простоты отсчитывают ровно один такт на команду. Сколько тактов первая программа потратит с пользой?</p>
 <figure class="demo" data-demo="bare-primes" data-ratio="16:9"></figure>
 <p>По полосе под машиной эта страница ведёт счёт. Каждый такт добавляет к ней один квадратик&nbsp;— цвета того, кому на этом такте достался процессор. Здесь все 80&nbsp;квадратиков оранжевые: <span class="role-primes">primes</span> считает на каждом такте, пока не получит ответ, 25. Индикатор рядом с полосой показывает <strong>долю полезной работы</strong>&nbsp;— долю тактов, на которых процессор выполнял работу самой программы. Для этой программы, одной на этой машине, она равна 100&nbsp;%.</p>
 <h3>Устройство&nbsp;— это две ячейки</h3>
@@ -479,7 +634,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="02-monitor">
 <h2>2. Программа, которая запускает программы</h2>
-<p>В 1955&nbsp;году появилась IBM&nbsp;704&nbsp;— более чем вдвое быстрее 701-й, но с теми же считывателем перфокарт, принтером и перфоратором. Чем быстрее становился процессор, тем большая доля каждого часа уходила на то, что люди перекладывали перфокарты. «Мы поняли, что порядок работы придётся менять»,&nbsp;— писал Патрик, который к тому времени работал на 704-й в General Motors.</p>
+<p>В 1955 году IBM выпустила модель 704. Она работала более чем вдвое быстрее 701-й, а устройство чтения карт, принтер и перфоратор остались прежними. Теперь на смену колод уходила ещё большая доля рабочего дня. «Мы поняли, что придётся менять порядок работы», — писал Патрик, к тому времени работавший на 704-й в General Motors.</p>
+<p>Кто загрузит следующую программу быстрее оператора? Сама машина.</p>
 <p>Перемена состояла в том, чтобы постоянно держать в памяти одну маленькую программу, у которой единственное дело&nbsp;— загружать следующую программу. Все колоды заранее переписывают на одну ленту, перфокарта за перфокартой, а перед каждой колодой кладут ещё одну карту, которая сообщает: «здесь начинается новое задание». Программа, сданная таким образом, вместе со своими перфокартами,&nbsp;— это <strong>задание</strong>, а маленькая программа, которая остаётся в памяти,&nbsp;— <strong>монитор</strong> (полностью&nbsp;— резидентный монитор). Пройдите по шагам два задания:</p>
 <figure class="demo" data-demo="mon-load" data-ratio="16:9"></figure>
 <p><span class="role-kernel">Монитор</span> занимает самые нижние ячейки памяти. Он читает карту задания, копирует <span class="role-sum">sum</span> в ячейки над собой и переходит туда. С этого момента монитор вообще не выполняется. Снова он заработает, только когда последняя команда <span class="role-sum">sum</span> выполнит переход обратно на ячейку&nbsp;0, и тогда он загрузит <span class="role-primes">primes</span> поверх <span class="role-sum">sum</span>. Обратите внимание, что именно возвращает процессор монитору: последняя команда самого задания. К этому мы ещё вернёмся.</p>
@@ -506,7 +662,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="03-modes">
 <h2>3. Два режима и одна дверь</h2>
-<p>В двух из трёх поломок задание делало то, что положено делать только монитору: писало в ячейки монитора и само управляло лентой. У задания не должно быть возможности сделать ни то, ни другое&nbsp;— как и остановить машину. А монитор должен уметь все три вещи&nbsp;— на том же самом процессоре.</p>
+<p>Монитор должен уметь запускать ленту, писать в собственную память и иногда останавливать машину. Если задание на том же процессоре сделает хоть что-нибудь из этого, оно может сорвать работу следующего задания. Как процессору решить, выполнять ли команду?</p>
 <p>Значит, процессор должен знать, кого из двоих он сейчас выполняет, и для этого достаточно одного бита. Назовём его битом режима. У него два положения: <strong>пользовательский режим</strong>, в котором выполняются задания, и <strong>режим ядра</strong>&nbsp;— для монитора. Заодно монитор получает новое имя, которое останется за ним до конца страницы: <strong>ядро</strong>.</p>
 <p>К биту прилагается один регистр&nbsp;— граница: в нём хранится номер первой ячейки, которую заданию разрешено трогать. Ячейки устройств тоже считаются ячейками ядра. (Ещё я немного изменил ленту: теперь она начинает двигаться, только когда в её первую ячейку записывают 1,&nbsp;— чтобы было что запрещать.) Выберите режим и команду, которую хотите попробовать:</p>
 <figure class="demo" data-demo="mode-bit" data-ratio="16:9"></figure>
@@ -544,7 +700,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="04-interrupts">
 <h2>4. Устройство говорит первым</h2>
-<p>Когда устройство снова и снова спрашивают, готово ли оно, это называется <strong>опросом</strong>, и того, кто им занимается, опрос загоняет в угол. Чтобы увидеть, в чём беда, пусть программа занимается полезной работой, а на клавиатуру поглядывает лишь время от времени. Ползунок задаёт, сколько тактов работы проходит между двумя взглядами:</p>
+<p>Как редактор узнает, что вы нажали клавишу? Можно снова и снова спрашивать клавиатуру. Это называется <strong>опросом</strong>. Попробуйте поймать букву побыстрее и потратить на проверки как можно меньше времени процессора. Ползунок задаёт число тактов полезной работы между проверками.</p>
 <figure class="demo" data-demo="int-poll" data-ratio="16:9"></figure>
 <p>Если смотреть после каждых 4&nbsp;тактов работы, пятая часть времени машины уходит на <span class="role-lost">вопросы</span>, на которые почти всегда отвечают: «пока ничего». <a class="act" data-act="int-poll" data-set="every=40">Если смотреть после каждых 40</a>, такты почти не пропадают, зато нажатая клавиша лежит незамеченной около 20&nbsp;тактов. Правильного положения у ползунка нет. Опрос либо расточителен, либо медлителен, а обычно понемногу и то и другое.</p>
 <p>Выход&nbsp;— перевернуть разговор и дать устройству заговорить первым. Проведём от него в процессор линию, которую оно поднимает, когда ему есть что сказать. А процессор пусть бросает взгляд на эту линию между двумя командами&nbsp;— это ему ничего не стоит. Пройдите по шагам, как приходит нажатие клавиши, пока выполняется <span class="role-primes">primes</span>:</p>
@@ -574,7 +730,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="05-switching">
 <h2>5. Две программы в памяти</h2>
-<p>Пока <span class="role-sum">sum</span> ждёт ленту, процессор простаивает, а дальше на той же ленте <span class="role-primes">primes</span> дожидается этого самого процессора. Чтобы это исправить, нужна лишь память побольше, в которой помещается сразу несколько программ: когда одной из них приходится ждать, процессор выполняет другую. Много ли так можно выиграть? Допустим, каждая программа ждёт 80&nbsp;% времени, как <span class="role-sum">sum</span>, и будем загружать в память всё больше таких программ:</p>
+<p>В начале страницы, пока крутилась лента, в соседнем окне появлялись оранжевые квадраты. Теперь мы можем это устроить. Программе <span class="role-sum">sum</span> нужна лента. Программе <span class="role-primes">primes</span> нужен свободный процессор. Если обе программы поместятся в памяти, ядро сможет отдать процессор одной, пока другая ждёт.</p>
+<p>Сколько программ стоит загрузить? Пусть каждая, как и <span class="role-sum">sum</span>, ждёт 80 % времени. Посмотрите, как часто приходится ждать всем сразу.</p>
 <figure class="demo" data-demo="multi-idle" data-ratio="16:9"></figure>
 <p>Процессор простаивает, только когда все программы ждут одновременно. С одной программой он занят полезной работой 20&nbsp;% времени. С двумя&nbsp;— 36&nbsp;%. С пятью&nbsp;— 67&nbsp;%, а с десятью&nbsp;— 89&nbsp;%. Кривая&nbsp;— это 1&nbsp;−&nbsp;0,8ⁿ для n&nbsp;программ. Это модель, а не измерение: в ней программы ждут независимо друг от друга, а переход от одной к другой ничего не стоит. Зато она показывает, на что можно пустить такты простоя. <a class="act" data-act="multi-idle" data-set="p=0.5,n=3">Если программы ждут половину времени</a>, хватит трёх, чтобы процессор был занят 88&nbsp;% времени.</p>
 <h3>Переключение</h3>
@@ -604,7 +761,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="06-timer">
 <h2>6. Таймер, который отбирает процессор</h2>
-<p>В ядро входят через системные вызовы, отказы и прерывания от устройств. Программа, которая тихо считает, ничего из этого не вызывает. Значит, добавим устройство, единственное назначение которого&nbsp;— вызывать прерывание: <strong>таймер</strong>. Ядро записывает в него число тактов, и когда столько тактов пройдёт, таймер поднимает свою линию прерывания. Пройдите по шагам работу двух копий <span class="role-primes">primes</span> на машине с таймером:</p>
+<p>Запустим две копии <span class="role-primes">primes</span>. Первая может спокойно считать без системных вызовов, отказов и прерываний от устройств. Как дать поработать второй?</p>
+<p>Заведём ядру будильник. Ядро выставляет <strong>таймер</strong> на заданное число тактов. Как только они истекут, таймер вызовет прерывание. Передайте процессор второй копии по шагам и проследите, где остановилась первая.</p>
 <figure class="demo" data-demo="timer-int" data-ratio="16:9"></figure>
 <p><span class="role-kernel">Ядро</span> записывает в <span class="role-device">таймер</span> число&nbsp;4 и отдаёт процессор первой копии. Через четыре такта таймер вызывает прерывание&nbsp;— посреди программы, которая ни о чём не просила,&nbsp;— и управление снова у ядра. Оно сохраняет регистры первой копии, ставит этот процесс в конец очереди готовых, загружает вторую копию, снова заводит таймер и выполняет возврат.</p>
 <p>Отобрать так процессор у выполняющегося процесса&nbsp;— значит <strong>вытеснить</strong> его, а отрезок, который процесс может проработать до вытеснения,&nbsp;— это его <strong>квант времени</strong>, или просто квант (по-английски time slice или quantum). Бесконечный цикл наконец побеждён. Таймер прерывает его, как любую другую программу, а ядро может завершить зациклившуюся программу или просто и дальше по очереди давать процессор всем остальным.</p>
@@ -630,7 +788,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="07-scheduling">
 <h2>7. Кто следующий</h2>
-<p>Часть ядра, которая выбирает, какой процесс выполнять следующим, называется <strong>планировщиком</strong>, а очередь готовых процессов, из которой он выбирает,&nbsp;— <strong>очередью готовых</strong>. Самое простое правило&nbsp;— обычная очерёдность: каждый готовый процесс получает один квант времени и уходит в конец очереди. Это называется <strong>планированием по кругу</strong>. Наша машина с <a href="#05-switching">раздела&nbsp;5</a> потихоньку делала кое-что похитрее: процесс, разбуженный своим устройством, встаёт в начало очереди. Вот что это даёт. Верхняя полоса&nbsp;— чистое планирование по кругу, нижняя&nbsp;— наше:</p>
+<p>Вы нажимаете клавишу. В очереди на процессор уже стоит программа, которой нужно закончить вычисления. Стоит ли пропустить редактор вперёд?</p>
+<p>В ядре работает <strong>планировщик</strong>. Он выбирает процесс из <strong>очереди готовых</strong>. При <strong>планировании по кругу</strong> каждый получает один квант и уходит в конец очереди. В <a href="#05-switching">разделе 5</a> мы чуть изменили правило. Если процесс разбудило устройство, он попадает в начало очереди. Сверху показано обычное планирование по кругу, снизу — наше. Сравните, как быстро откликается редактор.</p>
 <figure class="demo" data-demo="sched-turns" data-ratio="16:9"></figure>
 <p>Время от нажатия клавиши до буквы на экране&nbsp;— это <strong>отклик</strong>. При чистом планировании по кругу разбуженный редактор ждёт всех, кто стоит перед ним: при кванте в 10&nbsp;тактов он отвечает через 18&nbsp;тактов, а <a class="act" data-act="sched-turns" data-set="slice=40">при кванте в 40&nbsp;тактов</a>&nbsp;— через целых&nbsp;82. Когда разбуженный процесс идёт первым, редактор отвечает за 3–7&nbsp;тактов при любом кванте, а <span class="role-sum">sum</span> завершается через 98&nbsp;тактов, хотя при планировании по кругу с квантом в 10&nbsp;тактов на это уходило&nbsp;226. Машина, квант и работа на обеих полосах одни и те же.</p>
 <h3>Сначала самое короткое</h3>
@@ -660,8 +819,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="08-fences">
 <h2>8. Ограда вокруг каждой программы</h2>
-<p>Вот память нашей машины, в которую загружены все три программы: <span class="role-kernel">ядро</span> в первых 64&nbsp;ячейках, затем <span class="role-sum">sum</span>, <span class="role-primes">primes</span> и <span class="role-editor">editor</span>, а в конце немного свободных ячеек. (В ближайших разделах пусть <span class="role-sum">sum</span> держит свой список в собственной памяти, как на странице о процессоре. Откуда берётся список, снова станет важно, когда мы дойдём до диска.) Граница из <a href="#03-modes">раздела&nbsp;3</a> защищает ядро от них всех, но никак не защищает их друг от друга. В этой версии <span class="role-sum">sum</span> есть ошибка: она записывает сумму не по тому адресу.</p>
-<p>Проследите, куда попадёт сумма, а потом посмотрите на ответ <span class="role-primes">primes</span>:</p>
+<p>В оранжевом окне творится что-то странное. Как только рядом запускают другую программу, <span class="role-primes">primes</span> выдаёт неверный ответ. Планировщик даёт каждой программе своё время, а вот пишут они все в одну память.</p>
+<p>Первые 64 ячейки занимает <span class="role-kernel">ядро</span>, их защищает граница из <a href="#03-modes">раздела 3</a>. Выше лежат <span class="role-sum">sum</span> со своим списком, <span class="role-primes">primes</span> и <span class="role-editor">editor</span>. В конце осталось несколько свободных ячеек. В адресе, по которому <span class="role-sum">sum</span> записывает сумму, ошибка. Проследите за этой единственной записью.</p>
 <figure class="demo" data-demo="fence-stray" data-ratio="16:9"></figure>
 <p>Адрес неверен совсем немного, и запись попадает в ячейку&nbsp;104&nbsp;— а там, как назло, <span class="role-primes">primes</span> держит свой счётчик. Никто не жалуется. <span class="role-primes">primes</span> завершается и сообщает, что нашлось <span class="role-lost">31&nbsp;простое число</span> меньше&nbsp;100, хотя их&nbsp;25. Это худший вид сбоя: он проявляется не в той программе, позже и без единого слова. <a class="act" data-act="fence-stray" data-set="fence=true">Поставьте вокруг sum ограду</a>&nbsp;— и запись остановится у её края. Происходит вход в ядро, оно завершает <span class="role-sum">sum</span>, а <span class="role-primes">primes</span> отвечает&nbsp;25.</p>
 <h3>Два регистра</h3>
@@ -685,7 +844,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="09-pages">
 <h2>9. Память страницами</h2>
-<p>Если куски разного размера оставляют дыры, будем раздавать память кусками одного размера. Разрежем адреса каждой программы на <strong>страницы</strong> по 16&nbsp;ячеек, а память&nbsp;— на <strong>кадры</strong> по 16&nbsp;ячеек, и тогда любая страница поместится в любой кадр. Первый вопрос: какой странице принадлежит адрес? Подвигайте адрес:</p>
+<p>Найти в поезде четыре свободных места гораздо проще, если пассажиры согласны сидеть порознь. Разделим адреса каждой программы на <strong>страницы</strong> по 16 ячеек, а физическую память — на <strong>кадры</strong> такого же размера. Теперь любая страница поместится в любой свободный кадр.</p>
+<p><a class="act" data-act="page-split" data-set="addr=15">Выберите адрес 15</a>, затем <a class="act" data-act="page-split" data-set="addr=16">перейдите к 16</a>. Какая часть адреса снова начинает отсчёт с нуля?</p>
 <figure class="demo" data-demo="page-split" data-ratio="5:2"></figure>
 <p>Арифметика для этого не нужна. Раз 16&nbsp;— степень двойки, младшие четыре бита адреса дают место внутри страницы, <strong>смещение</strong>, а старшие четыре&nbsp;— номер страницы. Адрес&nbsp;24 в битах выглядит как 0001&nbsp;1000: страница&nbsp;1, смещение&nbsp;8.</p>
 <p>ПК делает то же самое, только числа у него больше. Большинство ПК использует 48 из 64&nbsp;бит адреса, а страницы у них по 4&nbsp;096&nbsp;байт, так что младшие 12&nbsp;бит&nbsp;— это смещение, а 36&nbsp;бит над ними&nbsp;— номер страницы. (Ячейка памяти хранит один байт. С этого места настоящие размеры я даю в байтах: КиБ&nbsp;— это 1&nbsp;024&nbsp;байта, МиБ&nbsp;— 1&nbsp;024&nbsp;КиБ, ГиБ&nbsp;— 1&nbsp;024&nbsp;МиБ, а ТиБ&nbsp;— 1&nbsp;024&nbsp;ГиБ. Там, где в источнике стоят МБ или ГБ, я оставляю его цифру как есть.)</p>
@@ -720,7 +880,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="10-faults">
 <h2>10. Памяти больше, чем есть</h2>
-<p>Бит «присутствует» появился как способ сказать: «такой страницы нет». Но он может сказать и кое-что полезнее: «её здесь пока нет». Отказ&nbsp;— это вход в ядро, и ничто не обязывает ядро завершать программу. Оно может исправить дело и дать программе попробовать ещё раз. Пройдите по шагам, как <span class="role-sum">sum</span> записывает в страницу, у которой нет кадра:</p>
+<p>А если у вполне законной страницы вообще нет кадра? Бит присутствия сброшен. Попытка обратиться к странице вызывает отказ, и процессор передаёт управление ядру. Тут у ядра появляется шанс достать недостающее и повторить команду. Проследите, сколько попыток понадобится <span class="role-sum">sum</span>, чтобы записать одно число.</p>
 <figure class="demo" data-demo="fault-steps" data-ratio="16:9"></figure>
 <p><span class="role-sum">sum</span> записывает по адресу&nbsp;37, в страницу&nbsp;2, а она помечена как отсутствующая. Выполнить команду процессор не может, поэтому он входит в <span class="role-kernel">ядро</span> и передаёт ему адрес.</p>
 <p>Для каждого процесса ядро ведёт список областей адресов, которыми процессу разрешено пользоваться. Этот список составляется при запуске программы по тому, что указано в её файле, и растёт, когда программа системным вызовом просит у ядра ещё памяти. Адрес&nbsp;37 лежит в одной из областей. Поэтому ядро берёт свободный кадр, заполняет его нулями, записывает его номер в таблицу страниц, ставит бит «присутствует» и возвращается к той же самой команде, которая теперь выполняется. <span class="role-sum">sum</span> не может заметить, что что-то произошло.</p>
@@ -752,7 +912,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="11-processes">
 <h2>11. Откуда берутся процессы</h2>
-<p>На машине, которой пользуются сразу несколько человек, программы запускаются и завершаются весь день напролёт. Значит, ядру нужен способ принимать просьбы о новом процессе, и просить будет другой процесс&nbsp;— тот, в который человек набирает команды. Но сначала подведём итог: чем процесс успел стать. Пройдите по полям одной строки таблицы процессов:</p>
+<p>Вспомните наш рабочий стол. Кто-то когда-то открыл первое окно. На общей машине люди весь день запускают программы, часто набирая команду в другой программе. Что каждый раз приходится готовить ядру? Раскройте одну строку таблицы процессов и посмотрите, сколько полей вы уже знаете.</p>
 <figure class="demo" data-demo="proc-row" data-ratio="16:9"></figure>
 <p>Каждый из последних разделов оставил после себя поле: состояние и сохранённые регистры&nbsp;— из <a href="#05-switching">раздела&nbsp;5</a>, таблица страниц&nbsp;— из <a href="#09-pages">раздела&nbsp;9</a>. Два поля ждут разделов, которые ещё впереди: открытые файлы и пользователь. И два поля новые: число, по которому процесс называют,&nbsp;— <strong>идентификатор процесса</strong>, или PID,&nbsp;— и PID процесса, который его создал. Эта строка&nbsp;— всё, что <span class="role-kernel">ядро</span> знает о работающей программе. В Linux такая запись занимает несколько килобайт.</p>
 <h3>fork</h3>
@@ -784,7 +944,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="12-files">
 <h2>12. Имена на диске</h2>
-<p>Диск хранит записанное и тогда, когда питание отключено. Ядру он предлагает совсем немного. Нажмите на блок, чтобы прочитать его, и сравните восемь блоков подряд с восемью вразброс:</p>
+<p>У ядра можно попросить файл по имени. Диск сохранит данные даже после выключения питания, но об именах ему ничего не известно. Он умеет выдать блок по номеру. Нажмите на блок, а затем сравните, сколько времени уйдёт на чтение восьми соседних блоков и восьми разбросанных.</p>
 <figure class="demo" data-demo="file-blocks" data-ratio="16:9"></figure>
 <p>Диск&nbsp;— это ряд пронумерованных <strong>блоков</strong>, и умеет он две вещи: прочитать блок n и записать блок n. Вращающийся диск хранит блоки на круговых дорожках вращающейся пластины, и головке на рычаге приходится доехать до нужной дорожки и дождаться, пока блок подойдёт под неё.</p>
 <p>У обычного диска, который делает 7&nbsp;200 оборотов в минуту, путь до блока в другом месте диска занимает около 13&nbsp;мс, то есть выходит примерно 76&nbsp;чтений вразброс в секунду. Блоки подряд проходят под головкой один за другим, в сотни раз быстрее. (Условный диск на иллюстрации показывает тот же эффект в гораздо меньшем масштабе.) <a class="act" data-act="file-blocks" data-set="kind=flash">У диска на флеш-памяти</a> головки нет, и любой блок он читает примерно за десятую долю миллисекунды.</p>
@@ -819,7 +979,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="13-crash">
 <h2>13. Пережить отключение питания</h2>
-<p>Лекарство от медленного диска вы знаете по странице о процессоре: держать копию уже прочитанного там, где до неё быстро добраться. Память быстрее вращающегося диска примерно в сто тысяч раз, поэтому каждый блок, который ядро читает, оно оставляет в свободном кадре. Иллюстрация начинается с первого чтения списка. Прочитайте его ещё раз, а потом пусть какая-нибудь программа попросит память:</p>
+<p>Прочитайте список дважды. При втором чтении следите за диском. Сдвинулась ли головка?</p>
+<p>Наше ядро оставляет копию каждого прочитанного блока в свободном кадре памяти. Обращение к памяти может быть примерно в сто тысяч раз быстрее обращения к вращающемуся диску. А если кадр понадобится программе? Попросите у ядра память после второго чтения.</p>
 <figure class="demo" data-demo="cache-read" data-ratio="16:9"></figure>
 <p>Первое чтение 8&nbsp;тактов ждёт <span class="role-device">диск</span>. На второе ответ приходит из памяти, без единого такта. Это <strong>страничный кэш</strong>, и живёт он в тех кадрах, которые сейчас не нужны программам. Как только программе понадобятся эти кадры, блоки из кэша просто исчезают, ведь на диске они по-прежнему есть. Вот почему машина с Linux, поработав какое-то время, сообщает, что свободной памяти почти нет. Память заполнена кэшем, и весь он возвращается по первому требованию.</p>
 <p>Точно так же в кэш попадают inode и каталоги на пути к файлу, так что от восьми чтений из прошлого раздела во второй раз не остаётся ни одного.</p>
@@ -851,7 +1012,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="14-devices">
 <h2>14. Всё выглядит как файл</h2>
-<p>Последнее, что делает <span class="role-sum">sum</span>,&nbsp;— печатает сумму, и делает это одной строкой: <code>write(1, "31\n", 3)</code>, «запиши эти три байта в дескриптор&nbsp;1». Куда ведёт этот дескриптор, в строке не сказано. Выберите, на что указывает дескриптор&nbsp;1:</p>
+<p>Вот последняя строка <span class="role-sum">sum</span>, <code>write(1, "31\n", 3)</code>. Она отправляет три байта в дескриптор 1. Можно ли по этой строке понять, где появится число 31? Направьте дескриптор 1 в другое место, не меняя программу.</p>
 <figure class="demo" data-demo="dev-same" data-ratio="16:9"></figure>
 <p>Дескриптор&nbsp;1 ведёт к записи об открытом файле, а в каждой такой записи есть таблица функций: как в эту вещь писать, как из неё читать, как её закрыть. Если за записью стоит экран, функции принадлежат коду, который управляет терминалом. Если файл на диске, они принадлежат файловой системе. Если канал, о котором речь пойдёт чуть ниже, они кладут байты в буфер. <a class="act" data-act="dev-same" data-set="to=nowhere">Если файл с именем /dev/null</a>, они выбрасывают байты.</p>
 <p>Строка в <span class="role-sum">sum</span> каждый раз одна и та же, и заметить разницу <span class="role-sum">sum</span> не может.</p>
@@ -880,7 +1041,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="15-threads">
 <h2>15. Два ядра процессора, одна сумма</h2>
-<p>Пусть <span class="role-sum">sum</span> уже прочитал весь свой список к себе в память, а у машины два ядра процессора. Сложить восемь чисел на одном ядре процессора&nbsp;— это 16&nbsp;тактов, а второе всё это время простаивает. От второго процесса толку было бы мало: у него были бы своё адресное пространство и своя сумма. Нужна вторая линия исполнения внутри того же процесса. Переключите с одного на два:</p>
+<p>Дадим <span class="role-sum">sum</span> второе ядро процессора. Восемь чисел уже в памяти. Одно ядро складывает их за 16 тактов, второе свободно. У второго процесса было бы своё адресное пространство и своя сумма. А если запустить две последовательности команд внутри одного процесса, с общим списком? Попробуйте и посмотрите, насколько удастся приблизиться к восьми тактам.</p>
 <figure class="demo" data-demo="thr-two" data-ratio="16:9"></figure>
 <p>Такая линия исполнения называется <strong>потоком</strong>. У потока свои регистры, свой счётчик команд и свой стек, а всё остальное у него общее с другими потоками его процесса: адресное пространство, а значит, и список, и открытые файлы. <a class="act" data-act="thr-two" data-set="threads=two">Когда потоков два</a>, по одному на каждое ядро процессора, первый складывает первые четыре числа в своём регистре и получает 9, второй складывает остальные четыре и получает 22, а в конце два результата складываются: 31 через 9&nbsp;тактов вместо&nbsp;16.</p>
 <p>С потоками вы уже работали в своём языке программирования. Для ядра поток&nbsp;— это та единица, которую оно планирует, и в Linux потоки и процессы создаются одним и тем же системным вызовом с флагами, которые указывают, что у новичка будет общим с его создателем. (У каждого процесса в разделах с <a href="#05-switching">5</a> по <a href="#07-scheduling">7</a> был ровно один поток, так что там разница не была видна.)</p>
@@ -915,7 +1076,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="16-users">
 <h2>16. Чей это файл</h2>
-<p>Разделение времени собрало на одной машине множество людей, и все их файлы оказались на одном диске. Бен может набрать путь к списку Аны так же легко, как и сама Ана. Но к файлу нет дороги иначе как через ядро, это мы видели в <a href="#03-modes">разделе&nbsp;3</a>, так что решать может ядро. Ему нужно знать две вещи: кто просит и что разрешает файл.</p>
+<p>Ана и Бен за разными терминалами набирают один и тот же путь к списку Аны. Обе просьбы попадают в ядро через дверь из <a href="#03-modes">раздела 3</a>. Как разрешить обоим читать файл, а менять его только одному?</p>
 <p>Сначала об одном слове. <strong>Пользователь</strong> с этого места&nbsp;— это учётная запись человека на машине. К «пользовательскому» из «пользовательского режима» это не имеет отношения: так называется просто режим, в котором выполняется любая программа. У каждого пользователя есть номер, <strong>идентификатор пользователя</strong>, или UID, и каждый процесс несёт идентификатор того, кто его запустил: он переходит от родителя к потомку при каждом fork. В каждом inode записаны идентификатор пользователя, который владеет файлом, идентификатор группы пользователей и девять <strong>битов прав</strong>. Выберите, кто просит и что ему нужно:</p>
 <figure class="demo" data-demo="perm-check" data-ratio="16:9"></figure>
 <p>Девять битов&nbsp;— это три тройки: чтение, запись и запуск, которые пишут буквами r, w и x, один раз для владельца, один раз для членов группы файла и один раз для всех остальных. Ядро выбирает ровно одну из трёх троек: тройку владельца, если процесс принадлежит владельцу, иначе тройку группы, если он принадлежит кому-то из её членов, иначе последнюю. Когда у списка стоит <code>rw-r-----</code>, Ана может читать его и писать в него, Бен, который входит в группу, может читать, а <a class="act" data-act="perm-check" data-set="who=dan">Дэн не может ничего</a>.</p>
@@ -945,7 +1106,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="17-boot">
 <h2>17. От кнопки питания</h2>
-<p>Когда включается питание, в памяти нет ничего полезного. Ядро&nbsp;— это файл на диске, чтобы прочитать файл, нужна файловая система, а файловая система&nbsp;— часть ядра. Кто-то должен загрузить программу, которая загружает программы. Старый образ для этого&nbsp;— вытянуть самого себя вверх за петли на собственных ботинках, по-английски bootstraps: отсюда английское слово boot, по-русски <strong>загрузка</strong>. Пройдите по шагам запуск нашей машины:</p>
+<p>Нажмите кнопку питания. Ядро лежит в файле на диске. Чтобы найти его, нужна файловая система, а она сама входит в состав ядра. Кто же запустится первым?</p>
+<p>Английское слово <strong>boot</strong> происходит от выражения «поднять себя за ремешки собственных сапог». Запустите машину по шагам и посмотрите, как мало должна уметь самая первая программа.</p>
 <figure class="demo" data-demo="boot-chain" data-ratio="16:9"></figure>
 <p>Ответ&nbsp;— цепочка загрузчиков, каждый из которых умеет ровно столько, чтобы найти и запустить следующий, покрупнее. Процессор устроен так, что всегда начинает с одного и того же адреса, а находится этот адрес в микросхеме, которая хранит содержимое без питания. Программа в этой микросхеме называется <strong>прошивка</strong>. Она проверяет память, находит диск, копирует с него в память один блок и переходит на этот блок. В нём лежит <strong>загрузчик</strong>. О файловой системе он знает ровно столько, чтобы найти файл ядра, загрузить его, хотя тот во много раз больше самого загрузчика, и сделать ещё один переход.</p>
 <p>Затем <span class="role-kernel">ядро</span> настраивает само себя (в каком порядке, мы ещё увидим) и вручную заполняет строку процесса&nbsp;1: сделать fork пока не от кого. Процесс&nbsp;1 выполняет программу, которую по традиции называют <strong>init</strong>. Она делает fork и exec для всего остального, вплоть до вашей оболочки.</p>
@@ -968,8 +1130,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="18-virtual">
 <h2>18. Машины внутри машин</h2>
-<p>Одно ядро на машину&nbsp;— часто неподходящее число. Сегодня вычислительный центр сдаёт части своих машин в аренду посторонним людям. Каждому из них нужна целая машина с операционной системой, которую он выбрал сам, и никто из них не должен иметь возможности дотянуться до остальных.</p>
-<p>Что нужно, чтобы запустить целое ядро как обычную программу? Ядро рассчитывает, что работает в режиме ядра. Хитрость в том, чтобы ему этого не давать. Пройдите по шагам системный вызов в такой схеме:</p>
+<p>Вы арендуете компьютер и сами выбираете операционную систему. Другой человек арендует компьютер, ставит другую систему и оказывается на той же физической машине. Каждое ядро рассчитывает распоряжаться процессором и устройствами. Как дать такую возможность обоим?</p>
+<p>Запустим одно из ядер в гостевой системе. Проследите за системным вызовом программы внутри неё и сосчитайте, сколько раз управление перейдёт из рук в руки.</p>
 <figure class="demo" data-demo="vm-trap" data-ratio="16:9"></figure>
 <p>Пришлую систему называют <strong>гостем</strong>, и её ядро работает в пользовательском режиме. Каждая привилегированная команда, которую пытается выполнить ядро гостя, отклоняется, и происходит вход в настоящее ядро, которое в этой роли называется <strong>гипервизор</strong>. Для гостя гипервизор держит воображаемую машину: бит режима, таблицу прерываний, ленту, которая на самом деле файл. Он выполняет отклонённую команду на воображаемой машине и даёт гостю продолжить. Ядро гостя так и не узнаёт, что главное здесь не оно.</p>
 <p>Система, запущенная таким способом,&nbsp;— это <strong>виртуальная машина</strong>, а настоящая машина под ней&nbsp;— <strong>хозяин</strong>. У IBM такие системы работали с 1967&nbsp;года. Всё это получается при одном условии: каждая команда, которая в пользовательском режиме ведёт себя иначе, должна быть там отклонена, чтобы о ней узнал гипервизор.</p>
@@ -998,7 +1160,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="19-today">
 <h2>19. Сегодняшние системы</h2>
-<p>Всё, что было на этой странице, работает в машине, на которой вы её читаете. В <a href="#14-devices">разделе&nbsp;14</a> мы проследили путь Ctrl-C через ядро. А вот весь путь обычной клавиши в окне терминала на рабочем столе Linux, от переключателя под клавишей до буквы на экране:</p>
+<p>Вернёмся к четырём пропавшим тактам. Прежде чем открыть нашу машину, нажмём настоящую клавишу. В <a href="#14-devices">разделе 14</a> мы проследили за Ctrl-C. Теперь отправим обычную букву в окно терминала на рабочем столе Linux. Отметьте моменты, когда процесс уже готов, но ещё ждёт своей очереди.</p>
 <figure class="demo" data-demo="today-key" data-ratio="16:9"></figure>
 <p>У клавиатуры есть собственный маленький компьютер: он замечает, что переключатель замкнулся, и держит отчёт, пока его не заберёт контроллер USB. Контроллер <span class="role-device">вызывает прерывание</span> (<a href="#04-interrupts">раздел&nbsp;4</a>). Драйвер (<a href="#14-devices">раздел&nbsp;14</a>) превращает отчёт в событие клавиши и ставит его в очередь файла в <code>/dev</code>. Программа, которая рисует окна, была заблокирована на чтении этого файла (<a href="#05-switching">раздел&nbsp;5</a>). Её будят, планировщик её запускает (<a href="#07-scheduling">раздел&nbsp;7</a>), и она читает событие системным вызовом (<a href="#03-modes">раздел&nbsp;3</a>).</p>
 <p>Эта программа окон передаёт клавишу окну терминала по каналу связи, очень похожему на канал (<a href="#14-devices">раздел&nbsp;14</a>). Окно терминала пишет байт оболочке, оболочка пишет букву обратно, и терминал её рисует. Потом картинка ждёт следующего обновления экрана, а до него при 60&nbsp;картинках в секунду может пройти до 16,7&nbsp;мс. Одна буква требует множества входов в ядро и нескольких переключений контекста между как минимум тремя процессами.</p>
@@ -1019,14 +1181,18 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>А вот до какого размера выросла одна из этих систем:</p>
 <figure class="demo" data-demo="today-size" data-ratio="16:9"></figure>
 <p>В 1991&nbsp;году в Linux было 10&nbsp;239&nbsp;строк кода, в 1994-м&nbsp;— 176&nbsp;250. <a class="act" data-act="today-size" data-set="pick=2">В 2007&nbsp;году</a> их стало 8,2&nbsp;миллиона, и 52&nbsp;% из них приходилось на драйверы. В 2020&nbsp;году было 28&nbsp;миллионов, а в 2026-м около 40&nbsp;миллионов. По оценке 2020&nbsp;года, ноутбук использует около 2&nbsp;миллионов из них. Остальное&nbsp;— драйверы для оборудования, которого в нём нет, и код для процессоров другого вида, чем у него. За один цикл выпуска длиной в 63&nbsp;дня в 2026&nbsp;году рекордное число людей, 3&nbsp;021&nbsp;человек, внесло 18&nbsp;765&nbsp;изменений, около двенадцати в час.</p>
-<h3>Четвёртая программа</h3>
-<p>Вернёмся туда, откуда начали. Это машина из начала страницы, и на ней по-прежнему работают три её программы. Шагайте вперёд, чтобы открыть то, что под ними:</p>
-<figure class="demo" data-demo="today-whole" data-ratio="16:9"></figure>
-<p>В <span class="role-kernel">фиолетовых тактах</span> между программами никогда не было ничего загадочного. Это горстка таблиц и код, который их читает и пишет: таблица прерываний, таблица процессов со своей очередью, таблица страниц у каждого процесса, открытые файлы, inode и кэш перед диском. Войти в этот код можно только через одну дверь: программа открывает её ловушкой, устройство&nbsp;— прерыванием, а сам процессор&nbsp;— отказом. Это и есть сердце операционной системы, её ядро. Остальные сорок миллионов строк&nbsp;— подробности, и примерно половина из них&nbsp;— драйверы.</p>
+<h3>Четыре лишних такта</h3>
+<p>Вот и три наших окна. Шаг за шагом откройте части ядра или <a class="act" data-act="today-whole" data-set="step=7" data-call="at11">покажите всё сразу при первом нажатии клавиши</a>. Вместо ленты теперь диск. Время то же самое. Кто первый в очереди готовых? Угадайте, кому достанется следующий такт.</p>
+<figure class="demo" data-demo="today-whole" data-ratio="8:5"></figure>
+<p><a class="act" data-act="today-whole" data-set="step=7" data-call="at12">Загляните в такт 12.</a> Диск сообщил о готовности. <span class="role-kernel">Ядро</span> только что поставило <span class="role-sum">sum</span> впереди <span class="role-editor">editor</span>. Как и в <a href="#07-scheduling">разделе 7</a>, в начало очереди попадает тот, кто проснулся последним.</p>
+<p>Пройдите ещё три такта. Программа <span class="role-sum">sum</span> два такта работает, затем просит у ядра следующее число. Лишь теперь редактор получает свои два такта. <a class="act" data-act="today-whole" data-set="step=7" data-call="at17">Первая буква появляется на такте 17.</a></p>
+<p><a class="act" data-act="today-whole" data-set="step=7" data-call="at41">Повторите второе нажатие.</a> На этот раз вперёд никто не влез. За прерыванием клавиатуры идут два такта работы редактора, и <a class="act" data-act="today-whole" data-set="step=7" data-call="at43">появляется вторая буква</a>. На первую ушло семь тактов, на вторую три. Разницу составили одно прерывание от диска, две команды вычисления и один системный вызов.</p>
+<p>Теперь вы можете поменять одно правило. <a class="act" data-act="today-whole" data-set="step=7" data-call="compare">Дайте редактору право идти вне очереди.</a> Снова рассмотрите такты с 11-го по 17-й. Диск по-прежнему вызывает прерывание, но два следующих такта достаются редактору. Первая буква появляется за четыре такта. Кому пришлось за это заплатить?</p>
+<p><a class="act" data-act="today-whole" data-set="step=7" data-call="at133">Доведите исходный прогон до конца.</a> Включите «Редактор первым» и сравните, когда заканчивает работу <span class="role-sum">sum</span>. Срок сдвинулся с такта 98 на такт 107. Объём работы тот же, и в обоих случаях машина справляется за 133 такта. А от того, кого пропустили вперёд, зависит, насколько быстрой она нам кажется.</p>
 </section>
 <section id="20-reading">
 <h2>Что почитать дальше</h2>
-<p>Вот источники, которые оказались для меня самыми полезными, примерно в том порядке, в каком идёт страница.</p>
+<p>Если хочется разобрать какой-то узел машины подробнее, вот воспоминания, руководства и эксперименты, на которые я опирался. Они идут примерно в порядке нашего рассказа.</p>
 <ul>
 <li><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">Operating Systems: Three Easy Pieces</a>, Remzi и Andrea Arpaci-Dusseau: бесплатный учебник, который поднимается почти по той же лестнице, что и эта страница, и для каждого планировщика, таблицы страниц и файловой системы разбирает небольшие примеры с числами.</li>
 <li><a href="https://www.rand.org/content/dam/rand/pubs/papers/2008/P7316.pdf">General Motors/North American Monitor for the IBM 704 Computer</a>, Robert Patrick: четырнадцать страниц от одного из создателей этого монитора, с замерами времени подготовки, ценами аренды и причинами.</li>
@@ -1041,9 +1207,9 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="21-final">
 <h2>Напоследок</h2>
-<p>Вернитесь к браузеру, редактору и терминалу, которые были у вас открыты в начале страницы: каждый из них уверен, что машина принадлежит ему одному.</p>
-<p>Теперь вы можете сказать, как это устроено. Таймер много раз в секунду отбирает у каждого из них процессор, а планировщик решает, кому он достанется следующим. Таблица страниц, своя у каждого, делает так, что один и тот же адрес означает разные ячейки памяти. Под каждым именем файла лежит один длинный ряд пронумерованных блоков, а журнал сохраняет его целым, когда пропадает питание. А между программами и всем этим стоит четвёртая программа, в которую входят через единственную дверь много тысяч раз в секунду.</p>
-<p>Её строили семьдесят лет, по одной починке за раз, и каждую починку делали потому, что что-то только что сломалось. Надеюсь, когда в следующий раз что-нибудь сломается, вы будете представлять, где искать.</p>
+<p>Наберите букву в окне на своём компьютере. Пока вы моргнёте, процессор может несколько раз зайти в ядро и выйти обратно. Устройство подаёт сигнал. Ожидавший процесс готов к работе. Планировщик выбирает поток. Процессор находит нужную память по таблицам страниц этого процесса.</p>
+<p>Сохраните документ. Теперь нас волнует другое. Программа может закончить запись, пока последняя версия текста ещё лежит в страничном кэше и ждёт своей очереди на диск. В <a href="#13-crash">разделе 13</a> мы видели, как важен этот промежуток при отключении питания.</p>
+<p>На нашем рабочем столе можно было отмотать время и увидеть редактор в тот момент, когда он уже готов, но всё ещё ждёт. Вспомните об этом, когда в следующий раз программа притормозит. Чего она ждёт? Устройства? Освобождения блокировки? Или просто своей очереди?</p>
 </section>
 </main>
 <script>
@@ -1199,11 +1365,14 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     }
 
     _measure() {
-      const w = this.stage.clientWidth;
+      const width = this.stage.clientWidth;
+      const w = width && !this._dom ? Math.max(width,358) : width;
       // Wide ratios leave no room on a phone, so narrow screens get a taller stage.
-      const ratio = w < 520 ? Math.min(this._ratio, 4 / 3) : this._ratio;
+      const minHeight = this.id === 'hero-os' ? 450 : this.id === 'today-whole' ? 608 : this.id === 'vm-memory' ? (w < 652 ? 296 : 440) : w >= 652 ? Math.min(458,860 / this._ratio) : 0;
+      const base = w < 652 ? Math.min(this._ratio, 4 / 3) : this._ratio;
+      const ratio = minHeight && w > 0 ? Math.min(base, w / minHeight) : base;
       this.stage.style.aspectRatio = String(ratio);
-      const h = this.stage.clientHeight;
+      const h = Math.round(this.stage.clientHeight * (w / width || 1));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const changed = w !== this.w || h !== this.h || dpr !== this._dpr;
       this.w = w;
@@ -1462,7 +1631,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
     pointer(h) {
       const st = this.stage;
-      const at = (e) => { const r = st.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+      const at = (e) => { const r = st.getBoundingClientRect(); return { x: (e.clientX - r.left) * this.w / r.width, y: (e.clientY - r.top) * this.h / r.height }; };
       let prev = null;
       const run = (fn, a, b) => { try { fn(a, b); } catch (e) { fail(this, 'pointer', e); } this.invalidate(); };
       if (h.down || h.drag) {
@@ -1611,7 +1780,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       if (!d) return;
       try { applyAct(d, a.dataset.set, a.dataset.call); } catch (err) { warn(d.id, err.message); }
       const r = f.getBoundingClientRect();
-      if (r.top < 0 || r.bottom > innerHeight) f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (r.top < 50 || r.bottom > innerHeight) f.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center' });
     });
 
     pageSwitches();
@@ -1684,6 +1853,135 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   // Fixed chips in the corner: a button that switches the colour theme, and a link to the same
   // page in each other language (one per <link rel="alternate" hreflang> that build.mjs wrote).
   // A language link keeps the reader's place and carries any theme the reader picked.
+  function menu(chips) {
+    const pages = Array.from(document.querySelectorAll('main > section[id]'));
+    for (const f of document.querySelectorAll('figure[data-demo]')) f.id = 'lab-' + f.dataset.demo;
+    for (const a of document.querySelectorAll('a.act[data-act]')) {
+      a.setAttribute('role','button');
+      a.tabIndex = 0;
+      a.addEventListener('keydown', e => {
+        if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          a.click();
+        }
+      });
+    }
+    if (!pages.length) return;
+    const glyphs = [
+      'ff81818181ff183c','247e42dbdb427e24','ff81a191a18d81ff','183c24247e5a7e00',
+      '060c183e0c183060','087c0800103e1000','3c42919981423c00','004874424e444800',
+      '2424ff2424ff2424','7c44447c5f41417f','7e428181bd99423c','40207e2442424200',
+      '7090ff818181ff00','fe928c8282ba82fe','00ff8155ab81ff00','3c42a5a599423c00',
+      '182424184281817e','18185a9981423c00','ff81817e42524a7e','ff81bd81a581ff00',
+      '0066999981999966','8040a0908880ff00'
+    ];
+    const icon = i => {
+      const create = type => document.createElementNS('http://www.w3.org/2000/svg',type);
+      const svg = create('svg');
+      svg.setAttribute('aria-hidden','true');
+      svg.setAttribute('viewBox','-1 -1 10 10');
+      const path = create('path');
+      let line = '';
+      for (let y=0;y<8;y++) {
+        const row = parseInt(glyphs[i].slice(2*y,2*y+2),16);
+        for (let x=0;x<8;x++) if ((128 >> x) & row) line+='M'+x+' '+y+'h1v1h-1Z';
+      }
+      path.setAttribute('d',line);
+      path.setAttribute('fill','currentColor');
+      svg.appendChild(path);
+      return svg;
+    };
+    const groups = [
+      [0,tr('Desktop','Рабочий стол'),'aqua'],
+      [3,tr('Kernel','Ядро'),'violet'],
+      [5,tr('CPU time','Время ЦП'),'orange'],
+      [8,tr('Memory','Память'),'blue'],
+      [11,tr('Files & processes','Файлы и процессы'),'green'],
+      [15,tr('Sharing','Общий доступ'),'magenta'],
+      [17,tr('System','Система'),'violet']
+    ];
+    const headings = pages.map((s,i) => s.querySelector('h2')?.textContent || tr('One key, three windows','Одна клавиша, три окна'));
+    const title = document.querySelector('h1');
+    if (title) {
+      const name = tr('operating system','операционная система');
+      const [left,right] = title.textContent.split(name);
+      if (right !== undefined) title.replaceChildren(left,el('span',{class:'os-title',text:name}),right);
+    }
+    const label = tr('Contents','Главы');
+    const open = el('button',{type:'button',class:'open-index','aria-haspopup':'dialog'},[icon(0),el('span',{text:label})]);
+    const now = el('span',{class:'chapter-now'});
+    const bar = el('div',{class:'taskbar'},[open,now]);
+    const track = el('div',{class:'track'});
+    const close = el('button',{type:'button',text:'×','aria-label':tr('Close','Закрыть')});
+    const head = el('div',{class:'dir-head'},[icon(0),el('span',{text:title?.textContent||label}),close]);
+    const list = el('nav',{class:'dir-list','aria-label':label});
+    const dialog = el('dialog',{class:'directory','aria-label':label},[head,list]);
+    document.body.append(bar,dialog);
+    bar.append(chips,track);
+    const links = [], tabs = [];
+    let section = 0;
+    const goto = i => {
+      const target = pages[i];
+      if (i === 0) window.scrollTo(0,0);
+      else target.scrollIntoView({block:'start'});
+      history.replaceState(null,'','#'+target.id);
+      target.tabIndex = -1;
+      target.focus({preventScroll:true});
+    };
+    for (const [i,name,role] of groups) {
+      const tab=el('button',{type:'button',text:name,class:'group-tab'});
+      tab.addEventListener('click',()=>goto(i));
+      tabs.push(tab);
+      bar.insertBefore(tab,chips);
+    }
+    for (const [i,s] of pages.entries()) {
+      const link=el('a',{href:'#'+s.id},[icon(i),el('span',{text:headings[i]})]);
+      const group = groups.filter(([n])=>n<=i).at(-1);
+      link.style.setProperty('--tab-color','var(--c-'+group[2]+')');
+      link.addEventListener('click',e=>{
+        if (e.ctrlKey || e.shiftKey || e.metaKey || e.altKey) return;
+        e.preventDefault();
+        dialog.close();
+        goto(i);
+      });
+      links.push(link);
+      list.appendChild(link);
+      const h = s.querySelector('h2');
+      if (h) {
+        const app = el('div',{class:'chapter-sign'},[icon(i),el('span',{text:group[1]})]);
+        app.style.setProperty('--tab-color','var(--c-'+group[2]+')');
+        h.before(app);
+      }
+    }
+    const update = () => {
+      let here = 0;
+      for (let i=1;i<pages.length;i++) if (pages[i].getBoundingClientRect().top <= innerHeight*PROBE) here=i;
+      if (scrollY + innerHeight >= document.documentElement.scrollHeight-2) here=pages.length-1;
+      if (section !== here || !now.textContent) {
+        links[section].removeAttribute('aria-current');
+        links[here].setAttribute('aria-current','location');
+        now.textContent = headings[here];
+        const group = groups.filter(([n])=>n<=here).length-1;
+        tabs.forEach((tab,i)=>tab.classList.toggle('current',i===group));
+        section=here;
+      }
+      track.style.transform='scaleX('+Math.min(1,scrollY / Math.max(1,document.documentElement.scrollHeight-innerHeight))+')';
+    };
+    let raf = 0;
+    const queue = () => { if (!raf) raf = requestAnimationFrame(()=>{ update(); raf=0; }); };
+    addEventListener('scroll',queue,{passive:true});
+    addEventListener('resize',queue);
+    update();
+    open.addEventListener('click',()=>{
+      dialog.showModal();
+      links[section].focus();
+      links[section].scrollIntoView({block:'nearest'});
+    });
+    close.addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('click',e=>{ if (e.target===dialog) dialog.close(); });
+  }
+
+
   function pageSwitches() {
     const system = matchMedia('(prefers-color-scheme: dark)');
     const isDark = () => (themeChoice() || (system.matches ? 'dark' : 'light')) === 'dark';
@@ -1705,7 +2003,15 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
     const hashNow = () => {
       const p = placeNow(), parts = [];
-      if (p) parts.push('at=' + p.id + ':' + p.part.toFixed(3));
+      const target = document.elementFromPoint(innerWidth / 2, innerHeight * PROBE)?.closest('figure[data-demo]');
+      if (target && target.id) {
+        const r = target.getBoundingClientRect();
+        parts.push('at=' + target.id + ':' + ((innerHeight * PROBE - r.top) / r.height).toFixed(3));
+        const demo = demos.get(target.dataset.demo);
+        if (demo.position) parts.push('state=' + encodeURIComponent(JSON.stringify(demo.position())));
+        const settings = Array.from(demo.controls.values()).filter(c => c.kind !== 'button');
+        if (settings.length) parts.push('inputs=' + encodeURIComponent(JSON.stringify(settings.map(c => c.value))));
+      } else if (p && scrollY > 48) parts.push('at=' + p.id + ':' + p.part.toFixed(3));
       if (themeChoice()) parts.push('t=' + themeChoice());
       return parts.length ? '#' + parts.join(',') : '';
     };
@@ -1719,11 +2025,42 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       chips.appendChild(a);
     }
     document.body.appendChild(chips);
+    menu(chips);
 
     // Where to start: the place a language link handed over, else an ordinary #anchor (the browser
     // has gone there already), else the place kept from the last visit.
     const m = /^#at=([a-z0-9-]+):([0-9.]+)/.exec(location.hash);
-    if (m) goToPlace(m[1], +m[2]);
+    if (m) {
+      const demo = demos.get(m[1].replace(/^lab-/, ''));
+      const encoded = /,inputs=([^,]+)/.exec(location.hash);
+      if (demo && encoded) {
+        try {
+          const values = JSON.parse(decodeURIComponent(encoded[1]));
+          const settings = Array.from(demo.controls.values()).filter(c => c.kind !== 'button');
+          if (Array.isArray(values)) settings.forEach((c, i) => {
+            const value = values[i];
+            if (c.kind === 'select') {
+              if (c.options.includes(value)) c.set(value);
+            } else if (c.kind === 'toggle') {
+              if (typeof value === 'boolean') c.set(value);
+            } else if (Number.isFinite(value) && value >= c.min && value <= c.max) c.set(value);
+          });
+        } catch (_) { /* A malformed fragment still opens the requested figure. */ }
+      }
+      const state = /,state=([^,]+)/.exec(location.hash);
+      if (demo?.seek && state) {
+        try {
+          const {time,keys} = JSON.parse(decodeURIComponent(state[1]));
+          if (Number.isInteger(time) && time>=0 && time<=5000) {
+            demo.seek(time,Array.isArray(keys) ? keys.slice(0,1000) : []);
+            demo.invalidate();
+          }
+        } catch (_) {}
+      }
+      goToPlace(m[1], +m[2]);
+    } else if (/^#(?:lab-|[0-9]{2}-)/.test(location.hash)) {
+      requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'start' }));
+    }
     else if (!location.hash || /^#t=/.test(location.hash)) resumePlace();
     rememberPlace();
   }
@@ -1770,7 +2107,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   // Documented in API.md ("Shading"). The page's demos/_kit.js adds its scene items to this object.
 
   const TAU = Math.PI * 2;
-  const KIT = { STYLE: { line: 2, thin: 1.5, hair: 1, radius: 8, barRadius: 4, bar: 8, dim: 0.3 } };
+  const KIT = { STYLE: { line: 2, thin: 1.5, hair: 1, radius: 2.5, barRadius: 1, bar: 8, dim: 0.3 } };
   const stateBegin = (g, s) => {
     g.save();
     if (s.dim) g.globalAlpha *= KIT.STYLE.dim;
@@ -1786,8 +2123,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     if (!s.ghost) {
       const a = s.fail ? Math.min(s.alpha == null ? 0.25 : s.alpha, 0.3) : s.alpha == null ? 0.22 : s.alpha;
       const gr = g.createLinearGradient(0, geo.y, 0, geo.y + Math.max(1, geo.h));
-      gr.addColorStop(0, d.color(role, a * 0.55));
-      gr.addColorStop(1, d.color(role, Math.min(1, a * 1.55)));
+      const rim = Math.min(.18, 2 / Math.max(1, geo.h));
+      gr.addColorStop(0, d.color(role, Math.min(1, a * .28)));
+      gr.addColorStop(rim, d.color(role, a * .97));
+      gr.addColorStop(1 - rim, d.color(role, a * .97));
+      gr.addColorStop(1, d.color(role, Math.min(1, a * 1.52)));
       g.fillStyle = gr;
       g.fill();
     }
@@ -2106,7 +2446,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 //   kit.deviceName(kind)             tape, disk, keyboard, screen, timer, network card, printer, card reader
 //
 // LAYOUT AND TEXT HELPERS
-//   kit.narrow(d) -> true under 520px wide (phones: the stage is then at most 4:3, 358 x 268 at worst)
+//   kit.narrow(d) -> true under 652px wide (phones: the stage is then at most 4:3, 358 x 268 at worst)
 //   kit.cols(rect, sizes, gap) / kit.rows(rect, sizes, gap) -> rects   a size over 1 is pixels, 1 or
 //       less a share of what is left: kit.cols(box, [160, 1, 120], 24) -> left, middle, right
 //   kit.grid(n, { x, y, w, h }, { cols, choices, minW, gap, maxH }) -> { cols, rows, cw, ch, cell(i) }
@@ -2306,7 +2646,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
   // ---- geometry ---------------------------------------------------------------------------------
 
-  kit.narrow = (d) => d.w < 520;
+  kit.narrow = (d) => d.w < 652;
   kit.inset = (r, p, q) => ({ x: r.x + p, y: r.y + (q == null ? p : q), w: r.w - 2 * p, h: r.h - 2 * (q == null ? p : q) });
   kit.mid = (r) => ({ x: r.x + r.w / 2, y: r.y + r.h / 2 });
   // Cut a box into pieces along one direction: a size above 1 is pixels, one of 1 or less is a share
@@ -2371,7 +2711,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
   function shape(g, r) {
     g.beginPath();
-    g.roundRect(r.x, r.y, r.w, r.h, Math.max(0, r.r == null ? Math.min(S.radius, r.w / 2, r.h / 2) : Math.min(r.r, r.w / 2, r.h / 2)));
+    g.roundRect(r.x, r.y, r.w, r.h, Math.max(0, r.r == null ? Math.min(S.radius, r.w / 2, r.h / 2) : Math.min(r.r, 2.5, r.w / 2, r.h / 2)));
   }
   // kit.box plus two flags: hot (the emphasis of this moment) and light ({y, h}: one gradient for a whole machine).
   function body(g, d, r, s) {
@@ -2383,6 +2723,17 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       if (s.line == null) p.line = S.hotLine;
     }
     kit.paint(g, d, s.light || { y: r.y, h: r.h }, p);
+    if (r.w>=16 && r.h>=14 && !p.ghost && p.line!==0) {
+      g.save();
+      if (p.dim) g.globalAlpha *= S.dim;
+      g.fillStyle = d.color('hi',d.dark ? .13 : .74);
+      g.fillRect(r.x+1.5,r.y+1.5,r.w-3,1);
+      g.fillRect(r.x+1.5,r.y+1.5,1,r.h-3);
+      g.fillStyle = d.color('edge',d.dark ? .42 : .23);
+      g.fillRect(r.x+1.5,r.y+r.h-2.5,r.w-3,1);
+      g.fillRect(r.x+r.w-2.5,r.y+1.5,1,r.h-3);
+      g.restore();
+    }
   }
   kit.body = body;
   const NEUTRAL = { role: 'ink-2', alpha: S.neutral, stroke: 'axis', line: 1.5 };
@@ -2540,7 +2891,14 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       g.restore();
       return;
     }
-    body(g, d, r, { role: look.role, alpha: look.light ? 0.3 : 0.62, line: small ? 0 : look.light ? 1 : 1.5 });
+    g.fillStyle = d.color(look.role, look.light ? .36 : .85);
+    g.fillRect(r.x,r.y,r.w,r.h);
+    if (!small) {
+      g.fillStyle = d.color('hi',.38);
+      g.fillRect(r.x,r.y,r.w,1.5);
+      g.fillStyle = d.color('edge',.35);
+      g.fillRect(r.x,r.y+r.h-1.5,r.w,1.5);
+    }
   }
   function rowLook(v, row) {
     const role = row.role || kit.who(row.who).role || 'ink-2';
@@ -2576,6 +2934,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     g.save();
     if (s.dim) g.globalAlpha *= S.dim;
     body(g, d, { x: x0, y: geo.y, w: W, h: geo.h, r: 3 }, { role: 'ink-2', alpha: 0.035, stroke: 'axis', line: 1 });
+    if (per > 1.5 && per < 22) {
+      g.fillStyle = d.color('axis',.58);
+      const stride = per < 6 ? 8 : 4;
+      for (let k = from; k < from+n; k+=stride) g.fillRect(X(k),geo.y+geo.h-4,1,4);
+    }
     if (M.lw && s.label) kit.label(g, d, s.label, geo.x, geo.y + geo.h / 2, { size: 12 });
     const gap = per >= 3 ? 0.5 : 0;
     const runs = (len, key, paint) => {
@@ -2699,6 +3062,12 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     }
     if (role) body(g, d, box, { role, alpha: light ? 0.16 : 0.3, line: 2, fail: s.fail });
     else body(g, d, box, Object.assign({}, NEUTRAL, { line: 2 }));
+    if (h >= 44 && w >= 76) {
+      g.fillStyle = d.color(role || 'ink-2',.56);
+      for (let j = 0; j < 4; j++) g.fillRect(x+w-8-4*j,y+4,2,4);
+      g.fillStyle = d.color(role || 'ink-2',.42);
+      g.fillRect(x+4,y+h-5,w-8,1);
+    }
     const pad = w < 130 ? 8 : 10;
     const title = s.title != null ? s.title : tr('CPU', 'процессор');
     const whoText = s.text != null ? s.text : s.who ? kit.whoName(s.who) : '';
@@ -2793,6 +3162,15 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     g.save();
     if (s.dim) g.globalAlpha *= S.dim;
     body(g, d, r, Object.assign({ role, ghost: s.ghost, fail: s.fail }, look));
+    if (!s.ghost) {
+      g.fillStyle = d.color(s.fail ? 'lost' : role,status === 'running' ? .92 : .63);
+      if (h < 40) g.fillRect(x+1,y+1,3,h-2);
+      else {
+        g.fillRect(x+1,y+1,w-2,3);
+        g.fillStyle = d.color(role,.09);
+        g.fillRect(x+1,y+4,w-2,Math.min(21,h-6));
+      }
+    }
     const pad = w < 120 ? 7 : 9;
     const name = s.label != null ? s.label : kit.whoName(s.name, w < 110);
     const word = status && s.word !== false ? kit.statusWord(status) : '';
@@ -2866,6 +3244,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     if (s.dim) g.globalAlpha *= S.dim;
     kit.knock(g, d, r);
     body(g, d, r, role ? { role, alpha: 0.08, line: s.fail ? 2 : 1.5 } : NEUTRAL);
+    g.fillStyle = d.color('edge',d.dark ? .21 : .09);
+    for (let i=2;i<h-1;i+=4) g.fillRect(r.x+1,r.y+i,r.w-2,1);
     const padX = Math.min(8, r.w * 0.06 + 3);
     const lh = size + 5;
     const room = Math.max(1, Math.floor((h - 6) / lh));
@@ -3047,6 +3427,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     if (s.dim) g.globalAlpha *= S.dim;
     if (s.fail) body(g, d, box, { fail: true, alpha: 0.18, line: 2 });
     else body(g, d, box, on ? { role, alpha: 0.22, line: 2 } : Object.assign({}, NEUTRAL, { line: 2 }));
+    g.fillStyle = d.color(on ? role : 'axis');
+    g.fillRect(x+4,y+h-5,Math.min(12,w*.23),2);
     const pad = w < 110 ? 7 : 10;
     let top = y + pad;
     if (s.label !== false) {
@@ -3107,6 +3489,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
         const r = { x: c.x, y: c.y, w: c.w, h: c.h, r: 6 };
         const f = frames[j];
         body(g, d, r, f ? regionLook(f) : Object.assign({}, NEUTRAL, { alpha: 0.04 }));
+        if (r.h >= 24 && r.w > 20) {
+          g.fillStyle = d.color(f ? (f.role || kit.who(f.who).role || 'ink-2') : 'axis', .8);
+          for (let k=0; k<3; k++) g.fillRect(r.x+r.w-5-k*3,r.y+3,1.5,4);
+        }
         if (s.numbers !== false && r.h >= 26) kit.label(g, d, num(j), r.x + 5, r.y + 9, { size: 12, color: 'muted' });
         if (f && f.label && r.h >= 16) {
           const t = kit.clip(g, d, f.label, r.w - 8, 12);
@@ -3229,6 +3615,14 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     lines.forEach((l, i) => {
       const y = geo.y + i * lh;
       const r = { x: geo.x, y: y + 1, w: geo.w, h: lh - 2, r: 5 };
+      if (i % 2) {
+        g.fillStyle = d.color('axis', .11);
+        g.fillRect(r.x,r.y,r.w,r.h);
+      }
+      if (i === s.current) {
+        g.fillStyle = d.color(role);
+        g.fillRect(r.x,r.y,3,r.h);
+      }
       if (has(s.refused, i)) body(g, d, r, { role: 'lost', alpha: 0.18, line: 1.5 });
       else if (i === s.current) body(g, d, r, { role, alpha: 0.3, line: 1.5 });
       else if (has(s.done, i)) body(g, d, r, { role, alpha: 0.08, line: 0 });
@@ -3280,11 +3674,21 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     let cx = geo.x + pad;
     for (const v of cw) { colX.push(cx); cx += v; }
     const cell = (i, j) => ({ x: colX[j], y: box.y + pad + head + i * (rowH + 2), w: cw[j], h: rowH });
+    if (head) {
+      g.fillStyle = d.color(s.role || 'kernel', .095);
+      g.fillRect(box.x+2,box.y+2,box.w-4,head+2);
+    }
+    g.fillStyle = d.color('axis', .5);
+    for (const vx of colX.slice(1)) g.fillRect(vx,box.y+3,1,box.h-6);
     if (head) cols.forEach((c, j) => kit.label(g, d, kit.clip(g, d, c, cw[j] - 8, 12), colX[j] + 6, box.y + pad + 9, { size: 12, color: 'muted' }));
     rows.forEach((row, i) => {
       const cells = row.cells || row;
       const rr = { x: geo.x + pad - 2, y: box.y + pad + head + i * (rowH + 2), w: geo.w - 2 * pad + 4, h: rowH, r: 5 };
       const role = row.role || null;
+      if (marked.includes(i)) {
+        g.fillStyle = d.color(row.fail ? 'lost' : s.markRole || role || s.role || 'kernel');
+        g.fillRect(rr.x,rr.y,3,rr.h);
+      }
       if (marked.includes(i)) body(g, d, rr, { role: row.fail ? 'red' : s.markRole || role || s.role || 'kernel', hot: true, dim: row.dim });
       else if (row.fail) body(g, d, rr, { fail: true, alpha: 0.18, line: 1.5, dim: row.dim });
       else if (role) body(g, d, rr, { role, alpha: row.light ? 0.1 : 0.18, line: row.light ? 1 : 1.5, dim: row.dim, ghost: row.ghost });
@@ -3353,6 +3757,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     if (s.dim) g.globalAlpha *= S.dim;
     body(g, d, user, { role: 'ink-2', alpha: s.active === 'user' ? 0.1 : 0.04, stroke: 'axis', line: 1.5 });
     body(g, d, kernel, { role: 'kernel', alpha: s.active === 'kernel' ? 0.24 : 0.1, line: 1.5 });
+    g.fillStyle = d.color('kernel',.4);
+    for(let j = 6;j < kernel.w-5;j+=7) {
+      if (Math.abs(kernel.x + j - doorX)>14) g.fillRect(kernel.x+j,kernel.y+1,3,2);
+    }
     if (hw) body(g, d, hw, { role: 'ink-2', alpha: 0.1, stroke: 'axis', line: 1.5 });
     if (s.labels !== false) {
       const lab = (t, r) => kit.label(g, d, kit.clip(g, d, t, r.w - 16, 12), r.x + 8, r.y + 10, { size: 12 });
@@ -3849,207 +4257,319 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   };
 })();
 
+(function () {
+  const { kit, tr, num } = Explainer;
+  const { clamp } = Explainer.util;
+  const names = ['editor','sum','primes'];
+
+  kit.appIcon = function (g, d, name, x, y, scale) {
+    const pixels = {
+      editor: ['111110','100011','101001','100011','101101','100001','111111'],
+      sum: ['011100','111110','111110','011100','111110','100010','111110'],
+      primes: ['001010','001010','111111','001010','111111','001010','001010'],
+      kernel: ['010101','111111','100001','101101','100001','111111','010101']
+    }[name];
+    if (!pixels) return;
+    g.fillStyle = d.color(name);
+    pixels.forEach((row,j) => {
+      for (let i = 0; i < row.length; i++) if (row[i] === '1') g.fillRect(x + i * scale, y + j * scale, scale + .1, scale + .1);
+    });
+  };
+
+  kit.wallpaper = function (g,d,h) {
+    const w = d.w;
+    const sky = g.createLinearGradient(0,0,0,h);
+    sky.addColorStop(0,d.color('sky'));
+    sky.addColorStop(.58,d.color('sunset'));
+    sky.addColorStop(1,d.color('field'));
+    g.fillStyle = sky;
+    g.fillRect(0,0,w,h);
+    const r = Math.min(h * .33,w * .13);
+    g.fillStyle = d.color('sun');
+    g.beginPath();
+    g.arc(w * .75,h * .31,r * .89,0,Math.PI*2);
+    g.fill();
+    g.fillStyle=d.color('hi',.65);
+    for (const [u,v] of [[.12,.09],[.27,.045],[.45,.095],[.86,.075]]) {
+      g.fillRect(w*u,h*v,32,3);
+      g.fillRect(w*u+9,h*v-4,14,4);
+    }
+    for (let j = 0; j < 3; j++) {
+      g.beginPath();
+      g.moveTo(0,h);
+      for (let x = 0; x <= w + 5; x += 4) {
+        const p = x / w;
+        const yy = h * (.59 + j * .13 + Math.sin(p * 8 + j) * .14 + Math.cos(p * 15 - j) * .09 + Math.sin(p * 53) * .02);
+        const y = Math.min(h, Math.round(yy / 3) * 3);
+        g.lineTo(x,y);
+        g.lineTo(x+4,y);
+      }
+      g.lineTo(w,h);
+      g.closePath();
+      g.fillStyle = d.mix('hill','field',j * .45);
+      g.fill();
+    }
+  };
+
+  kit.appWindow = function (g, d, r, name, m, mini) {
+    const { x, y, w, h } = r;
+    const active = m.who === name && !m.over;
+    const role = kit.who(name).role;
+    const p = m.prog(name);
+    const stat = active ? 'running' : p.state === 'done' ? 'done' : p.state === 'blocked' ? 'waiting' : 'ready';
+    const center = x + w/2, tight = w < 145;
+    const titleH = mini ? 19 : tight ? 25 : 30;
+    const label = (t,tx,ty,size,options={}) => kit.label(g,d,t,tx,ty,{ size, color: 'ink', ...options });
+    g.save();
+    g.fillStyle = d.color('shade',.55);
+    g.fillRect(x + 4,y + 5,w,h);
+    g.fillStyle = d.color('paper');
+    g.fillRect(x,y,w,h);
+    g.strokeStyle = d.color(active ? name : 'edge');
+    g.lineWidth = active ? 3 : 1.5;
+    g.strokeRect(x,y,w,h);
+    g.fillStyle = d.mix('paper',role,active ? .52 : .21);
+    g.fillRect(x+1,y+1,w-2,titleH-1);
+    g.fillStyle = d.color('edge');
+    g.fillRect(x,y + titleH,w,1);
+    kit.appIcon(g,d,name,x+6,y+titleH/2-6,1.7);
+    label(name,x+22,y+titleH/2+.5,tight ? 12 : 14,{weight:700,mono:true});
+    const state = kit.statusWord(stat);
+    if (!tight && kit.measure(g,d,state,12) < w - 92) {
+      label(state,x+w-8,y+titleH/2+.5,12,{align:'right'});
+    }
+    const bottom = y+h;
+    const top = y+titleH+1;
+    const n = kit.sim.added(m.prog('sum'));
+    const count = kit.sim.found(m.prog('primes'));
+    const value = name === 'editor' ? m.typed : name === 'sum' ? num(kit.sim.total(n)) + '  ·  ' + num(n) + '/8' : num(count) + ' / 25';
+    if (mini) {
+      const result = kit.clip(g,d,value || '▏',w-8,12,650,{mono:true});
+      label(result,center,(top+bottom)/2,12,{align:'center',mono:true,weight:650});
+      g.restore();
+      return;
+    }
+    const contentBottom = tight ? bottom - 24 : bottom - 8;
+    const mid = top + (contentBottom-top) * .42;
+    if (tight) label(kit.clip(g,d,state,w-7,12),center,bottom-12,12,{align:'center',color:'ink-2'});
+    if (name === 'editor') {
+      const lineH = clamp((contentBottom-top)/4,16,26);
+      g.fillStyle = d.color('grid');
+      for (let i = 1; i <= 3; i++) g.fillRect(x+8,top+i*lineH,w-16,1);
+      const scale = tight ? 15 : 24;
+      const text = m.typed.slice(-Math.max(4,Math.floor((w - 28)/(scale*.65))));
+      const tw = label(text,x+9,top+lineH/2+2,scale,{weight:600,mono:true});
+      g.fillStyle = d.color(role);
+      g.fillRect(x+11+tw,top+5,3,lineH-4);
+      label(kit.count(m.prog('editor').keys,['key','keys'],['клавиша','клавиши','клавиш']),x+8,contentBottom-10,12,{color:'ink-2',mono:true});
+    } else if (name === 'sum') {
+      const dx = (w-14)/8;
+      const base = contentBottom - (tight ? 25 : 30);
+      for (let j = 0; j < 8; j++) {
+        const a = kit.sim.LIST[j], cx = x+7+(j+.5)*dx;
+        const height = Math.max(3,(base-top-23)*a/9);
+        g.fillStyle = d.color(j < n ? 'sum' : 'grid');
+        g.fillRect(cx-dx*.38,base-height,dx*.76,height);
+        if (dx >= 9) label(j < n ? num(a) : '·',cx,base-height-9,12,{mono:true,align:'center'});
+      }
+      label((tight ? '' : tr('total ','сумма '))+value,center,contentBottom-10,tight?12:16,{weight:700,align:'center',mono:true});
+    } else {
+      const across = tight ? 5 : 9;
+      const rowCount = Math.ceil(25/across);
+      const cw = Math.min((w-16)/across,(contentBottom-top-30)/rowCount);
+      for (let j = 0; j < 25; j++) {
+        const col = j%across;
+        const x0 = center + (col-across/2)*cw;
+        const y0 = mid + (Math.floor(j/across)-rowCount/2)*cw - 3;
+        g.fillStyle = d.color(j<count ? role : 'grid');
+        g.fillRect(x0+1, y0+1, cw-2, cw-2);
+      }
+      label(value,center,contentBottom-10,tight?12:16,{mono:true,weight:700,align:'center'});
+    }
+    g.restore();
+  };
+
+  kit.eventName = function (m) {
+    const names = {
+      keyint: tr('Keyboard interrupt','Прерывание клавиатуры'),
+      tapeint: tr('Tape interrupt','Прерывание ленты'),
+      timer: tr('Timer interrupt','Прерывание таймера'),
+      call: tr('System call','Системный вызов'),
+      idle: tr('Idle','Простой'),
+      work: tr('User instruction','Команда программы')
+    };
+    return m.last ? names[m.last.kind] : tr('Ready','Готово');
+  };
+
+  kit.desktop = function (g,d,m,spin,flash) {
+    const w = d.w, h = d.h;
+    const pad = w < 520 ? 9 : 18;
+    const narrow = w < 580;
+    const desk = Math.round(h * (narrow ? .425 : .46));
+    const tickBarH = narrow ? 22 : 21;
+    const who = m.who || 'idle';
+    const count = m.stats();
+    const small = (t,x,y,align='left',color='ink',weight=500,size=13) => kit.label(g,d,t,x,y,{align,color,size,weight});
+    kit.wallpaper(g,d,desk);
+    const gap = narrow ? 8 : 15;
+    const width = (w-2*pad-2*gap-4)/3;
+    const inset = narrow ? 20 : 33;
+    names.forEach((name,i)=>kit.appWindow(g,d,{x:pad+i*(width+gap), y:inset, w:width, h:desk-inset*2-6},name,m));
+    g.fillStyle = d.color('edge');
+    g.fillRect(0,desk,w,2);
+    g.fillStyle = d.color('kernel',.12);
+    g.fillRect(0,desk+2,w,35);
+    kit.appIcon(g,d,'kernel',pad,desk+13,1.7);
+    small(tr('kernel','ядро') + '  ' + num(count.kernel),pad+18,desk+20,'left','kernel',700);
+    small(kit.eventName(m),w-pad,desk+20,'right','ink',550,narrow?12:14);
+    const opts = { ticks: m.strip, n: Math.max(136,m.t) };
+    if (!narrow) {
+      opts.label = 'CPU';
+      opts.rowH = 11;
+      opts.rows = names.map(name=>({ label:name, who:name, cells:m.rows[name] }));
+    }
+    const rect = {x:pad,y:0,w:w-2*pad,h:tickBarH};
+    rect.y = h - 10 - kit.stripHeight(g,d,rect,opts);
+    const floor = rect.y-45, ceil = desk+45;
+    const height = Math.max(50,floor-ceil);
+    const cpuW = w*.3;
+    const deviceW = Math.min(158,w*.275);
+    const deviceH = Math.min(100,height);
+    const y = ceil + (height-deviceH)/2;
+    const dev = (cx,o) => kit.device(g,d,{x:cx-deviceW/2,y,w:deviceW,h:deviceH},o);
+    const offset = Math.min(w*.326,266);
+    for (const sign of [-1,1]) {
+      const on = m.last && m.last.kind === (sign===-1?'tapeint':'keyint');
+      const x1 = w/2 + sign*(offset-deviceW/2);
+      const x2 = w/2 + sign*(cpuW/2+5);
+      kit.link(g,d,[{x:x1,y:y+deviceH/2},{x:x2,y:y+deviceH/2}],{role:'device',on,arrow:on,width:on?3:1.5});
+    }
+    const f = flash ? clamp(1-(d.t-flash.at)/.6,0,1) : 0;
+    dev(w/2-offset,{kind:'tape',busy:m.tape.busy,spin,progress:m.prog('sum').reads/8});
+    dev(w/2+offset,{kind:'keyboard',busy:f>0,key:f>0?flash.letter:null,flash:f});
+    kit.cpu(g,d,{x:(w-cpuW)/2,y:y+4,w:cpuW,h:deviceH-8},{who,text:kit.whoName(who),title:'CPU'});
+    small(tr('Tick ','Такт ')+num(m.t),pad,rect.y-24,'left','ink',700);
+    if (narrow) {
+      small(tr('CPU time','Время ЦП'),w-pad,rect.y-24,'right','ink-2',500,12);
+    } else {
+      const items = [
+        {label:kit.whoName('kernel'),who:'kernel',kind:'call'},
+        {label:kit.whoName('idle'),who:'idle',kind:'idle'},
+        {label:kit.statusWord('ready'),look:{role:'ink-2',ready:true}},
+        {label:kit.statusWord('waiting'),look:{role:'ink-2',blocked:true}}
+      ];
+      const lw = kit.legendWidth(g,d,items);
+      kit.legend(g,d,{x:w-pad-lw,y:rect.y-33,w:lw+2},items);
+    }
+    return kit.strip(g,d,rect,opts);
+  };
+})();
+
 </script>
 <script>
 (function () {
-  const kit = Explainer.kit;
-  const { tr, num } = Explainer;
+  const { kit, tr, num } = Explainer;
   const { clamp } = Explainer.util;
-  const PROGS = ['editor', 'sum', 'primes'];
-  const PAUSE = 4;
-
   Explainer.demo('hero-os', (d) => {
-    let m, acc, pause, seen, flash;
-    let spin = 0;
+    let machine, spin, acc, pause, seen, flash, tape, history;
     const fresh = () => {
-      m = kit.sim.create('timer', PROGS, { slice: 4, keys: kit.sim.KEYS });
-      acc = 0;
-      pause = 0;
-      seen = 0;
+      machine = kit.sim.create('timer',['editor','sum','primes'],{slice:4, keys:kit.sim.KEYS});
+      spin = acc = pause = seen = 0;
       flash = null;
     };
-    fresh();
-
-    const speed = d.slider({ id: 'speed', label: tr('Ticks per second', 'Тактов в секунду'), min: 1, max: 60, value: 8, step: 1, format: (v) => num(v) });
-    const run = d.toggle({ id: 'run', label: tr('Run', 'Пуск'), value: true });
-    // The keyboard lights the letter of each key as it arrives.
-    const arrivals = () => {
-      if (m.pressed.length > seen) {
-        seen = m.pressed.length;
-        flash = { at: d.t, letter: kit.sim.TEXT[(seen - 1) % kit.sim.TEXT.length] };
-      }
-    };
+    const reset = () => { history = []; fresh(); };
+    reset();
+    const speed = d.slider({id:'speed', label:tr('Ticks per second','Тактов в секунду'), min:1, max:60, value:8, step:1, format:v=>num(v)});
+    const run = d.toggle({id:'run',label:tr('Run','Пуск'),value:true});
+    run.onChange(on=>d.play(on));
     const tick = () => {
-      if (m.tick()) arrivals();
-    };
-    d.button({ id: 'step', label: tr('One tick', 'Один такт') }, tick);
-    d.button({ id: 'key', label: tr('Press a key', 'Нажать клавишу') }, () => {
-      m.key();
-      pause = 0;
-    });
-    d.button({ id: 'reset', label: tr('Start again', 'Сначала') }, fresh);
-    run.onChange((v) => d.play(v));
-
-    d.animate((dt) => {
-      if (m.tape.busy) spin += dt * 5;
-      if (m.over) {
-        pause += dt;
-        if (pause >= PAUSE) fresh();
-        return;
+      if (!machine.tick()) return;
+      if (machine.pressed.length > seen) {
+        seen = machine.pressed.length;
+        flash = { at:d.t, letter:kit.sim.TEXT[(seen-1)%kit.sim.TEXT.length] };
       }
-      acc += dt * speed.value;
-      while (acc >= 1 && !m.over) {
-        acc -= 1;
+    };
+    const press = () => {
+      const queued = history.filter(t=>t===machine.t).length;
+      flash = {at:d.t,letter:kit.sim.TEXT[(seen+queued)%kit.sim.TEXT.length]};
+      history.push(machine.t);
+      machine.key();
+      pause = 0;
+    };
+    const replay = n => {
+      const saved = history.filter(t => t <= n);
+      reset();
+      let i = 0;
+      while (true) {
+        while (saved[i] === machine.t) { press(); i++; }
+        if (machine.t >= n || machine.over) break;
         tick();
       }
-      if (m.over) acc = 0;
+      if (machine.t - machine.pressed.at(-1) > 2 && history.at(-1)!==machine.t) flash = null;
+    };
+    d.position = () => ({ time: machine.t, keys: history });
+    d.seek = (n, keys) => {
+      if (Array.isArray(keys)) history = keys.filter(k=>Number.isInteger(k)&&k>=0&&k<=n);
+      replay(n);
+    };
+    for (const t of [11,12,17,41,43,133]) {
+      d.action('at' + t, () => {
+        run.set(false);
+        d.seek(t,[]);
+      });
+    }
+    d.button({id:'step',label:tr('One tick','Один такт')},()=>{
+      run.set(false);
+      if (machine.over) reset();
+      tick();
     });
-
-    function status(name) {
-      const p = m.prog(name);
-      if (m.who === name && !m.over) return 'running';
-      return p.state === 'blocked' ? 'waiting' : p.state === 'done' ? 'done' : 'ready';
-    }
-    function chipValue(name) {
-      const p = m.prog(name);
-      if (name === 'sum') {
-        const n = kit.sim.added(p), total = num(kit.sim.total(n));
-        return [tr('total ', 'сумма ') + total + ' · ' + num(n) + tr(' of 8', ' из 8'), total + ' · ' + num(n) + '/8'];
+    d.button({id:'key',label:tr('Press a key','Нажать клавишу')},press);
+    d.button({id:'reset',label:tr('Start again','Сначала')},reset);
+    d.button({id:'interrupt',label:tr('Next key interrupt','До прерывания клавиатуры')},()=>{
+      run.set(false);
+      if (machine.over || machine.t>130) reset();
+      do tick(); while (!machine.over && machine.last.kind!=='keyint');
+    });
+    d.animate(dt=>{
+      if (machine.tape.busy) spin += dt*5;
+      if (machine.over) {
+        pause += dt;
+        if (pause>=4) reset();
+        return;
       }
-      if (name === 'primes') {
-        const c = num(kit.sim.found(p));
-        return [tr(c + ' primes found', 'найдено простых: ' + c), tr('found ', 'найдено ') + c];
+      acc += dt*speed.value;
+      while (acc>=1 && !machine.over) { acc--; tick(); }
+    });
+    let mode, origin;
+    const scrub = p => {
+      if (mode !== 'strip' || !tape) return;
+      run.set(false);
+      replay(clamp(Math.round((p.x-tape.x(0))/tape.per),0,Math.max(machine.t,133)));
+    };
+    d.pointer({
+      axis:'x',
+      down:p=>{
+        origin = p;
+        mode = p.y < d.h*.425 ? 'window' : 'strip';
+      },
+      drag:p=>{ if (Math.abs(p.x-origin.x) > 4) scrub(p); },
+      up:p=>{
+        if (Math.abs(p.y-origin.y)>9) return;
+        if (mode==='window' && p.x<d.w/3 && Math.abs(p.x-origin.x)<8) press();
+        else if (p.y > tape.top-24) scrub(p);
       }
-      return null;
-    }
-    function counts() {
-      const c = { editor: 0, sum: 0, primes: 0, kernel: 0, idle: 0 };
-      for (const e of m.strip) c[e.who] = (c[e.who] || 0) + 1;
-      return c;
-    }
-
-    function layout(narrow, top, bottom) {
-      const pad = narrow ? 10 : 16;
-      const H = bottom - top;
-      const L = { chips: [], pad };
-      if (narrow) {
-        const chipH = clamp(H * 0.42, 56, 72);
-        const cw = (d.w - 2 * pad - 12) / 3;
-        for (let i = 0; i < 3; i++) L.chips.push({ x: pad + i * (cw + 6), y: top, w: cw, h: chipH });
-        const midTop = top + chipH + 18, midH = bottom - midTop;
-        const devW = clamp((d.w - 2 * pad) * 0.27, 80, 110);
-        const cpuW = Math.min(130, d.w - 2 * pad - 2 * devW - 36);
-        const kH = 28, cpuH = clamp(midH - kH - 8, 40, 70);
-        const gy = midTop + (midH - cpuH - kH - 8) / 2;
-        L.cpu = { x: (d.w - cpuW) / 2, y: gy, w: cpuW, h: cpuH };
-        L.kernel = { x: L.cpu.x, y: gy + cpuH + 8, w: cpuW, h: kH };
-        const dh = Math.min(midH, 92);
-        L.tape = { x: pad, y: midTop + (midH - dh) / 2, w: devW, h: dh };
-        L.keys = { x: d.w - pad - devW, y: midTop + (midH - dh) / 2, w: devW, h: dh };
+    });
+    d.draw(g=>{
+      tape = kit.desktop(g,d,machine,spin,flash);
+      const c=machine.stats();
+      if (machine.over) {
+        d.note(tr('Finished in ','Завершено за ')+kit.ticks(c.ticks)+' · '+num(c.work)+tr(' program ticks, ',' на программы, ')+num(c.kernel)+tr(' kernel ticks, ',' на ядро, ')+num(c.idle)+tr(' idle.',' на простой.'));
       } else {
-        const chipW = clamp(d.w * 0.3, 170, 250);
-        const devW = clamp(d.w * 0.2, 120, 170);
-        const chipH = Math.min(84, (H - 16) / 3);
-        const cy0 = top + (H - (3 * chipH + 16)) / 2;
-        for (let i = 0; i < 3; i++) L.chips.push({ x: pad, y: cy0 + i * (chipH + 8), w: chipW, h: chipH });
-        const midX = pad + chipW + 30, midW = d.w - 2 * pad - chipW - devW - 60;
-        const cpuW = clamp(midW * 0.62, 120, 190), cpuH = clamp(H * 0.45, 72, 116), kH = 34;
-        const gy = top + (H - cpuH - kH - 14) / 2;
-        L.cpu = { x: midX + (midW - cpuW) / 2, y: gy, w: cpuW, h: cpuH };
-        L.kernel = { x: L.cpu.x, y: gy + cpuH + 14, w: cpuW, h: kH };
-        const th = Math.min(H * 0.5, 104), kh = Math.min(H * 0.4, 86);
-        const dy = top + (H - th - kh - 14) / 2;
-        L.tape = { x: d.w - pad - devW, y: dy, w: devW, h: th };
-        L.keys = { x: d.w - pad - devW, y: dy + th + 14, w: devW, h: kh };
-      }
-      return L;
-    }
-
-    d.draw((g) => {
-      const narrow = kit.narrow(d);
-      const pad = narrow ? 10 : 16;
-      // once everything has ended the CPU is free and every chip says done
-      const who = m.over ? null : m.who;
-      const kind = m.last && !m.over ? m.last.kind : null;
-
-      const span = Math.max(136, m.t);
-      const rowsOn = !narrow && d.h >= 380;
-      const stripGeo = { x: pad, y: 0, w: d.w - 2 * pad, h: narrow ? 18 : 26 };
-      const sOpts = { ticks: m.strip, n: span };
-      if (rowsOn) {
-        sOpts.label = tr('CPU', 'процессор');
-        sOpts.rows = PROGS.map((n) => ({ label: n, who: n, cells: m.rows[n] }));
-        sOpts.rowH = 14;
-      }
-      stripGeo.y = d.h - pad - kit.stripHeight(g, d, stripGeo, sOpts) + 2;
-      const legendY = stripGeo.y - 12 - 18;
-      const L = layout(narrow, pad, legendY - (narrow ? 10 : 16));
-
-      // links: who is joined to the CPU this tick
-      const cpuL = L.cpu.x - 5, cpuR = L.cpu.x + L.cpu.w + 5;
-      PROGS.forEach((name, i) => {
-        const c = L.chips[i];
-        const on = who === name;
-        const pts = narrow
-          ? [{ x: c.x + c.w / 2, y: c.y + c.h }, { x: L.cpu.x + L.cpu.w * (0.25 + 0.25 * i), y: L.cpu.y }]
-          : [{ x: c.x + c.w, y: c.y + c.h / 2 }, { x: cpuL, y: L.cpu.y + L.cpu.h * (0.28 + 0.22 * i) }];
-        kit.link(g, d, pts, { role: kit.who(name).role, on, width: on ? 2.5 : 1.5, arrow: on });
-      });
-      kit.link(g, d, [{ x: L.cpu.x + L.cpu.w / 2, y: L.kernel.y }, { x: L.cpu.x + L.cpu.w / 2, y: L.cpu.y + L.cpu.h }], { role: 'kernel', on: who === 'kernel', width: who === 'kernel' ? 2.5 : 1.5 });
-      const devLink = (box, on, frac) => {
-        const pts = narrow
-          ? (box.x < L.cpu.x ? [{ x: box.x + box.w, y: box.y + box.h / 2 }, { x: cpuL, y: L.cpu.y + L.cpu.h * frac }]
-            : [{ x: box.x, y: box.y + box.h / 2 }, { x: cpuR, y: L.cpu.y + L.cpu.h * frac }])
-          : [{ x: box.x, y: box.y + box.h / 2 }, { x: cpuR, y: L.cpu.y + L.cpu.h * frac }];
-        kit.link(g, d, pts, { role: 'device', on, width: on ? 2.5 : 1.5, arrow: on });
-      };
-      devLink(L.tape, kind === 'tapeint', narrow ? 0.5 : 0.35);
-      devLink(L.keys, kind === 'keyint', narrow ? 0.5 : 0.65);
-
-      PROGS.forEach((name, i) => {
-        const p = m.prog(name);
-        const st = status(name);
-        if (name === 'editor') kit.prog(g, d, L.chips[i], { name, status: st, term: m.typed });
-        else kit.prog(g, d, L.chips[i], { name, status: st, value: chipValue(name), progress: p.work / p.total });
-      });
-      kit.cpu(g, d, L.cpu, { who, text: who ? kit.whoName(who) : '' });
-      const c = counts();
-      kit.prog(g, d, L.kernel, { name: 'kernel', status: who === 'kernel' ? 'running' : 'ready', value: kit.ticks(c.kernel) });
-
-      const sumP = m.prog('sum');
-      kit.device(g, d, L.tape, { kind: 'tape', busy: m.tape.busy, spin, progress: sumP.reads / 8 });
-      const f = flash ? 1 - (d.t - flash.at) / 0.7 : 0;
-      kit.device(g, d, L.keys, { kind: 'keyboard', busy: f > 0, key: f > 0 ? flash.letter : null, flash: clamp(f, 0, 1) });
-
-      // legend and tick counter over the strip
-      const count = tr('tick ', 'такт ') + num(m.t);
-      const cw = kit.measure(g, d, count, 13, 600);
-      const items = [
-        { label: kit.whoName('kernel'), who: 'kernel', kind: 'call' },
-        { label: kit.whoName('idle'), who: 'idle', kind: 'idle' },
-      ];
-      if (rowsOn) {
-        items.push({ label: kit.statusWord('ready'), look: { role: 'ink-2', ready: true } });
-        items.push({ label: kit.statusWord('waiting'), look: { role: 'ink-2', blocked: true } });
-      }
-      // the lead goes first when the line has room for it
-      const lead = tr('who had each tick:', 'у кого был каждый такт:');
-      const roomy = kit.measure(g, d, lead, 12) + 10 + kit.legendWidth(g, d, items) + cw + 16 <= d.w - 2 * pad;
-      const lw = roomy ? kit.label(g, d, lead, pad, legendY + 9, { size: 12 }) : -10;
-      kit.legend(g, d, { x: pad + lw + 10, y: legendY, w: d.w - 2 * pad - lw - cw - 16 }, items);
-      kit.label(g, d, count, d.w - pad, legendY + 9, { size: 13, weight: 600, color: 'ink', align: 'right' });
-      kit.strip(g, d, stripGeo, sOpts);
-
-      if (m.over) {
-        const s = m.stats();
-        d.note(tr('All done in ', 'Всё готово за ') + kit.ticks(s.ticks) + ': ' + num(s.work) + tr(' of the programs’ own work, ', ' — работа программ, ')
-          + num(s.kernel) + tr(' the kernel’s, ', ' — ядро, ') + num(s.idle) + tr(' idle. Starting again…', ' — простой. Сейчас начнётся заново…'));
-      } else if (!m.t) {
-        d.note(tr('Three programs, one CPU: each tick goes to one of them, or to the kernel.', 'Три программы, один процессор: каждый такт достаётся одной из них или ядру.'));
-      } else {
-        const parts = PROGS.map((n) => n + ' ' + num(c[n])).concat(kit.whoName('kernel') + ' ' + num(c.kernel));
-        if (c.idle) parts.push(kit.whoName('idle') + ' ' + num(c.idle));
-        d.note(kit.ticks(m.t) + tr(' so far: ', ' пока: ') + parts.join(', '));
+        const parts=['editor','sum','primes','kernel'].map(name=>kit.whoName(name)+' '+num(machine.strip.filter(e=>e.who===name).length));
+        if (c.idle) parts.push(kit.whoName('idle')+' '+num(c.idle));
+        const pendingKeys = history.filter(t=>t===machine.t).length;
+        if (pendingKeys) parts.push(tr('keys queued ','в очереди клавиш ')+num(pendingKeys));
+        d.note(parts.join('   ·   '));
       }
     });
   });
@@ -6928,7 +7448,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
         list1 = { x: pad, y: y2, w: W - tw - 12 };
       } else {
         // three columns: keyboard and the kernel's buffer, CPU and table, the two listings
-        const colA = 200, colB = 240, colC = 260;
+        const colA = Math.min(200,W*.24), colB = Math.min(240,W*.30), colC = Math.min(260,W*.315);
         const gapA = Math.round((W - colA - colB - colC) * 0.6), gapB = W - colA - colB - colC - gapA;
         keys = ['call', 'tape', 'key'];
         rowH = 24;
@@ -8785,7 +9305,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
         qState.items = qState.items.filter((it) => it.name !== s.chip.name);
       }
       kit.queue(g, d, queueBox, qState);
-      if (moving) kit.prog(g, d, moving, { name: s.chip.name, label: kit.whoName(s.chip.name, true), status: 'ready', word: false });
+      if (moving && s.chip.f > 0) {
+        kit.knock(g, d, { ...moving, r: 2 });
+        kit.prog(g, d, moving, { name: s.chip.name, label: kit.whoName(s.chip.name, true), status: 'ready', word: false });
+      }
 
       if (stripGeo) {
         kit.strip(g, d, stripGeo, { ticks: s.ticks.map((who) => ({ who, kind: who === 'kernel' ? 'timer' : 'work' })), n: 12, axis: false, label: tr('CPU', 'процессор') });
@@ -14792,7 +15315,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
         { label: tr('size', 'размер'), value: sizeText(k) },
         { label: tr('data blocks', 'блоков данных'), value: num(m.B) },
         { label: tr('blocks of numbers', 'блоков с номерами'), value: num(m.pointers) },
-        { label: tr('reaching the last block', 'до последнего блока'), value: m.extra ? '+' + readsN(m.extra) : tr('no extra reads', 'без лишних чтений') },
+        { label: tr('reaching the last block', 'до последнего блока'), value: m.extra ? '+' + readsN(m.extra) : tr('no extra reads', 'без доп. чтений') },
       ];
       let bandH;
       if (narrow) {
@@ -18056,7 +18579,9 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
         regBoxes[i] = reg(g, d, rr, 'r0', shownR, { hot: running && ev.op !== 2, role: 'sum' });
         // the thread's four numbers: ticked while they are in the total, red once wiped out
         const ny = narrow ? r.y + M.head + 3 * M.lh + M.gap : rr.y + rr.h + M.gap;
-        const nw = Math.min(narrow ? 40 : 44, (r.w - 16 - 3 * 4) / 4);
+        const caption = tr('its numbers', 'его числа');
+        const labelW = narrow ? 0 : kit.measure(g, d, caption, 12) + 8;
+        const nw = Math.min(narrow ? 40 : 44, (r.w - 28 - labelW) / 4);
         NUMS[i].forEach((x, k) => {
           const c = { th: i, k };
           const nb = { x: r.x + 8 + k * (nw + 4), y: ny, w: nw, h: M.nh, r: 5 };
@@ -18075,7 +18600,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
           if (lost) strike(g, d, nb, 'lost');
         });
         const capX = r.x + 8 + 4 * (nw + 4) + 4;
-        if (!narrow) kit.label(g, d, tr('its numbers', 'его числа'), capX, ny + M.nh / 2, { size: 12, color: 'muted' });
+        if (!narrow) kit.label(g, d, caption, capX, ny + M.nh / 2, { size: 12, color: 'muted' });
         if (p.i >= 12 && !narrow) kit.label(g, d, kit.statusWord('done'), r.x + r.w - 9, r.y + 14, { size: 12, align: 'right' });
       });
 
@@ -20065,7 +20590,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       if (at(6, 1.5)) regions.push({ from: 64, to: 79, role: 'ink-2', label: 'init' });
       if (at(7, 1.6)) regions.push({ from: 80, to: 95, role: 'ink-2', label: tr('shell', 'оболочка') });
       const marks = [];
-      if (s === 1 && u < 1.7) marks.push({ cell: Math.floor(prog(u, 0.1, 1.6) * 255), kind: 'read', role: 'ink-2', label: tr('check', 'проверка') });
+      if (s === 1 && u < 1.7) marks.push({ cell: Math.floor(prog(u, 0.1, 1.6) * 255), kind: 'read', role: 'ink-2', label: tr('check', 'тест') });
       const mem = kit.mem(g, d, L.mem, { n: 256, regions, marks, addrs: !L.narrow });
       const mt = kit.clip(g, d, tr('memory', 'память'), mem.bar.w - 6, 12);
       kit.label(g, d, mt, mem.bar.x + mem.bar.w / 2, mem.bar.y + 10, { size: 12, align: 'center' });
@@ -22035,7 +22560,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
         box = { x: plot.x + 8, y: plot.y + 4, w: bw, h: bh };
       } else {
         const hits = (b) => dots.reduce((n, o) => n + (o.m !== sel && o.x + r0 > b.x && o.x - r0 < b.x + b.w && o.y + r0 > b.y && o.y - r0 < b.y + b.h ? 1 : 0), 0);
-        const fit = (b) => ({ x: clamp(b.x, pad, d.w - pad - bw), y: clamp(b.y, pad + 18, base - bh - 2), w: bw, h: bh });
+        const fit = (b) => ({ x: clamp(b.x, plot.x + 2, d.w - pad - bw), y: clamp(b.y, pad + 18, base - bh - 2), w: bw, h: bh });
         const tries = [
           { x: q.x - bw / 2, y: q.y - r0 - 10 - bh }, { x: q.x + r0 + 10, y: q.y - bh / 2 }, { x: q.x - r0 - 10 - bw, y: q.y - bh / 2 },
           { x: q.x - bw / 2, y: q.y + r0 + 10 }, { x: q.x - bw / 2, y: q.y - r0 - 50 - bh }, { x: q.x - bw - 20, y: q.y - r0 - 30 - bh },
@@ -22540,16 +23065,16 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       'Под программами — граница между пользовательским режимом и режимом ядра с единственной дверью, а за ней таблица системных вызовов (раздел 03). Системный вызов подсвечивает свою строку.'),
     () => tr('The interrupt table, one row for each device (04). The tape’s and the keyboard’s interrupts light their rows.',
       'Таблица прерываний, по строке на каждое устройство (04). Прерывания ленты и клавиатуры подсвечивают свои строки.'),
-    () => tr('The process table and the ready queue (05), the timer (06), and the rule for who is next: a woken process goes first (07). Each kernel entry changes a row.',
-      'Таблица процессов и очередь готовых (05), таймер (06) и правило, кто следующий: разбуженный идёт первым (07). Каждый вход в ядро меняет строку.'),
+    () => tr('The process table, ready queue and timer (05–07). Below the devices, ticks 11–17 show the first keystroke in detail.',
+      'Таблица процессов, очередь готовых и таймер (05–07). Под устройствами крупным планом показаны такты 11–17, когда пришла первая буква.'),
     () => tr('A page table for each process, saying which frame of memory holds each of its pages (sections 08 to 10).',
       'Таблица страниц у каждого процесса: в каком кадре памяти лежит каждая её страница (разделы 08–10).'),
     () => tr('The open files and their inodes (12), and the cache in front of the disk (13). From here sum’s list is list.txt on the disk; its reads light its open file.',
       'Открытые файлы и их inode (12) и кэш перед диском (13). Отсюда список sum — это list.txt на диске; его чтения подсвечивают открытый файл.'),
     () => tr('The drivers, one for each kind of device, inside the kernel with all its rights (14).',
       'Драйверы, по одному на каждый вид устройства, внутри ядра со всеми его правами (14).'),
-    () => tr('A user ID on every process and nine bits on every inode (16). Every part is uncovered now: each tick lights the tables it used.',
-      'Идентификатор пользователя у каждого процесса и девять бит у каждого inode (16). Теперь открыто всё: каждый такт подсвечивает таблицы, которыми пользовался.'),
+    () => tr('A user ID on every process and nine permission bits on each inode (16). Follow the highlights to see which tables the kernel consults.',
+      'У каждого процесса есть номер пользователя, у каждого inode — девять бит прав (16). Подсветка показывает, к каким таблицам обращается ядро.'),
   ];
   // Where each part of the kernel sits on a wide stage: [row, share of the row]; and when it appears.
   const WHOLE_PARTS = [
@@ -22577,11 +23102,12 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   }
 
   Explainer.demo('today-whole', (d) => {
-    let m, acc, pause, seen, flash, snaps;
+    let m, acc, pause, seen, flash, snaps, prefer = false;
+    const pick = queue => prefer ? Math.max(0,queue.findIndex(p=>p.name==='editor')) : 0;
     let spin = 0;
     const states = () => Object.fromEntries(m.progs.map((p) => [p.name, p.state]));
     const fresh = () => {
-      m = kit.sim.create('timer', WHOLE_PROGS, { slice: 4, keys: kit.sim.KEYS });
+      m = kit.sim.create('timer', WHOLE_PROGS, { slice: 4, keys: kit.sim.KEYS, pick });
       acc = 0;
       pause = 0;
       seen = 0;
@@ -22616,6 +23142,40 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       if (m.over) acc = 0;
     });
 
+    d.button({ id:'tick', label:tr('One tick','Один такт') }, () => {
+      run.set(false);
+      if (m.over) fresh();
+      tick();
+    });
+    d.button({ id:'interrupt', label:tr('Next key interrupt','До прерывания клавиатуры') }, () => {
+      run.set(false);
+      if (m.over || m.t > 130) fresh();
+      do tick(); while (!m.over && m.last.kind !== 'keyint');
+    });
+    d.position = () => ({ time:m.t });
+    d.seek = t => {
+      fresh();
+      while (m.t < t && !m.over) tick();
+      if (m.t - m.pressed.at(-1) > 2) flash = null;
+    };
+    const priority = d.toggle({id:'priority',label:tr('Editor first','Редактор первым'),value:false});
+    priority.onChange(on=>{
+      prefer=on;
+      d.seek(m.t);
+    });
+    d.action('compare',()=>{
+      run.set(false);
+      step.set(7);
+      priority.set(true);
+      d.seek(17);
+    });
+    for (const t of [11,12,17,41,43,133]) {
+      d.action('at' + t, () => {
+        run.set(false);
+        priority.set(false);
+        d.seek(t,[]);
+      });
+    }
     // Which tables the latest tick used (the spec's rules, nothing more).
     function lit() {
       const out = { calls: false, ints: null, procs: [], files: null };
@@ -22636,17 +23196,6 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       if (m.who === name && !m.over) return 'running';
       return p.state === 'blocked' ? 'blocked' : p.state === 'done' ? 'done' : 'ready';
     };
-    function chipValue(name) {
-      const p = m.prog(name);
-      if (name === 'editor') return m.typed ? [m.typed] : null;
-      if (name === 'sum') {
-        const n = kit.sim.added(p), total = num(kit.sim.total(n));
-        return [tr('total ', 'сумма ') + total + ' · ' + num(n) + tr(' of 8', ' из 8'), total + ' · ' + num(n) + '/8'];
-      }
-      const c = num(kit.sim.found(p));
-      return [tr(c + ' primes found', 'найдено простых: ' + c), tr('found ', 'найдено ') + c];
-    }
-
     // The bands as kit.layers draws them, for the opening step, before the bands are shown.
     function bandsOf(geo, split) {
       const hwH = Math.max(22, geo.h * 0.2);
@@ -22693,7 +23242,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       } else if (id === 'queue') {
         const qh = 46;
         kit.queue(g, d, { x: r.x, y: body.y, w: r.w, h: qh }, { items: m.ready.map((n) => ({ name: n })), slots: 3, maxW: 90 });
-        const rule = tr('woken: to the head · slice: 4 ticks', 'разбуженный — в начало · квант: 4 такта');
+        const rule = prefer ? tr('Editor gets first pick', 'Редактор вне очереди') : tr('Newest wake-up first · 4 ticks', 'Кто проснулся последним, тот первый · 4 такта');
         kit.wrap(g, d, rule, r.w - 4, 12).slice(0, 2).forEach((t, i) => kit.label(g, d, t, r.x + 2, body.y + qh + 8 + i * 15, { size: 12 }));
       } else if (id === 'pages') {
         const frames = WHOLE_FRAMES.map((w) => ({ who: w }));
@@ -22730,9 +23279,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       const sOpts = { ticks: m.strip, n: span };
       stripGeo.y = d.h - pad - kit.stripHeight(g, d, stripGeo, sOpts) + 2;
       const legendY = stripGeo.y - 12 - 18;
-      const bottom = narrow ? stripGeo.y - 16 : legendY - 10;
+      const expand = s >= 3 || prefer;
+      const bottom = (narrow ? stripGeo.y - 16 : legendY - 10) - (expand ? 73 : 0);
       const geo = { x: pad, y: pad, w: d.w - 2 * pad, h: bottom - pad };
-      const chipH = narrow ? 28 : 34;
+      const chipH = 46;
       const hwH = Math.max(22, geo.h * 0.2);
       const split = (chipH + (narrow ? 26 : 30)) / (geo.h - hwH - 6);
       let B = bandsOf(geo, split);
@@ -22753,21 +23303,43 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       const cwid = (B.user.w - 16 - 16) / 3;
       WHOLE_PROGS.forEach((name, i) => {
         const r = { x: B.user.x + 8 + i * (cwid + 8), y: cy, w: cwid, h: chipH };
-        kit.prog(g, d, r, { name, status: status(name), value: chipValue(name) || undefined });
+        kit.appWindow(g,d,r,name,m,true);
       });
 
       // the kernel: one chip at first, its parts as the steps uncover them
       const kc = B.kernel;
       if (s === 0) {
+        const mid = kc.x+kc.w/2;
         const kw = Math.min(narrow ? 170 : 220, kc.w - 16);
-        kit.prog(g, d, { x: kc.x + (kc.w - kw) / 2, y: kc.y + (kc.h - chipH) / 2, w: kw, h: chipH }, { name: 'kernel', status: who === 'kernel' ? 'running' : 'ready', value: kit.ticks(c.kernel) });
+        const history = m.strip.map((e,i)=>({ ...e, t:i+1 })).filter(e=>e.who==='kernel').slice(-3);
+        const bw = Math.min(320,kc.w-18);
+        const start = kc.y+kc.h/2-87;
+        kit.body(g,d,{x:mid-bw/2,y:start-11,w:bw,h:196,r:3},{role:'kernel',alpha:.08});
+        for (let i=0;i<3;i++) {
+          const e=history[i], y=start+100+i*24;
+          kit.body(g,d,{x:mid-bw/2+12,y:y-10,w:bw-24,h:21,r:1},{role:'kernel',line:0,alpha:e?.who ? .16 : .055});
+          if (!e) continue;
+          kit.label(g,d,num(e.t),mid-bw/2+20,y,{color:'kernel',weight:700,size:12,mono:true});
+          kit.label(g,d,kit.eventName({last:e}),mid-bw/2+66,y,{size:12,color:'ink'});
+        }
+        kit.prog(g, d, { x: kc.x + (kc.w - kw) / 2, y: start, w: kw, h: 36 }, { name: 'kernel', status: who === 'kernel' ? 'running' : 'ready', value: kit.ticks(c.kernel) });
+        kit.label(g,d,tr('Latest kernel ticks','Последние такты ядра'),mid,start+68,{size:13,weight:650,align:'center',color:'kernel'});
       } else {
         const kt = kit.whoName('kernel') + ': ' + kit.ticks(c.kernel);
-        kit.label(g, d, kt, kc.x + kc.w - 10, kc.y + 10, { size: 12, color: 'ink-2', align: 'right' });
+        const clock = narrow ? tr('tick ','такт ') + num(m.t) : kt;
+        kit.label(g, d, clock, kc.x + kc.w - 10, kc.y + 10, { size: 12, color: 'ink-2', align: 'right' });
         const area = narrow ? { x: kc.x + 5, y: kc.y + 21, w: kc.w - 10, h: kc.h - 26 } : { x: kc.x + 8, y: kc.y + 22, w: kc.w - 16, h: kc.h - 28 };
         const shown = WHOLE_PARTS.filter((p) => p.step <= s);
         if (narrow) {
-          const G = kit.grid(9, area, { cols: 3, gap: 3 });
+          if (s>=3) {
+            const txt = prefer ? tr('Editor first','Редактор первым') : tr('Ready queue','Готовы');
+            kit.label(g,d,txt,area.x+4,area.y+15,{size:12,color:'ink-2'});
+            const left=prefer ? 114 : 87;
+            kit.queue(g,d,{x:area.x+left,y:area.y+1,w:area.w-left-1,h:29},{items:m.ready,slots:3,ends:false});
+            area.y += 37;
+            area.h -= 37;
+          }
+          const G = kit.grid(8, area, { cols: 2, gap: 4 });
           shown.forEach((p) => {
             const r = G.cell(WHOLE_PARTS.indexOf(p));
             const on = (p.id === 'calls' && hot.calls) || (p.id === 'ints' && !!hot.ints) || (p.id === 'procs' && hot.procs.length > 0) || (p.id === 'files' && !!hot.files);
@@ -22831,6 +23403,28 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
         }
       }
 
+      if (expand) {
+        const y=bottom+6, dx=(d.w-2*pad)/7;
+        const first=m.responses[0], done=m.prog('sum').done;
+        const line=tr('First letter','Буква h')+'  '+(first ? kit.ticks(first) : '…');
+        const total=tr('sum finishes','Конец sum')+'  '+(done!=null ? tr('tick ','такт ')+num(done+1) : '…');
+        kit.label(g,d,line,pad+1,y+9,{color:'editor',weight:650,size:13});
+        kit.label(g,d,total,d.w-pad-1,y+9,{color:'sum',weight:650,size:13,align:'right'});
+        for (let i=0;i<7;i++) {
+          const x=pad+dx*i;
+          const t=11+i, e=m.strip[t-1], active=m.t===t;
+          const who=e?.who || 'axis';
+          const box={x:x+1,y:y+22,w:dx-3,h:40,r:1};
+          kit.body(g,d,box,{role:who,alpha:active ? .41 : e ? .16 : .05,line:active?2.5:1});
+          const item=!e ? '·' : e.kind==='tapeint' ? (disk?tr('disk','диск'):tr('tape','лента')) : e.kind==='keyint'?tr('key','клав.'):e.kind==='call'?'read':e.who;
+          kit.label(g,d,num(t),x+dx/2,y+33,{align:'center',size:12,color:active?'ink':who,weight:700,mono:true});
+          kit.label(g,d,item,x+dx/2,y+51,{align:'center',size:12,color:'ink',weight:active ? 650 : 500});
+          if (first && first+10===t) {
+            g.fillStyle=d.color('editor');
+            g.fillRect(x+1,y+60,dx-3,3);
+          }
+        }
+      }
       // the strip of ticks
       if (!narrow) {
         const count = tr('tick ', 'такт ') + num(m.t);

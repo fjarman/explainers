@@ -9,28 +9,28 @@
 <style>
 :root {
   color-scheme: light dark;
-  --bg: #f8f7f3;
-  --ink: #23221f;
-  --ink-2: #5a5852;
-  --muted: #8f8c84;
-  --grid: #e3e1d9;
-  --axis: #c6c3b8;
-  --wash: #efede7;
+  --bg: #f5f9ff;
+  --ink: #102041;
+  --ink-2: #364767;
+  --muted: #506486;
+  --grid: #dce5f3;
+  --axis: #a4b5cd;
+  --wash: #e9f0fb;
   /* Shading: the highlight and shadow of drawn spheres, pale beads, raised controls. */
   --hi: #ffffff;
-  --shade: #2b2540;
+  --shade: #17315a;
   --bead-hi: #ffffff;
-  --bead-lo: #d9d6cc;
+  --bead-lo: #c4d1e0;
   --lift: #ffffff;
-  --knob: #7c848c;
-  --c-blue: #3b82de;
-  --c-orange: #f07f2e;
-  --c-aqua: #1fae8b;
-  --c-yellow: #e9a400;
-  --c-magenta: #e0719f;
-  --c-green: #4e9f2a;
-  --c-violet: #7563df;
-  --c-red: #e24e4a;
+  --knob: #2151bc;
+  --c-blue: #1559d5;
+  --c-orange: #c95811;
+  --c-aqua: #008175;
+  --c-yellow: #e1a40d;
+  --c-magenta: #9c3480;
+  --c-green: #237833;
+  --c-violet: #6742bd;
+  --c-red: #cb2f39;
   --font: system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
@@ -39,53 +39,53 @@
    or when the reader picked the dark theme with the button in the corner. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #19191b;
-    --ink: #edece8;
-    --ink-2: #bdbbb2;
-    --muted: #85837c;
-    --grid: #2d2d2e;
-    --axis: #3f3e3d;
-    --wash: #262627;
+    --bg: #0a1325;
+    --ink: #e2f2ff;
+    --ink-2: #bcd0ef;
+    --muted: #92aac8;
+    --grid: #223554;
+    --axis: #415c7e;
+    --wash: #112543;
     --hi: #ffffff;
-    --shade: #000000;
-    --bead-hi: #9a9995;
-    --bead-lo: #4c4c4d;
-    --lift: #3b3b3d;
-    --knob: #9aa1a8;
-    --c-blue: #5a9cf2;
-    --c-orange: #f08b47;
-    --c-aqua: #33bf99;
-    --c-yellow: #d9a520;
-    --c-magenta: #e27aa8;
-    --c-green: #6dbb48;
-    --c-violet: #9d8ff5;
-    --c-red: #ee6b68;
+    --shade: #020511;
+    --bead-hi: #6a82b5;
+    --bead-lo: #1b2e52;
+    --lift: #172b4f;
+    --knob: #6dacf9;
+    --c-blue: #6aaafa;
+    --c-orange: #ffa45a;
+    --c-aqua: #3de0cf;
+    --c-yellow: #e5b53c;
+    --c-magenta: #f09df2;
+    --c-green: #79e488;
+    --c-violet: #b7a3ff;
+    --c-red: #ff7a89;
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #19191b;
-  --ink: #edece8;
-  --ink-2: #bdbbb2;
-  --muted: #85837c;
-  --grid: #2d2d2e;
-  --axis: #3f3e3d;
-  --wash: #262627;
+  --bg: #0a1325;
+  --ink: #e2f2ff;
+  --ink-2: #bcd0ef;
+  --muted: #92aac8;
+  --grid: #223554;
+  --axis: #415c7e;
+  --wash: #112543;
   --hi: #ffffff;
-  --shade: #000000;
-  --bead-hi: #9a9995;
-  --bead-lo: #4c4c4d;
-  --lift: #3b3b3d;
-  --knob: #9aa1a8;
-  --c-blue: #5a9cf2;
-  --c-orange: #f08b47;
-  --c-aqua: #33bf99;
-  --c-yellow: #d9a520;
-  --c-magenta: #e27aa8;
-  --c-green: #6dbb48;
-  --c-violet: #9d8ff5;
-  --c-red: #ee6b68;
+  --shade: #020511;
+  --bead-hi: #6a82b5;
+  --bead-lo: #1b2e52;
+  --lift: #172b4f;
+  --knob: #6dacf9;
+  --c-blue: #6aaafa;
+  --c-orange: #ffa45a;
+  --c-aqua: #3de0cf;
+  --c-yellow: #e5b53c;
+  --c-magenta: #f09df2;
+  --c-green: #79e488;
+  --c-violet: #b7a3ff;
+  --c-red: #ff7a89;
 }
 
 :root[data-theme="light"] { color-scheme: light; }
@@ -96,14 +96,14 @@ body.explainer {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 19px/1.65 var(--font);
+  font: 18px/1.68 var(--font);
   overflow-x: hidden;
 }
 
 .explainer main {
-  max-width: 680px;
+  max-width: 690px;
   margin: 0 auto;
-  padding: 56px 20px 140px;
+  padding: 0 20px 130px;
 }
 
 .explainer h1 {
@@ -154,30 +154,6 @@ body.explainer {
   color: color-mix(in srgb, var(--c) 80%, var(--ink));
 }
 
-/* Fixed chips in the corner: the colour theme, and the link to the page in the other language. */
-.explainer .page-switches {
-  position: fixed;
-  top: 10px;
-  right: 12px;
-  z-index: 10;
-  display: flex;
-  gap: 6px;
-}
-.explainer .page-switches > * {
-  margin: 0;
-  padding: 3px 11px;
-  border: 1px solid var(--axis);
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--ink-2);
-  font: inherit;
-  font-size: 0.8rem;
-  line-height: 1.5;
-  text-decoration: none;
-  cursor: pointer;
-}
-.explainer .page-switches > *:hover { color: var(--ink); border-color: var(--ink-2); }
-
 /* Shown for a few seconds when the page returns to the place the reader left. */
 .explainer .resume-note {
   position: fixed;
@@ -191,7 +167,7 @@ body.explainer {
   max-width: calc(100vw - 32px);
   padding: 8px 10px 8px 16px;
   border: 1px solid var(--axis);
-  border-radius: 999px;
+  border-radius: 7px;
   background: var(--bg);
   box-shadow: 0 4px 16px color-mix(in srgb, var(--shade) 22%, transparent);
   color: var(--ink-2);
@@ -202,7 +178,7 @@ body.explainer {
   flex: none;
   padding: 4px 12px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 7px;
   background: var(--wash);
   color: var(--ink);
   font: inherit;
@@ -317,10 +293,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 .demo input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 26px;
-  height: 26px;
-  margin-top: -10px;
-  border-radius: 50%;
+  width: 20px;
+  height: 24px;
+  margin-top: -9px;
+  border-radius: 5px;
   background: var(--accent);
   border: 0;
   box-shadow: var(--knob-shadow);
@@ -333,9 +309,9 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 .demo input[type="range"]::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--accent); }
 
 .demo input[type="range"]::-moz-range-thumb {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
+  width: 20px;
+  height: 24px;
+  border-radius: 5px;
   background: var(--accent);
   border: 0;
   box-shadow: var(--knob-shadow);
@@ -350,7 +326,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   color: var(--ink);
   background: var(--wash);
   border: 0;
-  border-radius: 999px;
+  border-radius: 7px;
   padding: 6px 16px;
   min-height: 36px;
   cursor: pointer;
@@ -372,7 +348,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   padding: 3px;
   max-width: 100%;
   box-sizing: border-box;
-  border-radius: 20px;
+  border-radius: 7px;
   background: var(--wash);
 }
 /* An option's words may wrap: a long option must still fit a phone. Options that take more than
@@ -399,7 +375,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   width: 40px;
   height: 24px;
   margin: 0;
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--axis);
   cursor: pointer;
   transition: background 0.15s ease;
@@ -411,7 +387,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   left: 3px;
   width: 18px;
   height: 18px;
-  border-radius: 50%;
+  border-radius: 4px;
   background: var(--hi);
   box-shadow: 0 1px 2px color-mix(in srgb, var(--shade) 40%, transparent);
   transition: transform 0.15s ease;
@@ -435,7 +411,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 @media (max-width: 560px) {
   body.explainer { font-size: 17px; }
-  .explainer main { padding: 36px 18px 100px; }
+  .explainer main { padding: 0 18px 100px; }
   .explainer h1 { font-size: 2rem; }
   .explainer h2 { font-size: 1.4rem; }
   .demo .controls { gap: 6px 14px; }
@@ -455,6 +431,171 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   .demo .segmented button { padding: 4px 10px; font-size: 14px; line-height: 1.2; }
 }
 
+:root {
+  --slate: color-mix(in srgb, var(--c-blue) 45%, var(--ink));
+  --sheet: color-mix(in srgb, var(--lift) 57%, var(--bg));
+  --hair: color-mix(in srgb, var(--axis) 65%, var(--grid));
+  --ruling: color-mix(in srgb, var(--axis) 40%, transparent);
+  --plane: radial-gradient(circle, var(--ruling) 0.85px, transparent 1px) center / 18px 18px, var(--sheet);
+}
+.explainer h3 {font-size:1.33em;line-height:1.25;letter-spacing:-.025em;margin-top:2.4em}
+.explainer p,.explainer li {text-wrap:pretty}
+.explainer .aside {border-left:3px solid var(--role-base);padding-left:18px}
+.explainer code{color:var(--slate);box-decoration-break:clone;-webkit-box-decoration-break:clone;overflow-wrap:anywhere}
+.explainer pre.code {border-left:4px solid var(--role-shop);border-radius:0 8px 8px 0}
+.explainer main>section {scroll-margin-top:86px}
+.explainer figure.demo {
+  background:var(--plane);box-shadow:0 0 0 1px var(--hair),0 5px 0 -1px var(--grid),0 18px 30px -23px var(--ruling);
+  border-radius:10px;padding-bottom:18px;position:relative;
+}
+.demo .stage {border-radius:10px 10px 0 0}
+.demo .stage.dom {aspect-ratio:auto!important;display:grid;gap:14px;padding:clamp(14px,3vw,30px);box-sizing:border-box;align-content:center}
+.demo .controls {border-top:1px solid var(--ruling);padding-top:12px;}
+.demo .control button {font-weight:560}
+.demo .note {margin-top:8px;text-wrap:pretty;color:var(--ink)}
+.demo .control output {font-family:var(--mono);font-size:.93em}
+.demo .segmented {border:1px solid var(--hair)}
+.demo .segmented button[aria-pressed="true"] {box-shadow:0 2px 0 var(--c-blue);color:var(--slate)}
+.demo .runtime-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,26px)}
+.demo .slab {--tone:var(--slate);--edge:color-mix(in srgb,var(--tone) 72%,var(--sheet));font:550 clamp(14px,2.2vw,17px)/1.3 var(--font);
+  border:1px solid var(--edge);background:linear-gradient(106deg,color-mix(in srgb,var(--tone) 17%,var(--sheet)),var(--sheet));box-shadow:0 5px var(--edge);
+  padding:clamp(10px,1.7vw,16px);color:var(--ink);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  gap:5px 10px;overflow-wrap:anywhere;border-radius:4px;margin-bottom:6px}
+.demo .slab.shop{--tone:var(--role-shop)}
+.demo .slab.blog{--tone:var(--role-blog)}
+.demo .slab.base{--tone:var(--role-base)}
+.demo .slab.kernel{--tone:var(--role-kernel)}
+.demo .slab.fail{--tone:var(--role-fail)}
+.demo .slab b {font:650 1em/1.35 var(--mono);color:color-mix(in srgb,var(--tone) 70%,var(--ink))}
+.demo .slab span {font-size:.9em}
+.demo .slab+.slab {margin-top:16px}
+.demo .supports {border-inline:2px dashed var(--axis);margin:-12px 24%;height:28px}
+.demo .runtime-pair .supports {margin:0 auto 2px;width:0;border-right:0}
+.demo .scope-label {font:600 clamp(14px,2.3vw,17px) var(--mono);color:var(--slate);text-align:center;padding-bottom:7px}
+.demo .scope-band {margin-block:-14px;height:52px;display:grid;justify-items:center}
+.demo .scope-band span {background:repeating-linear-gradient(-45deg,transparent 0 7px,color-mix(in srgb,var(--role-fail) 25%,transparent) 7px 10px);width:76%;clip-path:polygon(34% 0,66% 0,100% 100%,0 100%)}
+.demo .scope-band.narrow span {background:color-mix(in srgb,var(--role-base) 36%,transparent);width:25%;clip-path:none}
+@media(max-width:680px) {
+  .explainer main {padding-top:0}
+  .explainer figure.demo {margin-block:2rem}
+  .demo .runtime-pair .slab {align-items:start;flex-direction:column}
+  .demo .note {font-size:14px}
+}
+
+
+.explainer main>h1:has(+section [data-demo=layer-cutaway]) {display:none}
+.explainer .cover-prelude {height:1px;overflow:hidden;position:absolute;width:1px;clip-path:inset(50%)}
+.explainer figure.demo[data-demo=layer-cutaway]{box-shadow:none;background:none;margin:34px calc(50% - min(568px,50vw - 22px)) 2.8rem}
+.demo[data-demo=layer-cutaway] .stage.dom {padding:0;align-items:center;gap:1%;grid-template-columns:39% 60%}
+.demo[data-demo=layer-cutaway] .assembly {background:var(--plane);border-radius:4px;box-shadow:0 0 0 1px var(--ruling);transform:translateZ(0)}
+.demo .assembly svg {display:block;width:100%;height:auto}
+.demo[data-demo=layer-cutaway]#fig {margin:6px auto;width:100%}
+.demo[data-demo=layer-cutaway]#fig .stage.dom {display:grid;grid-template-columns:72%;justify-content:center;background:var(--plane);aspect-ratio:16/9!important;overflow:hidden}
+.demo[data-demo=layer-cutaway]#fig .assembly {box-shadow:none}
+.explainer .exploded-intro {padding-inline-end:clamp(10px,2vw,32px)}
+.explainer .exploded-intro h1 {font-size:clamp(45px,5.64vw,74px);line-height:1.02;font-weight:720;letter-spacing:-.035em;word-spacing:.018em;text-wrap:balance;margin-bottom:.32em}
+.explainer .exploded-intro h1 em {font-style:normal;color:var(--role-shop)}
+:lang(ru) .exploded-intro h1 {font-size:clamp(42px,5.18vw,68px)}
+.exploded-intro>div p {font-size:clamp(17px,1.63vw,21px);line-height:1.48;color:var(--ink-2);letter-spacing:-.015em}
+.exploded-intro .controls {justify-content:flex-start;gap:8px;padding-inline:0;margin:0;align-items:center}
+.exploded-intro .control.select,.exploded-intro .segmented {width:100%}
+.exploded-intro .control.slider {min-width:0;flex-wrap:wrap;gap:0}
+.exploded-intro .control.slider .label {flex:1 1 0}
+.exploded-intro .control.slider output {text-align:right}
+.exploded-intro .control.slider input[type=range] {order:3;flex:1 0 100%}
+.exploded-intro .note {text-align:left;padding:0;margin:4px 0 0;color:var(--slate);font-weight:520;min-height:3.2em!important}
+@media(max-width:785px) {
+  .explainer figure.demo[data-demo=layer-cutaway] {margin:22px calc(50% - min(248px,50vw - 17px)) 1.9rem}
+  .demo[data-demo=layer-cutaway] .stage.dom {grid-template-columns:100%;gap:10px}
+  .exploded-intro {display:contents}
+  .exploded-intro .controls {order:2;border:0;padding-top:2px;gap:6px}
+  .exploded-intro .note {order:3;min-height:2.85em!important;margin-top:0}
+  .explainer .exploded-intro h1 {font-size:clamp(38px,11vw,54px);margin-bottom:.2em}
+  :lang(ru) .exploded-intro h1 {font-size:clamp(38px,10.5vw,52px)}
+  .exploded-intro>div p {margin:0 0 4px;font-size:17px}
+}
+.demo .manifest-plate {max-width:540px;width:100%;justify-self:center}
+.demo .receipt {font:600 14px var(--mono);display:flex;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;
+  align-items:center;color:var(--ink);border-inline:2px dotted var(--axis);padding:9px 12px;
+  background:var(--lift);box-shadow:0 3px 5px var(--ruling);line-height:1.4;max-width:100%;box-sizing:border-box}
+.demo .receipt b {font-size:16px;color:var(--role-base)}
+.demo .replay-title {text-align:center;font-size:1.32em;font-weight:650;letter-spacing:-.03em}
+.demo .storey {border:1px solid var(--role-shop);border-radius:6px;background:var(--sheet)}
+.demo .slot {display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding:12px 16px;font-size:16px;min-height:44px}
+.demo .shaft {display:grid;justify-items:center;align-items:center;height:58px;position:relative}
+.demo .shaft:before {content:"";width:8px;height:100%;position:absolute;background:var(--axis);opacity:.5}
+.demo .shaft.connected:before {background:var(--role-base);opacity:1}
+.demo .shaft code {border:1px solid var(--axis);position:relative;font-size:14px}
+.demo .shaft.connected code {color:var(--role-base);border-color:currentColor}
+.demo .storey.demolished {border:1px dashed var(--axis)}
+.demo .storey.demolished .slab,.demo .unbuilt {--tone:var(--muted);background:var(--wash);box-shadow:none;border-style:dashed}
+.demo .manifest-plate>.slab {min-height:44px}
+@media(max-width:595px) {
+  .demo .slot,.demo .manifest-plate>.slab {min-height:86px}
+  .demo .manifest-plate>.slab {flex-direction:column;align-items:flex-start;justify-content:center}
+  .demo .receipt {flex-basis:100%;width:100%;justify-content:space-between;align-content:center}
+}
+
+
+.demo .runtime-pair>.slab+.slab {margin-top:0}
+.lab-nav {position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--hair);z-index:15;line-height:1.3}
+.lab-line {display:flex;align-items:center;max-width:1136px;padding:8px 20px;gap:clamp(10px,2vw,30px);margin:auto}
+.lab-home {display:flex;gap:8px;align-items:center;text-decoration:none;font-size:19px;letter-spacing:-.04em}
+.lab-home svg {width:51px;height:33px}
+.page-switches {display:flex;align-items:center;gap:8px;margin-left:auto}
+.page-switches>a,.page-switches>button,.directory-open {
+  font:500 14px/1.3 var(--font);text-decoration:none;border:1px solid var(--hair);border-radius:6px;background:var(--sheet);
+  color:var(--slate);box-sizing:border-box;min-height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:6px 12px
+}
+.directory-open {font-variant-numeric:tabular-nums}
+.directory-open:hover,.page-switches>*:hover,.directory-open[aria-expanded=true] {background:var(--wash);border-color:var(--role-shop)}
+.lab-meter {height:3px;position:absolute;bottom:-2px;left:0;width:100%;background:var(--role-shop);transform-origin:left}
+.directory:not([hidden]) {position:absolute;top:100%;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(96vw,1030px);
+  background:var(--sheet);box-shadow:0 16px 35px var(--ruling);border:1px solid var(--hair);overflow:auto;max-height:72vh;
+  padding:12px;box-sizing:border-box;gap:1px 28px;overscroll-behavior:contain;z-index:2}
+.directory a {text-decoration:none;display:flex;align-items:baseline;gap:10px;font-size:15px;padding:10px 8px;border-bottom:1px solid var(--grid)}
+.directory a:hover,.directory [aria-current] {background:var(--wash);color:var(--role-shop)}
+.directory b {font-weight:530}
+.directory a span {font:14px var(--mono);color:var(--role-shop)}
+.title-plate {display:flex;gap:16px;align-items:center;justify-content:space-between;margin:96px 0 24px;border-block:1px solid var(--hair);padding:20px 0}
+.title-plate span {font:550 .76rem/1.4 var(--mono);letter-spacing:.09em;color:var(--slate);text-transform:uppercase}
+.explainer .title-plate h2 {font-size:clamp(29px,4.6vw,43px);letter-spacing:-.044em;line-height:1.06;margin:8px 0;text-wrap:balance}
+.cut-stamp {width:clamp(100px,18vw,174px);flex:none;display:flex;background:var(--plane);padding:8px;box-sizing:border-box}
+.cut-stamp svg {width:100%}
+@media(max-width:690px) {
+ .lab-line {padding:5px 12px}
+ .page-switches {gap:5px}
+ .directory-open,.page-switches>* {font-size:13px!important;padding-inline:8px!important}
+ .lab-home b {display:none}
+ .lab-home svg {width:40px}
+ .directory:not([hidden]) {grid-template-columns:1fr}
+ .title-plate {gap:5px;margin:64px 0 18px;padding:14px 0}
+ .explainer .title-plate h2 {font-size:clamp(25px,6.8vw,32px)}
+ .title-plate span {font-size:11px;letter-spacing:.04em}
+ .cut-stamp {width:26%;padding:2px}
+}
+@media(max-width:375px) {
+ .lab-line {gap:5px;padding:5px 8px}
+ .directory-open,.page-switches>* {font-size:12px!important;padding-inline:6px!important}
+ .lab-home svg {width:32px}
+ .demo .control.stepper {gap:6px}
+ .demo .control.stepper button {padding-inline:6px}
+ .demo .control.slider input[type=range] {min-width:78px}
+ .demo .controls {padding-inline:5px}
+ .demo .segmented button {padding-inline:6px}
+}
+
+
+.demo .button button {max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.demo .control.toggle label,.demo .control.toggle span {min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:430px) {
+ .demo .controls.stacked {grid-template-columns:minmax(0,max-content);max-width:100%!important}
+ .demo .controls.stacked .toggle {max-width:100%}
+ .demo .button button {padding-inline:11px}
+ .demo .slab b {font-size:.95em}
+}
+
+
 :root{--role-shop:var(--c-blue);--role-blog:var(--c-orange);--role-base:var(--c-aqua);--role-kernel:var(--c-violet);--role-tool:var(--c-green);--role-fail:var(--c-red)}
 .role-shop{--c:var(--role-shop)}
 .role-blog{--c:var(--role-blog)}
@@ -468,31 +609,37 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <main>
 <h1>How Docker works</h1>
 <section id="00-intro">
-<p>You type one line, <code>docker run postgres</code>, and a few seconds later a database is running on your machine. You did not install it. It left nothing in your system's directories. The same line would have done the same on a colleague's laptop or on a rented server, and when you remove it, it is as if it had never been there.</p>
+<p class="cover-prelude">Pull the stacks apart and look for the piece they share.</p>
 
-<p>The demonstration below is this page's whole subject at small scale. On the left is a <span class="role-tool">registry</span>, a server that stores programs packed for Docker. On the right is an ordinary server. Two programs wait in the registry: a web shop, <span class="role-shop">shop</span>, and an older blog, <span class="role-blog">blog</span>. Press <a class="act" data-act="hero-run" data-call="shop">docker run shop</a> and watch what one command sets in motion; then <a class="act" data-act="hero-run" data-call="blog">start blog</a> too, and <a class="act" data-act="hero-run" data-call="request">send shop a request</a>:</p>
+<figure class="demo" data-demo="layer-cutaway" data-ratio="5:4"></figure>
+
+<p>The store is open. A customer has just bought a book. The confirmation page says <strong>order 104</strong>, and tomorrow you’re replacing the software that recorded it. Can you throw away every running container and still find the order?</p>
+
+<p>Start with the files. An <strong>image</strong> contains the layers of files an application needs, plus instructions for starting it. Choose <a class="act" data-act="layer-cutaway" data-set="apps=shop">shop alone</a> and you’ll see 172 MB. The older blog needs 151 MB. Add it and the total is only 243 MB. These two images refer to exactly the same 80 MB of <span class="role-base">Debian files</span>. On this host one copy will do.</p>
+
+<p>Watch the stacks travel from the <span class="role-tool">registry</span>, a store for images on another machine. <a class="act" data-act="hero-run" data-call="shop">Run shop</a>, then <a class="act" data-act="hero-run" data-call="blog">start blog</a> and <a class="act" data-act="hero-run" data-call="request">send shop a request</a>. Which layer stays behind the second time?</p>
 
 <figure class="demo" data-demo="hero-run" data-ratio="16:9"></figure>
 
-<p>Three things happened. A stack of <span class="role-base">layers</span>, bundles of files, travelled to the server, and the second program did not fetch the bottom one again. Walls closed round a new process, which believes it is alone: <a class="act" data-act="hero-run" data-set="inside=true">look from inside</a> and it is process number 1, with its own files and its own network. And it started in about a fifth of a second, because nothing was booted: it is an ordinary process, run by the server's own <span class="role-kernel">kernel</span>, the program in charge of the machine.</p>
+<p>Now <a class="act" data-act="hero-run" data-set="inside=true">look from inside</a>. The shop sees itself as process 1. It has its own view of the files and network. A <strong>container</strong> gives the running program that view and a private place to write. The server’s <span class="role-kernel">kernel</span> runs both <span class="role-shop">shop</span> and <span class="role-blog">blog</span>.</p>
 
-<p>None of this machinery was invented by Docker. The walls are made of features that entered Linux one at a time, most of them between 2002 and 2013, and their oldest ancestor is a feature of Unix from 1979. File systems made of stacked layers were in everyday use by 2005. Hosting companies had been dividing one server among customers this way since 2000. What appeared in March 2013 was a way to pack a program's whole file system under a name, and one command that fetches the package and starts it. The slider walks along the route this page takes:</p>
+<p>How did a single command come to do all that? Slide back from Docker’s debut in 2013 to the first change in how Unix programs found files in 1979.</p>
 
 <figure class="demo" data-demo="route" data-ratio="5:2"></figure>
 
-<p>We'll take that route in order, because every step on it exists only because the one before it hurt. Sections 1 to 10 build the walls, 11 to 14 build the package, and the rest follow what became of the two together. I assume you have used Docker and know roughly what a process, a file and a port are. <a href="../how-operating-systems-work/index.html">How an operating system works</a> builds those up from nothing, and I'll recall each in a sentence when it first matters.</p>
+<p>We’ll build this machine twice. First we’ll give two programs separate views of one Linux server. Then we’ll pack their files so we can rebuild both views somewhere else. Keep an eye on the order file. Its owner will matter more than its name.</p>
 
-<p>Before any of this existed there was one server, and a few programs that had to share it.</p>
+<p class="aside">All sizes, addresses and orders belong to our example. For a refresher on files, processes and ports, see <a href="../how-operating-systems-work/index.html">How an operating system works</a>.</p>
 </section>
 <section id="01-collide">
-<h2>1. Two programs, one server</h2>
-<p>Let's meet the cast, which stays with us to the end. <strong>Our server</strong> is one machine with four CPU cores and 8,192 MB of memory. Three programs must run on it: <span class="role-shop">shop</span>, a web shop; <span class="role-blog">blog</span>, an older blog that nobody dares to rewrite; and db, shop's database, which I draw in a paler blue because it belongs to shop.</p>
+<h2>An address already in use</h2>
+<p><strong>Our server</strong> has four CPU cores and 8,192 MB of memory. The blue <span class="role-shop">shop</span> sells books. The orange <span class="role-blog">blog</span> reviews them using software that predates the shop. A third program called db, in pale blue, records every sale.</p>
 
-<p>A <strong>process</strong> is a program that is running. The <strong>kernel</strong> is the one program in charge of the machine: every process asks it, through a <strong>system call</strong>, for files, memory and the network. And the <span class="role-kernel">kernel</span> keeps one of everything: one tree of files, one list of processes, one set of network ports, one pool of memory. This whole section follows from the word "one".</p>
+<p>A running program is a <strong>process</strong>. To open a file, claim memory or listen for connections, a process asks the <strong>kernel</strong> for help. Each request is a <strong>system call</strong>. We’ll begin with the simplest arrangement. The <span class="role-kernel">kernel</span> shows all three programs the same file tree, the same list of processes and the same network. All three draw from one pool of memory.</p>
 
 <h3>One library directory</h3>
 
-<p>Programs rarely carry all their own code. Both of ours encrypt their connections with OpenSSL, a <strong>library</strong>: code kept in a file of its own, which a small part of the system called <strong>the loader</strong> finds and attaches when a program starts. shop was written for version 1.1 of that library and blog for version 1.0, and the two are not interchangeable. A program asks for its library by file name, and the loader looks in a short list of directories that the whole server shares. Choose which version is installed, pick a program, and step through the search:</p>
+<p>Both programs need OpenSSL to encrypt connections. This code lives in a separate file called a <strong>library</strong>. When a program starts, <strong>the loader</strong> looks for the file by name. Our shop needs version 1.1. The blog needs 1.0. We’ve given this machine room for one version at a time in the usual search path. Pick one and predict which program will start.</p>
 
 <figure class="demo" data-demo="collide-lib" data-ratio="16:9"></figure>
 
@@ -500,7 +647,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <h3>One port 80</h3>
 
-<p>Web browsers knock on port 80. A <strong>port</strong> is a number the kernel uses to decide which process receives an arriving connection, and it gives each number to one process only. shop is already running below. Start blog and send a request; then stop both and try them in the other order:</p>
+<p>Our two sites both want to accept TCP connections at the same address on <strong>port</strong> 80. The port number helps the kernel deliver the connection to the right process. With these settings the first listener wins. Start blog while shop is running, then reverse the order. Who gets the next request?</p>
 
 <figure class="demo" data-demo="collide-port" data-ratio="2:1"></figure>
 
@@ -532,11 +679,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <p>That makes four things to want for a program, and I'll keep score of them as four <strong>checks</strong> for the rest of the page. Its <strong>own files</strong>, so that its libraries are its own business. Its <strong>own names</strong>: its own port 80 and its own list of processes. Its <strong>own share</strong> of memory and CPU, which no neighbour can take. And that it <strong>ships</strong>: the bytes that ran on the laptop run on the server. A shared server fails all four.</p>
 
-<p>For the first three, the surest cure was also the bluntest.</p>
+<p>Suppose we rent a separate server for each program. The first three conflicts disappear. How much are we paying for the empty space between them?</p>
 </section>
 <section id="02-one-each">
-<h2>2. One program, one machine</h2>
-<p>In the 2000s the usual answer to programs that could not share a server was to stop making them share. Each program got a machine to itself: its own files, its own ports, its own memory, and nobody to collide with. Let's give that arrangement to ten programs and look at what the machines are doing. For each server the small bar is its load and the tall one the electricity it draws:</p>
+<h2>The price of an empty server</h2>
+<p>A separate machine gives each service its own files, ports and memory. In the 2000s this was a common way to keep programs apart. Fill a rack with ten such machines. Compare the short bar for each server’s workload with the tall one for its power draw.</p>
 
 <figure class="demo" data-demo="rack-waste" data-ratio="16:9"></figure>
 
@@ -554,10 +701,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <p>Every pairing with blog in it brings back a <span class="role-fail">collision</span> from the last section. <a class="act" data-act="pack-again" data-set="pair=shop-blog">shop with blog</a> fight over the library and port 80; <a class="act" data-act="pack-again" data-set="pair=blog-db">blog with db</a> ends with the database killed. Only <a class="act" data-act="pack-again" data-set="pair=shop-db">shop with db</a> is peaceful, and nothing short of trying it tells you so.</p>
 
-<p>What everyone wanted was the saving without the trying: several programs on one machine, each as undisturbed as if it were alone. The oldest tool for that had been in Unix since 1979, and it could give a program exactly one thing of its own.</p>
+<p>What if we could pay for one server and still give each program its own environment? Unix had a way to do a small part of that as early as 1979. It started with the very first character in a file path.</p>
 </section>
 <section id="03-chroot">
-<h2>3. A root of its own</h2>
+<h2>Where does a path begin?</h2>
 <p>Take the first collision: two versions of one library, and one directory where the loader looks. The loader did nothing wrong. It opened the path <code>/lib/libssl.so.1.0.0</code> and reported what was there. But what does the <code>/</code> at the start of that path mean?</p>
 
 <h3>Where a path starts</h3>
@@ -584,13 +731,13 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <p>It still lists every process on the server. It is still refused port 80. Its leak still gets db killed. And as the user root it can still kill shop. One of the kernel's four "ones" has become private; the other three are exactly as shared as before.</p>
 
-<h3>Walking out</h3>
+<h3>Count the things that stayed put</h3>
 
-<p>Worse, the one private thing leaks. The kernel stops <code>..</code> from climbing above a process's root with a single test: if the directory you are standing in <em>is</em> your root, <code>..</code> leaves you where you are. A process run by the user root can arrange for that test never to fire. Step through it. The two markers are the two things the kernel remembers: the root, and the directory the process is standing in:</p>
+<p>Imagine we put the two versions of a library behind two different roots. When blog opens a file, what else has changed for it? Look for the first resource the two programs still compete for.</p>
 
 <figure class="demo" data-demo="chroot-escape" data-ratio="2:1"></figure>
 
-<p>The trick is the second step. Another chroot moves the root marker <em>down</em>, into a new subdirectory, and leaves the working directory where it was, which is now outside the root. From there <code>..</code> is never "at the root", so it climbs to the server's real top, and one last chroot adopts that as the root. Five calls in all. Only the user root may call chroot, so an ordinary program cannot do this. But a room its own occupant can leave is a convenience, not a wall, and the manual says as much: chroot is not intended for any kind of security purpose.</p>
+<p>The library problem is solved. A new root alone supplies no memory budget, private network or independent set of permissions. The manual’s modest description matters here. Treat <code>chroot</code> as a tool for resolving paths. Relying on it alone for isolation would leave the other jobs undone.</p>
 
 <h3>And every room is a full copy</h3>
 
@@ -600,11 +747,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <p>Six programs carry 780 MB of <span class="role-base">system files</span>, of which 650 MB are the same bytes five more times. We'll come back to this waste in section 11, where curing it turns out to be the idea that made Docker possible.</p>
 
-<p>chroot gave a program its own files, badly. To give it its own everything, the industry reached for a far bigger tool.</p>
+<p>We gave blog a new starting point for file names. It still competes with shop over port 80 and memory. What would it cost to give each program a whole operating system?</p>
 </section>
 <section id="04-vms">
-<h2>4. A machine made of software</h2>
-<p>If sharing one kernel is the trouble, don't share it. Give each program a computer of its own, but build the computer out of software, so that several fit inside one real machine.</p>
+<h2>A machine inside a machine</h2>
+<p>Imagine drawing a second computer inside the first. It needs a processor, some memory and a way to read a disk. Which parts of our server could do double duty?</p>
 
 <h3>A kernel each</h3>
 
@@ -650,11 +797,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <p>It works, and "works on my machine" is beaten at last. But the image is 1,200 MB of which <span class="role-shop">shop</span> is 2, and after the smallest change all 1,200 travel again: a minute and a half each time on our link. Such images are slow to build, slow to move and nearly identical to one another. In 2010 a tool called Vagrant let developers describe a machine in a short text file, which made building one repeatable and left it as heavy as before. Call the fourth check half passed.</p>
 
-<p>Virtual machines solved isolation by brute force. The question for the next decade was whether the same could be had without paying for a second kernel.</p>
+<p>At this point each customer can choose a kernel. Our shop and blog would happily use the same one. How much could we save by sharing it?</p>
 </section>
 <section id="05-jails">
-<h2>5. One kernel, several small servers</h2>
-<p>A second kernel per program is the expensive part of a virtual machine. So keep one kernel, and teach it to give different groups of processes different answers.</p>
+<h2>One kernel for two tenants</h2>
+<p>Ask a computer for its hostname and it usually gives the same answer to every program. What if the kernel checked who was asking first? One machine could tell the shop one name and the blog another.</p>
 
 <h3>A chroot that means it</h3>
 
@@ -696,11 +843,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="score-early" data-ratio="16:9"></figure>
 
-<p>The <a class="act" data-act="score-early" data-set="rung=4">virtual machine</a> passes three and a half checks and is heavy. The <a class="act" data-act="score-early" data-set="rung=5">jail family</a> passes two and a half at a fraction of the cost, and is not available in the Linux everybody ran. The next three sections tell how Linux got the same abilities anyway: not as one feature but as a dozen small ones, each added for a reason of its own.</p>
+<p>The <a class="act" data-act="score-early" data-set="rung=4">virtual machine</a> earns three and a half marks at a substantial cost. The <a class="act" data-act="score-early" data-set="rung=5">jail family</a> earns two and a half for much less. Neither tells us how to give a program on Linux its own port 80 while leaving the kernel in common.</p>
 </section>
 <section id="06-namespaces">
-<h2>6. What a process can see</h2>
-<p>Linux was never going to get a jail. Its maintainers had large patches of that kind on offer from outside, and took none. What they would accept was the same ability cut into small independent pieces, each of which made sense alone.</p>
+<h2>Who gets to be process 1?</h2>
+<p>Linux acquired the pieces of process isolation one by one. This makes for a useful experiment. Give blog a private list of process numbers and leave its other settings alone. Which parts of the server will vanish from view?</p>
 
 <p>A kernel developer named Eric Biederman set out the plan in 2006. The library and the port collisions of section 1 were both two processes wanting the same <em>name</em>: the same path, the same port number. So let there be several tables of names, so that "you can have two things with the same name". One table per kind of name, and for each process a note of which table it uses. Such a table is a <strong>namespace</strong>. Linux had had one of them, for the file tree, since 2002; the plan was to do the same for every other kind of name.</p>
 
@@ -726,7 +873,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="ns-mount" data-ratio="16:9"></figure>
 
-<p>chroot moved a pointer inside a tree that everyone shared. Here the process first gets its own copy of the mount list, then puts the new directory at the top of <em>that list</em> with a call named <code>pivot_root</code>, and detaches the old top from it. The escape of section 3 needs somewhere above to climb to. In the last step it climbs, and stops at the new <code>/</code>: in this process's list of mounts nothing else exists.</p>
+<p>In section 3, chroot moved a process’s starting point inside a shared tree. Here blog gets a copy of the mount list. A call named <code>pivot_root</code> puts the new root at the top of <em>that copy</em>. The old tree is detached. Compare the two columns at the end. What looks like the top of the world to blog is still a directory under <code>/jail</code> on the host.</p>
 
 <h3>The network</h3>
 
@@ -766,10 +913,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="ns-not-enough" data-ratio="16:9"></figure>
 
-<p>db is <span class="role-fail">killed</span> exactly as in section 1, by a neighbour that cannot even see it. The third collision was never about a name. There is one pool of memory, and no table of names divides it. For that Linux needed a second mechanism, and it came from a company that had the problem at enormous scale.</p>
+<p>That neighbour can no longer see db, yet db is <span class="role-fail">killed</span> again. Giving blog a separate set of names didn’t add any memory to the server. Where could we put a ceiling on its appetite?</p>
 </section>
 <section id="07-cgroups">
-<h2>7. What a process can use</h2>
+<h2>Who gets the last megabyte?</h2>
 <p>In 2006 two engineers at Google, Rohit Seth and then Paul Menage, began sending Linux patches for something they called "process containers". Google ran its services as jobs packed together onto shared machines, and needed the kernel to stop one job from starving the rest. The work was merged in January 2008 under another name, because "container" plainly meant something larger by then, and this was, in the words of Jonathan Corbet, who edits the kernel community's news site LWN, "far from the whole thing". The new name was <strong>control groups</strong>, soon shortened to <strong>cgroups</strong>.</p>
 
 <h3>A directory is a group</h3>
@@ -822,11 +969,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <p>What I have shown is the second version of the interface, which reorganised the first into a single tree. It was declared ready in 2016, and the large Linux distributions made it their default one after another from 2019. The first version still exists, and Docker still supports it for now.</p>
 
-<p>We can hide a process's neighbours from it and ration what it takes. One hole remains, and it is the size of the kernel.</p>
+<p>We can now control what blog sees and how much memory or CPU time it can use. Suppose it asks to set the server’s clock. Which limit would stop it?</p>
 </section>
 <section id="08-caps">
-<h2>8. What a process may do</h2>
-<p>Put <span class="role-blog">blog</span> in every namespace and in a control group, and run it, as programs of its vintage expect, as the user root. Unless a user namespace remaps it, which is rarely switched on, that root is the real user 0. The namespaces changed what it can see and the control group what it can take. Nothing has changed what it is allowed to <em>do</em>. And some things on a server have no namespace at all: there is one clock. Try root's powers from inside:</p>
+<h2>How much power does shop need?</h2>
+<p>Imagine the book was sold today but the receipt says last year. Run <span class="role-blog">blog</span> as user 0 with the privileges in this model and without user ID remapping. Give it separate process numbers and a tight memory limit. What is it still allowed to <em>change</em> for the shop?</p>
 
 <figure class="demo" data-demo="root-inside" data-ratio="16:9"></figure>
 
@@ -838,7 +985,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="caps-set" data-ratio="16:9"></figure>
 
-<p>The defaults are a judgement about what ordinary server programs need. Changing a file's owner: yes. Opening port 80: yes. Mounting a file system or reconfiguring the network: no. <a class="act" data-act="caps-set" data-set="preset=all">Give all 41 back</a>, which is what the flag <code>--privileged</code> does, and every action succeeds. One capability has earned the nickname "the new root": <code>SYS_ADMIN</code> gates so many unrelated things that granting it is nearly granting everything. Note also that Docker's list says what to <em>keep</em>, not what to remove, so a capability nobody thought about is absent, not present.</p>
+<p>Under the defaults shown here, changing a file’s owner and opening port 80 work. Reconfiguring the network fails. <a class="act" data-act="caps-set" data-set="preset=all">Compare the full set</a> with those defaults. Notice how many unrelated operations depend on <code>SYS_ADMIN</code>. That is why a request for it deserves careful review. Docker’s list specifies which capabilities to <em>keep</em>. A new one outside the list stays off.</p>
 
 <h3>A filter on the door</h3>
 
@@ -856,7 +1003,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="walls" data-ratio="16:9"></figure>
 
-<p>Switch a wall off and see which attempts get through: each wall stops something the other three let pass. With all four on, one attempt still succeeds: an attack on a fault in the kernel itself. Every container on a server calls the same kernel, and that sentence is the whole of section 20.</p>
+<p>What does each of the four controls contribute? Switch one off, watch which decisions change and restore it. The kernel itself still needs maintenance with all four controls active. Every container on this server depends on the same kernel. In section 20 we’ll work out who needs to update it.</p>
 
 <p>Now the word can be defined. A <strong>container</strong> is a process, or a few, started with namespaces of its own, placed in a control group, with most capabilities removed and a filter on its system calls. As far as the kernel is concerned that is all of it; the files it runs from are section 11's business. There is no container object anywhere in Linux. As Corbet wrote in 2017, "the kernel itself has no concept of what a container is", and a proposal that year to add one was turned down. What <code>docker ps</code> lists is bookkeeping, kept by a program outside the kernel.</p>
 
@@ -877,8 +1024,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Nine steps, and the order is not free. The mounts are made before the root is switched, because afterwards the files to be mounted are out of reach. In Docker's usual set-up the filter goes on before the capabilities come off, because installing a filter is itself a privileged act. And all of it is finished before the program starts, because after that the program is in charge. <a class="act" data-act="by-hand" data-set="skip=4">Omit a step</a> and nothing complains: the container runs, with a <span class="role-fail">hole</span> in it. Nobody was going to type this for every program on a server.</p>
 </section>
 <section id="09-lxc">
-<h2>9. One tool for all the pieces</h2>
-<p>A tool to do those steps for you was begun at IBM in August 2008, the year the kernel got control groups. It was called <strong>LXC</strong>, for Linux containers, and its idea was the natural one: describe the container in a file, and let a <span class="role-tool">program</span> make the calls. Each toggle below is one setting in such a file:</p>
+<h2>LXC assembles the pieces</h2>
+<p>How many of those nine steps would you remember next week? In August 2008 a team at IBM began work on <strong>LXC</strong>, short for Linux Containers. Write down the environment you need and let a <span class="role-tool">program</span> perform the setup. Try changing one line in that description.</p>
 
 <figure class="demo" data-demo="lxc-config" data-ratio="16:9"></figure>
 
@@ -910,10 +1057,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <p>The container is a directory of files plus a configuration that names the laptop's network bridge (its virtual network switch; section 16 builds one), the laptop's addresses and the laptop's paths. None of them exists on the server. Each can be <span class="role-fail">repaired</span> by hand, and the next server will differ in some other way. Docker's documentation later put it bluntly: an application installed in a custom LXC configuration "would almost certainly not run on my machine the way it does on yours". Nothing here is a package. There is nothing to hand to somebody else.</p>
 
-<p>LXC was also a moving target. Its developers kept the right to change its commands until version 1.0, which arrived in February 2014, five and a half years after the first. By then the people with the most at stake had stopped waiting.</p>
+<p>LXC’s commands kept changing until version 1.0 arrived in February 2014. Meanwhile, some of the largest users of containers had already made them invisible to their customers.</p>
 </section>
 <section id="10-paas">
-<h2>10. Platforms that hid the container</h2>
+<h2>Where the container disappeared</h2>
 <p>The people with the most at stake were companies whose whole business was running other people's programs. By 2011 a new kind of company was thriving, the <strong>platform</strong>: you hand over your source code and the company runs it, on machines you never see. To put thousands of customers' programs on shared servers they needed containers, and each built its own machinery from the pieces of the last sections: LXC here, OpenVZ there, the kernel's features used directly elsewhere.</p>
 
 <h3>One push</h3>
@@ -958,11 +1105,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="score-before" data-ratio="16:9"></figure>
 
-<p>The first three columns have been solved several times over. The fourth has two half marks: <a class="act" data-act="score-before" data-set="rung=4">the virtual machine</a>, whose package is too heavy to send twice, and <a class="act" data-act="score-before" data-set="rung=10">the platform</a>, whose package runs in one place. To finish the column, something had to make a program's whole file system, system files and all, light enough to ship. That takes one more idea, and it is the best one on this page.</p>
+<p>Read the fourth column. A <a class="act" data-act="score-before" data-set="rung=4">virtual machine</a> carries its own software at a substantial cost in bytes. A <a class="act" data-act="score-before" data-set="rung=10">platform</a> makes deployment easy inside its own service. We want the entire file tree of shop on another machine, without sending a second copy of every file blog already brought along.</p>
 </section>
 <section id="11-union">
-<h2>11. A file system in layers</h2>
-<p>Go back to the waste of section 3. A program in a root of its own needs a complete set of files underneath it, and the sets are nearly identical. Here is what that costs when the programs are containers and there are many of them:</p>
+<h2>How layers form a file tree</h2>
+<p>Remember the 80 MB that shop and blog shared? For a bigger test, forget sharing for a moment. Give each new instance of shop a private 172 MB copy and increase the count. Watch both the disk and the time to start the last process.</p>
 
 <figure class="demo" data-demo="copy-roots" data-ratio="16:9"></figure>
 
@@ -1014,11 +1161,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <p>The version described in this section, OverlayFS, entered Linux in December 2014. It was merged at under 4,000 lines against some 20,000 for aufs, because it merges only lists of names and leaves the reading and writing to the file system underneath.</p>
 
-<p>We now have a program's whole file system in a form that is cheap to hold a hundred times. It is still a pile of directories on one disk. To ship it, the pile has to become a thing with a name.</p>
+<p>Now the hundreds of copies are cheap because they share so much. But the directory names on this machine mean nothing to another server. What could identify a layer anywhere?</p>
 </section>
 <section id="12-images">
-<h2>12. An image: layers with a label</h2>
-<p>A layer is a directory. To reach another machine it has to become a file, and to be trusted on arrival it needs a name that cannot lie. This section is about those two steps, which between them turn a stack of directories into the thing you know as a Docker <strong>image</strong>. I describe images as they are today, and say where the first Docker differed.</p>
+<h2>How a stack becomes an image</h2>
+<p>Suppose two downloads both say “Debian”. Are the bytes identical? An <strong>image</strong> needs a way to answer that question for every layer. We’ll start by packing the changes in one directory into a file. Then we’ll give that file a name calculated from its contents.</p>
 
 <h3>A layer is a list of changes</h3>
 
@@ -1072,11 +1219,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <p>Each container reports its own distribution, Debian, Alpine or Ubuntu, because that is a file in its bottom layer. But <a class="act" data-act="no-kernel" data-set="cmd=uname -r">ask for the kernel's version</a> and all three give one answer: the host's. An image holds a Linux distribution's files and no <span class="role-kernel">kernel</span>. "Running Ubuntu in a container" means running Ubuntu's programs on whatever kernel the server has. The bases can be very small: Alpine's is under 4 MB compressed.</p>
 
-<p>We have a package: complete, named piece by piece, cheap to build twice. It is on the laptop.</p>
+<p>We have a package on a laptop. How will a server find the right pieces of it without downloading them all first?</p>
 </section>
 <section id="13-registry">
-<h2>13. A warehouse for images</h2>
-<p>The last part is the simplest: somewhere to put images, so that other machines can fetch them. A <strong>registry</strong> is a web server that stores manifests, configs and layers and hands them out by name. LXC had none when Docker appeared, and each platform kept its own private.</p>
+<h2>What travels over the wire?</h2>
+<p>A <strong>registry</strong> is a web server for images. It stores manifests, configurations and layers. The shop team can publish a new version there. Now imagine you’re the server in the shop. Which document do you ask for first?</p>
 
 <h3>What a name means</h3>
 
@@ -1118,10 +1265,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <p>A tag is a label hung on a manifest (or on an index of them), and whoever owns the repository can move it. After a new build is pushed, <code>shop:latest</code> points at other bytes, and server B runs code that server A does not, under the same name. <a class="act" data-act="tag-moves" data-set="pin=true">Pull by digest</a> and both get the same image whatever the label does. A digest is a fact about bytes. A tag is a promise from a person.</p>
 
-<p>Count what we have: walls round a process, a file system in layers, images made of those layers, and a place to fetch them from. I have described the last two in their finished form. In March 2013 dotCloud released rough first versions of them, joined to the first two, behind one command.</p>
+<p>We’ve taken apart the modern image format and the registry protocol. Rewind to 2013. Their early versions were simpler, but dotCloud had spotted a way to connect them to the isolation machinery we built in the first ten chapters.</p>
 </section>
 <section id="14-docker">
-<h2>14. Docker, March 2013</h2>
+<h2>One command in March 2013</h2>
 <p>On the evening of 15 March 2013, at the Python conference PyCon, Solomon Hykes of dotCloud gave a short talk called "The future of Linux Containers". He had pictured, he wrote five days later, "a poorly lit backroom with maybe 15 fellow kernel geeks", and found himself in the main room in front of at least five hundred people. By his own later account he misspelled "Hello World". Within two weeks the code was public, under the name Docker.</p>
 
 <h3>Seven steps of glue</h3>
@@ -1184,15 +1331,15 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <p>Thirteen authors in March 2013. By October the company had dropped its platform's name and become Docker, Inc. Version 0.7 in November ran on unmodified Linux kernels, no longer only Ubuntu's; 0.9 in March 2014 replaced LXC with Docker's own code for building the walls; version 1.0 followed in June. By November 2014 the company counted fifty million downloads. The figures are its own, but nobody disputed the shape.</p>
 
-<p>What those first users did next exposed two things a container lacks: anywhere to keep data, and any connection to the world.</p>
+<p>Now we can replace the shop whenever its code changes. Try that with the database and two questions become urgent. Where is order 104 stored? How does shop reach the new database?</p>
 </section>
 <section id="15-volumes">
-<h2>15. Data that outlives its container</h2>
-<p>db is the awkward member of our cast. <span class="role-shop">shop</span> and <span class="role-blog">blog</span> can be thrown away and started again from their images at any moment. db holds the shop's orders, and those exist nowhere else. Put it in a container the way we have so far, take a few orders, and then do what one does with containers:</p>
+<h2>An order that survives an upgrade</h2>
+<p>A customer could reload a page served by <span class="role-shop">shop</span> or <span class="role-blog">blog</span> from a fresh container. Recovering a lost order is harder. Let db keep its only copy of each sale in its private layer. Add a few orders, stop db and start it again. What happens to the list?</p>
 
 <figure class="demo" data-demo="vol-lost" data-ratio="2:1"></figure>
 
-<p>Stopping and starting is harmless, because the writable layer survives. But <a class="act" data-act="vol-lost" data-call="rm">remove the container</a> and the layer goes with it, orders and all. A container's file system was made to be disposable. For most programs that is the point, and for a database it is a <span class="role-fail">disaster</span>. Section 11 gave a second reason to keep a database out of the layers: every first write to a large file costs a copy of the whole file.</p>
+<p>Stopping and starting is harmless, because the writable layer survives. But <a class="act" data-act="vol-lost" data-call="rm">remove the container</a> and the layer goes with it, orders and all. A container's file system was made to be disposable. For most programs that is the point, and for a database it is a <span class="role-fail">disaster</span>. Section 11 gave a second reason. With the OverlayFS setup we used, a first edit to a file from a lower layer can require copying that entire file.</p>
 
 <h3>A directory from outside</h3>
 
@@ -1200,7 +1347,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="vol-kinds" data-ratio="2:1"></figure>
 
-<p>A <strong>volume</strong> is a directory that Docker creates and keeps in its own corner of the host's disk. A <strong>bind mount</strong> is a directory of the host's that you name yourself, handy when you want to see and edit the files from outside. The fourth choice, tmpfs, keeps the files in memory and never writes them to disk. With the two in the middle, <a class="act" data-act="vol-kinds" data-call="rm">removing the container</a> leaves the data where it was.</p>
+<p>A <strong>volume</strong> is a directory that Docker creates and keeps in its own corner of the host's disk. A <strong>bind mount</strong> is a directory of the host's that you name yourself, handy when you want to see and edit the files from outside. The fourth choice, tmpfs, uses temporary memory-backed storage. Some contents can reach disk through swap. With the two in the middle, <a class="act" data-act="vol-kinds" data-call="rm">removing the container</a> leaves the data where it was.</p>
 
 <p>That changes what an upgrade is:</p>
 
@@ -1222,13 +1369,13 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="vol-order" data-ratio="16:9"></figure>
 
-<p>By timing. The outside directory is mounted onto a path under the new root <em>before</em> the root is switched, so at the switch it is already part of the tree and comes along. And because it is a mount of its own, a write there goes straight to the host's directory: no layers are searched and nothing is copied up. It is fast and it is permanent, both for the same reason.</p>
+<p>By timing. The outside directory is mounted onto a path under the new root <em>before</em> the root is switched, so at the switch it is already part of the tree and comes along. And because it is a mount of its own, a write there goes straight to the host's directory: no layers are searched and nothing is copied up. The directory can outlive the container.</p>
 
-<p>db can now keep its orders. It still cannot hear shop asking for them.</p>
+<p>We can keep the file through a replacement. Let’s trace the message that puts an order there in the first place.</p>
 </section>
 <section id="16-network">
-<h2>16. Wiring containers together</h2>
-<p>Section 6 left <span class="role-shop">shop</span> in a network namespace that holds one switched-off loopback interface. It can open port 80, and nobody can reach it. Here is that situation from outside, where the server has the address 203.0.113.10. Send some requests:</p>
+<h2>From port 8080 to the database</h2>
+<p>In the browser, a customer presses Buy. Our <span class="role-shop">shop</span> listens on port 80 in its own network namespace. The server has address 203.0.113.10. Who answers when a request reaches that address before we connect the networks?</p>
 
 <figure class="demo" data-demo="port-shut" data-ratio="2:1"></figure>
 
@@ -1282,11 +1429,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <p>The first server wraps the whole frame in an ordinary packet addressed to the second server, which unwraps it and delivers what is inside. The wrapping is four headers, 50 bytes. An ordinary network carries packets of up to 1,500 bytes, so the containers can use 1,450. shop and db exchange frames as if they shared a bridge. What makes it work is the table in step 1, from container address to server, which something must keep up to date as containers come and go. That something is the orchestrator of section 19.</p>
 
-<p>Docker had grown from seven steps of glue into a program that mounted file systems, built networks, rewrote the firewall and supervised every container on the machine, all in one process running as the user root. Not everybody thought that a good shape.</p>
+<p>Look at how many jobs Docker had taken on. One program running as root mounted files, built networks, set firewall rules and supervised the running containers. What would a restart of that one program cost the shop?</p>
 </section>
 <section id="17-split">
-<h2>17. Taking Docker apart</h2>
-<p>By the end of 2014 Docker was one program that did everything, and every container on a server was its child. Here is what that meant in practice. Restart the daemon:</p>
+<h2>Who actually starts shop?</h2>
+<p>Try the experiment with the arrangement from the end of 2014. The Docker daemon is the parent of the containers on this machine. Restart it while the shop is open and watch the processes underneath it.</p>
 
 <figure class="demo" data-demo="daemon-dies" data-ratio="16:9"></figure>
 
@@ -1322,7 +1469,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="podman-tree" data-ratio="16:9"></figure>
 
-<p>On the left the container descends from services that run as the user root, and you reach them through the socket of section 14. <a class="act" data-act="podman-tree" data-call="socket">Anyone allowed to use that socket</a> can ask for a container with the server's whole disk mounted inside it, and so is root in effect.</p>
+<p>On the left the services above shop run as root. The local socket from section 14 carries management requests. <a class="act" data-act="podman-tree" data-call="socket">Highlight who controls the daemon</a>. In this setup, access to that socket carries administrative authority. Reserve it for trusted operators.</p>
 
 <p>On the right is Podman, a tool released in 2019 that takes the same commands as Docker and has no daemon. The container is started from your own shell and runs as you: by way of a user namespace it is root inside and <em>you</em> outside. One small helper stays behind per container, playing the shim's part. Docker has since gained a mode that runs its own daemon as an ordinary user. Both answer the same objection: a daemon running as root.</p>
 
@@ -1334,11 +1481,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <p>All twenty-seven combinations work. An image built without Docker, kept in a registry Docker never heard of, runs under a runtime written by somebody else, because each pair meets at a published format. The two things no specification can paper over are section 14's: <a class="act" data-act="mix-match" data-set="cpu=true">an image built for another kind of CPU</a> does not run, and neither does a Linux image without a Linux kernel.</p>
 
-<p>The walls were now standardised and the machinery modular. The way images were <em>built</em> was still the loop of 2013.</p>
+<p>Running a container had become a relay between specialised tools. The next opportunity to save time was earlier in the journey, when we <em>built</em> the image.</p>
 </section>
 <section id="18-builds">
-<h2>18. Building images now, and Docker on a Mac</h2>
-<p>Two habits of early Docker grew painful as it spread: images that carried their own factory inside them, and builds that ran one line at a time. And two facts about laptops had been politely ignored. Many of them have a different kind of CPU from the server, and most do not run Linux.</p>
+<h2>A faster build and a different host</h2>
+<p>We’ve changed one line of the shop. Why wait for a compiler we’ve already built, and why send that compiler to a server that only needs the result? There’s one more complication. The laptop that builds the program may have a different processor and operating system from the server that runs it.</p>
 
 <h3>Leave the compiler behind</h3>
 
@@ -1386,11 +1533,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <p>A program with a hundred thousand small library files makes a hundred thousand crossings as it starts. From 2022 Docker offered, and in 2023 made standard, a channel made for sharing files with virtual machines, called virtiofs, and <a class="act" data-act="desktop-files" data-set="method=after">users of the preview</a> reported a database import going from 3 minutes 16 seconds to 18 seconds. Those are users' figures, not a benchmark, but they explain years of complaints that Docker was slow on a Mac. It was never the container that was slow.</p>
 
-<p>All of this is still one machine. The interesting failures need more than one.</p>
+<p>The new build is ready. By the time we ship it, the shop may need several copies on several machines. Who counts them and replaces a missing one?</p>
 </section>
 <section id="19-orchestration">
-<h2>19. Many containers, many machines</h2>
-<p>Our server now runs shop, blog and db in containers, started by three long commands that somebody has to remember. A tool to remove the remembering appeared nine months after Docker itself, under the name Fig; it later joined Docker and was renamed Compose. You describe the containers in a file. Step through what one command then does:</p>
+<h2>When one server isn’t enough</h2>
+<p>Before spreading across machines, write down what has to run on one. The shop, blog and database each have their own startup settings. Nine months after Docker appeared, a tool called Fig offered to read those settings from one file. Later it became Docker Compose. Follow one request to bring the services up together.</p>
 
 <figure class="demo" data-demo="compose-up" data-ratio="16:9"></figure>
 
@@ -1446,49 +1593,49 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <p>By 2015 there were three contenders: Docker's own Swarm, Mesos, and Kubernetes. In October 2017 Docker announced that it would ship Kubernetes beside Swarm. By mid-2018 Google, Amazon and Microsoft each rented it out ready-made. In 2019 Mesos's main company turned to it, and Docker sold the part of its business that served large companies. The firm that made containers ordinary lost the argument over who runs them at scale.</p>
 
-<p>A cluster is hundreds of containers from many owners, packed onto shared nodes. Every one of them calls the same kernel as its neighbours.</p>
+<p>On this cluster, each node runs its own kernel. The containers placed together on one node depend on that common kernel. Keep the node boundaries in mind when a maintenance notice arrives.</p>
 </section>
 <section id="20-escapes">
-<h2>20. One kernel for everyone</h2>
-<p>Section 8 ended on an attack that passed all four walls, and section 5 began by praising the single kernel. Both debts come due here. In 2014, as Docker took off, an engineer at Red Hat wrote an article on Docker's security with a heading that became a proverb: containers do not contain. His point was plain. Not everything in Linux has a namespace, and what has none is shared. Compare a container with a small virtual machine by what crosses their boundaries:</p>
+<h2>Whose update is it?</h2>
+<p>It’s Monday morning. A maintenance notice arrives for the shop. You rebuild its image, push a new tag and start a fresh container. How can you tell whether you updated the component named in the notice?</p>
+
+<p>Start with the map. Put the notice on the host, then on <a class="act" data-act="door-width" data-set="fault=guest">a guest kernel</a>. Which applications use the component you selected?</p>
 
 <figure class="demo" data-demo="door-width" data-ratio="16:9"></figure>
 
-<p>A container's process talks to the host's <span class="role-kernel">kernel</span> directly, through the same 386 system calls any process may make, less the few dozen its filter refuses; behind them lie forty million lines of code. A guest in a virtual machine talks to its own kernel, and only that kernel talks further, to its monitor, through a handful of pretend devices. <a class="act" data-act="door-width" data-set="fault=guest">A fault in a guest's kernel</a> endangers one guest. A fault in the host's kernel endangers every container on it. A container's walls are rules enforced <em>by</em> the thing they are meant to protect.</p>
+<p>On this Linux host the system calls from both containers reach the same <span class="role-kernel">kernel</span>. Replacing it is a job for the host administrator. A virtual machine has its own guest kernel, with its own updates. Its virtual devices also depend on a monitor. You need to know which of these pieces a notice concerns before you can decide who should act.</p>
 
-<h3>Two escapes</h3>
+<h3>Two maintenance records</h3>
 
-<p>An <strong>escape</strong> is a process in a container gaining power over the host. Here is a famous one from 2019, at the level its finders published it:</p>
+<p>The distinction matters in practice. In 2019 a security problem in <code>runc</code> called for an update to the runtime. An <strong>escape</strong> means that a process has gained access beyond the intended container boundary. Here we’ll focus on finding the right component to maintain. Our version numbers are illustrative.</p>
+
+<p>Follow the versions of the images and the tool that starts them. At which step does the next launch use the revised runtime?</p>
 
 <figure class="demo" data-demo="esc-runc" data-ratio="16:9"></figure>
 
-<p>No wall was broken. The runtime has to step inside the container for an instant to start the program there, and in that instant the container could reach back along the runtime's own file handle and <span class="role-fail">replace the runtime</span> on the host. Every later container on that server was then started by the attacker's program. The repair was small: the runtime now runs from a private copy of itself held in memory.</p>
+<p>Two image rebuilds went by before the runtime changed. Anyone who kept track of image versions alone could easily have missed this.</p>
 
-<p>The second, from 2022, is a fault in the kernel proper, and its lesson is a different one. Step through it with the two toggles on, then off:</p>
+<p>A different notice in 2022 concerned the Linux kernel. This time read the last two rows. Is having an update installed enough to tell you which kernel is running?</p>
 
 <figure class="demo" data-demo="esc-agent" data-ratio="16:9"></figure>
 
-<p>An old control-group file names a program for the kernel to run, with full powers, when a group empties, and the kernel had forgotten to check who was writing to it.</p>
+<p>Our example server restarts into the updated kernel. The file and system call policies are separate checks. <a class="act" data-act="esc-agent" data-set="filter=true,mount=true,step=3">Compare the versions before restart</a> with both policies in force. A careful operator checks each item independently.</p>
 
-<p>The file is out of a container's reach, but there was a way round. A process may make new namespaces for itself, a user namespace among them, and inside those the kernel grants it every capability: powers meant to hold only there, and so thought harmless. One of them is enough to mount the old control-group files where the attacker can write to them. So the chain is two moves, new namespaces and then a mount. With section 8's defences in place it breaks early: the filter refuses the first, and the guard that section left out of its pictures, AppArmor or SELinux, refuses the second.</p>
+<h3>Ask what the service needs</h3>
 
-<p>The researchers who analysed it noted that this was the third such kernel fault in a few months, and that in all three those ordinary defences had been enough. <a class="act" data-act="esc-agent" data-set="filter=false,mount=false,step=4">Take both away</a> and the script runs as the host's root. The walls overlap in places, and for a reason: each is there for the day another fails.</p>
-
-<h3>The door you open yourself</h3>
-
-<p>Many escapes need no cleverness at all. Add a flag:</p>
+<p>Suppose blog asks to manage the runtime. Its job is to read posts. The gap between those two descriptions is a good starting point for a permissions review. Try each of the four requests and reduce it to the scope of the job.</p>
 
 <figure class="demo" data-demo="esc-flags" data-ratio="16:9"></figure>
 
-<p>Each of these is in tutorials everywhere, and each takes a wall down on request. <a class="act" data-act="esc-flags" data-set="flag=priv"><code>--privileged</code></a> returns all 41 capabilities and every device. Mounting the host's <code>/</code> hands over its files. The subtle one is the Docker socket: a container that can talk to the daemon can ask it to start <em>another</em> container, with any flags it likes. Whoever holds the socket holds the server.</p>
+<p>This is the <strong>principle of least privilege</strong>. When <a class="act" data-act="esc-flags" data-set="flag=priv">shop asks for administrative access</a>, check what it has to read and what it has to change. Serving a catalogue and storing orders are separate jobs. They can have separate permissions.</p>
 
-<h3>Nobody inside</h3>
+<h3>Which user runs the daemon?</h3>
 
-<p>One defence that would have stopped the first escape is something we met in section 6 and then set aside. Replay the last step of the 2019 escape, with and without a user namespace:</p>
+<p>Consider two installations. Each program sees itself as user 0 in its container. Reveal the identities on the host and read the last row in each column.</p>
 
 <figure class="demo" data-demo="rootless" data-ratio="16:9"></figure>
 
-<p>The attack depends on the user root in the container being the user root of the host, which by default it is. With the map of section 6, user 0 inside is user 231072 outside, and when that user tries to overwrite a file owned by the real root, the kernel refuses as it would refuse anyone. The advisory for the 2019 fault said as much: correct use of user namespaces blocked it. They are still off by default. One known cost is section 15's surprise made permanent: who owns the files in shared directories has to be arranged in advance.</p>
+<p>With <code>userns-remap</code>, the application’s user 0 maps to an unprivileged host identity while the Docker daemon still runs as root. In <strong>rootless</strong> mode the daemon also runs without host root privileges. Both arrangements still rely on the host kernel.</p>
 
 <h3>A second boundary</h3>
 
@@ -1508,11 +1655,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <p>A microVM even starts faster than section 14's container, by these figures. Nothing boots in a container, but its twelve steps of preparation take their fifth of a second, and a guest kernel stripped to the minimum is up in less. The classic monitor's quarter of a second is for a guest tuned the same way; a whole Debian system, measured on another hypervisor, took section 4's two seconds. And the figures come from three papers on three sets of hardware: trust their order of magnitude and no more.</p>
 
-<p>This page began by giving up the second kernel as too expensive. It is back, slimmed down, wrapped round the same image.</p>
+<p>The guest kernel we set aside in section 4 has returned in a smaller machine. And yet we can still recognise the same stack of files that came from our laptop.</p>
 </section>
 <section id="21-today">
-<h2>21. Docker today</h2>
-<p>So is Docker, in 2026, the thing that runs containers? It depends which half of this page you mean. Take one image of <span class="role-shop">shop</span> and look at four places it might run:</p>
+<h2>What still belongs to Docker?</h2>
+<p>Someone says the server no longer uses Docker. Will the image of <span class="role-shop">shop</span> still work? Compare the four installations below and look for the parts they have in common.</p>
 
 <figure class="demo" data-demo="today-where" data-ratio="16:9"></figure>
 
@@ -1544,11 +1691,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <p>The first three checks are met between sections 2 and 8, first by brute force and then cheaply. The fourth gets no better than a half mark until section 14, and that is the one Docker filled. The two costs fall from weeks and a whole server to a fifth of a second and a writable layer. The last row keeps all four marks and takes back the second kernel, because by 2018 it could be afforded.</p>
 
-<p>When you type <code>docker run</code>, then, nothing new to the kernel happens. What is new is that somebody packed the files.</p>
+<p>We can replace the tool that launches shop and keep the image. We can replace the image and keep the order. The first choice depends on a common format. The second depends on the storage we chose.</p>
 </section>
 <section id="22-reading">
-<h2>Further reading</h2>
-<p>The sources I leaned on most, in the order of the page. All are free to read.</p>
+<h2>The original designs</h2>
+<p>These sources trace the design decisions from Unix path names to contemporary image formats. For the last experiment, the key distinction is between an image, its private writable layer in a container and a separately managed volume.</p>
 
 <ul>
 <li><a href="http://phk.freebsd.dk/pubs/sane2000-jail.pdf">Jails: Confining the omnipotent root</a>, Poul-Henning Kamp and Robert Watson, 2000. Fifteen readable pages: the whole design of the first jail, its refusals, and the gaps its authors admit to.</li>
@@ -1567,12 +1714,16 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>And for the machinery underneath all of it, this page's prerequisite: <a href="../how-operating-systems-work/index.html">How an operating system works</a>.</p>
 </section>
 <section id="23-final">
-<h2>Final words</h2>
-<p>Go back to the line this page began with.</p>
+<h2>Where did order 104 go?</h2>
+<p>The book has shipped. You need the receipt for a return. Yesterday’s database container was stopped, then removed, then replaced. You know the file was called <code>/var/lib/db/orders</code>. Can you tell whether it still exists?</p>
 
-<p><code>docker run postgres</code> looked like a small miracle: a database from nowhere, in seconds, leaving no trace. Now you can read it. "postgres" is a name that expands to a registry, a repository and a tag. The tag leads, by way of an index, to a manifest, and the manifest to layers, fetched by their digests and stacked without copying. "run" is a process started with its own tables of names, in a group with limits, with most of root's powers removed and a filter on what it may ask. Nearly every part of that existed by 2013, and the oldest is from 1979.</p>
+<p>Advance one step at a time. Find the first step that loses the receipt. Then <a class="act" data-act="order-survival" data-set="volume=true,step=1">replay with a named volume</a> at the same path.</p>
 
-<p>What Docker's makers saw was that these things belonged together under one command, and that the part worth standardising was the box, not the crane. The box has already outgrown the tool.</p>
+<figure class="demo" data-demo="order-survival" data-ratio="2:1"></figure>
+
+<p>Stopping db leaves its private layer on disk. Removing db discards that layer. When the order lives in a named volume, the file survives both events. The replacement container reads it once you attach that same volume. There’s still only one copy of the order. We’ll need a separate backup.</p>
+
+<p>Our first puzzle and our last have the same answer. Two images could share 80 MB because both pointed to the same layer. Two successive containers can find order 104 because both point to the same volume. Whenever you plan to replace something, ask <strong>where the bytes live</strong> and <strong>what owns their lifetime</strong>.</p>
 </section>
 </main>
 <script>
@@ -1849,13 +2000,14 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     }
 
     _measure() {
-      const w = this.stage.clientWidth;
+      const width = this.stage.clientWidth;
+      const w = width && !this._dom ? Math.max(width,358) : width;
       // Wide ratios leave no room on a phone, so narrow screens get a taller stage. Between a phone
       // and the full column (860px) the stage keeps the height it has at full width, down to 4:3:
       // a figure's text has a fixed size and does not shrink with the stage.
       const ratio = w < 520 ? Math.min(this._ratio, 4 / 3) : Math.max(4 / 3, Math.min(this._ratio, (this._ratio * w) / 860));
       this.stage.style.aspectRatio = String(ratio);
-      const h = this.stage.clientHeight;
+      const h = Math.round(this.stage.clientHeight * (w / width || 1));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const changed = w !== this.w || h !== this.h || dpr !== this._dpr;
       this.w = w;
@@ -2123,7 +2275,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
     pointer(h) {
       const st = this.stage;
-      const at = (e) => { const r = st.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+      const at = (e) => { const r = st.getBoundingClientRect(); return { x: (e.clientX - r.left)*this.w/r.width, y: (e.clientY - r.top)*this.h/r.height }; };
       let prev = null;
       const run = (fn, a, b) => { try { fn(a, b); } catch (e) { fail(this, 'pointer', e); } this.invalidate(); };
       if (h.down || h.drag) {
@@ -2345,6 +2497,101 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   // Fixed chips in the corner: a button that switches the colour theme, and a link to the same
   // page in each other language (one per <link rel="alternate" hreflang> that build.mjs wrote).
   // A language link keeps the reader's place and carries any theme the reader picked.
+  function workspace(chips) {
+    const sections=Array.from(document.querySelectorAll('main > section'));
+    if (!sections.length) return;
+    document.querySelector('main>h1')?.remove();
+    const parts=[
+      [0,tr('Plan','План')],[1,tr('The shared server','Общий сервер')],[6,tr('Isolation','Изоляция')],
+      [11,tr('Assembling images','Сборка образов')],[15,tr('Deployment','Развёртывание')],
+      [20,tr('Ownership','Кто отвечает')],[22,tr('Review','Итоги')]
+    ];
+    const number=i=>String(i).padStart(2,'0');
+    const woodcut=(i)=>{
+      const s='shop', b='blog', t='base', k='kernel';
+      const slab=(x,y,w,h,c)=>`<g transform="translate(${x} ${y})" stroke="var(--role-${c})" stroke-width=".9" stroke-linejoin="round">
+        <path d="M0 0l8 -6h${w}l-8 6Z" fill="color-mix(in srgb,var(--role-${c}) 30%,var(--bg))"/>
+        <rect width="${w}" height="${h}" fill="var(--sheet)"/>
+        <path d="M${w} 0l8 -6v${h}l-8 6Z" fill="var(--role-${c})"/>
+        <path d="M2 ${h/2}h${w*.32}" stroke-width="2"/></g>`;
+      const wire=path=>`<path d="${path}" fill="none" stroke="var(--slate)" stroke-width="1.3" stroke-dasharray="3 2"/>`;
+      const ground=slab(4,41,72,7,k), l=slab(8,24,27,12,s), r=slab(45,24,27,12,b);
+      const stack=(x,width,n,c)=>Array.from({length:n},(_,j)=>slab(x,40-j*11,width,6,c[j]||s)).join('');
+      const plates=[
+        ground+l+r,
+        ground+slab(12,26,38,12,s)+slab(33,20,38,12,b),
+        slab(4,22,26,26,s)+slab(48,22,26,26,b),
+        wire('M34 8H8V43h36M8 19h34M8 32h34')+slab(38,10,30,6,s)+slab(38,24,30,6,b)+slab(38,38,30,6,t),
+        stack(4,26,3,[k,s,s])+stack(48,26,3,[k,b,b]),
+        ground+l+r,
+        ground+wire('M21 41V8h16M64 41V8H48')+l+r,
+        ground+slab(8,12,27,23,s)+slab(45,27,27,8,b)+wire('M2 9H82M40 24H85'),
+        ground+[0,1,2,3].map(j=>slab(5+j*19,21,11,14,j%2?b:s)).join(''),
+        stack(13,52,4,[k,t,b,s]),
+        slab(2,35,74,12,t)+wire('M19 31V9H60V31')+slab(20,15,37,15,s),
+        stack(9,59,4,[t,s,t,s]),
+        slab(6,39,68,8,t)+slab(9,26,26,8,s)+slab(45,26,26,8,b)+slab(9,12,26,8,s)+slab(45,12,26,8,b),
+        stack(2,21,4,[t,b,t,s])+wire('M34 19h26l-7 -5m7 5l-7 5')+stack(54,21,2,[t,s]),
+        slab(9,36,58,10,t)+slab(14,16,48,14,s)+wire('M2 23V7H39'),
+        slab(4,40,70,8,t)+wire('M20 39V18H58V40')+slab(16,13,43,14,s),
+        wire('M4 21V42H74V21M40 41V12')+slab(4,16,18,13,s)+slab(30,11,18,13,t)+slab(57,16,18,13,b),
+        wire('M3 38l73 -27')+slab(4,36,17,10,t)+slab(30,24,17,10,s)+slab(56,12,17,10,k),
+        stack(2,19,2,[t,s])+stack(28,19,3,[t,s,s])+stack(54,19,4,[t,s,s,s]),
+        slab(14,13,48,16,t)+slab(3,34,23,14,s)+slab(51,34,23,14,b),
+        ground+slab(17,16,43,16,t)+wire('M4 27l16 11L64 8'),
+        stack(2,27,2,[k,t])+stack(47,27,3,[k,t,b]),
+        [k,s,t,b].map((c,j)=>slab(6+j*19,18-j*2,10,29+j*2,c)).join(''),
+        slab(9,40,58,8,t)+slab(13,24,50,10,s)+wire('M32 18l8 7L60 4'),
+      ];
+      return `<svg aria-hidden="true" viewBox="0 0 88 52">${plates[i]}</svg>`;
+    };
+    const header=el('header',{class:'lab-nav'});
+    const home=el('a',{href:'#'+sections[0].id,class:'lab-home','aria-label':tr('Start','К началу')});
+    home.innerHTML=woodcut(12)+'<b>Docker</b>';
+    const open=el('button',{type:'button',class:'directory-open','aria-controls':'directory','aria-expanded':'false'});
+    const panel=el('nav',{class:'directory',id:'directory',hidden:'','aria-label':tr('Contents','Оглавление')});
+    const meter=el('div',{class:'lab-meter'});
+    const links=sections.map((section,i)=>{
+      const h=section.querySelector('h2');
+      if(h) {
+        const label=parts.filter(q=>i>=q[0]).at(-1)[1];
+        const drawing=el('div',{class:'cut-stamp'});
+        drawing.innerHTML=woodcut(i);
+        const row=el('div',{class:'title-plate'},[el('div',{},[el('span',{text:number(i)+'  /  '+label})]),drawing]);
+        section.prepend(row);
+        row.firstChild.append(h);
+      }
+      const a=el('a',{href:'#'+section.id},[el('span',{text:number(i)}),el('b',{text:h?.textContent||tr('The two images','Два образа')})]);
+      panel.append(a);
+      return a;
+    });
+    const toggle=show=>{
+      panel.hidden=!show;
+      open.setAttribute('aria-expanded',String(show));
+    };
+    header.append(el('div',{class:'lab-line'},[home,open,chips]),panel,meter);
+    document.body.prepend(header);
+    open.addEventListener('click',()=>toggle(panel.hidden));
+    document.addEventListener('click',e=>{if(!open.contains(e.target))toggle(false)});
+    document.addEventListener('keydown',e=>{if(!panel.hidden&&e.key==='Escape'){toggle(false);open.focus()}});
+    header.addEventListener('focusout',e=>{if(!header.contains(e.relatedTarget))toggle(false)});
+    let at=-1;
+    const update=()=>{
+      const mark=Math.max(0,sections.findLastIndex(s=>s.getBoundingClientRect().top<Math.min(215,innerHeight*.37)));
+      if(at!==mark) {
+        if(at>=0) links[at].removeAttribute('aria-current');
+        links[mark].setAttribute('aria-current','location');
+        open.textContent=tr('Contents','Разделы')+' · '+number(mark)+'  ⌄';
+        at=mark;
+      }
+      meter.style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))+')';
+    };
+    window.addEventListener('scroll',update,{passive:true});
+    window.addEventListener('resize',update);
+    update();
+  }
+
+
   function pageSwitches() {
     const system = matchMedia('(prefers-color-scheme: dark)');
     const isDark = () => (themeChoice() || (system.matches ? 'dark' : 'light')) === 'dark';
@@ -2379,7 +2626,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       });
       chips.appendChild(a);
     }
-    document.body.appendChild(chips);
+    workspace(chips);
 
     // Where to start: the place a language link handed over, else an ordinary #anchor (the browser
     // has gone there already), else the place kept from the last visit.
@@ -2431,7 +2678,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   // Documented in API.md ("Shading"). The page's demos/_kit.js adds its scene items to this object.
 
   const TAU = Math.PI * 2;
-  const KIT = { STYLE: { line: 2, thin: 1.5, hair: 1, radius: 8, barRadius: 4, bar: 8, dim: 0.3 } };
+  const KIT = { STYLE: { line: 1.55, thin: 1.25, hair: 1, radius: 3, barRadius: 2, bar: 8, dim: 0.3 } };
   const stateBegin = (g, s) => {
     g.save();
     if (s.dim) g.globalAlpha *= KIT.STYLE.dim;
@@ -2447,8 +2694,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     if (!s.ghost) {
       const a = s.fail ? Math.min(s.alpha == null ? 0.25 : s.alpha, 0.3) : s.alpha == null ? 0.22 : s.alpha;
       const gr = g.createLinearGradient(0, geo.y, 0, geo.y + Math.max(1, geo.h));
-      gr.addColorStop(0, d.color(role, a * 0.55));
-      gr.addColorStop(1, d.color(role, Math.min(1, a * 1.55)));
+      gr.addColorStop(0, d.color(role, a * .6));
+      gr.addColorStop(.12, d.color(role, a * .85));
+      gr.addColorStop(.9, d.color(role, Math.min(1, a * 1.18)));
+      gr.addColorStop(.91, d.color(role, Math.min(1, a * 1.69)));
+      gr.addColorStop(1, d.color(role, Math.min(1, a * 1.54)));
       g.fillStyle = gr;
       g.fill();
     }
@@ -2462,50 +2712,26 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
   KIT.box = function (g, d, geo, s) {
     g.beginPath();
-    g.roundRect(geo.x, geo.y, geo.w, geo.h, geo.r == null ? Math.min(KIT.STYLE.radius, geo.w / 2, geo.h / 2) : geo.r);
+    g.roundRect(geo.x, geo.y, geo.w, geo.h, Math.min(geo.r ?? KIT.STYLE.radius, 4, geo.w / 2, geo.h / 2));
     KIT.paint(g, d, { y: geo.y, h: geo.h }, s);
   };
-
-  // Sphere gradients, one per context, colour and size. Each is centred on the origin and moved
-  // to its disc with the transform, so hundreds of spheres cost about what flat discs do.
-  const BALL_MIN = 2.6;
-  const grads = new WeakMap();
-  function ballGrad(g, d, role, r, kind) {
-    let m = grads.get(g);
-    if (!m) grads.set(g, (m = new Map()));
-    const q = Math.round(r * 2) / 2;
-    const key = kind + role + d.color(role) + d.color('bg') + q;
-    let gr = m.get(key);
-    if (!gr) {
-      gr = g.createRadialGradient(-q * 0.34, -q * 0.38, q * 0.06, 0, 0, q);
-      if (kind === 'pale') {
-        gr.addColorStop(0, d.color('bead-hi'));
-        gr.addColorStop(1, d.color('bead-lo'));
-      } else if (kind === 'light') {
-        gr.addColorStop(0, d.mix(role, 'bg', d.dark ? 0.4 : 0.84));
-        gr.addColorStop(1, d.mix(role, 'bg', d.dark ? 0.7 : 0.52));
-      } else {
-        gr.addColorStop(0, d.mix(role, 'hi', 0.5));
-        gr.addColorStop(0.55, d.color(role));
-        gr.addColorStop(1, d.mix(role, 'shade', 0.3));
-      }
-      if (m.size > 600) m.clear();
-      m.set(key, gr);
-    }
-    return gr;
-  }
 
   KIT.ball = function (g, d, geo, s) {
     s = s || {};
     const r = geo.r || 5, role = s.fail ? 'red' : s.role || 'ink-2', kind = s.kind || 'solid';
     stateBegin(g, s);
     if (!s.ghost) {
-      if (r < BALL_MIN) g.fillStyle = kind === 'pale' ? d.color('bead-lo') : kind === 'light' ? d.mix(role, 'bg', 0.6) : d.color(role);
-      else g.fillStyle = ballGrad(g, d, role, r, kind);
+      g.fillStyle = kind === 'pale' ? d.color('bead-lo') : kind === 'light' ? d.mix(role, 'bg', .65) : d.color(role);
       g.translate(geo.x, geo.y);
       g.beginPath();
       g.arc(0, 0, r, 0, TAU);
       g.fill();
+      if (r >= 4.5 && kind === 'solid') {
+        g.beginPath();
+        g.arc(0, 0, r * .39, 0, TAU);
+        g.fillStyle = d.color('bg', .86);
+        g.fill();
+      }
       g.translate(-geo.x, -geo.y);
     }
     if (s.ghost || s.rim) {
@@ -2951,7 +3177,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   const S = kit.STYLE;
   Object.assign(S, {
     small: 12, label: 13, gap: 8, pad: 8, hot: 0.45, hotLine: 2.5, light: 0.1, neutral: 0.06,
-    chipH: 22, pillH: 24, slabH: 24, rowH: 20, machine: 12, panel: 8, chip: 6, cell: 4, tick: 5,
+    chipH: 22, pillH: 24, slabH: 24, rowH: 20, machine: 4, panel: 4, chip: 3, cell: 2, tick: 5,
   });
   const MONO = 'ui-monospace, "SF Mono", Menlo, Consolas, monospace';
 
@@ -3250,6 +3476,38 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     const inner = { x: body.x + 10, y: body.y + titleH, w: body.w - 20, h: Math.max(0, bottom - (body.y + titleH)) };
     return { kind, body, deck, size, title: { x: body.x + 12, y: body.y, w: room, h: titleH, text: title, tw }, subAt, subW, strip, inner, port: ports(body) };
   }
+  function brace(g, d, r, role, length, w = 2) {
+    g.save();
+    g.strokeStyle = d.color(role, .86);
+    g.lineWidth = w;
+    g.beginPath();
+    for (const x of [1,-1]) for (const y of [1,-1]) {
+      const a = r.x + (x === 1 ? 1 : r.w-1), b = r.y + (y === 1 ? 1 : r.h-1);
+      g.moveTo(a + x*length,b);
+      g.lineTo(a,b);
+      g.lineTo(a,b + y*length);
+    }
+    g.stroke();
+    g.restore();
+  }
+
+  function sectionEdge(g, d, r, role, step = 6) {
+    if (r.w < 7 || r.h < 2) return;
+    g.save();
+    g.beginPath();
+    g.rect(r.x,r.y,r.w,r.h);
+    g.clip();
+    g.beginPath();
+    for (let i = -r.h; i < r.w; i += step) {
+      g.moveTo(r.x+i,r.y+r.h);
+      g.lineTo(r.x+i+r.h,r.y);
+    }
+    g.strokeStyle = d.color(role,.64);
+    g.lineWidth = 1;
+    g.stroke();
+    g.restore();
+  }
+
   kit.server = function (g, d, geo, s) {
     s = s || {};
     const L = serverLayout(g, d, geo, s);
@@ -3261,6 +3519,19 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       alpha: s.fail ? undefined : role ? (s.hot ? 0.16 : 0.08) : s.hot ? 0.1 : 0.05,
       line: S.line,
     });
+    if (!s.ghost) {
+      const b = L.body;
+      const tint = s.fail ? 'fail' : role || 'ink-2';
+      brace(g, d, b, tint, Math.min(9,b.h/5,b.w/6), 2.5);
+      if (L.title.text && b.h > L.title.h+12) {
+        g.fillStyle = d.color(tint,.08);
+        g.fillRect(b.x+2,b.y+1,b.w-4,L.title.h-3);
+      }
+      if (L.title.text && b.w > L.title.tw+85 && !s.sub && L.kind!=='laptop') {
+        g.fillStyle = d.color(tint,.66);
+        for (let i=0;i<7;i++) g.fillRect(b.x+b.w-42+i*4,b.y+9,1.75,8);
+      }
+    }
     if (L.deck) {
       const b = L.body;
       kit.body(g, d, { x: b.x - 8, y: b.y + b.h + 2, w: b.w + 16, h: 6, r: 3 }, { alpha: 0.12, ghost: s.ghost });
@@ -3275,6 +3546,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     if (L.strip) {
       const k = typeof s.kernel === 'object' && s.kernel ? s.kernel : { text: typeof s.kernel === 'string' ? s.kernel : null };
       kit.body(g, d, L.strip, { role: 'kernel', light: s.light || k.light || L.kind === 'vm', hot: k.hot, fail: k.fail, ghost: s.ghost });
+      if (!s.ghost) {
+        const b=L.strip;
+        sectionEdge(g,d,{x:b.x,y:b.y+b.h-4,w:b.w,h:4},'kernel',5);
+      }
       const my = L.strip.y + L.strip.h / 2;
       const text = k.text || tr('kernel', 'ядро');
       const noteW = k.note ? kit.measure(g, d, k.note, 12, 600) : 0;
@@ -3303,7 +3578,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     if (!geo.w) w = showExtra ? full : padL + nameW + padR;
     const x = geo.cx != null ? geo.cx - w / 2 : geo.x;
     const y = geo.cy != null ? geo.cy - h / 2 : geo.y;
-    return { x, y, w, h, r: h / 2, size, name, extra: showExtra ? extra : '', dotR, padL, padR, nameW };
+    return { x, y, w, h, r: 3, size, name, extra: showExtra ? extra : '', dotR, padL, padR, nameW };
   }
   kit.proc = function (g, d, geo, s) {
     s = s || {};
@@ -3319,10 +3594,31 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       : { role, alpha: s.hot ? S.hot : s.light ? 0.16 : 0.3, line: s.hot ? S.hotLine : S.line, hot: s.hot };
     kit.body(g, d, L, look);
     const cy = L.y + L.h / 2;
-    const ball = { x: L.x + 7 + L.dotR, y: cy, r: L.dotR };
-    if (state === 'ghost') kit.ball(g, d, ball, { ghost: true });
-    else if (state === 'killed') kit.ball(g, d, ball, { fail: true });
-    else kit.ball(g, d, ball, { role, kind: state === 'waiting' || s.light ? 'light' : 'solid' });
+    const x = L.x + 7 + L.dotR, r = L.dotR;
+    const active = state === 'killed' ? 'fail' : state === 'ghost' ? 'muted' : role;
+    g.save();
+    g.fillStyle = g.strokeStyle = d.color(active);
+    g.lineWidth = 1.75;
+    if (state === 'waiting') {
+      for (const sign of [1,-1]) g.fillRect(x+sign*r*.62-1,cy-r,2,2*r);
+    } else if (state === 'running') {
+      g.beginPath();
+      g.moveTo(x-r,cy-r-1);
+      g.lineTo(x+r+1,cy);
+      g.lineTo(x-r,cy+r+1);
+      g.closePath();
+      g.fill();
+    } else if (state === 'killed') {
+      g.beginPath();
+      g.moveTo(x-r,cy-r);
+      g.lineTo(x+r,cy+r);
+      g.moveTo(x-r,cy+r);
+      g.lineTo(x+r,cy-r);
+      g.stroke();
+    } else {
+      g.strokeRect(x-r,cy-r,r*2,r*2);
+    }
+    g.restore();
     const ink = state === 'ghost' ? 'muted' : 'ink';
     const room = L.w - L.padL - L.padR - (L.extra ? 7 + kit.measure(g, d, L.extra, 12) : 0);
     const nw = kit.label(g, d, L.name, L.x + L.padL, cy, { size: L.size, weight: 600, color: ink, maxW: room });
@@ -3394,6 +3690,12 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       }
       if (cut && close >= 1) kit.line(g, d, kit.subPath(pts, cut[0] / L, cut[1] / L), { color: d.dark ? 'muted' : 'axis', width: S.thin, dash: [3, 4] });
     }
+    if (!ghost && close === 1 && !s.open && s.state !== 'open' && geo.w>38 && geo.h>26) {
+      brace(g,d,geo,role,7,2.2);
+      g.fillStyle=d.color(role,.16);
+      g.fillRect(geo.x+1,geo.y+6,2,geo.h-12);
+      g.fillRect(geo.x+geo.w-3,geo.y+6,2,geo.h-12);
+    }
     if (tab) {
       g.globalAlpha *= ghost ? 1 : clamp(close * 3, 0, 1);
       if (!ghost) kit.knock(g, d, tab);
@@ -3451,6 +3753,14 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     for (const pr of prongs) kit.line(g, d, pr, { color: s.ghost ? 'axis' : on ? role : 'axis', width: S.thin });
     if (!s.ghost) kit.knock(g, d, p, 3);
     kit.body(g, d, p, s.ghost ? { ghost: true } : on ? { role: s.fail ? null : role, fail: s.fail, alpha: s.hot ? S.hot : 0.35, line: S.thin } : { alpha: 0.08, line: S.thin });
+    if (on && !s.ghost) {
+      g.fillStyle = d.color(role,.9);
+      const horizontal = L.face === 'r' || L.face === 'l';
+      for (let i=1;i<4;i++) {
+        if (horizontal) g.fillRect(p.x+2,p.y+p.h*i/4,p.w-4,1);
+        else g.fillRect(p.x+p.w*i/4,p.y+2,1,p.h-4);
+      }
+    }
     if (L.label) {
       const lb = L.label;
       kit.knock(g, d, { x: lb.x - 3, y: lb.y - 1, w: lb.w + 6, h: lb.h + 2 }, 4);
@@ -3578,6 +3888,14 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     kit.knock(g, d, r, S.panel);
     kit.body(g, d, r, s.role ? { role: 'ink-2', alpha: 0.05, stroke: s.role, line: S.line } : { alpha: 0.05 });
     if (s.title) {
+      g.fillStyle = d.color(s.role || 'ink-2', .12);
+      g.fillRect(r.x+1,r.y+1,r.w-2,L.titleH-1);
+      if (kit.measure(g,d,s.title,12,600) < r.w - 60) {
+        for (let i=0;i<3;i++) {
+          g.fillStyle=d.color(i===0?'shop':i===1?'base':'axis',.85);
+          g.fillRect(r.x+r.w-30+i*8,r.y+10,5,5);
+        }
+      }
       kit.label(g, d, s.title, r.x + L.padX, r.y + 12, { size: 12, weight: 600, color: 'ink-2', maxW: r.w - 2 * L.padX });
       kit.line(g, d, [{ x: r.x + 1, y: r.y + L.titleH }, { x: r.x + r.w - 1, y: r.y + L.titleH }], { color: 'grid' });
     }
@@ -3762,11 +4080,18 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
         kit.line(g, d, [{ x: b.x + 2.5, y: b.y + 2.5 }, { x: b.x + 7.5, y: b.y + 7.5 }], { color: 'ink-2', width: S.thin });
         kit.line(g, d, [{ x: b.x + 7.5, y: b.y + 2.5 }, { x: b.x + 2.5, y: b.y + 7.5 }], { color: 'ink-2', width: S.thin });
       } else if (r.dir) {
+        g.fillStyle = d.color(role || 'ink-2',.77);
+        g.fillRect(x,cy-6.5,5,2);
         kit.knock(g, d, { x, y: cy - 4.5, w: 11, h: 9 }, 2);
         kit.body(g, d, { x, y: cy - 4.5, w: 11, h: 9, r: 2 }, role ? { role, light: r.light, alpha: r.light ? 0.18 : 0.4, line: S.thin } : { alpha: 0.12, line: S.thin });
       } else {
         kit.knock(g, d, { x: x + 1.5, y: cy - 5, w: 8, h: 10 }, 1.5);
         kit.body(g, d, { x: x + 1.5, y: cy - 5, w: 8, h: 10, r: 1.5 }, role ? { role, light: true, line: S.thin } : { alpha: 0.08, line: S.thin });
+      }
+      if (!r.dir && state !== 'whiteout') {
+        g.fillStyle=d.color(role || 'ink-2',.75);
+        g.fillRect(x+3,cy-2,5,.9);
+        g.fillRect(x+3,cy+1,3,.9);
       }
       const color = state === 'whiteout' || state === 'hidden' ? 'muted' : r.dir || state === 'hot' || state === 'new' ? 'ink' : 'ink-2';
       const tx = x + 17;
@@ -3865,10 +4190,37 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     const look = s.ghost ? { ghost: true } : s.fail ? { fail: true, hot: s.hot }
       : s.writable ? { role, alpha: s.hot ? 0.3 : 0.08, line: s.hot ? S.hotLine : S.line }
       : { role, light: s.light, hot: s.hot };
-    kit.body(g, d, r, look);
+    if (s.ghost || r.h<9 || r.w<15) {
+      kit.body(g,d,r,look);
+    } else {
+      const color = s.fail ? 'fail' : role;
+      const depth = Math.min(4,r.h*.16);
+      const x=r.x, y=r.y, w=r.w, h=r.h, u=depth*1.3;
+      g.beginPath();
+      g.moveTo(x,y+depth);
+      g.lineTo(x+u,y);
+      g.lineTo(x+w,y);
+      g.lineTo(x+w-u,y+depth);
+      g.closePath();
+      kit.paint(g,d,r,{role:color,alpha:s.writable?.08:.17,line:1});
+      g.beginPath();
+      g.moveTo(x+w-u,y+depth);
+      g.lineTo(x+w,y);
+      g.lineTo(x+w,y+h-depth);
+      g.lineTo(x+w-u,y+h);
+      g.closePath();
+      kit.paint(g,d,r,{role:color,alpha:.55,line:1});
+      const front = {x,y:y+depth,w:w-u,h:h-depth,r:0};
+      kit.body(g,d,front,{...look,line:s.hot?S.line:1.2});
+      if (s.writable) sectionEdge(g,d,{x,y,w,h:depth},color,4);
+      else {
+        g.fillStyle=d.color(color,.75);
+        g.fillRect(x+1,y+depth+1,2,h-depth-2);
+      }
+    }
     const T = layerText(g, d, geo, s);
     if (T) {
-      const cy = r.y + r.h / 2;
+      const cy = r.y + r.h / 2 + (s.ghost ? 0 : 1.6);
       const showDig = s.digests !== false && T.digW && T.full <= r.w;
       const showSize = s.sizes !== false && T.sizeW && (showDig ? T.full : T.wSize) <= r.w;
       let right = r.x + r.w - T.pad;
@@ -3974,6 +4326,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       const r = { x: x0 + 0.75, y: bar.y + 0.75, w: Math.max(1, x1 - x0 - 1.5), h: bar.h - 1.5, r: Math.min(rad, (x1 - x0) / 2) };
       // a segment without a role: ink-2 in light; in dark ink-2 is a pale grey, so 'muted' there
       kit.body(g, d, r, seg.ghost ? { ghost: true } : seg.fail ? { fail: true, alpha: 0.4, line: S.thin } : { role: seg.role || (d.dark ? 'muted' : 'ink-2'), alpha: seg.hot ? 0.6 : seg.light ? 0.2 : 0.45, line: S.thin });
+      if (seg.fail || seg.hot) sectionEdge(g,d,{...r,h:Math.min(r.h,4)},seg.fail?'fail':seg.role || 'ink-2');
       if (seg.label && barH >= 14) {
         const lw = kit.measure(g, d, seg.label, 12);
         if (lw + 8 <= r.w) kit.label(g, d, seg.label, r.x + r.w / 2, bar.y + bar.h / 2, { size: 12, color: 'ink', align: 'center' });
@@ -4134,6 +4487,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     if (s.dim) g.globalAlpha *= S.dim;
     if (!s.ghost) kit.knock(g, d, r);
     kit.body(g, d, r, s.ghost ? { ghost: true } : s.fail ? { fail: true, hot: s.hot, line: S.thin } : on ? { role: s.role || 'ink-2', alpha: s.hot ? S.hot : s.light ? 0.14 : 0.3, line: s.hot ? S.line : S.thin } : { alpha: 0.05, line: S.thin });
+    if (on && !s.ghost && r.h >= 14) {
+      g.fillStyle = d.color(s.fail?'fail':s.role||'ink-2',.68);
+      g.fillRect(r.x+4,r.y+r.h-2,r.w-8,1.75);
+    }
     const color = s.ghost || !on ? 'muted' : 'ink';
     const cy = r.y + r.h / 2;
     const tw = kit.label(g, d, L.text, r.x + r.w / 2, cy, { size: L.size, weight: s.weight || 600, mono: s.mono, color, align: 'center', maxW: r.w - 10 });
@@ -4177,6 +4534,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       y += L.rowH;
     }
     for (const f of L.fields) {
+      g.fillStyle=d.color(s.role||'ink-2',.2);
+      if (L.kw && !s.ghost)g.fillRect(r.x+L.padX+L.kw+3,y+1,1,L.rowH-2);
       const cell = { x: r.x + 3, y: y + 1, w: r.w - 6, h: L.rowH - 2, r: 3 };
       cells[f.key] = cell;
       if (changed.includes(f.key)) kit.body(g, d, cell, { role: 'kernel', alpha: 0.32, line: S.thin });
@@ -4661,9 +5020,21 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     for (const e of order) {
       const x = L.bx[e.i], y = L.laneY[e.lane || 0];
       const role = e.role || 'ink-2';
-      if (e.i === L.current) kit.ball(g, d, { x, y, r: 6.5 }, { role, rim: 'bg' });
-      else if (emph(e)) kit.ball(g, d, { x, y, r: TL.ball }, { role, rim: 'bg' });
-      else kit.ball(g, d, { x, y, r: TL.ball }, { kind: 'pale', rim: 'axis' });
+      const cur = e.i === L.current, active=emph(e) || cur;
+      const r=cur?6.5:TL.ball;
+      g.save();
+      g.translate(x,y);
+      g.rotate(Math.PI/4);
+      g.fillStyle=d.color(active?role:'bg');
+      g.strokeStyle=d.color(active?'bg':'axis');
+      g.lineWidth=1.2;
+      g.fillRect(-r*.78,-r*.78,r*1.56,r*1.56);
+      g.strokeRect(-r*.78,-r*.78,r*1.56,r*1.56);
+      if (cur) {
+        g.fillStyle=d.color('bg');
+        g.fillRect(-2,-2,4,4);
+      }
+      g.restore();
     }
     for (const p of L.placed) {
       const e = p.it.e, ly = L.laneY[p.lane];
@@ -4697,7 +5068,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       ms(3.5, 1), ms(3.5, 1), tr('nothing', 'ничего'), tr('nothing', 'ничего'), 0.0035, 0),
     R(2, '02', 'each', tr('A server each', 'По серверу на программу'), tr('Server each', 'По серверу'), ['yes', 'yes', 'yes', 'no'], {},
       tr('weeks', 'недели'), tr('weeks', 'недели'), tr('a whole server', 'целый сервер'), tr('a server', 'сервер'), null, null),
-    R(3, '03', 'chroot', 'chroot', 'chroot', ['half', 'no', 'no', 'no'], { files: tr('root walks out', 'root выходит наружу') },
+    R(3, '03', 'chroot', 'chroot', 'chroot', ['half', 'no', 'no', 'no'], { files: tr('pathnames only', 'только пути') },
       tr('milliseconds', 'миллисекунды'), tr('ms', 'мс'), tr('a copy of the system\'s files, 130 MB', 'копия системных файлов, 130 МБ'), MB(130), null, 130),
     R(4, '04', 'vm', tr('Virtual machine', 'Виртуальная машина'), tr('VM', 'ВМ'), ['yes', 'yes', 'yes', 'half'], { ships: tr('an image of gigabytes', 'образ в гигабайты') },
       tr('2 to 11 s', 'от 2 до 11 с'), tr('2–11 s', '2–11 с'), tr('a second kernel and system, 300 MB', 'второе ядро и система, 300 МБ'), MB(300), [2, 11], 300),
@@ -5012,12 +5383,97 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 </script>
 <script>
-// Section 00: the hero (one docker run, end to end) and the route of the page on one dated strip.
 (function () {
   'use strict';
   const kit = Explainer.kit;
   const { tr, num } = Explainer;
   const { clamp } = Explainer.util;
+
+
+  Explainer.demo('layer-cutaway', d => {
+    const images = [
+      {value: 'shop', label: 'shop'}, {value: 'blog', label: 'blog'},
+      {value:'both', label:tr('Both images','Оба образа')},
+    ];
+    const apps = d.select({id:'apps', value:'both', options:images});
+    const gap = d.slider({id:'separation', label:tr('Separate layers','Раздвинуть слои'), role:'shop',
+      min:0, max:100, step:1, value:82, format:x=>x+'%'});
+    const stage = d.dom();
+    const art = document.createElement('div');
+    art.className='assembly';
+    const intro=document.createElement('div');
+    intro.className='exploded-intro';
+    intro.innerHTML=`<div><h1>${tr('How <em>Docker</em> works','Как работает <em>Docker</em>')}</h1>
+      <p>${tr('A shop and a blog need different versions of Python. On one server, how much can they share?','Магазину и блогу нужны разные версии Python. Что они могут делить на одном сервере?')}</p></div>`;
+    if (d.el.id!=='fig') {
+      stage.append(intro);
+      intro.append(d.el.querySelector('.controls'),d.el.querySelector('.note'));
+    }
+    stage.append(art);
+    const text=(x,y,content,sz=22,anchor='start')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${sz}" font-weight="620" style="font-variant-numeric:tabular-nums">${content}</text>`;
+    const plate=(x,y,w,key,label)=>{
+      const {size,role}=kit.LAYERS[key];
+      const a=`var(--role-${role})`;
+      const lit=key.endsWith('code');
+      const edge=`color-mix(in srgb,${a} 74%,var(--ink))`;
+      const front=lit ? 'var(--tone)' : `color-mix(in srgb,${a} 12%,var(--sheet))`;
+      const ink=lit?'var(--lift)':'var(--ink)';
+      return `<g transform="translate(${x},${y})" style="--tone:${a}">
+        <path d="M0 54h${w}l63 -41v7l-63 42H0Z" fill="var(--shade)" opacity=".16"/>
+        <g stroke="${edge}" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M0 0l63 -42h${w}l-63 42Z" fill="color-mix(in srgb,${a} 36%,var(--sheet))"/>
+          <path d="M${w} 0l63 -42v54l-63 42Z" fill="url(#${role}edge)"/>
+          <rect width="${w}" height="54" fill="${front}"/>
+        </g>
+        <path d="M4 3h${w-6}l58 -39" stroke="var(--hi)" stroke-width="2" stroke-opacity=".45" fill="none"/>
+        <path d="M40 -10l32 -21h${w-66}l-32 21Z" stroke="${a}" fill="${a}" fill-opacity=".06"/>
+        <g transform="translate(${w+12},8) skewY(-33.69)" fill="var(--shade)" opacity=".48">${[0,1,2,3,4].map(i=>`<rect x="${i*9}" width="4" height="24" rx="1.5"/>`).join('')}</g>
+        <g fill="${ink}">${text(14,35,label,lit?27:21)}${text(w-14,35,kit.mb(size),20,'end')}</g>
+      </g>`;
+    };
+    const roof=(x,y,app)=>{
+      const a=`var(--role-${app})`, ink='var(--ink)';
+      const frame=`<path d="M0 0v-59h154v59Z" fill="var(--sheet)"/><path d="M154 0l31 -20v-59l-31 20Z" fill="${a}" opacity=".85"/><path d="M0 -59l31 -20h154l-31 20Z" fill="color-mix(in srgb,${a} 28%,var(--sheet))"/>`;
+      const shop=`<rect x="10" y="-40" width="83" height="40" fill="${a}" fill-opacity=".27"/>
+        <rect x="103" y="-40" width="39" height="40" fill="${a}" fill-opacity=".12"/>
+        <path d="M12 -3l35 -35M25 -3l35 -35M113 -22v10" stroke="var(--sheet)" stroke-width="5"/>
+        <path d="M0 -59h154l-13 27H-13Z" fill="var(--sheet)"/>
+        ${Array.from({length:7},(_,j)=>`<path d="M${j*22} -59h11l-13 27h-11Z" fill="${a}" stroke="none"/>`).join('')}
+        <path d="M-13 -31h154" stroke="${a}" stroke-width="6"/>`;
+      const blog=`<path d="M0 -45h154M11 -52h4m6 0h4m6 0h4" stroke="${a}" stroke-width="4"/>
+        <path d="M14 -33h82M14 -22h72M14 -11h64" stroke="${ink}" stroke-width="4"/>
+        <rect x="108" y="-35" width="34" height="24" fill="${a}" stroke="${a}"/>`;
+      return `<g transform="translate(${x+56},${y-11})" stroke-linejoin="round" stroke="${ink}" stroke-width="2">${frame}${app==='shop'?shop:blog}</g>`;
+    };
+    d.update(()=>{
+      const selected=apps.value==='both'?['shop','blog']:[apps.value];
+      const ids=new Set(selected.flatMap(app=>kit.IMAGES[app]));
+      const mb=[...ids].reduce((sum,key)=>sum+kit.LAYERS[key].size,0);
+      const libraries=tr('Libraries','Библиотеки');
+      const y=422, rise=57+gap.value*.44;
+      const decks=selected.map((app,i)=>{
+        const x=selected.length===2 ? 46+i*265 : 178;
+        return `<g>
+          ${[x+12,x+230].map(px=>`<path d="M${px} ${y-3*rise}V${y-5}" stroke="var(--role-${app})" stroke-dasharray="5 6" stroke-width="2"/>`).join('')}
+          ${kit.IMAGES[app].slice(1).map((key,i)=>plate(x,y-rise*(i+1),242,key,i===2?app:i===0?kit.LAYERS[key].name:libraries)).join('')}
+          ${roof(x,y-3*rise,app)}
+        </g>`;
+      }).join('');
+      const desc=selected.map(k=>kit.IMAGES[k].map(id=>kit.LAYERS[id].name).join(', ')).join('. ');
+      art.innerHTML=`<svg viewBox="0 0 653 512" role="img" aria-label="${desc}">
+        <defs>${['shop','blog','base'].map(k=>`<linearGradient id="${k}edge" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="var(--role-${k})"/><stop offset="1" stop-color="color-mix(in srgb,var(--role-${k}) 44%,var(--ink))"/></linearGradient>`).join('')}</defs>
+        <g fill="none" stroke="var(--axis)" stroke-width="1.5">
+        <path d="M6 422h615M6 476h615M46 487V45M553 487V45" opacity=".5" stroke-dasharray="6 7"/>
+        <path d="M16 476h-8v-54h8M600 30h22M611 19v22M8 30h22M19 19v22"/></g>
+        ${plate(23,y,551,'debian',tr('Debian files','Файлы Debian'))}
+        ${decks}
+      </svg>`;
+      d.note(kit.mb(mb)+tr(' on disk. ',' на диске. ')+(selected.length===2 ?
+        tr('Both images use the same 80 MB of Debian files.','Оба образа используют одни и те же 80 МБ файлов Debian.') :
+        tr('Add the other image. How much more will it cost?','Добавьте второй образ. Сколько места понадобится ещё?')));
+    });
+  });
+
 
   // ---- hero-run -------------------------------------------------------------------------------
   // Z23/Z24: the twelve steps of docker run as one scene; Z5 layers; Z4 addresses; Z7 link times.
@@ -8196,183 +8652,27 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     });
   });
 
-  // ---- chroot-escape --------------------------------------------------------------------------
-  // A23: the steps; A21: '..' stays put only when the working directory is the root; A20: chroot
-  // leaves the working directory where it was; Z18: /jail/blog is two levels below /.
-
-  Explainer.demo('chroot-escape', (d) => {
-    const ROWS = [
-      R('/', '/', 0),
-      R('/bin/', 'bin/', 1, { role: 'base' }),
-      R('/jail/', 'jail/', 1),
-      R('/jail/blog/', 'blog/', 2, { role: 'blog' }),
-      R('/jail/blog/foo/', 'foo/', 3, { role: 'blog' }),
-      R('/jail/blog/lib/', 'lib/', 3, { role: 'base' }),
-      R('/jail/blog/srv/', 'srv/', 3),
-      R('/jail/blog/usr/', 'usr/', 3, { role: 'base' }),
-      R('/srv/', 'srv/', 1),
-      R('/srv/shop/', 'shop/', 2, { role: 'shop' }),
-      R('/srv/shop/app.py', 'app.py', 3, { role: 'shop' }),
-      R('/srv/shop/prices.csv', 'prices.csv', 3, { role: 'shop' }),
-      R('/usr/', 'usr/', 1, { role: 'base' }),
+  Explainer.demo('chroot-escape', d => {
+    const caption = [
+      tr('Two processes start on one server. Look for the parts they share.','Два процесса запускаются на общем сервере. Найдите общие части.'),
+      tr('Change the root directory for blog. Its absolute paths now begin in a different tree.','Сменим корневой каталог blog. Абсолютные пути теперь начинаются в другом дереве.'),
+      tr('Separate libraries can now have the same path.','Теперь у двух разных библиотек может быть одинаковый путь.'),
+      tr('The processes still draw on the same memory budget. A change of root sets no limit.','Процессы по-прежнему делят общую память. Смена корня не задаёт лимит.'),
+      tr('The processes still share the port table. Only one can own this listening address.','Таблица портов остаётся общей. Этот адрес для приёма соединений может занять только один процесс.'),
+      tr('Both use the host kernel. It still enforces their original permissions.','Оба работают с ядром хоста. Ядро по-прежнему проверяет их исходные права.'),
+      tr('Only pathname resolution changed. A different root by itself cannot isolate these applications.','Изменилось только разрешение путей. Одного нового корня недостаточно для изоляции приложений.'),
     ];
-    // blog's program, in Python like blog itself: the calls of A23, after one '..' that is caught.
-    const OPS = [['chdir', '..'], ['mkdir', 'foo'], ['chroot', 'foo'], ['chdir', '..'], ['chdir', '..'], ['chroot', '.'], ['listdir', '/srv/shop']];
-    const CODE = ['os.chdir("..")', 'os.mkdir("foo")', 'os.chroot("foo")', 'os.chdir("..")', 'os.chdir("..")', 'os.chroot(".")', 'print(os.listdir("/srv/shop"))'];
-
-    // The kernel's part: a root and a working directory per process, and path lookup from them.
-    const ALL = pathSet(ROWS.filter((r) => r.path !== '/jail/blog/foo/'));
-    const parent = (p) => (p === '/' ? '/' : p.replace(/[^/]+\/?$/, ''));
-    function resolve(st, path) {
-      let cur = path.startsWith('/') ? st.root : st.cwd;
-      for (const c of path.split('/').filter(Boolean)) {
-        if (c === '.') continue;
-        if (c === '..') { if (cur !== st.root) cur = parent(cur); continue; }
-        const next = cur + c + '/';
-        if (!st.paths.has(next)) return null;
-        cur = next;
-      }
-      return cur;
-    }
-    const STATES = [];
-    {
-      let st = { root: '/jail/blog/', cwd: '/jail/blog/', paths: ALL };
-      for (const [op, arg] of OPS) {
-        st = Object.assign({}, st, { paths: new Set(st.paths), stayed: false, listed: null, made: null });
-        if (op === 'chdir') { const to = resolve(st, arg); st.stayed = to === st.cwd; st.cwd = to; }
-        if (op === 'mkdir') { st.made = st.cwd + arg + '/'; st.paths.add(st.made); }
-        if (op === 'chroot') st.root = resolve(st, arg);
-        if (op === 'listdir') {
-          const dir = resolve(st, arg);
-          st.listed = Array.from(st.paths).filter((p) => p !== dir && p.startsWith(dir) && !p.slice(dir.length).replace(/\/$/, '').includes('/'));
-        }
-        STATES.push(st);
-      }
-    }
-    const OUT = '[' + STATES[6].listed.map((p) => '\'' + p.split('/').pop() + '\'').join(', ') + ']';
-
-    const CAPS = [
-      tr('blog runs as the user root. Its root and its working directory are both /jail/blog, so a .. is caught: the directory it stands in is its root, and it stays put.',
-        'blog работает от имени пользователя root. Его корень и рабочий каталог — оба /jail/blog, поэтому .. задерживается: каталог, где он стоит, — его корень, и он остаётся на месте.'),
-      tr('It makes a new directory, foo, inside its root.', 'Он создаёт внутри своего корня новый каталог foo.'),
-      tr('chroot on foo moves the root down to /jail/blog/foo. The working directory stays on /jail/blog, which is now outside the root.',
-        'chroot на foo переносит корень вниз, в /jail/blog/foo. Рабочий каталог остаётся на /jail/blog, а он теперь вне корня.'),
-      tr('A .. is caught only at the root, and the working directory is not the root. It climbs to /jail.',
-        '.. задерживается только в корне, а рабочий каталог — не корень. Он поднимается в /jail.'),
-      tr('Once more, and it stands on the server\'s real /.', 'Ещё раз — и он стоит на настоящем / сервера.'),
-      tr('chroot on the working directory: the root jumps to the server\'s real /. Every path on the server can be named again.',
-        'chroot на рабочий каталог: корень прыгает на настоящий / сервера. Снова можно назвать любой путь на сервере.'),
-      tr('It lists shop\'s files. Five calls, and blog is out of its root.', 'Он перечисляет файлы shop. Пять вызовов — и blog вне своего корня.'),
-    ];
-    const step = d.stepper({ id: 'step', count: STATES.length, value: 0, caption: (i) => CAPS[i] });
-
-    const chipTexts = () => [tr('root', 'корень'), tr('working directory', 'рабочий каталог')];
-    const codeState = (i) => ({
-      title: tr('blog, as the user root', 'blog от имени root'), num: true, role: 'blog',
-      lines: CODE.map((text, k) => ({ text, state: k === i ? 'hi' : 'plain' })),
-    });
-    const outState = () => ({ title: tr('output', 'вывод'), lines: [{ text: OUT, role: 'shop' }], hot: 0, hotRole: 'shop' });
-
-    function layout(g) {
-      const narrow = kit.narrow(d);
-      const M = narrow ? 8 : 16;
-      const W = d.w - 2 * M, H = d.h - 2 * M;
-      const gap = narrow ? 10 : 32;
-      const fig = (rowH, indent) => {
-        const T = { rowH, size: rowH >= 20 ? 13 : 12, indent };
-        // Never under 20px: the two markers stand in columns of their own, so a marker taller
-        // than its row meets no other marker and no row's name.
-        const chipH = Math.min(22, Math.max(20, rowH - 2));
-        const [rootW, cwdW] = chipTexts().map((text) => kit.chip.measure(g, d, { h: chipH }, { text, role: 'kernel' }).w);
-        const treeW = colNeed(g, d, ROWS, T);
-        return { T, chipH, rootW, cwdW, treeW, w: treeW + 12 + rootW + 10 + cwdW, h: ROWS.length * rowH };
-      };
-      const cm = kit.code.measure(g, d, {}, codeState(0));
-      const om = kit.term.measure(g, d, {}, outState());
-      const codeW = Math.max(cm.w, om.w);
-      const codeH = cm.h + 12 + om.h;
-      // Beside the program's listing and its output, at the largest rows that fit.
-      for (const rowH of [24, 22, 20, 18, 16]) {
-        if (ROWS.length * rowH > H) continue;
-        const F = fig(rowH, 14);
-        if (F.w + gap + codeW > W || codeH > H) continue;
-        const x0 = M + (W - F.w - gap - codeW) / 2;
-        const cy = M + H / 2;
-        const code = { x: x0 + F.w + gap, y: cy - codeH / 2, w: codeW, h: cm.h };
-        return { F, tree: { x: x0, y: cy - F.h / 2, w: F.treeW }, code, out: { x: code.x, y: code.y + cm.h + 12, w: codeW, h: om.h }, line: null };
-      }
-      // The listing under the tree, with the output beside it or under it.
-      const besideW = cm.w + 12 + om.w;
-      const lowH = besideW <= W ? Math.max(cm.h, om.h) : codeH;
-      const vg = narrow ? 10 : 20;
-      for (const rowH of [22, 20, 18, 16]) {
-        const F = fig(rowH, 14);
-        if (F.w > W || F.h + vg + lowH > H) continue;
-        const y0 = M + (H - F.h - vg - lowH) / 2;
-        const lowY = y0 + F.h + vg;
-        if (besideW <= W) {
-          const x0 = M + (W - besideW) / 2;
-          return { F, tree: { x: M + (W - F.w) / 2, y: y0, w: F.treeW }, code: { x: x0, y: lowY, w: cm.w, h: cm.h }, out: { x: x0 + cm.w + 12, y: lowY, w: om.w, h: om.h }, line: null };
-        }
-        const x0 = M + (W - codeW) / 2;
-        return { F, tree: { x: M + (W - F.w) / 2, y: y0, w: F.treeW }, code: { x: x0, y: lowY, w: codeW, h: cm.h }, out: { x: x0, y: lowY + cm.h + 12, w: codeW, h: om.h }, line: null };
-      }
-      // A phone: the call of this step on one line above the tree.
-      const one = { lines: [{ text: CODE[CODE.length - 1], state: 'hi' }], role: 'blog' };
-      const lm = kit.code.measure(g, d, { w: W }, one);
-      const rowH = clamp(Math.floor((H - lm.h - 10) / ROWS.length), 16, 22);
-      const F = fig(rowH, rowH >= 20 ? 14 : 11);
-      const block = lm.h + 10 + F.h;
-      const y0 = M + (H - block) / 2;
-      const lw = Math.min(W, lm.w + 8);
-      return { F, tree: { x: M + (W - F.w) / 2, y: y0 + lm.h + 10, w: F.treeW }, code: null, out: null, line: { x: M + (W - lw) / 2, y: y0, w: lw, h: lm.h } };
-    }
-
-    d.draw((g) => {
-      const L = layout(g);
-      const i = step.value;
-      const st = STATES[i];
-      const F = L.F, T = F.T;
-      const rows = ROWS.map((r) => {
-        const made = st.paths.has(r.path);
-        let state = r.path.startsWith(st.root) ? 'plain' : 'dim';
-        if (!made) state = 'dim';
-        else if (st.made === r.path) state = 'new';
-        if (st.listed && st.listed.includes(r.path)) state = 'hot';
-        return Object.assign({}, r, { state, made });
-      });
-      rows.forEach((r, k) => { if (!r.made) kit.box(g, d, rowBand(g, d, L.tree, T, r, k), { ghost: true }); });
-      kit.tree(g, d, L.tree, Object.assign({ rows }, treeOpts(T)));
-
-      // The two pointers the kernel keeps for blog, each in its own column beside the tree.
-      const [rootText, cwdText] = chipTexts();
-      const rootX = L.tree.x + F.treeW + 12, cwdX = rootX + F.rootW + 10;
-      const rowOf = (p) => ROWS.findIndex((r) => r.path === p);
-      const ri = rowOf(st.root), ci = rowOf(st.cwd);
-      const out = !st.cwd.startsWith(st.root);
-      const chipAt = (k, x, w) => ({ x, y: rowAt(L.tree, T, ROWS[k], k).cy - F.chipH / 2, w, h: F.chipH });
-      [[ri, rootX], [ci, ri === ci ? rootX : cwdX]].forEach(([k, x]) => {
-        const cy = rowAt(L.tree, T, ROWS[k], k).cy;
-        kit.line(g, d, [{ x: rowEnd(g, d, L.tree, T, ROWS[k], k) + 5, y: cy }, { x: x - 3, y: cy }], { color: 'axis' });
-      });
-      kit.chip(g, d, chipAt(ri, rootX, F.rootW), { text: rootText, role: 'kernel', hot: true });
-      const cwd = chipAt(ci, cwdX, F.cwdW);
-      kit.chip(g, d, cwd, out ? { text: cwdText, fail: true, on: true } : { text: cwdText, role: 'kernel' });
-      if (st.stayed) {
-        // '..' at the root: a small loop that leaves the marker and comes back to it.
-        const r = 10, cx = cwd.x + cwd.w - 8 - r, cy = cwd.y - 1, pts = [];
-        for (let k = 0; k <= 14; k++) { const a = -(k / 14) * Math.PI; pts.push({ x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) }); }
-        kit.wire(g, d, pts, { role: 'kernel', on: true, arrow: true });
-      }
-
-      if (L.code) {
-        kit.code(g, d, L.code, codeState(i));
-        if (st.listed) kit.term(g, d, L.out, outState());
-      } else {
-        kit.code(g, d, L.line, { lines: [{ text: CODE[i], state: 'hi' }], role: 'blog' });
-      }
+    const step = d.stepper({id:'step',count:caption.length,value:0,caption:i=>caption[i]});
+    const scene=d.dom();
+    d.update(()=>{
+      const i=step.value;
+      scene.innerHTML=`<div class="runtime-pair"><div class="slab shop">shop <b>/</b>${i>=2?'<span>lib · 1.1</span>':''}</div>
+        <div class="slab blog">blog <b>${i===0?'/':'/jail/blog'}</b>${i>=2?'<span>lib · 1.0</span>':''}</div></div>
+        <div class="supports"></div>
+        ${[tr('Memory','Память'),tr('Ports','Порты'),tr('Kernel','Ядро')].map((label,n)=>`<div class="slab ${i===n+3||i===6?'kernel':''}">${label}<b>${['8192 MB','TCP 80','Linux'][n]}</b></div>`).join('')}`;
     });
   });
+
 
   // ---- chroot-copies --------------------------------------------------------------------------
   // Z21: every root holds its own 130 MB of system files (Debian files 80 + a Python 50, Z5);
@@ -10219,8 +10519,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       { name: 'shop', pid: 1502, inner: 2, worker: true },
     ];
     let worker = false;
-    const pidns = d.toggle({ id: 'pidns', label: tr('A PID namespace of its own', 'Своё PID-пространство имён'), value: true });
-    const proc = d.toggle({ id: 'proc', label: tr('Mount a fresh /proc inside', 'Смонтировать внутри свежий /proc'), value: false });
+    const pidns = d.toggle({ id: 'pidns', label: tr('A PID namespace of its own', 'Своё пространство PID'), value: true });
+    const proc = d.toggle({ id: 'proc', label: tr('Mount a fresh /proc inside', 'Подключить новый /proc'), value: false });
     d.button({ id: 'fork', label: tr('Start a worker inside', 'Запустить рабочий процесс внутри') }, () => { worker = true; note(); });
     pidns.onChange(note);
     proc.onChange(note);
@@ -10344,14 +10644,14 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       st.msg = null;
       st.last = 'inside';
     });
-    d.button({ id: 'orphan', label: tr('A worker\'s parent exits', 'Родитель рабочего процесса завершается') }, () => {
+    d.button({ id: 'orphan', label: tr('A worker\'s parent exits', 'Завершить процесс 3') }, () => {
       if (st.killed) return say(tr('Everything here was killed. Press Start again.', 'Здесь все убиты. Нажмите «Сначала».'));
       if (st.orphan) return say(tr('Only worker 8 had a parent other than process 1, and it already lost it.', 'Только у процесса 8 родителем был не процесс 1, и он его уже потерял.'));
       st.orphan = { t0: st.t };
       st.msg = null;
       st.last = 'orphan';
     });
-    d.button({ id: 'host', label: tr('Kill process 1 from the host', 'Убить процесс 1 с хоста') }, () => {
+    d.button({ id: 'host', label: tr('Kill process 1 from the host', 'Остановить PID 1 с хоста') }, () => {
       if (st.killed) return say(tr('Everything here was killed already. Press Start again.', 'Здесь все уже убиты. Нажмите «Сначала».'));
       st.sig = { kind: 'host', t0: st.t };
       st.killed = { t0: st.t + TRAVEL };
@@ -10520,7 +10820,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   // ---- ns-mount -------------------------------------------------------------------------------
   // C22: a new mount namespace starts as a copy of the caller's mount list; the root switch is a
   // bind mount of the directory on itself, pivot_root, and a lazy unmount of the old root. A24:
-  // pivot_root moves the root mount itself, so the old tree can be detached. A23, Z18: the escape.
+  // pivot_root moves the root mount itself, so the old tree can be detached.
 
   Explainer.demo('ns-mount', (d) => {
     const CAP = [
@@ -10529,7 +10829,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       tr('/jail/blog is mounted onto itself, to make it a mount point. The mount appears in blog\'s list only.', '/jail/blog монтируется сам на себя, чтобы стать точкой монтирования. Это монтирование появляется только в списке blog.'),
       tr('pivot_root: in blog\'s list /jail/blog becomes /, and the old root hangs beneath it, at /oldroot.', 'pivot_root: в списке blog каталог /jail/blog становится /, а старый корень висит под ним, в /oldroot.'),
       tr('The old root is detached: it leaves blog\'s list, and the host\'s whole tree goes with it. The host\'s own list never changed.', 'Старый корень отсоединён: он уходит из списка blog, а с ним и всё дерево хоста. Список самого хоста не менялся.'),
-      tr('The escape of section 3: mkdir foo, chroot foo, then cd .. twice. The working directory reaches the new / and stops: in blog\'s list nothing is above it.', 'Побег из раздела 3: mkdir foo, chroot foo и дважды cd ..; рабочий каталог доходит до нового / и останавливается: в списке blog над ним ничего нет.'),
+      tr('The blog sees its own root and the posts beneath it. The host still sees its original directory tree.', 'У блога есть свой корень с каталогом статей. На хосте сохранилось исходное дерево каталогов.'),
     ];
     const step = d.stepper({ id: 'step', count: 6, value: 0, caption: (i) => CAP[i] });
     const HOST_LIST = ['/', '/proc', '/srv'];
@@ -10564,7 +10864,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       const rows = [r('/', '/', 0), r('/lib/', 'lib/', 1), r('/srv/', 'srv/', 1), r('/usr/', 'usr/', 1)];
       if (i === 3) rows.push(r('/oldroot/', 'oldroot/', 1, { role: 'base', note: tr('the old /, all of it', 'весь старый /'), noteMono: false }));
       else if (i === 4) rows.push(r('/oldroot/', 'oldroot/', 1, { role: 'base', state: 'hidden', note: tr('detached', 'отсоединён'), noteMono: false }));
-      else rows.push(r('/foo/', 'foo/', 1, { state: 'new' }));
+      else rows.push(r('/posts/', 'posts/', 1, { state: 'new' }));
       return rows;
     }
 
@@ -12694,7 +12994,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     { key: 'fork', wall: 'cg', steps: [2], full: tr('fork without end', 'плодить процессы без конца'), short: tr('fork bomb', 'форк-бомба') },
     { key: 'clock', wall: 'caps', steps: [8], full: tr('set the server\'s clock', 'перевести часы сервера'), short: tr('the clock', 'часы') },
     { key: 'keys', wall: 'filter', steps: [7], full: tr('ask the kernel for others\' keys', 'взять у ядра чужие ключи'), short: tr('key store', 'ключи в ядре') },
-    { key: 'fault', wall: null, steps: [], full: tr('exploit a fault in the kernel', 'использовать ошибку в ядре'), short: tr('kernel fault', 'ошибка в ядре') },
+    { key: 'fault', wall: null, steps: [], full: tr('leave a kernel fault unpatched', 'оставить ошибку ядра без исправления'), short: tr('kernel fault', 'ошибка в ядре') },
   ];
 
   // ---- root-inside ----------------------------------------------------------------------------
@@ -13371,8 +13671,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       const out = PROBES.filter(escapes);
       const stopped = PROBES.length - out.length;
       if (out.length === 1) {
-        d.note(tr('All four walls: seven of the eight attempts are stopped. The kernel fault gets through, because every wall is made by the kernel it attacks.',
-          'Все четыре стены: семь попыток из восьми остановлены. Ошибка в ядре проходит, потому что каждую стену строит то самое ядро, которое атакуют.'));
+        d.note(tr('The four policies cover seven cases. Fixing the kernel itself requires an update.',
+          'Четыре меры покрывают семь случаев. Исправление ошибки в самом ядре требует обновления.'));
         return;
       }
       d.note(tr('Stopped: ' + num(stopped) + ' of 8. Gets through: ', 'Остановлено: ' + num(stopped) + ' из 8. Проходят: ') + out.map((p) => p.full).join(', ') + '.');
@@ -16365,7 +16665,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       last = 'created';
       hot = PRICES;
     });
-    d.button({ id: 'dir', label: tr('Delete and recreate /srv/shop', 'Удалить и создать заново /srv/shop') }, () => {
+    d.button({ id: 'dir', label: tr('Delete and recreate /srv/shop', 'Пересоздать /srv/shop') }, () => {
       for (const p of Array.from(rw().keys())) if (p.startsWith(DIR)) rw().delete(p);
       rw().set(DIR, { type: 'dir', opaque: true });
       last = 'opaque';
@@ -20145,7 +20445,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   Explainer.demo('run-same', (d) => {
     const python = d.toggle({ id: 'python', label: tr('Server: python is Python 3', 'Сервер: python — это Python 3'), value: false });
     const ssl = d.toggle({ id: 'ssl', label: tr('Server: OpenSSL 1.1', 'Сервер: OpenSSL 1.1'), value: false });
-    const cpu = d.toggle({ id: 'cpu', label: tr('The server\'s CPU is another kind', 'У сервера процессор другого типа'), value: false });
+    const cpu = d.toggle({ id: 'cpu', label: tr('The server\'s CPU is another kind', 'Другой тип процессора'), value: false });
     const nolinux = d.toggle({ id: 'nolinux', label: tr('The server runs no Linux kernel', 'На сервере не ядро Linux'), value: false });
 
     // what shop needs, as the laptop has it and as its image brings it
@@ -20718,7 +21018,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       if (k === 'layer') return tr('No flag: /var/lib/db is an ordinary directory of the container, and what db writes there lands in its writable layer.', 'Без флага /var/lib/db — обычный каталог контейнера, и всё, что пишет туда db, попадает в его слой для записи.');
       if (k === 'volume') return tr('A volume: what db writes to /var/lib/db lands in /var/lib/docker/volumes/dbdata/_data, a directory Docker keeps on the host.', 'Том: всё, что db пишет в /var/lib/db, попадает в /var/lib/docker/volumes/dbdata/_data, каталог, который Docker держит на хосте.');
       if (k === 'bind') return tr('A bind mount: what db writes to /var/lib/db lands in /home/ana/dbfiles, a directory of the host\'s that you named.', 'Привязка каталога: всё, что db пишет в /var/lib/db, попадает в /home/ana/dbfiles, каталог хоста, который вы назвали сами.');
-      return tr('tmpfs: what db writes to /var/lib/db stays in the host\'s memory and never reaches a disk.', 'tmpfs: всё, что db пишет в /var/lib/db, остаётся в памяти хоста и не попадает на диск.');
+      return tr('tmpfs stores files in memory. Swap may write some contents to disk.', 'В tmpfs файлы хранятся в памяти. При подкачке часть содержимого может попасть на диск.');
     }
 
     d.animate((dt) => {
@@ -23721,11 +24021,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     let mode = null;
     const NOTE = {
       none: tr('Each process carries the user it runs as. Left: from process 1 down to shop everything is root, and your shell reaches the daemon only through its socket. Right: everything is you, user 1000.', 'У каждого процесса указан пользователь, от имени которого он работает. Слева от процесса 1 до shop всё — root, а ваша оболочка достаёт до демона только через его сокет. Справа всё — вы, пользователь 1000.'),
-      socket: tr('The socket admits root and the docker group. Through it anyone may ask the root daemon for a container with the server\'s / mounted at /host, running as root. That is root on the server.', 'Сокет пускает root и группу docker. Через него кто угодно может попросить демон, работающий от root, о контейнере, где / сервера смонтирован в /host и который работает от root. Это и есть root на сервере.'),
+      socket: tr('In this setup the daemon runs as root. Reserve access to its management socket for trusted administrators.', 'Здесь демон работает от имени root. Доступ к сокету управления следует давать только доверенным администраторам.'),
       who: tr('shop is root inside on both sides. On the host Docker\'s shop is root, user 0; Podman\'s is you, user 1000, by way of a user namespace. The container\'s other users map to 100000 and up.', 'Внутри shop — root с обеих сторон. На хосте shop у Docker — это root, пользователь 0; у Podman — вы, пользователь 1000, благодаря пользовательскому пространству имён. Остальные пользователи контейнера отображаются на 100000 и выше.'),
     };
     const note = () => d.note(NOTE[mode || 'none']);
-    d.button({ id: 'socket', label: tr('Who can the docker group become?', 'Кем может стать группа docker?') }, () => { mode = 'socket'; note(); });
+    d.button({ id: 'socket', label: tr('Who controls the daemon?', 'Кто управляет демоном?') }, () => { mode = 'socket'; note(); });
     d.button({ id: 'who', label: tr('Who is shop on the host?', 'Кто такой shop на хосте?') }, () => { mode = 'who'; note(); });
     d.button({ id: 'reset', label: tr('Clear', 'Сбросить') }, () => { mode = null; note(); });
     note();
@@ -23742,7 +24042,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       { id: 'shim', r: 3, c: 1, shim: true, user: 'root', role: 'tool' },
       { id: 'shop', r: 3, c: 2, fence: true, name: 'shop', user: 'root', role: 'shop' },
       { id: 'shim2', r: 4, c: 1, shim: true, user: 'root', role: 'tool', extra: true },
-      { id: 'sh', r: 4, c: 2, fence: true, name: 'sh', user: 'root', extra: true, tab: '-v /:/host' },
+      { id: 'sh', r: 4, c: 2, fence: true, name: 'db', user: 'root', extra: true, tab: tr('service','сервис') },
     ];
     const RIGHT = [
       { id: 'bash', r: 1, c: 0, name: 'bash', user: 'you' },
@@ -26600,8 +26900,6 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 </script>
 <script>
-// Section 20: one kernel for everyone. Two published escapes as diagrams, the flags that open a wall
-// by request, the user namespace replayed, gVisor's call path, and the range from process to VM.
 (function () {
   'use strict';
   const kit = Explainer.kit;
@@ -26716,12 +27014,12 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       ],
     });
     const NOTE = {
-      host: tr('A fault in the host\'s kernel, over 40 million lines of code, is within reach of every container on it: 386 kinds of system call lead there, less 54 the filter refuses. A guest reaches the host\'s kernel only through its monitor\'s 24.',
-        'Ошибка в ядре хоста, больше 40 миллионов строк кода, доступна каждому контейнеру на нём: туда ведут 386 видов системных вызовов, кроме 54, которые отклоняет фильтр. Гость добирается до ядра хоста только через 24 вызова своего монитора.'),
-      guest: tr('A fault in a guest\'s kernel gives an attacker that one guest. The other guest has a kernel of its own, and the host\'s kernel is still behind the monitor.',
-        'Ошибка в гостевом ядре отдаёт атакующему только этого гостя. У другого гостя своё ядро, а ядро хоста по-прежнему за монитором.'),
-      monitor: tr('The monitor, about 50,000 lines in Firecracker\'s case, is the path towards the host: a guest reaches it only through four pretend devices (network, disk, serial console, keyboard controller), and it may itself make only 24 kinds of system call.',
-        'Монитор, в случае Firecracker около 50 000 строк, — путь к хосту: гость достаёт до него только через четыре ненастоящих устройства (сеть, диск, последовательная консоль, контроллер клавиатуры), а сам монитор может делать лишь 24 вида системных вызовов.'),
+      host: tr('Containers run on one host kernel. A kernel update belongs to the host, outside both application images.',
+        'Контейнеры работают на общем ядре. За обновление ядра отвечает хост. В образах приложений этого ядра нет.'),
+      guest: tr('A VM has a separate guest kernel. Check each guest even after updating the host.',
+        'У виртуальной машины своё гостевое ядро. Проверьте каждого гостя даже после обновления хоста.'),
+      monitor: tr('A VM also depends on its monitor. This example uses a small set of virtual devices. The counts describe one historical configuration.',
+        'Виртуальная машина зависит и от монитора. Здесь он моделирует несколько устройств. Числа относятся к одной исторической конфигурации.'),
     };
     const note = () => d.note(NOTE[fault.value]);
     fault.onChange(note);
@@ -26858,610 +27156,93 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     });
   });
 
-  // ---- esc-runc and rootless share the 2019 escape -----------------------------------------------
-  // H44 (CVE-2019-5736 as its finders told it), H15 (disclosed 11 February 2019; blocked by
-  // correct use of user namespaces). Drawn at the level of the published account: no code.
-
-  const RUNC = {
-    link: () => [
-      tr('program to start: a link to “whatever is running me”', 'программа для запуска: ссылка на «того, кто меня выполняет»'),
-      tr('a link to “whatever is running me”', 'ссылка на «того, кто меня выполняет»'),
-      tr('link to “what runs me”', 'ссылка на «кто выполняет»'),
-      tr('the link', 'ссылка'),
-    ],
-    lib: () => [tr('doctored library', 'подменённая библиотека'), tr('library', 'библиотека')],
-    atk: () => [tr('attacker\'s program', 'программа атакующего'), tr('attacker', 'атакующий')],
-    disk: () => [tr('on the host\'s disk', 'на диске хоста'), tr('host\'s file', 'файл хоста'), ''],
-    over: () => tr('overwritten', 'перезаписан'),
-  };
-
-  Explainer.demo('esc-runc', (d) => {
-    const CAP = [
-      tr('The attacker\'s image is ready. The program it asks to be started is a link to “whatever program is running me”, and a library the runtime loads has been replaced by a doctored one.',
-        'Образ атакующего готов. Программа, которую он просит запустить, — ссылка на «ту программу, что меня сейчас выполняет», а одна из библиотек, которые загружает среда выполнения, подменена.'),
-      tr('An administrator starts the image. The runtime enters the container to start the program there; the link leads to the runtime\'s own file on the host, so the runtime starts again, inside the container, and loads the doctored library.',
-        'Администратор запускает образ. Среда выполнения входит в контейнер, чтобы запустить там программу; ссылка ведёт к её собственному файлу на хосте, и среда выполнения запускается снова, уже внутри контейнера, загружая подменённую библиотеку.'),
-      tr('The doctored library opens the running runtime\'s file for reading: a handle to the host\'s runc now exists inside the container. Writing is refused while the file is running.',
-        'Подменённая библиотека открывает файл работающей среды выполнения на чтение: внутри контейнера появляется дескриптор, указывающий на runc хоста. Писать в файл, пока он выполняется, нельзя.'),
-      tr('It starts another program of the attacker\'s, which inherits the handle. The runtime is no longer running.',
-        'Она запускает другую программу атакующего, и та наследует дескриптор. Среда выполнения больше не работает.'),
-      tr('That program reopens the handle for writing and overwrites the host\'s runc.',
-        'Эта программа заново открывает дескриптор, теперь на запись, и перезаписывает runc хоста.'),
-      tr('The next container anyone starts on this host runs the attacker\'s code as the host\'s root. The repair: the runtime now runs from a private copy of itself, held in memory.',
-        'Следующий контейнер, который кто-нибудь запустит на этом хосте, выполнит код атакующего от имени root хоста. Исправление: теперь среда выполнения работает из собственной копии, хранящейся в памяти.'),
+  Explainer.demo('esc-runc', d => {
+    const host = tr('Runtime','Среда запуска');
+    const version = tr('Revised','Обновлён');
+    const views = [
+      tr('The two applications have separate images and use one runtime on this host.','У приложений разные образы и общая среда запуска на хосте.'),
+      tr('A notice concerns the runtime. Which of the three components needs attention?','Предупреждение касается среды запуска. Какой из трёх компонентов надо проверить?'),
+      tr('Rebuilding shop changes its files. Check the version of the runtime again.','Пересборка shop меняет его файлы. Проверьте версию среды запуска.'),
+      tr('Even a new blog image leaves the shared runtime unchanged.','Даже новый образ blog не меняет общую среду запуска.'),
+      tr('The host administrator installs the revised runtime. Both images stay on disk.','Администратор обновляет среду запуска на хосте. Оба образа остаются на диске.'),
+      tr('A new start of either program now goes through the revised component.','Теперь при новом запуске обоих приложений работает обновлённый компонент.'),
     ];
-    const step = d.stepper({ id: 'step', count: CAP.length, value: 0, caption: (i) => CAP[i] });
-
-    function layout(g) {
-      const narrow = kit.narrow(d);
-      const M = narrow ? 10 : 16;
-      const area = { x: M, y: M, w: d.w - 2 * M, h: d.h - 2 * M };
-      const hostState = { title: HOST() };
-      const SL = kit.server.layout(g, d, area, hostState);
-      const I = SL.inner;
-      const pillH = narrow ? 20 : 24, chipH = narrow ? 20 : 22, cs = 12;
-      const chipW = (t) => kit.chip.measure(g, d, { h: chipH }, { text: t, size: cs }).w;
-      const pillW = (t, w) => kit.proc.measure(g, d, { h: pillH }, { name: t, word: w }).w;
-      const runcW = pillW('runc');
-      // 'read' and 'write' sit in the gap between the file and the container, clear of the arrowhead.
-      const lblW = Math.max(kit.measure(g, d, tr('read', 'чтение'), 12), kit.measure(g, d, tr('write', 'запись'), 12));
-      const gw = Math.max(narrow ? 30 : 48, lblW + 23);
-      // The file is as wide as the pill of the next start above it, where that leaves room; else the pill loses its word.
-      const nextWord = tr('attacker\'s code', 'код атакующего');
-      const nextFull = pillW('runc', nextWord);
-      let lw = clamp(Math.max(kit.measure(g, d, RUNC.over(), 12, 600) + 16, I.w * 0.2), 70, 150);
-      const word = nextFull <= Math.max(lw, I.w * 0.34);
-      if (word) lw = Math.max(lw, nextFull);
-      const fx = I.x + lw + gw;
-      const fin = { x: fx + 10, w: I.x + I.w - fx - 20 };
-      // The most telling wording of the link first: beside the column where it fits, else on a row of its own.
-      // Stacked, the column keeps to the right, the host's runc comes down 12px past it, and the link ends where the column does.
-      let pick = null;
-      search: for (const k of RUNC.link()) {
-        for (const a of RUNC.atk()) {
-          for (const l of RUNC.lib()) {
-            const col = Math.max(chipW(l), pillW(a), runcW);
-            if (chipW(k) + 14 + col + 30 <= fin.w) pick = { stacked: false, a, l, k, col };
-            else if (chipW(k) <= fin.w - 14 && col + 30 <= fin.w) pick = { stacked: true, a, l, k, col };
-            if (pick) break search;
-          }
-        }
-      }
-      if (!pick) pick = { stacked: true, a: RUNC.atk()[1], l: RUNC.lib()[1], k: RUNC.link()[3], col: Math.max(chipW(RUNC.lib()[1]), pillW(RUNC.atk()[1]), runcW) };
-      const linkW = Math.min(fin.w, chipW(pick.k));
-      const pc = pick.stacked ? fin.x + fin.w - 14 - pick.col / 2 : (fin.x + linkW + 14 + fin.x + fin.w - 30) / 2;
-      const ex = pick.stacked ? fin.x + fin.w - 2 : pc + pick.col / 2 + 20;
-      // Top down: the row of pills over the file and the host's runc, then the container. The gaps share the
-      // height evenly (the one above the container also clears its tab), and the whole sits centred.
-      const rowsH = pick.stacked ? [chipH, chipH, pillH, pillH] : [chipH, pillH, pillH];
-      const n = rowsH.length;
-      const sumH = rowsH.reduce((a, b) => a + b, 0);
-      const padV = narrow ? 6 : 16;
-      const free = I.h - (narrow ? 8 : 24) - pillH - (24 + 2 * padV) - sumH - 8;
-      const gapR = clamp(free / n, 8, narrow ? 24 : 56);
-      const topGap = gapR + 8;
-      const fenceH = sumH + gapR * (n - 1) + 24 + 2 * padV;
-      const top0 = I.y + Math.max(0, (I.h - (pillH + topGap + fenceH)) / 2);
-      const fence = { x: fx, y: top0 + pillH + topGap, w: I.x + I.w - fx, h: fenceH };
-      fin.y = fence.y + 16 + padV;
-      let y = fin.y;
-      const cy = rowsH.map((h) => { const c = y + h / 2; y += h + gapR; return c; });
-      const rLink = cy[0], rLib = pick.stacked ? cy[1] : cy[0], rIn = cy[n - 2], rAtk = cy[n - 1];
-      // stacked: on the column's centre line, or ending with it when wider
-      const lx = !pick.stacked ? fin.x : linkW <= pick.col ? pc - linkW / 2 : pc + pick.col / 2 - linkW;
-      const link = { x: lx, y: rLink - chipH / 2, w: linkW, h: chipH };
-      const lw2 = Math.min(fin.w, chipW(pick.l));
-      const lib = { x: pc - lw2 / 2, y: rLib - chipH / 2, w: lw2, h: chipH };
-      const inRect = { x: pc - runcW / 2, y: rIn - pillH / 2, w: runcW, h: pillH };
-      const aw = pillW(pick.a);
-      const atk = { x: pc - aw / 2, y: rAtk - pillH / 2, w: aw, h: pillH };
-      const file = { x: I.x, y: rLink - chipH / 2 - 8, w: lw, h: rAtk + pillH / 2 + 8 - (rLink - chipH / 2 - 8) };
-      const hx = Math.min(ex, I.x + I.w - runcW / 2);
-      const host = { x: hx - runcW / 2, y: top0, w: runcW, h: pillH };
-      const nw = word ? nextFull : runcW;
-      const next = { x: I.x + lw / 2 - nw / 2, y: top0, w: nw, h: pillH, word: word ? nextWord : null };
-      const lblX = I.x + lw + 14 + lblW / 2;
-      const fence2 = fit(g, d, [tr('the attacker\'s container', 'контейнер атакующего'), tr('container', 'контейнер')], fence.w - 40, fence.w < 120 ? 12 : 13, 600);
-      return { narrow, SL, hostState, area, I, pillH, chipH, cs, fence, fenceName: fence2, link, lib, inRect, atk, file, host, next, pick, rLink, rIn, rAtk, lblX };
-    }
-
-    d.draw((g) => {
-      const L = layout(g);
+    const step = d.stepper({id:'step',count:6,value:0,caption:i=>views[i]});
+    const scene = d.dom();
+    d.update(() => {
       const i = step.value;
-      kit.server(g, d, L.area, L.hostState);
-      kit.fence(g, d, L.fence, { name: L.fenceName, role: 'blog' });
-      const fileRight = L.file.x + L.file.w;
-      // arrows first, so the bodies sit on top of their ends
-      if (i >= 1) {
-        kit.arrow(g, d, { x: L.link.x, y: L.rLink }, { x: fileRight, y: L.rLink }, { role: 'blog', dash: [5, 4], dim: i >= 2 });
-        kit.arrow(g, d, L.host, L.inRect, { from: 'b', to: 'r', role: 'tool', dim: i >= 2 });
-        kit.arrow(g, d, L.lib, L.inRect, { from: 'b', to: 't', role: 'blog', dim: i >= 2 });
-      }
-      const word = (text, y, dim) => {
-        g.save();
-        if (dim) g.globalAlpha *= 0.3;
-        kit.tag(g, d, text, L.lblX, y, { size: 12, color: 'ink-2', align: 'center' });
-        g.restore();
-      };
-      if (i >= 2) {
-        kit.arrow(g, d, { x: L.inRect.x, y: L.rIn }, { x: fileRight, y: L.rIn }, { fail: true, dash: [5, 4], dim: i >= 3 });
-        word(tr('read', 'чтение'), L.rIn, i >= 3);
-      }
-      if (i >= 3) {
-        kit.arrow(g, d, L.inRect, L.atk, { from: 'b', to: 't', role: 'blog', dim: i >= 4 });
-        const write = i >= 4;
-        kit.arrow(g, d, { x: L.atk.x, y: L.rAtk }, { x: fileRight, y: L.rAtk }, { fail: true, dash: write ? null : [5, 4], width: write ? 2.5 : null });
-        word(write ? tr('write', 'запись') : tr('read', 'чтение'), L.rAtk, false);
-      }
-      if (i >= 5) kit.arrow(g, d, { x: L.file.x + L.file.w / 2, y: L.file.y }, { x: L.file.x + L.file.w / 2, y: L.next.y + L.next.h }, { fail: true });
-      const remark = i >= 4 ? RUNC.over() : fit(g, d, RUNC.disk(), L.file.w - 12, 12);
-      fileBox(g, d, L.file, 'runc', remark, { fail: i >= 4, hot: i === 4 });
-      kit.chip(g, d, L.link, { text: L.pick.k, role: 'blog', size: L.cs, hot: i === 0 });
-      kit.chip(g, d, L.lib, { text: L.pick.l, role: 'blog', size: L.cs, hot: i === 0 });
-      kit.proc(g, d, L.host, i < 1 ? { name: 'runc', ghost: true } : { name: 'runc', role: 'tool', hot: i === 1, dim: i >= 2 });
-      kit.proc(g, d, L.inRect, i < 1 ? { name: 'runc', ghost: true } : { name: 'runc', role: 'tool', hot: i === 1 || i === 2, dim: i >= 3 });
-      kit.proc(g, d, L.atk, i < 3 ? { name: L.pick.a, ghost: true } : { name: L.pick.a, role: 'blog', hot: i === 3 || i === 4 });
-      kit.proc(g, d, L.next, i < 5 ? { name: 'runc', word: L.next.word, ghost: true } : { name: 'runc', word: L.next.word, fail: true, hot: true });
+      scene.innerHTML = `<div class="runtime-pair">${['shop','blog'].map((key,j)=>`<div class="slab ${key}">
+        ${key}<b>${tr('image','образ')} ${i >= j+2 ? 'v2':'v1'}</b><span>${i===5 ? tr('Restarted','Перезапущен') : tr('On disk','На диске')}</span>
+        </div>`).join('')}</div><div class="supports"></div>
+        <div class="slab ${i>=4?'base':i?'fail':'kernel'}">runc · ${host} <b>${i>=4 ? 'v2' : 'v1'}</b><span>${i>=4 ? version : i ? tr('Needs update','Нужно обновить') : tr('Shared','Общая')}</span></div>`;
     });
   });
 
-  // ---- esc-agent --------------------------------------------------------------------------------
-  // H43 (CVE-2022-0492: release_agent, the four links, what blocks them), H17 (seccomp and either
-  // AppArmor or SELinux were enough). Drawn at the level of the published analysis: no code.
-
-  Explainer.demo('esc-agent', (d) => {
-    // The stepper writes its first caption before the toggles exist; renote() below writes it again.
-    let ready = false;
-    const step = d.stepper({ id: 'step', count: 5, value: 0, caption: (i) => (ready ? caption(i) : '') });
-    const filter = d.toggle({ id: 'filter', label: tr('The filter', 'Фильтр'), value: true });
-    const guard = d.toggle({ id: 'mount', label: tr('AppArmor or SELinux', 'AppArmor или SELinux'), value: true });
-    // The link at which the chain breaks: 1 at the filter, 2 at the mount, none with both off.
-    const breakAt = () => (filter.value ? 1 : guard.value ? 2 : Infinity);
-    function caption(i) {
-      const b = breakAt();
-      const at = b === 1 ? tr('first', 'первом') : tr('second', 'втором');
-      if (i === 0) return tr('The fault, found in 2022: the kernel forgot to check who may write release_agent, a file that names a program for the kernel to run, as the host\'s root, when a control group empties.',
-        'Ошибка, найденная в 2022 году: ядро забыло проверять, кто пишет в release_agent — файл с именем программы, которую ядро запускает от имени root хоста, когда контрольная группа пустеет.');
-      if (i === 1) return b === 1
-        ? tr('The container\'s root asks for new namespaces of its own. The filter refuses: making namespaces is not on its list. The chain breaks at its first link.',
-          'root контейнера просит себе новые пространства имён. Фильтр отказывает: создания пространств имён нет в его списке. Цепочка рвётся на первом звене.')
-        : tr('The container\'s root makes new namespaces of its own, and inside them it holds every capability.',
-          'root контейнера создаёт себе новые пространства имён и внутри них получает все привилегии.');
-      if (i === 2) {
-        if (b === 1) return tr('Nothing more happens: the filter stopped the chain at its first link.', 'Дальше ничего не происходит: фильтр остановил цепочку на первом звене.');
-        if (b === 2) return tr('There it tries to mount the old, version-1 control-group files. AppArmor or SELinux refuses the mount. The capabilities would not have stopped it: in its new namespaces it holds them all.',
-          'Там он пытается смонтировать старые файлы контрольных групп версии 1. AppArmor или SELinux запрещает монтирование. Привилегии бы не помешали: в своих новых пространствах имён он владеет ими всеми.');
-        return tr('There it mounts the old, version-1 control-group files, release_agent among them.', 'Там он монтирует старые файлы контрольных групп версии 1, среди них release_agent.');
-      }
-      if (i === 3) {
-        if (b <= 2) return tr('Nothing to write: the chain broke at its ' + (b === 1 ? 'first' : 'second') + ' link.', 'Писать нечего: цепочка порвалась на ' + at + ' звене.');
-        return tr('It writes the path of its own script into release_agent, and lets a process end in a group set to notify.',
-          'Он пишет путь к своему скрипту в release_agent и даёт процессу завершиться в группе, которая должна об этом сообщить.');
-      }
-      if (b === 1) return tr('Nothing runs: the filter broke the chain at its first link. Switch both walls off to see where it leads.',
-        'Ничего не запускается: фильтр порвал цепочку на первом звене. Выключите обе стены, чтобы увидеть, куда она ведёт.');
-      if (b === 2) return tr('Nothing runs: AppArmor or SELinux broke the chain at its second link.', 'Ничего не запускается: AppArmor или SELinux порвал цепочку на втором звене.');
-      return tr('The group empties, and the kernel runs the script as the host\'s root, with every capability. Either wall would have broken the chain before this.',
-        'Группа опустела, и ядро запускает скрипт от имени root хоста, со всеми привилегиями. Любая из двух стен порвала бы цепочку раньше.');
-    }
-    const renote = () => d.note(caption(step.value));
-    filter.onChange(renote);
-    guard.onChange(renote);
-    ready = true;
-    renote();
-
-    const FORMS = {
-      root: () => [tr('the container\'s root', 'root контейнера'), 'root'],
-      c1: () => [tr('new namespaces: every capability inside', 'новые пространства имён: в них все привилегии'), tr('new namespaces', 'новые пространства имён'), tr('namespaces', 'пространства имён')],
-      c2: () => [tr('mounts control groups, version 1', 'монтирует контрольные группы версии 1'), tr('mounts cgroup v1', 'монтирует cgroup v1'), tr('mount', 'монтирует')],
-      c3: () => [tr('writes its script\'s path to release_agent', 'пишет путь к своему скрипту в release_agent'), tr('writes release_agent', 'пишет в release_agent'), 'release_agent'],
-      g1: () => [tr('the filter', 'фильтр')],
-      g2: () => [tr('AppArmor or SELinux', 'AppArmor или SELinux'), 'AppArmor / SELinux'],
-      title: () => [tr('control-group files, version 1', 'файлы контрольных групп, версия 1'), tr('cgroup v1 files', 'файлы cgroup v1')],
-      script: () => tr('the script', 'скрипт'),
-      as: () => tr('host\'s root', 'root хоста'),
-      runs: () => [tr('runs it as the host\'s root', 'запускает от root хоста'), tr('runs it', 'запускает'), ''],
-    };
-    function code(i, b, L) {
-      const wrote = i >= 3 && b > 3;
-      return {
-        title: L.title, role: 'kernel', notes: true,
-        lines: [
-          { text: 'cgroup.procs' },
-          { text: 'notify_on_release', state: wrote ? 'changed' : 'plain', role: 'blog', note: wrote ? tr('set', 'включён') : null },
-          { text: 'release_agent', state: 'fail', note: wrote ? tr('path of the script', 'путь к скрипту') : tr('unchecked', 'без проверки') },
-        ],
-      };
-    }
-
-    function layout(g) {
-      const narrow = kit.narrow(d);
-      const M = narrow ? 10 : 16;
-      const area = { x: M, y: M, w: d.w - 2 * M, h: d.h - 2 * M };
-      const hostState = { title: HOST() };
-      const SL = kit.server.layout(g, d, area, hostState);
-      const I = SL.inner;
-      const pillH = narrow ? 20 : 24, chipH = narrow ? 20 : 22, gateH = narrow ? 16 : 20, cs = 12;
-      const gap = narrow ? 14 : 40;
-      // right column: the control-group files, wide enough for their notes when there is room
-      const base = { lines: ['notify_on_release'], role: 'kernel' };
-      const natW = kit.code.measure(g, d, {}, base).w;
-      const noteW = Math.max(kit.measure(g, d, tr('unchecked', 'без проверки'), 12), kit.measure(g, d, tr('path of the script', 'путь к скрипту'), 12));
-      const chipW = (t) => kit.chip.measure(g, d, { h: chipH }, { text: t, size: cs }).w;
-      const minLeft = Math.max(...[FORMS.c1(), FORMS.c2(), FORMS.c3()].map((f) => chipW(f[f.length - 1]))) + 20;
-      let rw = natW + noteW + 20;
-      if (I.w - rw - gap < Math.max(minLeft, I.w * 0.5)) rw = Math.min(natW + 4, I.w - gap - minLeft);
-      const lw = I.w - rw - gap;
-      const fenceW = Math.min(lw, narrow ? lw : Math.max(minLeft + 40, lw * 0.82));
-      const fin = { x: I.x + 10, w: fenceW - 20 };
-      const pickC = (f) => fit(g, d, f, fin.w - 16, cs, 600);
-      const texts = { c1: pickC(FORMS.c1()), c2: pickC(FORMS.c2()), c3: pickC(FORMS.c3()) };
-      const rowsH = [pillH, gateH, chipH, gateH, chipH, chipH];
-      const sumH = rowsH.reduce((a, b) => a + b, 0);
-      const padV = narrow ? 4 : 14;
-      // The fence's tab reaches 10px above it: keep it clear of the host's title.
-      const room = I.h - 10;
-      const gapR = clamp((room - 24 - 2 * padV - sumH) / (rowsH.length - 1), 6, narrow ? 18 : 36);
-      const fenceH = sumH + gapR * (rowsH.length - 1) + 24 + 2 * padV;
-      const fence = { x: I.x, y: I.y + 10 + Math.max(0, (room - fenceH) / 2), w: fenceW, h: fenceH };
-      let y = fence.y + 16 + padV;
-      const cy = rowsH.map((h) => { const c = y + h / 2; y += h + gapR; return c; });
-      const cx = fin.x + fin.w / 2;
-      const chip = (t, c) => { const w = Math.min(fin.w, chipW(t)); return { x: cx - w / 2, y: c - chipH / 2, w, h: chipH }; };
-      const rootName = fit(g, d, FORMS.root(), fin.w - 30, narrow ? 12 : 13, 600);
-      const pw = Math.min(fin.w, kit.proc.measure(g, d, { h: pillH }, { name: rootName }).w);
-      const pill = { x: cx - pw / 2, y: cy[0] - pillH / 2, w: pw, h: pillH };
-      // The walls keep 10px off the container's sides where their shortest names still fit.
-      const gateNeed = Math.max(...[FORMS.g1(), FORMS.g2()].map((f) => kit.measure(g, d, f[f.length - 1], 12, 600))) + 12;
-      const gi = clamp((fence.w - gateNeed) / 2, 4, 10);
-      const gates = [cy[1], cy[3]].map((c) => ({ x: fence.x + gi, y: c - gateH / 2, w: fence.w - 2 * gi, h: gateH }));
-      const chips = [chip(texts.c1, cy[2]), chip(texts.c2, cy[4]), chip(texts.c3, cy[5])];
-      // the listing, its release_agent row level with the third link
-      const title = fit(g, d, FORMS.title(), rw - 22, 12, 600);
-      const probe = kit.code.measure(g, d, { w: rw }, { title, lines: ['cgroup.procs', 'notify_on_release', 'release_agent'] });
-      const lineH = probe.size + 5;
-      const listX = I.x + I.w - rw;
-      const listY = Math.min(cy[5] - (24 + 7 + 2 * lineH + lineH / 2), I.y + I.h - probe.h);
-      const list = { x: listX, y: listY, w: rw, h: probe.h };
-      const agentY = listY + 24 + 7 + 2 * lineH + lineH / 2;
-      const sw = kit.proc.measure(g, d, { h: pillH }, { name: FORMS.script(), word: FORMS.as() }).w;
-      const scriptW = sw <= rw ? sw : kit.proc.measure(g, d, { h: pillH }, { name: FORMS.script() }).w;
-      const scriptY = clamp(cy[0] - pillH / 2, I.y, listY - 22 - pillH);
-      const script = { x: listX + rw / 2 - scriptW / 2, y: scriptY, w: scriptW, h: pillH, word: sw <= rw };
-      return { narrow, SL, area, hostState, I, fence, fin, pill, gates, chips, texts, rootName, list, title, agentY, script, cs, chipH, pillH, gateH };
-    }
-
-    d.draw((g) => {
-      const L = layout(g);
-      const i = step.value, b = breakAt();
-      // link k (1 to 4): 'done', 'hot' (this step), 'cut' (at or after the break, once reached), or 'later'
-      const st = (k) => (i >= b && k >= b ? 'cut' : k < i ? 'done' : k === i ? 'hot' : 'later');
-      kit.server(g, d, L.area, L.hostState);
-      kit.fence(g, d, L.fence, { name: fit(g, d, [tr('container', 'контейнер')], L.fence.w - 40, 13, 600), role: 'blog' });
-      const cx = L.fin.x + L.fin.w / 2;
-      // the chain's arrows, under the gates
-      const legs = [[L.pill, L.chips[0], L.gates[0]], [L.chips[0], L.chips[1], L.gates[1]], [L.chips[1], L.chips[2], null]];
-      legs.forEach(([a, c, gt], k) => {
-        const s = st(k + 1);
-        const from = { x: cx, y: a.y + a.h };
-        if (s === 'later' || (s === 'cut' && b !== k + 1)) {
-          kit.arrow(g, d, from, { x: cx, y: c.y }, { ghost: true });
-        } else if (s === 'cut') {
-          kit.arrow(g, d, from, { x: cx, y: gt.y }, { fail: true, width: 2.5 });
-        } else {
-          kit.arrow(g, d, from, { x: cx, y: c.y }, { role: 'blog' });
-        }
-      });
-      // to the file, and from the kernel to the script
-      const s3 = st(3), s4 = st(4);
-      const c3 = L.chips[2];
-      const toFile = { x: L.list.x, y: L.agentY };
-      if (s3 === 'done' || s3 === 'hot') kit.arrow(g, d, { x: c3.x + c3.w, y: c3.y + c3.h / 2 }, toFile, { role: 'blog' });
-      else kit.arrow(g, d, { x: c3.x + c3.w, y: c3.y + c3.h / 2 }, toFile, { ghost: true });
-      const up = { x: L.script.x + L.script.w / 2, y: L.list.y }, upTo = { x: L.script.x + L.script.w / 2, y: L.script.y + L.script.h };
-      const runs = fitOr(g, d, FORMS.runs(), L.I.x + L.I.w - up.x - 10, 12);
-      if (s4 === 'hot') kit.arrow(g, d, up, upTo, { fail: true, label: runs || null });
-      else kit.arrow(g, d, up, upTo, { ghost: true });
-      // the walls
-      const g1 = !filter.value ? 'off' : b === 1 && i >= 1 ? 'hot' : 'on';
-      const g2 = !guard.value ? 'off' : b === 2 && i >= 2 ? 'hot' : 'on';
-      // A wall that stops the chain says so in its own name.
-      [[L.gates[0], FORMS.g1(), g1], [L.gates[1], FORMS.g2(), g2]].forEach(([r, forms, state]) => {
-        const said = state === 'hot' ? forms.map((f) => f + tr(': refused', ': отказано')) : [];
-        gate(g, d, r, fit(g, d, said.concat(forms), r.w - 12, 12, 600), state);
-      });
-      // the links
-      kit.proc(g, d, L.pill, { name: L.rootName, role: 'blog' });
-      [L.texts.c1, L.texts.c2, L.texts.c3].forEach((t, k) => {
-        const s = st(k + 1);
-        const look = s === 'cut' ? { strike: true, on: false } : s === 'later' ? { ghost: true } : { role: 'blog', hot: s === 'hot' };
-        kit.chip(g, d, L.chips[k], Object.assign({ text: t, size: L.cs }, look));
-      });
-      kit.code(g, d, L.list, code(i, b, L));
-      const sc = L.script;
-      const scState = { name: FORMS.script(), word: sc.word ? FORMS.as() : null };
-      if (s4 === 'hot') kit.proc(g, d, sc, Object.assign(scState, { fail: true, hot: true }));
-      else {
-        kit.proc(g, d, sc, Object.assign(scState, { ghost: true }));
-        if (s4 === 'cut') kit.line(g, d, [{ x: sc.x + 6, y: sc.y + sc.h / 2 }, { x: sc.x + sc.w - 6, y: sc.y + sc.h / 2 }], { color: 'ink-2', width: 1.5 });
-      }
+  Explainer.demo('esc-agent', d => {
+    const notes = [
+      tr('The host kernel is a separate maintenance item. Check the protection settings as well.','Ядро хоста нужно обслуживать отдельно. Проверьте также настройки защиты.'),
+      tr('Inventory the processes using that kernel. Here both applications use it.','Уточните, какие процессы используют это ядро. Здесь оба приложения зависят от него.'),
+      tr('Review local policies. Their settings do not change the kernel version.','Проверьте локальные политики. Настройки не меняют версию ядра.'),
+      tr('Install the vendor update. The installed and running versions can differ.','Установите обновление поставщика. Версия на диске и версия работающего ядра могут различаться.'),
+      tr('Our example host restarts into the updated kernel. Verify the active version.','В нашем примере хост перезагрузился с новым ядром. Проверьте активную версию.'),
+    ];
+    const filter = d.toggle({id:'filter',label:tr('System call policy','Фильтр вызовов'),value:true});
+    const mount = d.toggle({id:'mount',label:tr('File access policy','Правила доступа к файлам'),value:true});
+    const step = d.stepper({id:'step',count:5,value:0,caption:i=>notes[i]});
+    const scene = d.dom();
+    const policy = (label,on) => `<div class="slab ${on?'base':'fail'}">${label}<b>${on?tr('Enabled','Включено'):tr('Check settings','Проверить')}</b></div>`;
+    d.update(() => {
+      const i = step.value;
+      scene.innerHTML = `<div class="scope-label">${i? 'shop + blog':'host1'}</div>
+        <div class="runtime-pair">${policy(tr('System calls','Вызовы'),filter.value)}${policy(tr('File access','Файлы'),mount.value)}</div>
+        <div class="slab kernel">${tr('Installed kernel','Ядро на диске')} <b>${i>=3?'v2':'v1'}</b></div>
+        <div class="slab ${i>=4?'base':'fail'}">${tr('Running kernel','Активное ядро')} <b>${i>=4?'v2':'v1'}</b></div>`;
     });
   });
 
-  // ---- esc-flags --------------------------------------------------------------------------------
-  // H19 (only trusted users may control the daemon; --privileged: all capabilities and the host's
-  // devices; SYS_ADMIN allows mount, H43 with no fault), F51 (the socket equals root), C13, C62.
-
-  Explainer.demo('esc-flags', (d) => {
-    const RINGS = ['ns', 'cg', 'caps', 'filter'];
-    const RING_NAMES = {
-      ns: () => [tr('namespaces: what it can see', 'пространства имён: что он видит'), tr('namespaces', 'пространства имён')],
-      cg: () => [tr('control group: what it can use', 'контрольная группа: чем он пользуется'), tr('control group', 'контрольная группа'), 'cgroup'],
-      caps: () => [tr('capabilities: what it may do', 'привилегии: что ему можно'), tr('capabilities', 'привилегии')],
-      filter: () => [tr('filter: what it may ask', 'фильтр: о чём он может просить'), tr('filter', 'фильтр')],
+  Explainer.demo('esc-flags', d => {
+    const rights = {
+      priv:[tr('Administration','Управление'),tr('Serve the catalogue','Показ каталога'),tr('Run shop with ordinary application permissions.','Запускайте shop с обычными правами приложения.')],
+      sock:[tr('Runtime control','Управление средой'),tr('Read posts','Чтение статей'),tr('Keep management access separate from the blog.','Отделите управление средой от блога.')],
+      root:[tr('Host files','Файлы хоста'),tr('Read the price list','Чтение цен'),tr('Give shop a read-only copy of its price list.','Предоставьте shop копию прайс-листа только для чтения.')],
+      cap:[tr('System settings','Настройки ОС'),tr('Write one order','Запись заказа'),tr('Give the database write access to its order directory.','Разрешите базе данных запись в каталог заказов.')],
     };
-    // gone: the wall taken away; doors: walls the flag cuts a way through; to: where the move lands
-    const FLAGS = {
-      priv: { arg: '--privileged', gone: 'caps', doors: [], to: 'files', chip: () => [tr('all 41 capabilities, every device', 'все 41 привилегии, все устройства'), tr('all 41 capabilities', 'все 41 привилегии'), tr('41 capabilities', '41 привилегия')] },
-      sock: { arg: '-v /var/run/docker.sock:/var/run/docker.sock', gone: null, doors: RINGS, to: 'daemon', chip: () => ['docker.sock'], mono: true },
-      root: { arg: '-v /:/host', gone: null, doors: ['ns'], to: 'files', chip: () => ['/host'], mono: true },
-      cap: { arg: '--cap-add SYS_ADMIN', gone: null, doors: ['caps'], to: 'kernel', chip: () => ['SYS_ADMIN'], mono: true },
-    };
-    const NOTE = {
-      priv: tr('With --privileged, blog holds all 41 capabilities and every device of the host, its disks among them: the capability wall is gone.',
-        'С --privileged у blog все 41 привилегия и все устройства хоста, включая его диски: стены привилегий больше нет.'),
-      sock: tr('With the daemon\'s socket inside, blog can ask the daemon to start a second container with the host\'s whole / mounted in it. Every wall is bypassed, through the daemon.',
-        'С сокетом демона внутри blog может попросить демон запустить второй контейнер, смонтировав в него весь / хоста. Все стены обойдены через демон.'),
-      root: tr('With the host\'s / mounted at /host, blog reads and writes every file of the host directly.',
-        'Когда / хоста смонтирован в /host, blog читает и пишет любой файл хоста напрямую.'),
-      cap: tr('With SYS_ADMIN, blog may mount: the first half of the 2022 escape, and with this capability granted no fault is needed.',
-        'С SYS_ADMIN blog может монтировать: это первая половина побега 2022 года, и с такой привилегией никакая ошибка не нужна.'),
-    };
-    const LEG = 0.8, LEG2 = 0.6, PAUSE = 0.15;
-    let t = 0, tryAt = 1.5;
-    const flag = d.select({
-      id: 'flag', label: tr('Add the flag', 'Добавить флаг'), value: 'sock',
-      options: [{ value: 'priv', label: '--privileged' }, { value: 'sock', label: '-v docker.sock' }, { value: 'root', label: '-v /:/host' }, { value: 'cap', label: '--cap-add SYS_ADMIN' }],
-    });
-    const note = () => d.note(NOTE[flag.value]);
-    flag.onChange(() => { tryAt = t + 0.6; note(); d.play(true); });
-    d.button({ id: 'try', label: tr('Try it', 'Попробовать') }, () => { tryAt = t; d.play(true); });
-    note();
-    d.animate((dt) => {
-      t += dt;
-      if (t > tryAt + LEG + PAUSE + LEG2 + 0.3) d.play(false);
-    });
-
-    function layout(g) {
-      const narrow = kit.narrow(d);
-      const M = narrow ? 10 : 16;
-      const area = { x: M, y: M, w: d.w - 2 * M, h: d.h - 2 * M };
-      const F = FLAGS[flag.value];
-      const command = (f) => ({ title: null, lines: ['$ docker run ' + f.arg + ' blog'] });
-      const natural = (s) => Math.min(area.w, kit.term.measure(g, d, {}, s).w);
-      const term = command(F);
-      const tw = natural(term);
-      // As tall as the longest command needs, so the host stays put when the flag changes.
-      const th = Math.max(...Object.values(FLAGS).map((f) => kit.term.measure(g, d, { w: natural(command(f)) }, command(f)).h));
-      const termRect = { x: area.x, y: area.y, w: tw, h: th };
-      const tg = narrow ? 6 : 12;
-      const hostRect = { x: area.x, y: area.y + th + tg, w: area.w, h: area.h - th - tg };
-      const SL = kit.server.layout(g, d, hostRect, { title: HOST() });
-      const I = SL.inner;
-      const gx = narrow ? 24 : 64;
-      const pillH = narrow ? 20 : 24, chipH = 20, pg = narrow ? 4 : 6;
-      // The host's files: whole rows only, as many as fit (a tree cut off at the bottom reads as a fault).
-      const treeY = I.y + 2 + pillH + (narrow ? 22 : 40);
-      const treeH = SL.strip.y - 6 - treeY;
-      const PATHS = [['/etc/passwd', '/srv/shop/', '/var/lib/db/'], ['/etc/passwd', '/srv/shop/'], ['/etc/passwd']];
-      const paths = PATHS.find((p) => 22 + kit.tree.rows(p).length * 16 <= treeH) || PATHS[2];
-      const rows = kit.tree.rows(paths);
-      const treeTitle = tr('the host\'s files', 'файлы хоста');
-      // row height and indent fixed here, so the measure holds whatever width the tree ends up with
-      const treeState = { title: treeTitle, rows, rowH: narrow ? 18 : 20, indent: narrow ? 11 : 14 };
-      const tm = kit.tree.measure(g, d, { w: I.w, h: treeH }, treeState);
-      const dw = kit.proc.measure(g, d, { h: pillH }, { name: 'dockerd' }).w;
-      // On a phone the walls take what the targets leave, so the room inside them is as wide as it can be.
-      const ww = Math.round(narrow ? clamp(I.w - gx - Math.max(dw, tm.w) - 4, I.w * 0.55, I.w * 0.62) : I.w * 0.48);
-      const wb = { x: I.x, y: I.y, w: ww, h: I.h };
-      const sx = narrow ? 6 : 12, sy = narrow ? 17 : 22, sb = narrow ? 4 : 10;
-      const rings = RINGS.map((k, j) => ({ key: k, x: wb.x + j * sx, y: wb.y + j * sy, w: wb.w - 2 * j * sx, h: wb.h - j * (sy + sb), r: 12 - 2 * j }));
-      // Every wall by its long name, or every wall by its short one.
-      const longNames = RINGS.every((k, j) => kit.fits(g, d, RING_NAMES[k]()[0], rings[j].w - 24, 12, 600));
-      const names = RINGS.map((k, j) => (longNames ? RING_NAMES[k]()[0] : fit(g, d, RING_NAMES[k]().slice(1), rings[j].w - 24, 12, 600)));
-      const core = rings[3];
-      const room = { x: core.x + 8, y: core.y + sy, w: core.w - 16, h: core.h - sy - 5 };
-      const pillFull = kit.proc.measure(g, d, { h: pillH }, { name: 'blog', pid: 1 }).w;
-      const pillState = pillFull <= room.w / 2 ? { name: 'blog', pid: 1 } : { name: 'blog' };
-      const pw = kit.proc.measure(g, d, { h: pillH }, pillState).w;
-      const chipText = fit(g, d, F.chip(), room.w - 16, 12, 600, F.mono);
-      const cw = Math.min(room.w, kit.chip.measure(g, d, { h: chipH }, { text: chipText, mono: F.mono, size: 12 }).w);
-      // blog above what the flag handed it, for every flag, so nothing moves when the flag changes
-      const top = room.y + (room.h - pillH - pg - chipH) / 2;
-      const pill = { x: room.x + (room.w - pw) / 2, y: top, w: pw, h: pillH };
-      const chip = { x: room.x + (room.w - cw) / 2, y: top + pillH + pg, w: cw, h: chipH };
-      const cy = pill.y + pillH / 2;
-      // targets: the daemon at the top, the host's files below it, the kernel at the bottom; the daemon,
-      // the words beside its arrow and the tree make one block, centred in the room right of the walls
-      const tc = { x: wb.x + wb.w + gx, y: I.y + 2, w: I.x + I.w - (wb.x + wb.w + gx), h: I.h - 2 };
-      const said = [tr('a second container, with / mounted', 'второй контейнер с / хоста'), tr('a second container', 'второй контейнер')];
-      const besideW = (t) => dw / 2 + 10 + kit.measure(g, d, t, 12) + 6;
-      const beside = said.map(besideW).find((w) => w <= tc.w) || 0;
-      const blockW = Math.min(tc.w, Math.max(dw, tm.w, beside));
-      const bx = tc.x + (tc.w - blockW) / 2;
-      const daemon = { x: bx, y: tc.y, w: dw, h: pillH };
-      const tree = { x: bx, y: treeY, w: tc.x + tc.w - bx, h: treeH, drawnH: tm.h };
-      const elbowX = wb.x + wb.w + gx / 2;
-      return { narrow, area, F, term, termRect, hostRect, SL, I, rings, names, sy, pill, pillState, chip, chipText, cy, tc, daemon, tree, treeState, said, elbowX };
-    }
-
-    function path(a, b, elbowX) {
-      if (Math.abs(a.y - b.y) < 2) return [a, b];
-      return [a, { x: elbowX, y: a.y }, { x: elbowX, y: b.y }, b];
-    }
-
-    d.draw((g) => {
-      const L = layout(g);
-      const F = L.F;
-      const f1 = kit.phase(t, tryAt, LEG), f2 = kit.phase(t, tryAt + LEG + PAUSE, LEG2);
-      const hit1 = f1 >= 1, hit2 = f2 >= 1;
-      const filesHit = (F.to === 'files' && hit1) || (F.to === 'daemon' && hit2);
-      kit.term(g, d, L.termRect, { lines: L.term.lines });
-      const kText = fit(g, d, [tr('the host\'s kernel', 'ядро хоста'), tr('kernel', 'ядро')], L.SL.strip.w / 2, 12);
-      kit.server(g, d, L.hostRect, { title: HOST(), kernel: { text: kText, note: F.to === 'kernel' ? tr('control-group files', 'файлы контрольных групп') : null, fail: F.to === 'kernel' && hit1, hot: F.to === 'kernel' && !hit1 } });
-      // the four walls round blog
-      L.rings.forEach((r, j) => {
-        const q = Math.min(r.r, r.w / 2, r.h / 2);
-        const gone = F.gone === r.key;
-        const door = F.doors.includes(r.key);
-        const s = gone ? { state: 'ghost' } : door ? { role: 'blog', open: { side: 'r', at: clamp((L.cy - r.y - q) / (r.h - 2 * q), 0.05, 0.95), size: 20 } } : { role: 'blog' };
-        kit.fence(g, d, r, s);
-        const name = L.names[j];
-        const ly = r.y + L.sy / 2 + 1;
-        const lw = kit.label(g, d, name, r.x + 12, ly, { size: 12, weight: 600, color: gone ? 'muted' : 'ink-2', maxW: r.w - 24 });
-        if (gone) kit.line(g, d, [{ x: r.x + 10, y: ly }, { x: r.x + 14 + lw, y: ly }], { color: 'muted', width: 1 });
-      });
-      // the targets on the host
-      const dState = { name: 'dockerd', role: 'tool', dim: F.to !== 'daemon', hot: F.to === 'daemon' && hit1 };
-      kit.proc(g, d, L.daemon, dState);
-      kit.tree(g, d, L.tree, Object.assign({}, L.treeState, {
-        title: fit(g, d, [L.treeState.title], L.tree.w, 12, 600), role: filesHit ? 'fail' : null,
-        hot: filesHit ? L.treeState.rows.map((_, k) => k) : [], dim: F.to === 'kernel',
-      }));
-      // the move
-      const start = { x: L.pill.x + L.pill.w, y: L.cy };
-      let end;
-      if (F.to === 'daemon') end = { x: L.daemon.x - 2, y: L.daemon.y + L.daemon.h / 2 };
-      // straight across when blog's line meets the tree's rows, else to their middle
-      else if (F.to === 'files') end = { x: L.tree.x - 4, y: L.cy >= L.tree.y + 22 && L.cy <= L.tree.y + L.tree.drawnH ? L.cy : L.tree.y + L.tree.drawnH / 2 };
-      else end = { x: L.elbowX, y: L.SL.strip.y - 2 };
-      const pts = F.to === 'kernel' ? [start, { x: L.elbowX, y: start.y }, end] : path(start, end, L.elbowX);
-      if (f1 > 0) trail(g, d, pts, f1, { fail: true });
-      if (F.to === 'daemon') {
-        const a = { x: L.daemon.x + L.daemon.w / 2, y: L.daemon.y + L.daemon.h }, b = { x: a.x, y: L.tree.y - 2 };
-        if (f2 > 0) trail(g, d, [a, b], f2, { fail: true });
-        const lbl = fitOr(g, d, L.said, L.I.x + L.I.w - (a.x + 10), 12);
-        if (lbl && f2 > 0) kit.tag(g, d, lbl, a.x + 8, (a.y + b.y) / 2, { size: 12, color: 'ink-2' });
-      }
-      kit.proc(g, d, L.pill, Object.assign({ role: 'blog', h: L.pill.h }, L.pillState));
-      kit.chip(g, d, L.chip, { text: L.chipText, mono: F.mono, size: 12, role: 'blog', hot: true });
+    const select = d.select({id:'flag',label:tr('Access request','Запрос доступа'),options:Object.keys(rights).map(value=>({value,label:rights[value][0]})),value:'sock'});
+    const scene = d.dom();
+    let reviewed = false;
+    d.button({id:'try',label:tr('Reduce scope','Сократить доступ')},()=>{reviewed=!reviewed;});
+    select.onChange(()=>{reviewed=false;});
+    d.update(()=>{
+      const [what,need,advice]=rights[select.value];
+      scene.innerHTML=`<div class="slab shop">${tr('Task','Задача')} <b>${need}</b></div>
+        <div class="scope-band ${reviewed?'narrow':''}"><span></span></div>
+        <div class="slab ${reviewed?'base':'fail'}">${reviewed ? tr('Access limited to the task','Доступ ограничен задачей') : what}
+        <b>${reviewed ? tr('Reviewed','Проверено') : tr('Excess access','Лишний доступ')}</b></div>`;
+      d.note(reviewed ? advice : tr('Which permission would you remove?','Какое разрешение вы убрали бы?'));
     });
   });
 
-  // ---- rootless ---------------------------------------------------------------------------------
-  // H44's last step twice: as Docker runs it by default (C52: root inside is host uid 0) and with a
-  // user namespace (C24: the map 0 231072 65536; H46: files owned by the real root cannot be
-  // written; H15). Y18 for the cost.
-
-  Explainer.demo('rootless', (d) => {
-    const MAP = '0 231072 65536', OUTSIDE = [0, 231072];
-    const LEG = 0.8;
-    let t = 0, runAt = 1.5;
-    const done = () => t >= runAt + LEG;
-    function note() {
-      d.note(done()
-        ? tr('Left: user 0 may write a file owned by user 0, and the host\'s runc is overwritten. Right: user 231072 may not, and the kernel refuses. The cost: who owns the files in shared directories has to be arranged in advance, and some programs expect the real root.',
-          'Слева: пользователю 0 можно писать в файл пользователя 0, и runc хоста перезаписан. Справа: пользователю 231072 нельзя, и ядро отказывает. Цена: владельцев файлов в общих каталогах приходится согласовывать заранее, а некоторые программы ждут настоящего root.')
-        : tr('The same process, user 0 inside its container. Left, it is user 0 on the host as well; right, the map makes it user 231072. Both try to overwrite the host\'s runc.',
-          'Один и тот же процесс, внутри контейнера — пользователь 0. Слева он и на хосте пользователь 0; справа карта делает его пользователем 231072. Оба пытаются перезаписать runc хоста.'));
-    }
-    d.button({ id: 'replay', label: tr('Replay the last step', 'Повторить последний шаг') }, () => { runAt = t; note(); d.play(true); });
-    d.button({ id: 'reset', label: tr('Start again', 'Сначала') }, () => { runAt = Infinity; note(); d.play(true); });
-    note();
-    let shown = null;
-    d.animate((dt) => {
-      t += dt;
-      if (shown !== done()) { shown = done(); note(); }
-      if (t > runAt + LEG + 0.6 || (runAt === Infinity && t > 0.1)) d.play(false);
-    });
-
-    function layout(g) {
-      const narrow = kit.narrow(d);
-      const M = narrow ? 10 : 16;
-      const area = { x: M, y: M, w: d.w - 2 * M, h: d.h - 2 * M };
-      const cols = kit.cols(area, [1, 1], narrow ? 10 : 24);
-      const tSize = cols[0].w < 150 ? 12 : 13;
-      // Both titles long, or both short.
-      const long = [tr('root inside is root outside', 'root внутри — root снаружи'), tr('with a user namespace', 'с пользовательским пространством имён')];
-      const short = [tr('without a map', 'без карты'), tr('with a map', 'с картой')];
-      const titles = long.every((x, k) => kit.fits(g, d, x, cols[k].w - 24, tSize, 600)) ? long : short;
-      const pillH = narrow ? 20 : 24, chipH = narrow ? 20 : 22, mapH = narrow ? 18 : 20;
-      const fileH = narrow ? 34 : 44;
-      const errTerm = { lines: [{ text: 'Permission denied', kind: 'err' }] };
-      const SLs = cols.map((c, k) => kit.server.layout(g, d, c, { title: titles[k] }));
-      const I0 = SLs[0].inner;
-      // the host's number in the same form on both sides
-      const uidForms = (k) => [tr('on the host: uid ', 'на хосте: uid ') + OUTSIDE[k], 'uid ' + OUTSIDE[k]];
-      const uidChipW = (t) => kit.chip.measure(g, d, { h: chipH }, { text: t, size: 12 }).w;
-      const uidForm = [0, 1].every((k) => uidChipW(uidForms(k)[0]) <= I0.w) ? 0 : 1;
-      const termW = Math.min(I0.w, kit.term.measure(g, d, {}, errTerm).w);
-      const termH = kit.term.measure(g, d, { w: termW }, errTerm).h;
-      // One column of rows for both sides, so they line up: the fence (its tab 10px above it), the gap
-      // that holds the map between two short arrows, the host's number, the write, the file, the error.
-      const fenceH = pillH + (narrow ? 20 : 24), termGap = narrow ? 6 : 8;
-      const fixed = 10 + fenceH + chipH + fileH + termGap + termH;
-      const free = Math.max(0, I0.h - fixed);
-      const a1 = Math.max(mapH + (narrow ? 14 : 24), Math.min(80, free * 0.55));
-      const a2 = Math.max(narrow ? 16 : 22, Math.min(64, free - a1));
-      const y0 = I0.y + 10 + Math.max(0, (I0.h - (fixed + a1 + a2)) / 2);
-      const panels = cols.map((c, k) => {
-        const SL = SLs[k];
-        const I = SL.inner;
-        const cx = I.x + I.w / 2;
-        const atk = fit(g, d, RUNC.atk(), I.w - 70, pillH < 22 ? 12 : 13, 600);
-        const pill = kit.proc.measure(g, d, { h: pillH }, { name: atk, word: 'uid 0' });
-        const fenceW = Math.min(I.w, pill.w + 24);
-        const uidText = uidForms(k)[uidForm];
-        const uidW = uidChipW(uidText);
-        const remark = tr('owner: root, uid 0', 'владелец: root, uid 0');
-        const fileW = Math.min(I.w, Math.max(110, kit.measure(g, d, remark, 12) + 24));
-        let y = y0;
-        const fence = { x: cx - fenceW / 2, y, w: fenceW, h: fenceH };
-        const pr = { x: cx - pill.w / 2, y: y + fenceH - pillH - (narrow ? 7 : 9), w: pill.w, h: pillH };
-        y += fenceH;
-        const mapW = kit.chip.measure(g, d, { h: mapH }, { text: MAP, mono: true, size: 12 }).w;
-        const map = { x: cx - mapW / 2, y: y + (a1 - mapH) / 2, w: mapW, h: mapH };
-        y += a1;
-        const uid = { x: cx - uidW / 2, y, w: uidW, h: chipH };
-        y += chipH + a2;
-        const file = { x: cx - fileW / 2, y, w: fileW, h: fileH };
-        y += fileH + termGap;
-        const term = { x: cx - termW / 2, y, w: termW, h: termH };
-        return { rect: c, title: titles[k], SL, I, atk, fence, pill: pr, map, uid, uidText, file, term, remark };
-      });
-      return { narrow, panels, pillH, chipH, errTerm };
-    }
-
-    d.draw((g) => {
-      const L = layout(g);
-      const f = kit.phase(t, runAt, LEG), hit = f >= 1;
-      L.panels.forEach((P, k) => {
-        const mapped = k === 1;
-        kit.server(g, d, P.rect, { title: P.title });
-        kit.fence(g, d, P.fence, { name: fit(g, d, [tr('container', 'контейнер')], P.fence.w - 30, 13, 600), role: 'blog' });
-        kit.proc(g, d, P.pill, { name: P.atk, word: 'uid 0', role: 'blog', h: L.pillH });
-        // inside to outside: the same number, or the map's number
-        const a = { x: P.I.x + P.I.w / 2, y: P.fence.y + P.fence.h }, b = { x: a.x, y: P.uid.y };
-        if (mapped) {
-          kit.arrow(g, d, a, { x: a.x, y: P.map.y }, { role: 'kernel' });
-          kit.arrow(g, d, { x: a.x, y: P.map.y + P.map.h }, b, { role: 'kernel' });
-          kit.chip(g, d, P.map, { text: MAP, mono: true, size: 12, role: 'kernel' });
-        } else kit.arrow(g, d, a, b, { role: 'kernel' });
-        kit.chip(g, d, P.uid, { text: P.uidText, size: 12, role: 'kernel', light: true });
-        // the write
-        const w0 = { x: a.x, y: P.uid.y + P.uid.h }, w1 = { x: a.x, y: P.file.y - 2 };
-        const overwritten = !mapped && hit;
-        fileBox(g, d, P.file, 'runc', overwritten ? RUNC.over() : P.remark, { fail: overwritten, hot: overwritten });
-        trail(g, d, [w0, w1], f, { fail: true });
-        if (mapped && hit) {
-          g.save();
-          g.globalAlpha *= kit.phase(t, runAt + LEG, 0.3);
-          kit.term(g, d, P.term, { lines: L.errTerm.lines });
-          g.restore();
-        }
-      });
+  Explainer.demo('rootless', d => {
+    const scene = d.dom();
+    let seen=false;
+    d.button({id:'replay',label:tr('Show host identities','Кто они на хосте')},()=>{seen=true;});
+    d.button({id:'reset',label:tr('Start again','Сначала')},()=>{seen=false;});
+    d.update(() => {
+      const user = tr('Ordinary user','Пользователь');
+      const daemon = tr('Daemon','Демон');
+      scene.innerHTML=`<div class="runtime-pair">
+        ${[false,true].map(rootless=>`<div>
+          <div class="scope-label">${rootless?'Rootless':'userns-remap'}</div>
+          <div class="slab shop">shop <b>UID 0</b></div>
+          <div class="supports"></div>
+          <div class="slab base">${tr('Host','Хост')} <b>${seen?user:'?'}</b></div>
+          <div class="slab ${seen&&!rootless?'kernel':'base'}">${daemon} <b>${seen?(rootless?user:'root'):'?'}</b></div>
+        </div>`).join('')}</div>`;
+      d.note(seen ? tr('Both map the container’s user 0 to an unprivileged host identity. Only the rootless daemon also runs without host root.','В обоих случаях пользователь 0 контейнера получает обычные права на хосте. Только в режиме rootless сам демон работает без прав root.')
+        : tr('The application sees user 0. What does the host see?','Приложение видит пользователя 0. Что видит хост?'));
     });
   });
+
 
   // ---- gvisor-path ------------------------------------------------------------------------------
   // H47 (the path under systrap; the Gofer; no call passed straight through), H21 (295 of 385 kinds
@@ -29082,6 +28863,48 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     });
   });
 })();
+
+</script>
+<script>
+(function () {
+  'use strict';
+  const { tr }=Explainer;
+  Explainer.demo('order-survival',d=>{
+    const volume=d.toggle({id:'volume',value:false,role:'base',label:tr('Use a named volume','Подключить именованный том')});
+    const step=d.stepper({id:'step',count:5,value:1});
+    const scene=d.dom();
+    const states=[tr('Start db','Запуск db'),tr('Record order 104','Заказ 104 принят'),tr('Stop db','Остановка db'),tr('Remove db','Удаление db'),tr('Start a replacement','Запуск нового db')];
+    const order=()=>`<div class="receipt"><span>shop</span><b>№ 104</b><span>1 × ${tr('book','книга')}</span></div>`;
+    d.update(()=>{
+      const i=step.value, mounted=volume.value, present=i!==3, active=present&&i!==2;
+      const stored=i>0&&(mounted||i<3);
+      const labels=[
+        tr('A new db container starts with an empty order file.','Новый контейнер db начинает с пустого файла заказов.'),
+        mounted ? tr('The database writes order 104 to the volume through its mounted directory.','База записывает заказ 104 в том через подключённый каталог.') : tr('The database writes order 104 to its own writable layer.','База записывает заказ 104 в собственный слой контейнера.'),
+        tr('The process has stopped. Both the container and the order still exist.','Процесс остановлен. Контейнер и заказ пока на месте.'),
+        mounted ? tr('The private layer is gone. Order 104 remains on the named volume.','Личный слой удалён. Заказ 104 остался на именованном томе.') : tr('The container’s layer held the only copy. Removing it also removed order 104.','Единственная копия заказа 104 была в слое контейнера и исчезла вместе с ним.'),
+        mounted ? tr('The new db opens the same volume. There is order 104.','Новый db открывает тот же том. Заказ 104 на месте.') : tr('The replacement opens an empty file. Replay with the volume attached.','Новый db открыл пустой файл. Повторите опыт с томом.'),
+      ];
+      scene.innerHTML=`<div class="replay-title">${states[i]}</div>
+        <div class="manifest-plate">
+          <div class="storey ${present?'':'demolished'}">
+            <div class="slab shop">db · ${i===4?'B':'A'}<b>${active?tr('Running','Работает'):present?tr('Stopped','Остановлен'):tr('Removed','Удалён')}</b></div>
+            <div class="slot">
+              <span>${tr('Private layer','Слой контейнера')}</span>
+              ${stored&&!mounted?order():'<b>—</b>'}
+            </div>
+          </div>
+          <div class="shaft ${present&&mounted?'connected':''}"><code>/var/lib/db/orders</code></div>
+          <div class="slab base ${mounted?'':'unbuilt'}">
+            <div>${tr('Volume','Том')} · orders</div>
+            ${stored&&mounted?order():`<b>${mounted?tr('Empty','Пусто'):tr('Absent','Отсутствует')}</b>`}
+          </div>
+        </div>`;
+      d.note(labels[i]);
+    });
+  });
+})();
+
 
 </script>
 </body>

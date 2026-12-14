@@ -503,6 +503,11 @@ figure.demo{position:relative;margin:2.6em calc(50% - min(430px,50vw - 16px));bo
  .demo .control.toggle label{gap:6px}
 }
 
+@media(max-width:375px){
+ .plate{grid-template-columns:minmax(0,1fr);padding:19px 15px 25px}
+ .plate h2.part-title{font-size:clamp(26px,9vw,32px);overflow-wrap:anywhere}
+}
+
 :root{--role-data:var(--c-blue);--role-instr:var(--c-orange);--role-addr:var(--c-aqua);--role-ctrl:var(--c-violet);--role-waste:var(--c-red);--role-ok:var(--c-green)}
 .role-data{--c:var(--role-data)}
 .role-instr{--c:var(--role-instr)}
@@ -1168,7 +1173,7 @@ if count != 0, repeat</pre>
 
     _measure() {
       const width = this.stage.clientWidth;
-      const w = width && !this._dom ? Math.max(width,350) : width;
+      const w = width && !this._dom ? Math.max(width,358) : width;
       // Wide ratios leave no room on a phone, so narrow screens get a taller stage.
       const ratio = w < 700 ? Math.min(this._ratio, Math.max(4 / 3, w / 424)) : this._ratio;
       this.stage.style.aspectRatio = String(ratio);

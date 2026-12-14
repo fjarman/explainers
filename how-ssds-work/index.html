@@ -697,6 +697,17 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   .explainer .page-switches .current-chapter { display: none; }
 }
 
+@media(max-width:368px){
+ .demo .control.stepper{min-width:0;gap:6px}
+ .demo .control.stepper input[type=range]{min-width:40px}
+ .demo .control.stepper button{padding-inline:6px;font-size:14px}
+ .demo .control.stepper output{font-size:13px;min-width:3.3em}
+}
+
+@media(max-width:375px){
+ .demo .control.button button,.demo .control.select button{max-width:100%;white-space:normal;line-height:1.25;text-wrap:balance}
+}
+
 :root{--role-valid:var(--c-blue);--role-stale:var(--c-orange);--role-free:var(--c-aqua);--role-charge:var(--c-magenta);--role-signal:var(--c-violet);--role-fail:var(--c-red)}
 .role-valid{--c:var(--role-valid)}
 .role-stale{--c:var(--role-stale)}
@@ -1521,13 +1532,14 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     }
 
     _measure() {
-      const w = this.stage.clientWidth;
+      const width = this.stage.clientWidth;
+      const w = width && !this._dom ? Math.max(width, 358) : width;
       // Wide ratios leave no room on a phone, so narrow screens get a taller stage. Between a phone
       // and the full column (860px) the stage keeps the height it has at full width, down to 4:3:
       // a figure's text has a fixed size and does not shrink with the stage.
       const ratio = w < 520 ? this._phone || Math.min(this._ratio, 4 / 3) : Math.max(4 / 3, Math.min(this._ratio, (this._ratio * w) / 860));
       this.stage.style.aspectRatio = String(ratio);
-      const h = this.stage.clientHeight;
+      const h = Math.round(this.stage.clientHeight * (width ? w / width : 1));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const changed = w !== this.w || h !== this.h || dpr !== this._dpr;
       this.w = w;
@@ -1802,7 +1814,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
     pointer(h) {
       const st = this.stage;
-      const at = (e) => { const r = st.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+      const at = (e) => { const r = st.getBoundingClientRect(); return { x: (e.clientX - r.left) * this.w / r.width, y: (e.clientY - r.top) * this.h / r.height }; };
       let prev = null;
       const run = (fn, a, b) => { try { fn(a, b); } catch (e) { fail(this, 'pointer', e); } this.invalidate(); };
       if (h.down || h.drag) {
@@ -15372,7 +15384,12 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       const spot = { x: Fp.x + 3 + cur.spot * (Fp.w - 6 - ps), y: Fp.y + 3 + (cur.pkg === 0 ? 0 : (Fp.h * 0.5 - ps) * 0.5), w: ps, h: ps };
       const inPath = [{ x: C.x + C.w / 2, y: kc.y }, kc];
       const trip = (path, f, role) => { const u = f < 0.5 ? f * 2 : 2 - f * 2; const q = along(path, u); kit.ball(g, d, { x: q.x, y: q.y, r: 4 }, { role }); };
-      if (ph.name === 'arrive') kit.command(g, d, along(inPath, ph.f), { text: tr('read', 'чтение') });
+      if (ph.name === 'arrive') {
+        const tag = { text: tr('read', 'чтение') };
+        const inset = kit.command.measure(g, d, tag).w / 2 + 2;
+        const q = along(inPath, ph.f);
+        kit.command(g, d, { x: clamp(q.x, inset, d.w - inset), y: q.y }, tag);
+      }
       if (ph.name === 'look' && B.ram) {
         const rr = B.ram;
         kit.line(g, d, [[kc.x, kc.y], [rr.x + rr.w / 2, rr.y + rr.h / 2]], { role: cur.hit ? 'signal' : 'fail', width: ST.thin, dash: [3, 3] });

@@ -517,6 +517,13 @@ figure.demo{padding-top:14px;background:var(--surface);box-shadow:0 0 0 1px var(
 @media(max-width:730px){.demo .control.slider{flex-basis:100%}}
 .demo .note{box-sizing:border-box}
 
+@media(max-width:550px){
+ .demo .control.select{flex-wrap:wrap;justify-content:center;gap:5px 10px}
+ .demo .control.select .label{white-space:normal;text-align:center;text-wrap:balance}
+ .demo .control.select button{padding-inline:10px}
+ .demo .segmented{box-sizing:border-box;max-width:100%}
+}
+
 :root{--role-cpu:var(--c-blue);--role-gpu:var(--c-orange);--role-mem:var(--c-aqua);--role-ray:var(--c-magenta);--role-ai:var(--c-violet);--role-bad:var(--c-red)}
 .role-cpu{--c:var(--role-cpu)}
 .role-gpu{--c:var(--role-gpu)}

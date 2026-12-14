@@ -582,6 +582,12 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
   .show-chart,.explainer .page-switches>* {padding:8px;font-size:12px}
 }
 
+@media(max-width:368px){
+ .demo .control.stepper{min-width:0;gap:6px}
+ .demo .control.stepper input[type=range]{min-width:40px}
+ .demo .control.stepper button{padding-inline:6px;font-size:14px}
+ .demo .control.stepper output{font-size:13px;min-width:3.3em}
+}
 
 :root{--role-data:var(--c-blue);--role-label:var(--c-orange);--role-ack:var(--c-aqua);--role-signal:var(--c-violet);--role-window:var(--c-green);--role-fail:var(--c-red)}
 .role-data{--c:var(--role-data)}
@@ -1684,13 +1690,14 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
     }
 
     _measure() {
-      const w = this.stage.clientWidth;
+      const width = this.stage.clientWidth;
+      const w = width && !this._dom ? Math.max(width, 358) : width;
       // Wide ratios leave no room on a phone, so narrow screens get a taller stage. Between a phone
       // and the full column (860px) the stage keeps the height it has at full width, down to 4:3:
       // a figure's text has a fixed size and does not shrink with the stage.
       const ratio = w < 520 ? Math.min(this._ratio, this._phoneRatio || 4 / 3) : Math.max(4 / 3, Math.min(this._ratio, (this._ratio * w) / 860));
       this.stage.style.aspectRatio = String(ratio);
-      const h = this.stage.clientHeight;
+      const h = Math.round(this.stage.clientHeight * (width ? w / width : 1));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const changed = w !== this.w || h !== this.h || dpr !== this._dpr;
       this.w = w;
@@ -1984,7 +1991,7 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 
     pointer(h) {
       const st = this.stage;
-      const at = (e) => { const r = st.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+      const at = (e) => { const r = st.getBoundingClientRect(); return { x: (e.clientX - r.left) * this.w / r.width, y: (e.clientY - r.top) * this.h / r.height }; };
       let prev = null;
       const run = (fn, a, b) => { try { fn(a, b); } catch (e) { fail(this, 'pointer', e); } this.invalidate(); };
       if (h.down || h.drag) {

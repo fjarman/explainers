@@ -9,28 +9,28 @@
 <style>
 :root {
   color-scheme: light dark;
-  --bg: #f8f7f3;
-  --ink: #23221f;
-  --ink-2: #5a5852;
-  --muted: #8f8c84;
-  --grid: #e3e1d9;
-  --axis: #c6c3b8;
-  --wash: #efede7;
+  --bg: #f8f3e7;
+  --ink: #342330;
+  --ink-2: #5d4a51;
+  --muted: #78666c;
+  --grid: #e4dac4;
+  --axis: #b5a489;
+  --wash: #eee5d3;
   /* Shading: the highlight and shadow of drawn spheres, pale beads, raised controls. */
   --hi: #ffffff;
-  --shade: #2b2540;
+  --shade: #2d1925;
   --bead-hi: #ffffff;
-  --bead-lo: #d9d6cc;
-  --lift: #ffffff;
-  --knob: #7c848c;
-  --c-blue: #3b82de;
-  --c-orange: #f07f2e;
-  --c-aqua: #1fae8b;
-  --c-yellow: #e9a400;
-  --c-magenta: #e0719f;
-  --c-green: #4e9f2a;
-  --c-violet: #7563df;
-  --c-red: #e24e4a;
+  --bead-lo: #d9c69c;
+  --lift: #fdf9ef;
+  --knob: #834158;
+  --c-blue: #2b5a9d;
+  --c-orange: #ad510c;
+  --c-aqua: #007660;
+  --c-yellow: #a16e10;
+  --c-magenta: #9a2865;
+  --c-green: #497a38;
+  --c-violet: #714592;
+  --c-red: #c13532;
   --font: system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
@@ -39,53 +39,53 @@
    or when the reader picked the dark theme with the button in the corner. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #19191b;
-    --ink: #edece8;
-    --ink-2: #bdbbb2;
-    --muted: #85837c;
-    --grid: #2d2d2e;
-    --axis: #3f3e3d;
-    --wash: #262627;
+    --bg: #1c1822;
+    --ink: #f5e8d3;
+    --ink-2: #d3bfbd;
+    --muted: #baa3a3;
+    --grid: #3a3040;
+    --axis: #625565;
+    --wash: #2b2330;
     --hi: #ffffff;
-    --shade: #000000;
-    --bead-hi: #9a9995;
-    --bead-lo: #4c4c4d;
-    --lift: #3b3b3d;
-    --knob: #9aa1a8;
-    --c-blue: #5a9cf2;
-    --c-orange: #f08b47;
-    --c-aqua: #33bf99;
-    --c-yellow: #d9a520;
-    --c-magenta: #e27aa8;
-    --c-green: #6dbb48;
-    --c-violet: #9d8ff5;
-    --c-red: #ee6b68;
+    --shade: #120d17;
+    --bead-hi: #9e808a;
+    --bead-lo: #524155;
+    --lift: #433648;
+    --knob: #e0a665;
+    --c-blue: #8abaff;
+    --c-orange: #f9b569;
+    --c-aqua: #70dfbe;
+    --c-yellow: #f7c861;
+    --c-magenta: #ec91c1;
+    --c-green: #9cd47c;
+    --c-violet: #caa0f2;
+    --c-red: #ff8d84;
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #19191b;
-  --ink: #edece8;
-  --ink-2: #bdbbb2;
-  --muted: #85837c;
-  --grid: #2d2d2e;
-  --axis: #3f3e3d;
-  --wash: #262627;
+  --bg: #1c1822;
+  --ink: #f5e8d3;
+  --ink-2: #d3bfbd;
+  --muted: #baa3a3;
+  --grid: #3a3040;
+  --axis: #625565;
+  --wash: #2b2330;
   --hi: #ffffff;
-  --shade: #000000;
-  --bead-hi: #9a9995;
-  --bead-lo: #4c4c4d;
-  --lift: #3b3b3d;
-  --knob: #9aa1a8;
-  --c-blue: #5a9cf2;
-  --c-orange: #f08b47;
-  --c-aqua: #33bf99;
-  --c-yellow: #d9a520;
-  --c-magenta: #e27aa8;
-  --c-green: #6dbb48;
-  --c-violet: #9d8ff5;
-  --c-red: #ee6b68;
+  --shade: #120d17;
+  --bead-hi: #9e808a;
+  --bead-lo: #524155;
+  --lift: #433648;
+  --knob: #e0a665;
+  --c-blue: #8abaff;
+  --c-orange: #f9b569;
+  --c-aqua: #70dfbe;
+  --c-yellow: #f7c861;
+  --c-magenta: #ec91c1;
+  --c-green: #9cd47c;
+  --c-violet: #caa0f2;
+  --c-red: #ff8d84;
 }
 
 :root[data-theme="light"] { color-scheme: light; }
@@ -439,6 +439,101 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   .demo .control.stepper .label { display: none; }
 }
 
+:root {
+  --book: 'Iowan Old Style','Palatino Linotype',Georgia,serif;
+  --rule: color-mix(in srgb,var(--c-yellow) 44%,var(--axis));
+  --leaf: color-mix(in srgb,var(--bg) 96%,var(--hi));
+}
+html {scroll-padding-top:54px}
+.explainer main {padding-top:76px}
+.folio-title {display:flex;align-items:center;justify-content:space-between;border-block:4px double var(--rule);gap:14px;margin:0 auto 20px;padding:10px 0}
+.explainer h1 {font:500 clamp(28px,5vw,48px)/1.02 var(--book);letter-spacing:-.03em;margin:0}
+.explainer h1 span,.explainer h1 em {display:block}
+.explainer h1 em {font-size:1.38em;color:var(--c-magenta);font-style:italic;letter-spacing:-.042em}
+.cover-wheel {width:clamp(92px,24vw,168px);flex:none;color:var(--c-magenta);font-family:var(--book)}
+.explainer main>section>p,.explainer main>section>ul {font:1.08em/1.62 var(--book);text-wrap:pretty}
+.explainer main>section:first-of-type>p:first-child {font-size:1.12em;line-height:1.42}
+.explainer h2,.explainer h3 {font:600 2.04em/1.09 var(--book);letter-spacing:-.035em;text-wrap:balance}
+.explainer h2 {margin:10px 0 19px}
+.explainer h3 {font-size:1.41em;font-style:italic;letter-spacing:-.01em}
+.explainer main a.act {color:var(--c-magenta);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.explainer main a.act:hover {background:var(--wash)}
+.chapter-ribbon,.index-label {display:flex;align-items:center;gap:15px}
+.chapter-ribbon {margin-top:4.4rem}
+.chapter-ribbon::after {content:'';border-top:3px double var(--rule);flex:1}
+.emboss {width:77px;flex:none;color:var(--c-magenta);font-family:var(--book);margin-left:-5px}
+.chapter-ribbon b,.chapter-group,.index-label b {font:700 12px/1.32 var(--font);color:var(--c-magenta);letter-spacing:.13em;text-transform:uppercase}
+.explainer .page-switches {top:12px;right:12px;line-height:1}
+.explainer .page-switches>*,.binding,.index-label button {
+  color:var(--ink);background:var(--bg);cursor:pointer;font:600 13px/1.35 var(--font);
+  border:1px solid var(--rule);border-radius:1px;padding:8px 12px;
+}
+.binding {position:fixed;z-index:9;left:12px;top:12px;color:var(--bg);background:var(--ink);border-color:var(--ink);font-variant-numeric:tabular-nums}
+.binding:hover,.index-label button:hover {background:var(--c-magenta);color:var(--bg)}
+.book-progress {position:fixed;z-index:10;top:0;left:0;right:0;height:3px;pointer-events:none;background:var(--c-magenta);transform-origin:left}
+#contents {box-sizing:border-box;padding:0 27px 20px;border:5px double var(--rule);background:var(--bg);color:var(--ink);width:min(94vw,580px);font:18px/1.24 var(--book);overscroll-behavior:contain}
+#contents::backdrop {background:color-mix(in srgb,var(--shade) 55%,transparent)}
+html:has(#contents[open]) {overflow:hidden}
+.index-label {justify-content:space-between;position:sticky;top:0;padding:18px 0 14px;background:var(--bg);border-bottom:1px solid var(--rule)}
+.explainer #contents .chapter-group {margin:22px 0 7px}
+#contents a {display:flex;align-items:baseline;gap:14px;border-bottom:1px dotted var(--axis);padding:8px;text-decoration:none}
+#contents a b {font:14px var(--mono);color:var(--ink-2)}
+#contents a[aria-current] {background:var(--wash);color:var(--c-magenta)}
+#contents a:hover {text-decoration:underline}
+figure.demo {padding:8px 0 20px;box-shadow:0 1px var(--axis),0 5px var(--wash),0 6px var(--axis),0 12px 22px -14px var(--axis);border-block:3px double var(--rule);background:var(--leaf);position:relative}
+.demo .stage {background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--bg) 92%,transparent) 8% 92%,transparent)}
+.demo .note {color:var(--ink-2);font-size:15px}
+.demo .controls {padding-top:13px;margin-top:14px;border-top:1px solid var(--grid);gap:10px 20px}
+.demo .control {--accent:var(--c-magenta)}
+.demo .control.select {flex-wrap:wrap;justify-content:center;gap:6px 10px}
+.demo .control.select .label {white-space:normal;text-align:center}
+.demo .segmented {border-radius:3px;box-sizing:border-box;max-width:100%}
+.demo button {color:var(--bg);background:var(--ink);border-radius:2px}
+.demo button:hover {background:var(--c-magenta)}
+.demo .segmented button {flex:1 1 auto}
+.demo .segmented button[aria-pressed=true] {background:var(--ink);color:var(--bg);box-shadow:none}
+.demo .control.button button {font-weight:600;white-space:normal}
+.demo input[type=range]::-webkit-slider-runnable-track {height:4px}
+.demo input[type=range]::-webkit-slider-thumb {height:20px;width:20px;border-radius:50%;margin-top:-8px;outline:1px solid var(--accent);outline-offset:1px;border:3px solid var(--bg);box-shadow:none}
+.demo input[type=range]::-moz-range-thumb {height:14px;width:14px;outline:1px solid var(--accent);outline-offset:1px;border:3px solid var(--bg)}
+.demo input[type=range]:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.demo .control.toggle input {border-radius:4px}
+.demo .control.toggle input::after {border-radius:2px}
+figure[data-demo=hello] {margin-top:23px}
+figure[data-demo=hello] .note,figure[data-demo=sealed-letter] .note {min-height:2.8em}
+figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .control.button:first-of-type button {background:var(--c-magenta);padding-inline:24px}
+@media(max-width:1020px) {
+  .binding,.explainer .page-switches {top:8px}
+  .explainer::before {content:'';position:fixed;z-index:8;inset:0 0 auto;height:51px;background:var(--bg);border-bottom:1px solid var(--grid)}
+}
+@media(max-width:560px) {
+  .explainer main {padding-top:68px}
+  .explainer h1 {font-size:clamp(21px,5.6vw,28px)}
+  .explainer h1 em {font-size:1.27em}
+  .folio-title {gap:8px;margin-bottom:16px}
+  .explainer h2 {font-size:1.85em}
+  .emboss {width:66px}
+  .chapter-ribbon {margin-top:3.6rem}
+  .demo .controls {gap:7px 12px}
+  .demo .note {font-size:14px}
+  .demo .control.slider .label {min-width:0;flex-basis:0}
+  .demo .control.toggle label {max-width:100%}
+  .demo .control.toggle input {flex:none}
+  .demo .control.slider output {min-width:0;white-space:nowrap;flex:none}
+  .demo .control.stepper {min-width:0}
+  .binding,.explainer .page-switches>* {padding:7px 10px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce) {.cover-wheel {transform:none!important}}
+
+@media(max-width:378px){
+  .demo .control.stepper {min-width:0;gap:6px}
+  .demo .control.stepper input[type=range] {min-width:40px}
+  .demo .control.stepper button {padding-inline:6px;font-size:14px}
+  .demo .control.stepper output {font-size:13px;min-width:3.3em}
+}
+.demo .segmented button {transition:none}
+.demo button:disabled:hover {background:var(--ink);color:var(--bg)}
+
 :root{--role-plain:var(--c-blue);--role-key:var(--c-aqua);--role-open:var(--c-orange);--role-work:var(--c-violet);--role-proof:var(--c-magenta);--role-bad:var(--c-red)}
 .role-plain{--c:var(--role-plain)}
 .role-key{--c:var(--role-key)}
@@ -452,18 +547,18 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <main>
 <h1>How modern cryptography works</h1>
 <section id="00-intro">
-<p>Type an address into a browser and a small padlock appears beside it. Behind that padlock, your device and a server it has never met have just agreed on a secret, while every cable and router between them was free to copy each byte that passed. In the demonstration below, <strong>Alice</strong>'s laptop sends a message to <strong>Bob</strong>'s server, and <strong>Eve</strong> listens in between. Press <a class="act" data-act="hello" data-call="send">Send</a> and watch what Eve gets. Then switch the encryption off, or let someone flip a single bit on the way:</p>
-<figure class="demo" data-demo="hello" data-ratio="16:9"></figure>
-<p>Nothing in that figure is faked: the real algorithms run in this page. Two <span class="role-open">numbers cross in the open</span>, both ends work out the same <span class="role-key">key</span> from them, and the <span class="role-plain">message</span> travels as <span class="role-open">bytes that are different every time</span>, even when the message is not. A byte changed on the way is noticed, and the message refused. Eve saw everything that passed and can do nothing with it.</p>
-<p>None of this depends on a hidden method. Every step is published, and for decades anyone has been free to attack it. The only secrets are the keys. Modern cryptography rests on a handful of problems that nobody knows how to solve quickly.</p>
-<p>This page opens every box in that figure: how the bytes are scrambled, how two strangers agree on a key, how a changed byte is caught. It also opens one that the figure leaves out: how either side knows who the other is. It gets there the way the field did, by watching older answers break.</p>
-<p>Colours keep their meaning throughout: <span class="role-plain">blue</span> is the message, <span class="role-key">aqua</span> a secret, <span class="role-open">orange</span> anything Eve can see, <span class="role-bad">red</span> an attack. Two more join later: <span class="role-work">violet</span> for work in progress and <span class="role-proof">magenta</span> for whatever vouches for something.</p>
-<p>You need no mathematics beyond powers and remainders. If bits and XOR are new to you, the first sections of <a href="../how-cpus-work/index.html">How a CPU works</a> introduce them, and <a href="../how-ethereum-works/index.html">How Ethereum works</a> opens a different signature and a different hash from the ones here. We begin two thousand years ago, with a cipher simple enough to break in your head.</p>
+<p><strong>Alice</strong> writes “Veni, vidi, vici” to <strong>Bob</strong>. On the way, <strong>Eve</strong> gets a copy of every byte. How can Bob read the letter if Eve can’t? <a class="act" data-act="hello" data-call="send">Send it again</a> and watch the two private cards above Eve’s copy.</p>
+<figure class="demo" data-demo="hello" data-ratio="8:5"></figure>
+<p>First two <span class="role-open">public numbers</span> cross the wire. Each writer combines the other’s number with a secret of their own. Look at the little <span class="role-key">keys</span> on the cards. Both start with the same digits. The rest match too. Nobody sent the key.</p>
+<p>Now comes the letter. The <span class="role-plain">words</span> stay the same, yet Eve gets different bytes each time. She can still tell how long the letter is. Choose the longest message and see which of the two rows grows.</p>
+<p>Go back to “Veni”. <a class="act" data-act="hello" data-set="msg=veni,encrypt=false,flip=true">Turn off protection and change one bit</a>. Bob reads “Venh”. <a class="act" data-act="hello" data-set="encrypt=true">Turn protection back on</a> with the same bit change. This time Bob refuses the letter. The second row is a <span class="role-proof">check value</span>. Hiding the words and detecting a change are separate jobs. This switch turns both on together.</p>
+<p>The calculations run here in your browser with repeatable demonstration secrets. You see both private cards. Eve sees the traffic between them. One question remains open even when the check passes. How does Alice know who is holding the other key?</p>
+<p>Look for <span class="role-bad">red</span> where something goes wrong and <span class="role-work">violet</span> for intermediate steps. For bits and XOR see <a href="../how-cpus-work/index.html">How a CPU works</a>. For a different family of signatures and hashes see <a href="../how-ethereum-works/index.html">How Ethereum works</a>. We’ll start with an alphabet you can turn by hand.</p>
 </section>
 <section id="01-shift">
 <h2>1. Shift the alphabet</h2>
-<p>Alice wants to send Bob a short message: <span class="role-plain">VENIVIDIVICI</span>, the three words Julius Caesar had carried on a placard through Rome after a quick victory: I came, I saw, I conquered. Her letter will pass through hands she does not trust, so she and Bob agree on a trick beforehand, and Caesar supplies that too. The historian Suetonius says that in his private letters he put anything confidential into cipher: for each letter he wrote the one three places further on in the alphabet.</p>
-<p>The demonstration below is that trick as a wheel. The outer ring is the alphabet of the <span class="role-plain">message</span>; the inner ring is the same alphabet, turned. Each letter of the message becomes the letter facing it. Drag the inner ring, or use the slider, to turn it:</p>
+<p>Take away the spaces and punctuation. <span class="role-plain">VENIVIDIVICI</span> is the line Julius Caesar had carried on a placard through Rome after a swift victory. “I came, I saw, I conquered.” For private correspondence he had a way of making familiar words look strange. According to the historian Suetonius, he replaced each letter with the one three places further along the alphabet.</p>
+<p>Find V on the outer ring of this wheel. That ring holds the <span class="role-plain">message</span> alphabet. Before you turn the inner ring, count three places from V. Which letter should line up with it? Drag the ring or move the slider.</p>
 <figure class="demo" data-demo="shift-wheel" data-ratio="16:9"></figure>
 <p>With a turn of three, V becomes Y, E becomes H, and the message reads <span class="role-open">YHQLYLGLYLFL</span>. The whole method comes down to one number: how far the ring is turned. (I'm dropping spaces and punctuation, as hand ciphers usually did, and using today's 26 letters.)</p>
 <p>Some names. The method is a <strong>cipher</strong>. The number that sets it up is its <strong>key</strong>. What comes out is the <strong>ciphertext</strong>. Cryptographers call what goes in the plaintext; I'll keep calling it the message. To <strong>encrypt</strong> is to turn the message into ciphertext, and to <strong>decrypt</strong> is to turn it back, which here means turning the ring the other way. This cipher is the <strong>shift cipher</strong>, also known as the Caesar cipher.</p>
@@ -481,9 +576,9 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="02-substitution">
 <h2>2. Scramble the alphabet</h2>
-<p>Twenty-five keys are too few because the cipher can only turn the alphabet. So give the key more freedom: any rearrangement of the letters at all. A becomes P, B becomes O, C becomes R, with no rule behind it. The key is now the whole <span class="role-key">scrambled alphabet</span>, written out under the ordinary one. In the demonstration below, point at a letter of the message to see its partner, and press Shuffle to pick another key:</p>
+<p>How many times does Alice write the letter I? Keep those positions in mind. Alice and Bob can now rearrange the alphabet in any order. Their new key is the entire <span class="role-key">scrambled alphabet</span> in the second row. Point to an I, then shuffle the key. Which positions change together?</p>
 <figure class="demo" data-demo="sub-key" data-ratio="2:1"></figure>
-<p>Our message becomes <span class="role-open">UDYQUQNQUQRQ</span>. This is a <strong>substitution cipher</strong>, and it has as many keys as there are ways to put 26 letters in order: about 4 × 10<sup>26</sup>, or 2<sup>88</sup>. The ruler has had to grow. At a billion tries a second, working through them all would take 12.8 billion years, not far short of the age of the universe. Trying every key is out of the question.</p>
+<p>With the initial key we get <span class="role-open">UDYQUQNQUQRQ</span>. This is a <strong>substitution cipher</strong>. The 26 letters can be arranged in about 4 × 10<sup>26</sup> ways, or 2<sup>88</sup>. At a billion tries a second, checking every key would take 12.8 billion years, almost the age of the universe. Yet Eve can already say something about the I’s.</p>
 <p>But look at the ciphertext again. It has five Q's, exactly where the message had five I's. The scramble renamed the letters and left the pattern alone. To see why that matters we need a longer text, so Alice has written Bob a proper letter: 74 words of English, beginning BOB THE PLAN HAS CHANGED. (The ciphers on this page work on these English letters whichever language you are reading in.) Below, the letters of her text are counted as it grows. Drag the slider to count more of it:</p>
 <figure class="demo" data-demo="sub-count" data-ratio="16:9"></figure>
 <p>After a dozen letters the bars are ragged. By the end E stands tallest, at 13.6% of all letters, then T, and the bars have settled close to the outline, which is English at large, measured over trillions of letters of printed books. Any long English text takes roughly this shape. It belongs to the language and not to what Alice chose to say. <a class="act" data-act="sub-count" data-set="sort=true">Sort the bars by height</a> to see it as a slope.</p>
@@ -515,11 +610,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>And once the piles are right, each one is a plain shift cipher: Caesar's. Eve does not even have to read through the tries. She can slide a pile's bars sideways until they sit on the English ones. Do it yourself below: pick a pile, find its shift, and watch the keyword fill in; or let her <a class="act" data-act="vig-solve" data-call="solve">solve the rest</a>:</p>
 <figure class="demo" data-demo="vig-solve" data-ratio="16:9"></figure>
 <p>Five small problems of 26 tries each (a keyword letter may be A, which shifts nothing, so every pile has 26 possibilities): 130 tries, against 11,881,376 possible keywords of five letters. The slots spell TIBER and the text begins BOBTHEPLANHASCHANGED. Once more the number of keys was beside the point.</p>
-<p>The repair suggests itself. Every foothold Eve found came from the keyword coming round again. <a class="act" data-act="vig-flat" data-set="len=8">Make the keyword as long as the message</a>, with its letters chosen at random: no gap is a whole number of keywords, no pile holds more than one letter, and the bars lie level. That is the next cipher, and it is a strange one. It cannot be broken at all.</p>
+<p>Eve needs the key to come round again. <a class="act" data-act="vig-flat" data-set="len=8">Give every position its own shift</a>. Each pile now holds one letter. To understand when that can give perfect secrecy, we need to say exactly how Alice chooses the shifts and what she does with them after the letter goes out.</p>
 </section>
 <section id="04-pad">
 <h2>4. A key as long as the message</h2>
-<p>Take the keyword cipher and remove its one weakness. The key is now a string of random letters exactly as long as the message, used for this message and never again. Agents later carried such keys printed on small pads of paper, tearing off a sheet for each message, so the key is called a <strong>pad</strong> and the cipher the <strong>one-time pad</strong>. Below, each letter of the message is shifted by the pad letter under it. Press <a class="act" data-act="pad-roll" data-call="roll">New pad</a> a few times:</p>
+<p>Imagine Alice carrying a pad of tear-off sheets. Bob has an identical copy. Each sheet contains as many letters as the message, chosen independently with every letter equally likely. They keep the sheet secret and use it just once. That last rule gives the <strong>one-time pad</strong> its name. Each pad letter sets one shift. Press <a class="act" data-act="pad-roll" data-call="roll">New pad</a> several times. Where do the repeated I’s go now?</p>
 <figure class="demo" data-demo="pad-roll" data-ratio="16:9"></figure>
 <p>Under the first pad our message becomes <span class="role-open">UIXYUHTFNARV</span>; under the next, something with no resemblance to it. The same message never looks the same twice, and its five I's come out as five unrelated letters. <a class="act" data-act="pad-roll" data-call="many">Roll a hundred pads</a> and every letter of ciphertext turns up about as often as any other. There is nothing to count.</p>
 <p>The claim is stronger than "hard to break". Put yourself in Eve's place, holding UIXYUHTFNARV, with all the time in the world to try every possible pad. Choose what she hopes to find:</p>
@@ -536,7 +631,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="05-enigma">
 <h2>5. A machine that changes the alphabet at every letter</h2>
-<p>The keyword cipher failed because its sequence of alphabets was short and came round again. The pad never came round, but could not be supplied. Between them lies a machine: let wheels and wires produce a different alphabet for every letter, in a sequence so long that it never repeats within a message, and let the two operators agree only on how to set the machine up. The German Enigma, used throughout the Second World War, is the famous one. Below is ours, wired like the army's. Step through our message, or press any letter on its keyboard, and follow the current:</p>
+<p>A pad consumes one secret letter for every letter sent. What if Alice and Bob could instead carry identical machines and agree only on their starting settings? The German Enigma of the Second World War used wheels and wires to change the alphabet as the operator typed. Our machine follows the army model. Step through the message and watch the current on successive presses of I.</p>
 <figure class="demo" data-demo="enigma-path" data-ratio="4:3"></figure>
 <p>Pressing a letter sends current through the <strong>plugboard</strong>, where a <strong>cable</strong> may swap the letter for another; then through three <strong>rotors</strong>, wheels wired inside to scramble the alphabet; into the <strong>reflector</strong>, which turns it back through the rotors by another route; through the plugboard again; and to a lamp. The lamp that lights is the letter of ciphertext. Our message comes out as <span class="role-open">YLQTCQISNQWB</span>. (The army plugged ten cables. Ours has three, so that the wiring in the figure can still be followed.)</p>
 <p>Since the current's route can be travelled either way, the machine undoes itself: <a class="act" data-act="enigma-path" data-call="reset">reset the rotors</a>, <a class="act" data-act="enigma-path" data-set="text=ct">type the ciphertext</a>, and the lamps spell the message. Bob needs the same machine and the same <strong>setting</strong>: which rotors, in which order, turned to which letters, with which cables. The setting is Enigma's key.</p>
@@ -562,7 +657,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="06-bits">
 <h2>6. Letters become bits</h2>
-<p>Vernam's teleprinter of 1917 had already left the alphabet behind. It sent each character as five electrical impulses, on or off, and combined each impulse of the message with the matching impulse of a key tape: the result was "on" when the two differed. That operation is XOR, and it is the pad for a world of <strong>bits</strong>. From here on our message is its 16 bytes, comma and spaces included: <span class="role-plain">56 65 6e 69</span> for "Veni", and so on. Below are those first four bytes, bit by bit. Click a bit of the key:</p>
+<p>Put the spaces and commas back. “Veni, vidi, vici” now takes 16 bytes. The first four are <span class="role-plain">56 65 6e 69</span>. Each byte contains eight switches, or <strong>bits</strong>, each on or off. In 1917 Vernam’s teleprinter used five pulses per character. It paired each pulse with one from a key tape and sent “on” when they differed. That rule is XOR. Try changing just one bit of the key beside “Veni”.</p>
 <figure class="demo" data-demo="bits-xor" data-ratio="3:1"></figure>
 <p>Flip one bit of the <span class="role-key">key</span> and exactly one bit of <span class="role-open">ciphertext</span> flips with it: the one underneath. <a class="act" data-act="bits-xor" data-set="again=true">XOR with the key a second time</a> and the message is back, because flipping a bit twice leaves it alone. Encrypting and decrypting are the same operation. With a random key as long as the message this is the one-time pad, as unbreakable and as unaffordable as before. What we want is a cipher that takes a short key and still leaves Eve nothing better than trying every key.</p>
 <p>How long must a short key be? Now that keys are bits, counting them is easy: a key of n bits has 2<sup>n</sup> values. The work ruler was made for this. Pick a key length and someone to do the searching:</p>
@@ -577,7 +672,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <section id="07-des">
 <h2>7. DES: sixteen rounds and a short key</h2>
 <p>In 1973 the United States standards bureau asked for something new: one cipher, published in full, that anyone could use. Nothing suitable arrived. It asked again in 1974, and IBM answered with the work of Horst Feistel, who had been building ciphers on Shannon's recipe under the name Lucifer.</p>
-<p>Feistel had also solved a practical problem. A cipher must be undone by its owner, and rounds of tangling are not obviously reversible. A cipher of this kind takes a fixed number of bits at a time, a <strong>block</strong>. His arrangement is below, on a toy block of 8 bits split into a left and a right half. Step through it, forwards and then back:</p>
+<p>Before Feistel could hide Alice’s bytes, he had to make sure Bob could get them back. Each round takes a fixed-size group of bits, a <strong>block</strong>. Our tiny block has eight bits. Follow the right half through one round, then run that round backwards. Which four bits make the return trip possible?</p>
 <figure class="demo" data-demo="des-feistel" data-ratio="16:9"></figure>
 <p>In each round the right half and a <strong>round key</strong>, a few bits of the key picked differently for each round, go into a function, the result is XORed into the left half, and the halves change places. Look at what a round leaves behind: the old right half is still there, untouched. So anyone with the round key can compute the same function again and XOR it off. The ladder of rounds, climbed again with the round keys in reverse order, takes 69 back to 5C.</p>
 <p>The function is never run backwards, and so it can be anything at all: <a class="act" data-act="des-feistel" data-set="f=and">one that throws information away</a>, even <a class="act" data-act="des-feistel" data-set="f=const">a constant</a>, which makes a bad cipher that still decrypts. The designer is free to make the function as tangled as he likes.</p>
@@ -605,7 +700,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <h2>8. AES: sixteen bytes, ten rounds</h2>
 <p>In 1997 the standards institute, by then called NIST, announced a contest. Anyone in the world could submit a cipher. Every design, and every attack on it, would be public, and the winner would be free for all to use. It had to take keys of 128, 192 or 256 bits and work on blocks of 128 bits. (This section uses the shortest key, the version called AES-128, which has ten rounds; the longer keys take twelve and fourteen.)</p>
 <p>Fifteen candidates came from twelve countries, and their designers spent two years breaking one another's work in the open. In October 2000 NIST chose Rijndael, by two Belgians, Joan Daemen and Vincent Rijmen. It became the Advanced Encryption Standard, <strong>AES</strong>, on 26 November 2001, and in surveys of popular websites it is still the cipher that most servers choose.</p>
-<p>AES is not a Feistel ladder. Every round changes the whole block, and decryption runs the exact inverse of each step. A block is 16 bytes, which AES arranges in a square, and our message happens to be exactly 16 bytes long. Point at a character to find its place:</p>
+<p>AES rearranges an entire block at each round. To decrypt it, Bob must undo each operation in reverse order. One block holds 16 bytes, just enough for our three Latin words with their commas and spaces. Point at “Veni” one character at a time. Does the first word run across the square or down it?</p>
 <figure class="demo" data-demo="aes-grid" data-ratio="16:9"></figure>
 <p>The bytes fill the square column by column. While it is being worked on, the square is called <strong>the state</strong>. The first thing done to it, before any round, is the simplest: <a class="act" data-act="aes-grid" data-set="added=true">XOR with the key</a>. (The key throughout this section is the one in the standard's worked example; it begins 2b 7e 15 16.) Then come ten rounds of four steps each, except that the last round skips one. Three of the four steps use no key at all: they are fixed, public scrambling. Let's take them one at a time.</p>
 <h3>A table with nothing up its sleeve</h3>
@@ -630,11 +725,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>How well does it spread? Flip one bit of the message and count:</p>
 <figure class="demo" data-demo="aes-avalanche" data-ratio="16:9"></figure>
 <p>One byte differs at the start, four after one round, all sixteen after two. At the end 63 of the 128 bits differ: half, give or take chance. The designers knew of no shortcut attack on more than six rounds and added four as a margin. Twenty-five years on, the best attack known against the full cipher needs about 2<sup>126</sup> steps, about four times better than trying every key and of no practical use. Since 2010 processors have had instructions that perform a whole AES round at once.</p>
-<p>AES does one thing: it turns 16 bytes into 16 bytes. Alice's letter, with its spaces and full stops, is 374 bytes long.</p>
+<p>Alice’s longer letter won’t fit in that square. Its 374 bytes fill 23 complete blocks and leave six bytes over. How should Alice join the blocks together?</p>
 </section>
 <section id="09-modes">
 <h2>9. From one block to a whole message</h2>
-<p>The obvious way to encrypt a long message with a block cipher is to cut it into blocks and encrypt each one. Below, three messages are treated that way. Look at the ciphertext of the first:</p>
+<p>Try the simplest arrangement. Alice cuts the text into blocks and encrypts each under the same key. Cover the original with your hand. Can you tell which orders repeat by looking at the ciphertext alone?</p>
 <figure class="demo" data-demo="ecb-same" data-ratio="16:9"></figure>
 <p>The order "Attack at dawn!!" appears three times, and so does its block of ciphertext. Eve cannot read it, but she sees that the first, second and fourth orders are the same, and, in <a class="act" data-act="ecb-same" data-set="text=form">the form</a>, that two people voted alike. A block cipher under a fixed key is a substitution cipher after all. Its alphabet has 2<sup>128</sup> letters, far too many to count, but equal blocks still give equal blocks. <a class="act" data-act="ecb-same" data-set="text=letter">Alice's letter</a> happens to contain no repeated block. Data with any regularity does, and the classic illustration is a picture:</p>
 <figure class="demo" data-demo="ecb-picture" data-ratio="11:5"></figure>
@@ -669,12 +764,12 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Why would anyone want a second cipher beside AES? One reason is the way AES is usually written in software: as lookups in tables, at places that depend on the key. A processor answers faster for a place it has looked at lately, and that difference can be measured from outside; <a href="#22-leaks">section 22</a> comes back to it. ChaCha20 looks nothing up, and which numbers it touches never depends on the key. The other reason is speed:</p>
 <figure class="demo" data-demo="cha-speed" data-ratio="5:2"></figure>
 <p>On a phone chip without AES instructions, measured in 2014, ChaCha20 ran three times faster than AES. (Each was timed together with its tag, a companion that <a href="#12-mac">section 12</a> introduces.) <a class="act" data-act="cha-speed" data-set="chip=xeon">On a server chip that has them</a>, AES won. So a connection negotiates: both ends know both ciphers and choose what suits the hardware. Today's standard for web connections requires AES and recommends ChaCha20 beside it.</p>
-<p>Both do the same job equally well: they hide a message. Neither does anything about a different danger, which the next two sections take up. Whoever is on the wire might do more than read.</p>
+<p>Eve can copy the encrypted bytes without learning the words. But back on the first pair of cards, Bob also knew when a bit had changed. Where did that second row of bytes come from?</p>
 </section>
 <section id="11-hash">
 <h2>11. A fingerprint for any message</h2>
-<p>Suppose Bob wants to be sure that the long letter he received is the one Alice sent. Comparing the two copies letter by letter would take a second, safe way of sending the whole text, and with one of those they would not have needed the wire at all.</p>
-<p>What they want is a fingerprint: something short that could belong only to this text. (How the fingerprint itself reaches Bob untouched is the next section's business. First the tool.) The tool for it is a <strong>hash function</strong>, and what it produces is a <strong>digest</strong>. You have used one; SHA-256 is everywhere. Below it runs on a few messages. Choose among them and watch the lower map, which marks the bits that differ from the digest of our message:</p>
+<p>Suppose Alice can read out a few numbers to Bob over a trusted line. Can he use those few numbers to check all 374 bytes of her letter, right down to the last full stop?</p>
+<p>A <strong>hash function</strong> takes the entire letter and computes a short fingerprint, the <strong>digest</strong>. Different letters can have the same fingerprint. What matters is how hard it is to find such a pair. Pick a message below. The lower map marks every bit of its SHA-256 digest that differs from the digest of “Veni, vidi, vici”.</p>
 <figure class="demo" data-demo="hash-any" data-ratio="16:9"></figure>
 <p>Three things to notice. The digest is always 32 bytes, whether the input is 16 bytes or <a class="act" data-act="hash-any" data-set="msg=letter">Alice's whole letter</a>. There is no key: anyone can compute it. And a tiny change, one letter, <a class="act" data-act="hash-any" data-set="msg=vicj">from "vici" to "vicj"</a>, changes 120 of the digest's 256 bits: about half, as if the two digests were unrelated. A hash function is the spreading machinery of a cipher with no secret and no way back.</p>
 <p>The inside will look familiar. Step through SHA-256 at work on our message:</p>
@@ -691,7 +786,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <figure class="demo" data-demo="hash-fall" data-ratio="5:2"></figure>
 <p>MD5, from 1991, has 128-bit digests, so a collision should cost 2<sup>64</sup> tries. In 2004 Wang, Feng, Lai and Yu found a shortcut. By 2008 it had been used to forge a certificate that let its makers vouch for any website they liked, the subject of <a href="#19-certificates">section 19</a>, and in 2012 to sign the Flame spying software in Microsoft's name; today an MD5 collision takes less than a second.</p>
 <p>SHA-1 went the same way more slowly: a shortcut on paper in 2005, a real collision in 2017 at a cost of 6,500 processor-years and 110 years of graphics-card time, and by 2020 a variant cheap enough to do on rented hardware. Notice the delay: each stayed in use for years after the first warning.</p>
-<p>SHA-256 belongs to the same family and has no known shortcut. Even so a quite different design, SHA-3, was standardised in 2015 after another open contest, so that a spare would be ready.</p>
+<p>For SHA-256 there is no known practical way to find a collision. NIST standardised another design, SHA-3, in 2015 after an open contest. Either way, Bob still needs a trusted copy of the digest. If Alice puts it beside the letter, anyone can replace both.</p>
 </section>
 <section id="12-mac">
 <h2>12. Secret is not the same as untouched</h2>
@@ -714,11 +809,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>From one key and one nonce ChaCha20 makes keystream. Its first block becomes the one-time key of the tag; the rest encrypts the message. The tag is computed over the ciphertext and over a header that travels in clear but must not be altered, such as who the message is for. Bob computes the tag first, and decrypts only if it matches. Try <a class="act" data-act="mac-seal" data-set="attack=bit,step=4">a flipped bit</a> or <a class="act" data-act="mac-seal" data-set="attack=header,step=4">a changed header</a>: the message is refused unread. The order matters. By checking before he decrypts, Bob never lets a forged ciphertext near his cipher, which shuts out a family of attacks that <a href="#22-leaks">section 22</a> will show.</p>
 <p>The combination is called <strong>authenticated encryption</strong>, and the current version of the web's protocol, from 2018, allows nothing else. The pair here is ChaCha20 with a tag named Poly1305. AES's usual partner is a polynomial tag too, worked in a different arithmetic, in a mode called GCM. It uses the first counter block of <a href="#09-modes">section 9</a> to mask each tag, but its secret number, unlike ChaCha20's, stays the same for every message under one key.</p>
 <p>Their fatal rule is the pad's, one more time: a repeated nonce gives away not only the messages but the power to forge tags. In 2016 a scan of the web found 184 servers doing exactly that.</p>
-<p>Alice and Bob can now talk in secret and without interference, given a shared key; where that key comes from is the second half of this page. First, one more everyday use of hashing, one that goes wrong often enough to need a section of its own.</p>
+<p>You can now account for both rows on Eve’s copy. A cipher hides the words. The tag lets Bob check them before he acts on them. Both jobs depend on a secret that Alice and Bob somehow share. Before we ask how they got it, consider a familiar case where a secret belongs to just one person.</p>
 </section>
 <section id="13-passwords">
 <h2>13. Storing a password</h2>
-<p>A server has to check your password, and it should not keep it. In December 2009 a company named RockYou was broken into. It had stored 32 million passwords as plain text, and they were simply read. The table below belongs to such a server. Choose what it stores:</p>
+<p>A site needs to check that you know your password. What should it keep between visits? In December 2009, a breach at RockYou exposed 32 million passwords stored as plain text. Choose what the fictional service below retains and compare what its records reveal.</p>
 <figure class="demo" data-demo="pw-leak" data-ratio="2:1"></figure>
 <p>Storing digests looks like the cure: the server hashes what you type and compares, and a thief gets only digests, which cannot be run backwards. But look at the bracketed rows. Equal passwords have equal digests, so the thief sees who shares a password, and in a large table the commonest digest is the commonest password. <a class="act" data-act="pw-leak" data-set="store=salted">Add a <strong>salt</strong></a>, a few random bytes kept beside each digest and hashed together with the password, and no two rows are alike.</p>
 <p>The deeper trouble is that a password is not a key. A key is 128 random bits; a password is something a person can remember. The thief does not attack the hash function. She guesses:</p>
@@ -737,7 +832,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="14-keys">
 <h2>14. Too many keys and nobody to carry them</h2>
-<p>Every cipher so far has the same precondition, and we have been stepping round it since Caesar: Alice and Bob must hold the same key before they start, and Eve must not. How did the key get there? For two people who can meet, the answer is a walk. For a network it is something else. Drag the number of people:</p>
+<p>Cover the message and look at the two little keys on the first pair of cards. We’ve been assuming they match since the day Alice and Bob set their alphabet wheels. They could meet in person once. But what if everyone in a network wants to write privately to everyone else? Increase the number of people and count the pairs.</p>
 <figure class="demo" data-demo="keys-pairs" data-ratio="16:9"></figure>
 <p>If every two people need a key of their own, ten people need 45 keys and a hundred need 4,950: the number grows with the square of the crowd. Each of those keys had to travel in secret before the first message could, by courier or by registered post. And a stranger, someone you had never dealt with, could not be reached at all.</p>
 <p>The obvious improvement is a middleman. Let everyone share one key with a trusted centre, and let the centre hand out a new key whenever two of them want to talk:</p>
@@ -751,7 +846,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="15-clock">
 <h2>15. Arithmetic that goes round</h2>
-<p>We need a different kind of arithmetic, and you already own it. On a clock, 10 o'clock plus 5 hours is 3 o'clock: you count round and keep only where you land. The shift cipher did exactly this, with 26 places where a clock has 12. Try it below, then <a class="act" data-act="clock-add" data-set="op=mul">switch to multiplying</a>:</p>
+<p>Turn the cipher wheel into a clock. On the alphabet a step past Z takes you to A. On a clock five hours after ten brings you to three. What matters is where you land. Try adding a few steps, then <a class="act" data-act="clock-add" data-set="op=mul">switch to multiplying</a>.</p>
 <figure class="demo" data-demo="clock-add" data-ratio="16:9"></figure>
 <p>On a clock of 26 places V is 21, and a shift of 3 lands on 24, which is Y. Multiplying is repeated adding: 21 times 3 is 63, which is twice round and 11 more. The proper name is <strong>modular arithmetic</strong>. The size of the clock is the modulus, and one says "63 <strong>modulo</strong> 26 is 11". Nothing here is harder than taking a remainder.</p>
 <p>The interesting clocks have a prime number of places, because on those every multiplication can be undone: each number other than zero has a partner that multiplies with it to 1, and dividing by a number means multiplying by its partner. We'll use 23.</p>
@@ -773,7 +868,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="16-dh">
 <h2>16. A secret agreed in the open</h2>
-<p>Here is the law. Raise the base to one power and then raise the result to another, and you get the same number as when you do it in the other order. Five to the 6th, then to the 15th, equals five to the 15th, then to the 6th. That harmless fact from school, on a clock where the way back is closed, lets two people agree on a secret in public. The idea is easiest to see first with paint. In this one figure colours are paint, and not the roles they have everywhere else on the page. Choose two secret colours and press <a class="act" data-act="dh-paint" data-call="mix">Mix</a>:</p>
+<p>Alice raises 5 to the sixth power. Bob raises the result to the fifteenth. If Bob goes first, they end up at exactly the same number. Multiplying 6 by 15 gives the same exponent either way. This still works on a clock. To see why that helps, give each person a private paint colour and press <a class="act" data-act="dh-paint" data-call="mix">Mix</a>. For this picture the colours are the actual ingredients.</p>
 <figure class="demo" data-demo="dh-paint" data-ratio="16:9"></figure>
 <p>Alice and Bob each stir a secret colour into a copy of a common paint and send the result. Each then stirs their own secret into the pot that arrived. Both pots now hold the common paint and both secrets: the same colour. Eve has the common paint and the two mixtures. Stirring those together gives her a pot with the common paint in it twice, which is a different colour. The picture stops being accurate at one point: real paint could be analysed. The numbers, at real sizes, cannot be undone by any method anyone knows.</p>
 <p>Now with numbers. The clock of 23 places and the base 5 are public. Each side picks a secret exponent:</p>
@@ -791,7 +886,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>It also has a virtue that turned out to matter a great deal. The secrets can be thrown away. Choose a scheme below and press "Steal Bob's secrets today":</p>
 <figure class="demo" data-demo="dh-forward" data-ratio="2:1"></figure>
 <p>If Bob uses the same secret exponent for every conversation, a thief who records the traffic for years and one day steals that exponent opens every conversation in the archive. If both sides pick new secrets each time and erase them afterwards, <a class="act" data-act="dh-forward" data-set="scheme=fresh">there is nothing left to steal</a>: the keys that protected the old conversations no longer exist anywhere. This property is called <strong>forward secrecy</strong>, and today's protocols insist on it.</p>
-<p>The shared secret, put through a hash, becomes a <strong>session key</strong> for AES or ChaCha20. Two strangers, one wire, a listener, and a key. What they still cannot do is send a message to someone who is not there to answer.</p>
+<p>That explains the two matching keys in our opening exchange. Each person needs a private input as well as the other’s public number. Both can derive a <strong>session key</strong> from their shared secret. One question the paint pots didn’t answer is whose mixture arrived. Another is how Alice can send Bob a first letter while he’s asleep.</p>
 </section>
 <section id="17-rsa">
 <h2>17. RSA: a lock anyone can close</h2>
@@ -817,11 +912,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>There is a second weakness, in how the lock is used. Suppose Alice sends one of three possible orders:</p>
 <figure class="demo" data-demo="rsa-textbook" data-ratio="16:9"></figure>
 <p>The same message always gives the same ciphertext, and the key for encrypting is public. So Eve encrypts each possible order herself and compares. She has read the message without going near the trapdoor. The cure is <a class="act" data-act="rsa-textbook" data-set="pad=true">random <strong>padding</strong></a> (no relation to the one-time pad): Alice mixes fresh random bytes into the message before encrypting, so that no two ciphertexts are alike. Padding proved delicate as well. In 1998 Daniel Bleichenbacher showed that a server which merely reveals whether a decrypted message was padded correctly can be made to decrypt anything, with about a million well-chosen questions, and variants of his attack still worked against real servers in 2017.</p>
-<p>For years the web did use RSA to send keys: the browser picked a secret, locked it with the server's public key and sent it. For reasons like that, and because a stolen RSA key then opens every recorded conversation it ever protected, the current version of the web's protocol no longer allows it. The exchange of the last section does that job. RSA's lasting use is the one its inventors put first in the title of their paper: digital signatures.</p>
+<p>Older versions of TLS let a browser encrypt a secret under the server’s long-lived RSA key. Anyone who later got that private key could read the recorded exchanges it protected. TLS 1.3 dropped that way of sending keys. RSA can still do another job in TLS. Bob can sign his part of the conversation.</p>
 </section>
 <section id="18-signatures">
 <h2>18. A signature: the lock run backwards</h2>
-<p>Run the lock backwards. With RSA, anyone can encrypt and only Bob can decrypt. Suppose instead that Bob applies his private key to something. Anyone can undo that with his public key, so it hides nothing. But only Bob could have done it. That is a <strong>signature</strong>. Step through Bob signing a reply:</p>
+<p>Alice wants to show someone else that Bob signed a reply. A tag under their shared key won’t settle it. Alice could have made that tag herself. With a digital <strong>signature</strong> Bob alone holds the signing key, while anybody can check his work. Step through a toy RSA signature and watch which key each person uses.</p>
 <figure class="demo" data-demo="sig-rsa" data-ratio="2:1"></figure>
 <p>Bob does not sign the message itself, which may be long, but its digest, here cut down to the toy number 1234. He raises it to the power of his private key, 2753, gets <span class="role-proof">1512</span>, and sends that along with the message. Alice raises 1512 to the public 17th power and gets 1234 back. She hashes the message she received and also gets 1234. The two agree, so this is the message Bob signed. To <strong>sign</strong> takes the private key; to <strong>check</strong> takes only the public one.</p>
 <p>Notice how much rests on the hash: if Mallory could find another message with the same digest, Bob's signature would fit that one too. This is why collisions were worth a section.</p>
@@ -843,7 +938,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="19-certificates">
 <h2>19. Whose key is this?</h2>
-<p>An answer to "whose key is this?" was proposed in 1978 by Loren Kohnfelder, a student at MIT, in his bachelor's thesis: let someone whom both sides already trust sign a statement that ties the name to the key. He called such a statement a <strong>certificate</strong>. Build one up:</p>
+<p>The name on the envelope says bob.example. How does Alice know that the public key inside belongs to that name? In his 1978 MIT bachelor’s thesis Loren Kohnfelder proposed asking someone Alice already trusts to sign a statement linking the two. He called that statement a <strong>certificate</strong>. Put one together.</p>
 <figure class="demo" data-demo="cert-card" data-ratio="2:1"></figure>
 <p>A name, bob.example. A public key. The dates between which the statement holds. The name of the issuer who vouches for it. And the issuer's signature over all of that, so that no byte of it can be changed. The issuer is called a <strong>certificate authority</strong>, a <strong>CA</strong>. Anyone who holds the CA's public key can check the certificate, and then knows Bob's key as surely as they trust the CA. (The last part of the figure is the small print, which is signed with the rest. Its receipts come into play further down.)</p>
 <p>Which only moves the question: whose key is the CA's? The chain has to end somewhere, and it ends inside your device. Step through what a browser does:</p>
@@ -863,7 +958,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Certificates used to cost money and effort, and most sites did without. That changed fast:</p>
 <figure class="demo" data-demo="cert-spread" data-ratio="5:2"></figure>
 <p>In March 2015, 39% of the pages loaded by Chrome on Windows came over an encrypted connection. By November 2026 it was 95%. Free, automatic certificates arrived at the end of 2015, and the line climbs steeply in the years after. Certificates are also living shorter lives: at most 398 days until this year, 200 since March 2026, 100 from March 2027 and 47 from 2029.</p>
-<p>So the answer to "whose key?" is not mathematics. It is an institution: a list of roots chosen by a few companies, CAs that check who controls a name, and logs that keep the CAs honest. It is the least elegant part of the system, and it works. We now go back to the mathematics, because the keys have been getting long, and every connection has to carry them across the wire.</p>
+<p>There are two quite different checks here. A signature binds the certificate to its issuer. A policy on Alice’s device decides which issuers to trust, and public logs make mistakes easier to spot. All those keys and signatures take up room. What would it cost to send shorter ones?</p>
 </section>
 <section id="20-curves">
 <h2>20. Elliptic curves: the same trick with shorter keys</h2>
@@ -885,11 +980,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>For 128 bits of security a curve needs keys of 256 bits (the best attack on the curve of X25519, in very wide use, takes about 2<sup>125</sup> steps, and ratings round to the nearest level), where RSA or a prime clock needs 3,072, and <a class="act" data-act="ec-short" data-set="level=4">at higher levels</a> the gap widens. On the wire, a key share takes 32 bytes where it took 384, and a signature 64.</p>
 <p>One curve in very wide use on the web was published in 2006 by Daniel Bernstein. Its clock has 2<sup>255</sup> − 19 places, which gives it the name Curve25519; the exchange on it is called X25519, and its secrets, key shares and shared secrets are all 32 bytes long. Every constant in it follows from stated rules, and that was deliberate.</p>
 <p>The older standard curves of 1999 contain constants derived from a seed that the NSA supplied and never explained. No weakness has been found in them, but after 2013, when the NSA's hand in another standard came into question (the next section tells that story), the missing explanation became, for some, a reason to prefer other curves. The demonstration at the top of this page ran X25519. Curves sign as well: the signature of <a href="#18-signatures">section 18</a> works on points just as it did on the clock.</p>
-<p>Shorter keys, then, and the same idea. And one assumption that has gone unexamined since <a href="#04-pad">section 4</a>: that all these secrets are picked "at random".</p>
+<p>Now imagine that Eve can predict the secret Alice will use the next time she sends a letter. All the trouble we took to make the computation hard to reverse would be wasted. Where does Alice get an unpredictable input? We last worried about the supply of secrets with the <a href="#04-pad">one-time pad</a>.</p>
 </section>
 <section id="21-randomness">
 <h2>21. Where keys come from</h2>
-<p>Pads, keys, secret exponents, fresh numbers: this page has said "pick one at random" a dozen times. But a computer is a machine for doing exactly what it is told. Where does it get a number that nobody can guess? Start with what does not work. Programming languages come with a function that returns "random" numbers, and a simple one is below. Press <a class="act" data-act="rand-lcg" data-call="next">Next number</a> a few times:</p>
+<p>Reload this page and repeat the same sends. Eve will see the same sequence. For a lesson that’s useful. For a private letter it would be disastrous if a stranger could reproduce Alice’s secrets. How much does a sequence of numbers reveal about the machine that made it? Press <a class="act" data-act="rand-lcg" data-call="next">Next number</a> a few times.</p>
 <figure class="demo" data-demo="rand-lcg" data-ratio="16:9"></figure>
 <p>The numbers look patternless, and would pass many statistical tests. But each one is computed from the one before by a fixed rule: multiply, add, take a remainder. Press <a class="act" data-act="rand-lcg" data-call="reveal">Let Eve predict</a>: she knows the rule's form and its clock of 251 places, and from three outputs she solves for its two secret constants and names every number that will ever follow. Looking random and being unpredictable are different properties, and cryptography needs the second.</p>
 <p>Unpredictability has to come from outside the program, and operating systems collect it:</p>
@@ -913,7 +1008,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="22-leaks">
 <h2>22. The mathematics holds and the code leaks</h2>
-<p>AES, ChaCha20, SHA-256, the exchange, RSA at full size: nobody on this page has broken the mathematics of any of them. A cipher on paper takes an input and gives an output. A cipher on a machine also takes time, draws power and returns error messages, and none of that was in the design. Take the simplest case. A server checks the tag on a message by comparing it with the right one byte by byte, stopping at the first byte that differs. Mallory sends guesses and measures how long each answer takes. Press <a class="act" data-act="leak-compare" data-call="run">Run the attack</a>:</p>
+<p>Bob’s check ought to give the same answer for every invalid seal. On a real machine, “no” can come slowly or quickly. If the program stops at the first mismatched byte, its running time depends on where the mismatch sits. <a class="act" data-act="leak-compare" data-call="run">Run this toy comparison</a> and watch the amount of work the verifier does.</p>
 <figure class="demo" data-demo="leak-compare" data-ratio="16:9"></figure>
 <p>A guess whose first byte is right takes a moment longer to refuse, because the comparison went one byte further. So Mallory tries the 256 values of the first byte and keeps the slowest, then does the same for the second byte, and so on. A four-byte tag that should cost four billion guesses falls after about a thousand guesses at its bytes, each one timed many times over. A real tag of 32 bytes would fall after at most 8,192 such guesses.</p>
 <p>The repair is to <a class="act" data-act="leak-compare" data-set="const=true">compare every byte every time</a>, right or wrong, so that the time says nothing. Code written like that is said to run in <strong>constant time</strong>. The general thing, a secret escaping by a route that nobody designed, is called a side channel; I'll say a <strong>leak</strong>.</p>
@@ -936,7 +1031,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="23-tls">
 <h2>23. One connection, start to finish</h2>
-<p>A protocol is the order in which the parts are used, and a wrong order breaks things that are each sound. The protocol behind the padlock began in 1995 at Netscape as SSL and is now called <strong>TLS</strong>. Its history is this page in miniature. Scrub through it:</p>
+<p>Let Alice’s browser write to bob.example. Should the browser trust the key before it has checked the name? When can it send the letter? The rules that fix the order of those steps form a protocol. The one used for HTTPS began in 1995 at Netscape as SSL. Today we call it <strong>TLS</strong>. Move along its timeline and look for familiar mistakes.</p>
 <figure class="demo" data-demo="tls-line" data-ratio="2:1"></figure>
 <p>Every flag is an attack, and nearly every one uses something from an earlier section: a predictable first block in CBC, the leaning bytes of RC4, a filling check that leaked, RSA padding that leaked, blocks of 64 bits. Several of them used a relic of politics. In the 1990s American law held exported software to deliberately weak keys. The rule was relaxed in 2000, but servers went on accepting the weak modes, and <a class="act" data-act="tls-line" data-set="year=2015">in 2015</a> it turned out that an attacker in the middle had only to ask for them.</p>
 <p>The current version, TLS 1.3, was finished in 2018 after four years of public drafts, and its answer was to remove: no CBC, no RC4, no RSA for sending keys, nothing weak to fall back to.</p>
@@ -962,7 +1057,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="24-ratchet">
 <h2>24. A new key for every message</h2>
-<p>A chat between two people is one long conversation with gaps. If it is protected like a web connection, with keys agreed at the start, those keys sit on both phones for as long as the chat lasts. Drag the moment at which one phone is seized, stolen or infected:</p>
+<p>Suppose Alice and Bob carry on the same conversation for years. If one key protected every letter, how much of that correspondence would be exposed by losing a phone on Tuesday? Move the marker for the loss. Watch the letters on both sides of the line.</p>
 <figure class="demo" data-demo="rat-seize" data-ratio="5:2"></figure>
 <p>Whoever gets the key gets everything: the messages recorded off the wire over past months, and every message still to come. Forward secrecy, as <a href="#16-dh">section 16</a> defined it, protected past conversations. Here there is only one.</p>
 <p>The first improvement is never to keep a key. Step through it:</p>
@@ -1011,11 +1106,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Everything built on factoring or on the way back: RSA, the exchange on a clock, the exchange on a curve, and every signature made with them. Sections <a href="#15-clock">15</a> to <a href="#20-curves">20</a>, in other words. <a class="act" data-act="q-table" data-set="row=4">The ciphers</a> and hashes stand. Against those the main quantum tool is Grover's search, which needs the square root of the number of tries: 2<sup>64</sup> steps for a 128-bit key. But those steps must run one after another, and sharing them out among many machines gains little. NIST's judgement is that AES-128 will remain secure for decades.</p>
 <p>If the machine is years away, why act now? Because of what Eve has been doing since the first figure on this page: recording. Set the three numbers below:</p>
 <figure class="demo" data-demo="q-harvest" data-ratio="5:2"></figure>
-<p>Traffic captured today can be opened whenever the machine arrives. If a secret must stay secret for ten years and changing the world's cryptography takes five, then a machine that arrives in less than fifteen years arrives too soon. This applies to the key exchange, which protects the content. Signatures are another matter, since a signature forged in the future cannot fake a conversation in the past. So the exchange has to be replaced first, and by something whose difficulty does not come down to finding a period.</p>
+<p>If Eve keeps today’s traffic, a future machine capable of solving the key exchange could still expose the letter. Give the letter ten years of useful secrecy and allow five years to replace the system. A machine arriving in less than fifteen years is already a concern. A future forgery cannot change a conversation that has finished, though signatures on long-lived documents raise other questions. Start with the exchange. Can we base it on a different problem?</p>
 </section>
 <section id="26-lattices">
 <h2>26. Hiding a secret in noise</h2>
-<p>We need a new one-way step, with no cycle hiding in it. The replacement standardised for agreeing on keys comes from geometry. Start with a pattern of points in the plane: every place you can reach by whole steps of two arrows. Move the sliders to walk about on it, and switch between two pairs of arrows:</p>
+<p>For the next exchange, picture a sheet of paper covered in dots. Start at the origin. You may move by whole steps along either of two arrows, forwards or backwards. Mark every place you can reach. Now switch the arrows. Which dots, if any, disappear?</p>
 <figure class="demo" data-demo="lat-basis" data-ratio="4:3"></figure>
 <p>The set of points is a <strong>lattice</strong>, and a pair of arrows that reaches all of it is a <strong>basis</strong>. One lattice has many bases. The short pair, nearly at right angles, makes it easy to get anywhere. <a class="act" data-act="lat-basis" data-set="basis=bad">The long pair</a>, nearly parallel, reaches exactly the same points, but a near neighbour of the origin now takes large steps in opposite directions that almost cancel.</p>
 <p>Here is a question that sounds easy. Given a spot somewhere in the plane, which lattice point is nearest to it? Move the spot, or switch the arrows:</p>
@@ -1056,14 +1151,14 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>The web had not waited for the standard:</p>
 <figure class="demo" data-demo="kem-spread" data-ratio="5:2"></figure>
 <p>Chrome switched the hybrid on in 2024 and Apple's systems followed in 2025. On one large network the part of the traffic agreeing its keys this way went from 1.8% in March 2024 to about 57% in the third quarter of 2026, by a provisional count (and what was counted changed in between, from connections to requests). The deadlines still lie ahead: the most valuable United States federal systems are to agree their keys in a way that resists a quantum computer by the end of 2030 and signatures by the end of 2031, and the United Kingdom's plan runs to 2035.</p>
-<p>So here, at last, is the figure this page began with, as it runs today. Step through it:</p>
+<p>Revisit the letter from the opening, this time inside a hybrid TLS handshake. Follow the two components of each key share. Which component of Bob’s reply has to wait for Alice’s first message?</p>
 <figure class="demo" data-demo="kem-today" data-ratio="8:5"></figure>
-<p>A hello whose key share carries two things: a point on a curve and an ML-KEM public key. An answer with a point and a ciphertext. Two secrets, hashed together with the transcript into keys. A chain of certificates, a signature over everything said, a tag from each side. Then records, sealed with AES or ChaCha20 under keys that exist for this connection only. You know what each of those is, why it is there, and what became of the thing it replaced.</p>
+<p>Bob needs Alice’s ML-KEM public key to produce the ciphertext that goes back to her. The other half of his reply, a point on a curve, he can prepare independently. The two secrets feed into key derivation along with a digest of the transcript. Watch the certificate chain, the server’s signature and the tag from each side. Only then do the sealed records carry our letter.</p>
 <p><a class="act" data-act="kem-today" data-set="quantum=true,step=6">Mark what a quantum computer would break</a>, and one part is still exposed: the signatures and certificates are of the old kind. That is a choice. A forged signature is useless against a conversation that has already happened, so there is time, and the new signatures are so large that Chrome's makers intend to change how certificates are delivered before adopting them. The contest between cipher and break that began with Caesar goes on. The difference this time is that the defence moved first.</p>
 </section>
 <section id="28-beyond">
 <h2>28. Beyond secrecy</h2>
-<p>Everything so far has served one purpose: getting a message from Alice to Bob unread and unaltered. The same mathematics does stranger things, and three of them deserve a short visit, because they have left the laboratory.</p>
+<p>Before you take Bob’s place at the mailbox, try three variations on the question “What may the other person learn?” Can Alice prove she knows a secret without revealing it? Can someone calculate with data they cannot read? Can five people hold one secret between them?</p>
 <h3>Proving without showing</h3>
 <p>Bob claims that he knows the secret exponent behind a public number: the private key for 13, on our clock of 23 places with base 2. He could prove it by revealing the 7, which would end its usefulness. They play a game instead. Press <a class="act" data-act="zk-rounds" data-call="round">Play a round</a> a few times:</p>
 <figure class="demo" data-demo="zk-rounds" data-ratio="16:9"></figure>
@@ -1089,7 +1184,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="29-reading">
 <h2>29. Further reading</h2>
-<p>These are the sources I would send a curious reader to next. Most are primary documents, and most are shorter and more readable than their reputations suggest.</p>
+<p>Keep these sources for later or <a href="#30-final">go straight to Bob’s inbox</a>. Many of the original papers are short enough to read in one sitting.</p>
 <ul>
 <li>Simon Singh, <em>The Code Book</em> (1999). The early sections of this page, told as stories, with worked breaks of the hand ciphers.</li>
 <li>Claude Shannon, <a href="https://archive.org/download/bstj28-4-656/bstj28-4-656_djvu.txt">"Communication Theory of Secrecy Systems"</a> (1949). Its second section assumes that the enemy knows the system, its tenth proves the pad perfect, and near the end is the recipe of tangling and spreading.</li>
@@ -1105,9 +1200,13 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </ul>
 </section>
 <section id="30-final">
-<h2>Final words</h2>
-<p>Look at the padlock in your browser again. It used to be an icon. Now it is a sentence you can read: key shares crossed in the open, in each direction a point on a curve and a block of noisy equations; a certificate tied a key to a name, and a log holds a record of it; a signature covered every byte that was said; and what you are reading arrived in numbered records, each sealed under a key that exists for this connection only.</p>
-<p>None of it is secret except the keys. Caesar's cipher failed the moment its method was known. What replaced it is built to be known, by everyone, and attacked for decades; its strength is that the attacks are public and have not worked. I hope the next time something breaks, you will enjoy reading how.</p>
+<h2>Which letter belongs to Bob?</h2>
+<p>Back to “Veni, vidi, vici”. Bob already accepted letter 7. Now he expects 8. Alice and Bob have checked each other’s identities and agreed on a secret key. Can Bob deliver every envelope that bears a valid seal?</p>
+<p>Try all three envelopes. Treat each as a separate delivery to the same inbox just after letter 7. Select an envelope, examine the number and the seal, then make your decision. The card shows only the first few digits of each value. The check uses all 16 bytes of the tag.</p>
+<figure class="demo" data-demo="sealed-letter" data-ratio="8:5"></figure>
+<p>One bit changed in a copy of letter 8. The tag caught the change. Letter 7 is genuine, down to the last bit. Only Bob’s memory of what he has already received can tell him that this one is old.</p>
+<p>We made the number visible for the puzzle and used it to form the nonce. In TLS 1.3 each end keeps count for itself. The receiver derives the nonce from the number it expects, so even an intact record checked out of turn will fail.</p>
+<p><a class="act" data-act="hello" data-set="msg=veni,flip=false,encrypt=true" data-call="send">Read the first letter again</a>. The two matching keys explain how Bob can read what Eve cannot. The seal explains why he can trust the bytes. And now you know what Bob needs to remember about the last letter before he accepts the next one.</p>
 </section>
 </main>
 <script>
@@ -1263,13 +1362,15 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     }
 
     _measure() {
-      const w = this.stage.clientWidth;
+      const width = this.stage.clientWidth;
+      const w = width && !this._dom ? Math.max(width, 358) : width;
       // Wide ratios leave no room on a phone, so narrow screens get a taller stage. Between a phone
       // and the full column (860px) the stage keeps the height it has at full width, down to 4:3:
       // a figure's text has a fixed size and does not shrink with the stage.
-      const ratio = w < 520 ? Math.min(this._ratio, 4 / 3) : Math.max(4 / 3, Math.min(this._ratio, (this._ratio * w) / 860));
+      const tall = this.id === 'hello' || this.id === 'sealed-letter';
+      const ratio = w < 520 ? Math.min(this._ratio, tall ? 0.78 : 4 / 3) : Math.max(4 / 3, Math.min(this._ratio, (this._ratio * w) / 860));
       this.stage.style.aspectRatio = String(ratio);
-      const h = this.stage.clientHeight;
+      const h = Math.round(this.stage.clientHeight * (w / width || 1));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const changed = w !== this.w || h !== this.h || dpr !== this._dpr;
       this.w = w;
@@ -1528,7 +1629,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
     pointer(h) {
       const st = this.stage;
-      const at = (e) => { const r = st.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+      const at = (e) => { const r = st.getBoundingClientRect(); return { x: (e.clientX - r.left)*this.w/r.width, y: (e.clientY - r.top)*this.h/r.height }; };
       let prev = null;
       const run = (fn, a, b) => { try { fn(a, b); } catch (e) { fail(this, 'pointer', e); } this.invalidate(); };
       if (h.down || h.drag) {
@@ -1652,22 +1753,34 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     // while scrolling. Pixels and frames are spent only near the viewport.
     for (const f of figures) mount(f);
 
-    const near = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        const d = demos.get(e.target.dataset.demo);
-        if (d) d._setNear(e.isIntersecting);
+    const nearby=new Set();
+    const syncVisibility=d=>{
+      const rect=d.stage.getBoundingClientRect();
+      const visible=d._near && rect.bottom>1 && rect.top<innerHeight-1;
+      if(d.visible===visible)return;
+      d.visible=visible;
+      if(!visible)active.delete(d);
+      else if(d._dirty || (d._tick && d.playing))wake(d);
+    };
+    const near=new IntersectionObserver(entries=>{
+      for(const e of entries){
+        const d=demos.get(e.target.closest("figure").dataset.demo);
+        if(!d)continue;
+        if(e.isIntersecting)nearby.add(d);
+        else nearby.delete(d);
+        d._setNear(e.isIntersecting);
+        syncVisibility(d);
       }
-    }, { rootMargin: '100% 0px' });
-    const seen = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        const d = demos.get(e.target.dataset.demo);
-        if (!d) continue;
-        d.visible = e.isIntersecting;
-        if (d.visible && (d._dirty || (d._tick && d.playing))) wake(d);
+    },{rootMargin:'100% 0px'});
+    const seen=new IntersectionObserver(entries=>{
+      for(const e of entries){
+        const d=demos.get(e.target.closest("figure").dataset.demo);
+        if(d)syncVisibility(d);
       }
     });
-    for (const f of figures) if (demos.has(f.dataset.demo)) { near.observe(f); seen.observe(f); }
-
+    for(const f of figures)if(demos.has(f.dataset.demo)){near.observe(f);seen.observe(demos.get(f.dataset.demo).stage);}
+    // A fast scroll can move a figure offscreen before the observer delivers the next batch.
+    addEventListener('scroll',()=>nearby.forEach(syncVisibility),{passive:true});
     document.addEventListener('click', (e) => {
       const a = e.target.closest && e.target.closest('[data-act]');
       if (!a) return;
@@ -1680,6 +1793,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       if (r.top < 0 || r.bottom > innerHeight) f.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
 
+    openBook();
     pageSwitches();
   }
 
@@ -1750,6 +1864,121 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   // Fixed chips in the corner: a button that switches the colour theme, and a link to the same
   // page in each other language (one per <link rel="alternate" hreflang> that build.mjs wrote).
   // A language link keeps the reader's place and carries any theme the reader picked.
+  function openBook() {
+    const chapters=[...document.querySelectorAll('main > section')];
+    if(!chapters.length) return;
+    const ns='http://www.w3.org/2000/svg';
+    const graphic=(tag,attrs,parent)=>{
+      const n=document.createElementNS(ns,tag);
+      for(const [k,v] of Object.entries(attrs)) n.setAttribute(k,v);
+      if(parent) parent.append(n);
+      return n;
+    };
+    const rosette=(i,cover=false)=>{
+      const svg=graphic('svg',{viewBox:'-64 -64 128 128',class:cover?'cover-wheel':'emboss','aria-hidden':'true'});
+      const line=(r,extra={})=>graphic('circle',{r,fill:'none',stroke:'currentColor','stroke-width':'0.8',...extra},svg);
+      const band=cover?39:58;
+      for(let j=0;j<6;j++) {
+        const points=[];
+        for(let k=0;k<=240;k++) {
+          const a=k*Math.PI/120;
+          const r=band*(0.75+0.21*Math.cos((7+i%9)*a+0.55*j)+0.036*Math.cos(3*a));
+          points.push((r*Math.cos(a)).toFixed(1)+','+(r*Math.sin(a)).toFixed(1));
+        }
+        graphic('polygon',{points:points.join(' '),fill:'none',stroke:'currentColor','stroke-width':0.65},svg);
+      }
+      if(cover) {
+        line(61);line(59);line(42);line(40);
+        for(const [j,c] of Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ').entries()) {
+          const rot='rotate('+j*360/26+')';
+          graphic('text',{'text-anchor':'middle',y:-47,'font-size':'9',transform:rot,fill:'currentColor'},svg).textContent=c;
+          graphic('line',{x1:0,x2:0,y1:-59,y2:-56,stroke:'currentColor',transform:rot},svg);
+        }
+        line(14,{fill:'currentColor'});
+        graphic('path',{d:'M0 -9 C-5 -9 -8 -4 -3 1 L-5 8 H5 L3 1 C8 -4 5 -9 0 -9Z',fill:'var(--bg)'},svg);
+      } else {
+        line(31,{fill:'var(--bg)'});line(28);
+        graphic('text',{'font-size':'29','font-weight':650,'text-anchor':'middle',y:10,fill:'currentColor'},svg).textContent=String(i).padStart(2,'0');
+      }
+      return svg;
+    };
+    const title=document.querySelector('h1');
+    const cover=el('div',{class:'folio-title'});
+    const wheel=rosette(6,true);
+    title.before(cover);
+    cover.append(title,wheel);
+    const halves=LANG===PRIMARY?['How modern','cryptography','works']:['Как работает','современная','криптография'];
+    const strong=LANG===PRIMARY?1:2;
+    title.replaceChildren(...halves.flatMap((t,i)=>[el(strong===i?'em':'span',{text:t}), ' ']));
+    const groups=new Map([
+      [0,tr('The letter','Письмо')],[1,tr('Alphabets','Алфавиты')],
+      [6,tr('Ciphers in bits','Шифры в битах')],[11,tr('Checking the message','Проверка сообщения')],
+      [14,tr('Agreeing on a key','Общий ключ')],[18,tr('Who signed it?','Кто подписал?')],
+      [21,tr('The system around the cipher','Как устроена защита')],
+      [25,tr('A different kind of computer','Другие вычисления')],
+      [29,tr('Back to the letter','Вернёмся к письму')]
+    ]);
+    const button=el('button',{class:'binding',type:'button','aria-expanded':'false','aria-controls':'contents'});
+    const nav=el('dialog',{id:'contents','aria-label':tr('Contents','Содержание')});
+    const close=el('button',{type:'button',text:tr('Close ×','Закрыть ×')});
+    nav.append(el('div',{class:'index-label'},[el('b',{text:tr('Contents','Содержание')}),close]));
+    const links=[];
+    let part;
+    for(const [i,ch] of chapters.entries()) {
+      const h=ch.querySelector('h2');
+      if(groups.has(i)) {
+        part=groups.get(i);
+        nav.append(el('p',{class:'chapter-group',text:part}));
+      }
+      const name=h?h.textContent.replace(/^\d+\.\s*/,''):tr('Alice writes to Bob','Алиса пишет Бобу');
+      const a=el('a',{href:'#'+ch.id},[el('b',{text:String(i).padStart(2,'0')}),el('span',{text:name})]);
+      if(h) {
+        h.textContent=name;
+        h.before(el('div',{class:'chapter-ribbon'},[rosette(i),el('b',{text:part})]));
+      }
+      a.addEventListener('click',()=>{nav.close();if(!i)requestAnimationFrame(()=>scrollTo(0,0));});
+      links.push(a);nav.append(a);
+      for(const figure of ch.querySelectorAll('figure[data-demo]')) {
+        figure.id='experiment-'+figure.dataset.demo;
+        if (['hello','sealed-letter'].includes(figure.dataset.demo)) {
+          const note=figure.querySelector('.note');
+          if(note)note.setAttribute('role','status');
+        }
+      }
+    }
+    button.addEventListener('click',()=>{
+      button.setAttribute('aria-expanded','true');nav.showModal();
+      const a=links.find(a=>a.hasAttribute('aria-current'));
+      if(a)a.scrollIntoView({block:'center'});
+    });
+    nav.addEventListener('close',()=>button.setAttribute('aria-expanded','false'));
+    close.addEventListener('click',()=>nav.close());
+    nav.addEventListener('click',e=>{
+      const b=nav.getBoundingClientRect();
+      if(e.target===nav&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))nav.close();
+    });
+    const progress=el('div',{class:'book-progress','aria-hidden':'true'});
+    document.body.append(button,nav,progress);
+    let active=-1,ticking=false;
+    function update() {
+      ticking=false;
+      const fraction=scrollY/Math.max(1,ROOT.scrollHeight-innerHeight);
+      progress.style.transform='scaleX('+fraction+')';
+      if(scrollY<innerHeight)wheel.style.transform='rotate('+(-18+scrollY*0.08)+'deg)';
+      let i=Math.max(0,chapters.findLastIndex(ch=>ch.getBoundingClientRect().top<innerHeight*0.31));
+      if(fraction>0.999)i=chapters.length-1;
+      if(i===active)return;
+      if(links[active])links[active].removeAttribute('aria-current');
+      links[i].setAttribute('aria-current','location');
+      active=i;
+      button.textContent=tr('Contents','Главы')+'  ·  '+String(i).padStart(2,'0');
+    }
+    const sync=()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}};
+    addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);
+    update();
+  }
+
+
   function pageSwitches() {
     const system = matchMedia('(prefers-color-scheme: dark)');
     const isDark = () => (themeChoice() || (system.matches ? 'dark' : 'light')) === 'dark';
@@ -1762,6 +1991,9 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     theme.addEventListener('click', () => {
       const t = isDark() ? 'light' : 'dark';
       applyTheme(t);
+      if (/[#,]t=(light|dark)\b/.test(location.hash)) {
+        try { history.replaceState(history.state,'',location.hash.replace(/t=(light|dark)\b/,'t='+t)); } catch (e) {}
+      }
       try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* storage is blocked: the pick lasts for this page */ }
       repaint();
     });
@@ -1836,7 +2068,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   // Documented in API.md ("Shading"). The page's demos/_kit.js adds its scene items to this object.
 
   const TAU = Math.PI * 2;
-  const KIT = { STYLE: { line: 2, thin: 1.5, hair: 1, radius: 8, barRadius: 4, bar: 8, dim: 0.3 } };
+  const KIT = { STYLE: { line: 2, thin: 1.5, hair: 1, radius: 3, barRadius: 2, bar: 8, dim: 0.3 } };
   const stateBegin = (g, s) => {
     g.save();
     if (s.dim) g.globalAlpha *= KIT.STYLE.dim;
@@ -1852,8 +2084,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     if (!s.ghost) {
       const a = s.fail ? Math.min(s.alpha == null ? 0.25 : s.alpha, 0.3) : s.alpha == null ? 0.22 : s.alpha;
       const gr = g.createLinearGradient(0, geo.y, 0, geo.y + Math.max(1, geo.h));
-      gr.addColorStop(0, d.color(role, a * 0.55));
-      gr.addColorStop(1, d.color(role, Math.min(1, a * 1.55)));
+      gr.addColorStop(0, d.color(role, a * 0.65));
+      gr.addColorStop(0.08, d.color(role, a * 0.91));
+      gr.addColorStop(0.87, d.color(role, a * 0.95));
+      gr.addColorStop(1, d.color(role, Math.min(1, a * 1.32)));
       g.fillStyle = gr;
       g.fill();
     }
@@ -2809,8 +3043,15 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       grp.list.push(c);
     }
     for (const { s, list } of groups.values()) {
+      if (!s.ghost) {
+        g.save();
+        if (s.dim) g.globalAlpha *= S.dim;
+        g.fillStyle = d.color(s.fail ? 'bad' : s.role || 'ink-2', 0.62);
+        for (const c of list) if (c.w >= 16 && c.h >= 14) g.fillRect(c.x+2, c.y+c.h-2.3, c.w-4, 1.8);
+        g.restore();
+      }
       g.beginPath();
-      for (const c of list) g.roundRect(c.x, c.y, c.w, c.h, Math.min(r, c.w / 2, c.h / 2));
+      for (const c of list) g.roundRect(c.x, c.y, c.w, c.h, Math.min(r, c.w / 2, c.h / 2, 2));
       kit.paint(g, d, { y: list[0].y, h: list[0].h }, s);
     }
   }
@@ -2891,17 +3132,135 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     return { x0, x1: x0 + w, port: { x: side > 0 ? x0 + w : x0, y: portY } };
   }
 
+  kit.wax = function(g,d,x,y,r,role,mark) {
+    g.save();
+    g.translate(x,y);
+    const seal = new Path2D();
+    for (let k=0;k<80;k++) {
+      const a=TAU*k/80, q=r*(0.94 + 0.042*Math.cos(13*a)+0.018*Math.sin(7*a));
+      seal.lineTo(q*Math.cos(a),q*Math.sin(a));
+    }
+    seal.closePath();
+    const glint = g.createLinearGradient(-r*0.52,-r,r*0.4,r);
+    glint.addColorStop(0,d.mix(role,'hi',0.35));
+    glint.addColorStop(0.43,d.color(role));
+    glint.addColorStop(1,d.mix(role,'shade',0.28));
+    g.fillStyle=glint;g.fill(seal);
+    g.strokeStyle=d.mix(role,'shade',0.15);g.lineWidth=1;g.stroke(seal);
+    g.beginPath();g.arc(0,0,r*0.72,0,TAU);
+    g.strokeStyle=d.color('bg',0.82);g.stroke();
+    if (typeof mark === 'boolean') {
+      g.beginPath();
+      if (mark) {
+        g.moveTo(-r*0.42,0);g.lineTo(-r*0.09,r*0.32);g.lineTo(r*0.45,-r*0.31);
+      } else {
+        g.moveTo(-r*0.3,-r*0.3);g.lineTo(r*0.3,r*0.3);
+        g.moveTo(-r*0.3,r*0.3);g.lineTo(r*0.3,-r*0.3);
+      }
+      g.lineCap='round';g.lineJoin='round';g.lineWidth=Math.max(1.5,r*0.14);
+      g.strokeStyle=d.color('bg');g.stroke();
+    } else if (r >= 15 && mark) {
+      g.font='italic bold '+Math.round(r*0.97)+'px Georgia, serif';
+      g.textAlign='center';g.textBaseline='middle';g.fillStyle=d.color('bg');g.fillText(mark,0,1);
+    } else {
+      g.fillStyle=d.color('bg');
+      g.beginPath();g.moveTo(0,-0.4*r);g.lineTo(0.36*r,0);g.lineTo(0,r*0.4);g.lineTo(-r*0.36,0);g.fill();
+    }
+    g.restore();
+  };
+
+  kit.stationery = function(g,d,x,y,w,h,role) {
+    g.save();
+    g.fillStyle=d.mix('bg',role,0.04);
+    g.fillRect(x,y,w,h);
+    g.strokeStyle=d.color(role,0.75);g.lineWidth=1;
+    g.strokeRect(x+0.5,y+0.5,w-1,h-1);
+    g.strokeStyle=d.color(role,0.4);
+    g.strokeRect(x+3.5,y+3.5,w-7,h-7);
+    for (const [u,v] of [[x+4,y+4],[x+w-4,y+4],[x+4,y+h-4],[x+w-4,y+h-4]]) {
+      g.save();g.translate(u,v);g.rotate(Math.PI/4);g.fillStyle=d.color(role);
+      g.fillRect(-1.8,-1.8,3.6,3.6);g.restore();
+    }
+    g.restore();
+  };
+
+  kit.impress = function(g,d,x,y,value,role,marked) {
+    const n = value.length;
+    g.save();
+    g.translate(x,y);
+    g.strokeStyle=d.color(role,0.8);g.lineWidth=1;
+    g.beginPath();g.moveTo(-n*4.7,9);g.lineTo(n*4.7,9);g.stroke();
+    kit.label(g,d,value,0,0,{size:13,weight:630,color:marked?'bad':role,mono:true,align:'center'});
+    g.restore();
+  };
+
+  kit.guilloche = function(g,d,x,y,r,role,rot) {
+    const k=512;
+    g.save();g.translate(x,y);g.rotate(rot || 0);
+    g.strokeStyle=d.color(role,0.36);g.lineWidth=0.8;
+    for (let j=0;j<4;j++) {
+      g.beginPath();
+      for (let i=0;i<=k;i++) {
+        const a=i*TAU/k, rr=(0.68+0.23*Math.cos(12*a+j*0.69)+0.06*Math.cos(4*a))*r;
+        g.lineTo(rr*Math.cos(a),rr*Math.sin(a));
+      }
+      g.stroke();
+    }
+    g.restore();
+  };
+
+  kit.cameo = function(g,d,x,y,h,st) {
+    g.save();
+    g.translate(x,y);
+    const female = /^[AА]/.test(st.name || '') || st.device === 'laptop';
+    const role = st.attacker ? 'bad' : st.role || (female ? 'plain' : 'work');
+    const pigment = d.color(st.ghost?'axis':role,st.acting ? 1 : 0.86);
+    if (st.side===-1) g.scale(-1,1);
+    g.scale(h/100,h/100);
+    g.beginPath();g.ellipse(0,50,41,49,0,0,TAU);
+    g.fillStyle=d.mix(role,'bg',0.88);g.fill();
+    g.strokeStyle=pigment;g.lineWidth=2;g.stroke();
+    g.beginPath();g.ellipse(0,50,36,44,0,0,TAU);
+    g.strokeStyle=d.color(role,0.67);g.lineWidth=1.4;g.stroke();g.clip();
+    g.strokeStyle=d.color(role,0.3);g.lineWidth=1;
+    for(let k=-80;k<70;k+=5) {
+      g.beginPath();g.moveTo(-50,k);g.lineTo(50,k+65);g.stroke();
+    }
+    g.fillStyle=pigment;
+    g.fill(new Path2D('M-37 102L-31 85Q-24 78 -12 74L-10 61Q-23 46 -18 32Q-15 18 1 18Q17 17 21 35L20 41L26 50L21 52L20 60Q20 65 9 64L9 74L23 80L37 101Z'));
+    if (female) {
+      g.beginPath();g.arc(-21,32,12,0,TAU);g.fill();
+      g.beginPath();g.arc(-16,49,9,0,TAU);g.fill();
+    }
+    g.lineWidth=2.5;g.strokeStyle=d.color('bg',0.85);
+    if(st.attacker) {
+      g.beginPath();g.arc(13,43,6,0,TAU);g.stroke();
+      g.beginPath();g.moveTo(7,42);g.lineTo(-7,39);g.stroke();
+    }
+    g.stroke(new Path2D('M-14 74L-1 85L10 74M9 42L15 41'));
+    g.restore();
+  };
+
+  kit.cover = function(g,d,x,y,w,h,role,mark) {
+    g.save();g.translate(x,y);
+    kit.stationery(g,d,0,0,w,h,role);
+    const points = new Path2D();
+    points.moveTo(4,h-5);points.lineTo(w*0.4,h*0.49);
+    points.moveTo(w-4,h-5);points.lineTo(w*0.6,h*0.49);
+    g.lineWidth=1.3;g.strokeStyle=d.color(role,0.48);g.stroke(points);
+    g.beginPath();g.moveTo(4,4);g.lineTo(w-4,4);g.lineTo(w/2,h*0.66);g.closePath();
+    g.fillStyle=d.mix('bg',role,0.13);g.fill();g.stroke();
+    if(mark!=='open')kit.wax(g,d,w/2,h*0.61,Math.min(w*0.22,h*0.32),role,mark);
+    g.restore();
+  };
+
+
   kit.person = function (g, d, geo, s) {
     s = s || {};
     const h = Math.max(24, geo.h || 48), x = geo.x, y = geo.y, side = s.side || 1;
-    const role = s.role || (s.attacker ? 'bad' : s.acting ? 'ink' : 'ink-2');
     const r = h * 0.22, sw = h * 0.84, sy = y + 2 * r + h * 0.06, sh = y + h - sy;
-    const st = { role, alpha: s.acting ? 0.42 : 0.26, ghost: s.ghost };
     begin(g, s);
-    g.beginPath();
-    g.arc(x, y + r, r, 0, TAU);
-    g.roundRect(x - sw / 2, sy, sw, sh, [sw * 0.46, sw * 0.46, h * 0.07, h * 0.07]);
-    kit.paint(g, d, { y, h }, st);
+    kit.cameo(g,d,x,y,h,s);
     let x0 = x - sw / 2, x1 = x + sw / 2, port = { x: x + (side * sw) / 2, y: sy + sh / 2 };
     if (s.device) {
       const dv = device(g, d, s.device, x + side * (sw / 2 + h * 0.08), y + h, h, side, { role: 'ink-2', alpha: 0.2, ghost: s.ghost });
@@ -2931,7 +3290,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       kit.ribbon(g, d, { x1: cut.x + gap / 2, y1: y, x2, y2: y, h: t }, { role, ghost: s.ghost });
       kit.box(g, d, { x: cut.x - gap / 2 - 3, y: y - t, w: gap + 6, h: 2 * t, r: 3 }, { role: 'bad', alpha: 0.35 });
     } else kit.ribbon(g, d, { x1, y1: y, x2, y2: y, h: t }, { role, ghost: s.ghost });
-    if (s.tap) kit.ball(g, d, { x: s.tap.x, y, r: t * 0.55 }, { role: 'bad' });
+    if (!cut && !s.ghost) {
+      g.save();g.setLineDash([1,4]);g.strokeStyle=d.color(role,0.72);
+      g.beginPath();g.moveTo(x1,y);g.lineTo(x2,y);g.stroke();g.restore();
+    }
+    if (s.tap) kit.wax(g,d,s.tap.x,y,t*0.75,'bad');
     g.restore();
     return { x1, x2, y, top: y - t / 2, bottom: y + t / 2 };
   };
@@ -2954,18 +3317,23 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     if (!s.ghost) {
       // An opaque backing: a packet usually sits on a wire or an arrow, which must not show through its text.
       g.beginPath();
-      g.roundRect(x0, y0, w, h, Math.min(7, h / 2));
+      g.roundRect(x0, y0, w, h, Math.min(2, h / 2));
       if (sealed) { g.moveTo(x0 + w + sr, geo.y); g.arc(x0 + w, geo.y, sr, 0, TAU); }
       g.fillStyle = d.color('bg');
       g.fill();
     }
-    kit.box(g, d, { x: x0, y: y0, w, h, r: Math.min(7, h / 2) }, { role, alpha: s.hi ? S.hiAlpha : 0.26, fail: s.fail, ghost: s.ghost });
+    kit.box(g, d, { x: x0, y: y0, w, h, r: Math.min(2, h / 2) }, { role, alpha: s.hi ? S.hiAlpha : 0.26, fail: s.fail, ghost: s.ghost });
+    if (!s.ghost) {
+      g.fillStyle=d.color(s.fail?'bad':role,0.8);
+      g.fillRect(x0+2,y0+2,2,h-4);
+    }
     if (sealed) {
       g.beginPath();
       g.arc(x0 + w, geo.y, sr, 0, TAU);
       // The body's outline must not show through the seal.
       if (!s.ghost) { g.fillStyle = d.color('bg'); g.fill(); }
-      kit.paint(g, d, { y: geo.y - sr, h: 2 * sr }, { role: s.sealRole || 'proof', alpha: 0.6, fail: s.sealFail, ghost: s.ghost });
+      if (s.ghost) kit.paint(g,d,{y:geo.y-sr,h:2*sr},{ghost:true});
+      else kit.wax(g,d,x0+w,geo.y,sr,s.sealFail?'bad':s.sealRole||'proof',s.sealFail?false:null);
     }
     g.save();
     g.beginPath();
@@ -3007,7 +3375,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       const t = tiles[i], c = rects[i];
       g.save();
       if (t.dim) g.globalAlpha *= S.dim;
-      g.font = d.font(fs, t.hi ? 700 : 600);
+      g.font = 'bold '+Math.round(fs*1.07)+'px Georgia, serif';
       g.fillStyle = d.color(t.ghost ? 'muted' : t.fail ? 'bad' : 'ink');
       g.fillText(text[i], c.x + cell / 2, c.y + cell / 2 + 0.5);
       if (typeof t.mark === 'string' || typeof t.mark === 'number') kit.label(g, d, t.mark, c.x + cell / 2, c.y + cell + 9, { align: 'center', size: 12, color: t.markRole || 'muted' });
@@ -3034,6 +3402,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       g.closePath();
     };
     begin(g, s);
+    const core=rings[rings.length-1].r0;
+    if (core>18 && s.inner) {
+      kit.guilloche(g,d,x,y,core-4,'key',ang(0,rings[1].rot));
+      g.beginPath();g.arc(x,y,core-2,0,TAU);g.strokeStyle=d.color('yellow',0.6);g.lineWidth=1.3;g.stroke();
+    }
     for (const ring of rings) {
       g.beginPath();
       g.arc(x, y, ring.r1, 0, TAU);
@@ -3046,9 +3419,19 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
         g.moveTo(x + Math.cos(a) * (ring.r0 + 2), y + Math.sin(a) * (ring.r0 + 2));
         g.lineTo(x + Math.cos(a) * (ring.r1 - 2), y + Math.sin(a) * (ring.r1 - 2));
       }
-      g.strokeStyle = d.color(ring.role, 0.3);
+      g.strokeStyle = d.color(ring.role, 0.58);
       g.lineWidth = S.hair;
       g.stroke();
+    }
+    if (r>50 && band>=16) {
+      g.save();g.translate(x,y);
+      for(let j=0;j<n*4;j++) {
+        const a=ang(j/4,rings[0].rot), len=j%2 ? 2 : 3;
+        g.beginPath();g.moveTo(Math.cos(a)*(r-0.5),Math.sin(a)*(r-0.5));
+        g.lineTo(Math.cos(a)*(r-len),Math.sin(a)*(r-len));
+        g.strokeStyle=d.color('ink-2',0.82);g.lineWidth=1;g.stroke();
+      }
+      g.restore();
     }
     for (const m of s.marks || []) {
       const ring = m.ring === 'inner' && rings[1] ? rings[1] : rings[0];
@@ -3059,7 +3442,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     g.textBaseline = 'middle';
     for (const ring of rings) {
       const rm = (ring.r0 + ring.r1) / 2, arc = rm * step;
-      g.font = d.font(clamp(Math.round(Math.min(band * 0.6, arc * 0.62)), 12, 15), 600);
+      const point=clamp(Math.round(Math.min(band*0.62,arc*0.66)),12,16);
+      g.font = 'bold '+point+'px Georgia, serif';
       g.fillStyle = d.color('ink');
       for (let i = 0; i < n; i++) {
         const a = ang(i, ring.rot);
@@ -3104,7 +3488,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       g.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len);
       g.stroke();
       g.restore();
-      kit.ball(g, d, { x, y, r: 5 }, { role: s.handRole || 'ink-2' });
+      kit.wax(g,d,x,y,6.8,'yellow');
     }
     g.restore();
     const at = (i, radius, ring) => {
@@ -3263,7 +3647,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   // Chips are opaque: a line or a panel edge behind one must not show through its text.
   function backing(g, d, x, y, w, h) {
     g.beginPath();
-    g.roundRect(x, y, w, h, h / 2);
+    g.roundRect(x, y, w, h, 3);
     g.fillStyle = d.color('bg');
     g.fill();
   }
@@ -3281,7 +3665,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     const x0 = alignX(geo, w), y0 = cy - h / 2, ghost = s.erased || s.ghost, fail = s.stolen || s.fail;
     begin(g, s);
     if (!ghost) backing(g, d, x0, y0, w, h);
-    kit.box(g, d, { x: x0, y: y0, w, h, r: h / 2 }, { role, alpha: s.fresh || s.hi ? S.hiAlpha : S.alpha, ghost, fail });
+    kit.box(g, d, { x: x0, y: y0, w, h, r: 3 }, { role, alpha: s.fresh || s.hi ? S.hiAlpha : S.alpha, ghost, fail });
     const br = h * 0.2, bx = x0 + pad + br, ex = x0 + pad + gw, sh = Math.max(2.5, h * 0.12);
     g.beginPath();
     g.arc(bx, cy, br, 0, TAU);
@@ -3291,6 +3675,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     g.rect(ex - sh * 1.1, cy, sh * 1.1, h * 0.22);
     g.rect(ex - sh * 3.1, cy, sh * 1.1, h * 0.16);
     kit.paint(g, d, { y: cy - br, h: 2 * br }, ghost ? { role: 'muted', alpha: 0.45, line: 0 } : { role, alpha: 0.9, line: 0, fail });
+    if(!ghost && h>=20) {
+      g.beginPath();g.arc(bx,cy,br+2,0,TAU);
+      g.strokeStyle=d.color(fail?'bad':role,0.65);g.lineWidth=1;g.stroke();
+    }
     let tx = ex + 7;
     if (s.label) {
       g.font = lf;
@@ -3334,7 +3722,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     const x0 = alignX(geo, w), y0 = geo.y - h / 2;
     begin(g, s);
     if (!s.ghost) backing(g, d, x0, y0, w, h);
-    kit.box(g, d, { x: x0, y: y0, w, h, r: h / 2 }, { role: s.role || 'open', alpha: s.hi ? S.hiAlpha : S.alpha, fail: s.fail, ghost: s.ghost });
+    kit.box(g, d, { x: x0, y: y0, w, h, r: 3 }, { role: s.role || 'open', alpha: s.hi ? S.hiAlpha : S.alpha, fail: s.fail, ghost: s.ghost });
     if (pw) kit.label(g, d, s.prefix, x0 + pad, geo.y + 0.5, { size: 12, weight: 500, color: 'ink-2' });
     g.font = font;
     g.textAlign = 'left';
@@ -3371,6 +3759,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       w = geo.w || Math.max(36, Math.ceil(tw + 24));
       h = geo.h || 32;
       kit.box(g, d, { x: x - w / 2, y: y - h / 2, w, h }, st);
+      if (!s.ghost && w >= 28 && h >= 18) {
+        g.fillStyle=d.color(s.fail?'bad':role,0.7);
+        for (const a of [-1,1]) g.fillRect(x+a*(w/2-3.5)-0.65,y-h/2+4,1.3,h-8);
+      }
       if (s.label) kit.label(g, d, s.label, x, y + 0.5, { align: 'center', weight: 600, color: s.ghost ? 'muted' : 'ink', maxW: w - 10 });
     }
     const ports = { left: { x: x - w / 2, y }, right: { x: x + w / 2, y }, top: { x, y: y - h / 2 }, bottom: { x, y: y + h / 2 } };
@@ -3599,6 +3991,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     for (let i = 0; i < Math.min(shown, n); i++) {
       const a = arrows[i], x1 = xs[a.from], x2 = xs[a.to], dir = x2 > x1 ? 1 : -1, y = rowY(i), cur = i === s.current;
       const role = a.fail ? 'bad' : a.role || 'open';
+      g.save();g.translate(x1,y);g.rotate(Math.PI/4);
+      g.fillStyle=d.color(role,a.dim ? S.dim:1);g.fillRect(-2.5,-2.5,5,5);g.restore();
       kit.flow(g, d, { x1: x1 + dir * 4, y1: y, x2: x2 - dir * 4, y2: y }, { role, active: cur, dim: a.dim });
       if (a.label) {
         g.font = d.font(12, 500);
@@ -3655,6 +4049,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     g.beginPath();
     g.roundRect(x, y, w, h, S.radius);
     kit.paint(g, d, { y, h }, { role: s.role || 'muted', alpha: s.hi ? 0.3 : 0.14, fail: s.fail, ghost: s.ghost });
+    if(!s.ghost) {
+      g.strokeStyle=d.color(s.fail?'bad':s.role || 'muted',0.6);g.lineWidth=1;
+      g.strokeRect(x+4,y+4,w-8,h-8);
+    }
     if (s.title) kit.label(g, d, s.title, x + pad, y + pad + 8, { size: 14, weight: 650, color: s.ghost ? 'muted' : 'ink', maxW: w - 2 * pad });
     let fw = 0;
     for (const r of rows) fw = Math.max(fw, kit.measure(g, d, r[0], { size: 12 }));
@@ -3669,7 +4067,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       g.beginPath();
       g.arc(cx, cy, r, 0, TAU);
       kit.paint(g, d, { y: cy - r, h: 2 * r }, { role: s.sealRole || 'proof', alpha: 0.5, fail: s.seal === 'invalid', ghost: s.seal === 'missing' });
-      if (s.seal !== 'missing') kit.mark(g, d, { x: cx, y: cy, r: 7 }, { ok: s.seal === 'valid' });
+      if (s.seal !== 'missing') kit.wax(g,d,cx,cy,r+1,s.seal==='invalid'?'bad':s.sealRole||'proof',s.seal==='valid');
       if (s.sealLabel) kit.label(g, d, s.sealLabel, cx - r - 8, cy, { align: 'right', size: 12, color: 'ink-2', maxW: w - 2 * pad - 2 * r - 8 });
     }
     g.restore();
@@ -3835,7 +4233,6 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
   const MESSAGES = { veni: 'Veni, vidi, vici', dawn: 'Attack at dawn!!', letter: 'BOB THE PLAN HAS CHANGED.' };
   const FLIPPED = 3;
-  const spaced = (b, n) => C.hex(b.subarray(0, n), ' ') + ' …';
   const bytesWord = (n) => kit.plural(n, ['byte', 'bytes'], ['байт', 'байта', 'байт']);
 
   // This figure opens the page: it uses no term the page has not explained yet.
@@ -3896,267 +4293,141 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     });
 
     function noteFor(r, t) {
-      const n = num(r.n), b3 = num(FLIPPED);
+      const b3 = num(FLIPPED);
+      if (r.flip && t < (r.T.go[0]+r.T.go[1])/2) return tr('Watch the fourth cell. One bit will change before the message reaches Bob.', 'Следите за четвёртой ячейкой. По дороге к Бобу в ней изменится один бит.');
       if (!r.encrypt) {
         if (r.flip && t >= r.T.bob[0]) return tr('Encryption is off: nothing tells Bob that byte ' + b3 + ' was changed.', 'Шифрование выключено: Бобу нечем заметить, что байт ' + b3 + ' изменён.');
         return tr('Encryption is off: Eve reads every byte.', 'Шифрование выключено: Ева читает каждый байт.');
       }
-      if (t < r.T.key[0]) return tr('Send ' + n + ': Alice and Bob each send a number in the open.', 'Отправка ' + n + ': Алиса и Боб открыто посылают друг другу по числу.');
-      if (t < r.T.bob[0]) return tr('From the two numbers both ends computed the same key; the message leaves encrypted.', 'Из двух чисел обе стороны вычислили один и тот же ключ; сообщение уходит зашифрованным.');
+      if (t < r.T.key[0]) return tr('Alice and Bob exchange public numbers. Eve can copy both.', 'Алиса и Боб обмениваются открытыми числами. Ева может скопировать оба.');
+      if (t < r.T.bob[0]) return tr('Each side combines its secret with the other side’s public number. The keys match.', 'Каждая сторона объединила свой секрет с открытым числом собеседника. Ключи совпали.');
       if (!r.got) return tr('One bit of byte ' + b3 + ' was flipped on the way. Bob checks the bytes before he decrypts anything.', 'По пути перевернули один бит в байте ' + b3 + '. Боб проверяет байты до того, как что-либо расшифровать.');
       const N = r.sent.length;
       if (prev && prev.encrypt && prev.text === r.text) {
         let k = 0;
-        for (let i = 0; i < N; i++) if (prev.sent[i] !== r.sent[i]) k++;
+        for (let i = 0; i < N; i++) if (prev.wire[i] !== r.wire[i]) k++;
         return tr('Same message as send ' + num(prev.n) + ', yet ' + num(k) + ' of the ' + num(N) + ' bytes Eve saw differ.',
           'То же сообщение, что в отправке ' + num(prev.n) + ', но из ' + num(N) + ' байт, которые видела Ева, различаются ' + num(k) + '.');
       }
       return tr('Eve saw ' + num(N) + ' ' + bytesWord(N) + '. Bob checked them, then decrypted.', 'Ева видела ' + num(N) + ' ' + bytesWord(N) + '. Боб проверил их и только потом расшифровал.');
     }
 
-    const L = {
-      open: tr('sent in the open', 'отправлено открыто'),
-      enc: tr('the message, encrypted', 'сообщение, зашифровано'),
-      tag: tr('check value', 'проверочное значение'),
-      plain: tr('the message, not encrypted', 'сообщение, не зашифровано'),
-      prev: tr('previous send', 'прошлая отправка'),
-    };
-
-    // The rows of Eve's panel for one send: the bytes, their colour and the plain words for them.
-    const rowsOf = (r) => (r.encrypt
-      ? [{ label: L.enc, bytes: r.sent.subarray(0, r.ct), role: 'open' },
-        { label: L.tag, bytes: r.sent.subarray(r.ct), role: 'proof' }]
-      : [{ label: L.plain, bytes: r.sent, role: 'plain', ascii: true }]);
-
-    // What Bob shows once the packet has arrived; ok is null when there is no check to pass.
-    function result(r) {
-      if (r.encrypt && !r.got) return { label: tr('Refused: changed on the way', 'Отклонено: изменено по пути'), fail: true, ok: false };
-      const got = C.text(r.got);
-      const label = r.flip && !r.encrypt ? [{ text: got.slice(0, FLIPPED) }, { text: got[FLIPPED], role: 'bad' }, { text: got.slice(FLIPPED + 1) }] : got;
-      return { label, fail: false, ok: r.encrypt ? true : null };
-    }
-
-    d.draw((g) => {
-      // The desktop layout needs about 700 x 390 for its rows and its table of bytes; anything
-      // smaller, a phone included, gets the compact one.
-      const r = run, t = clock, T = r.T, W = d.w, H = d.h, narrow = W < 700 || H < 390, ease = kit.phase;
-      const m = narrow ? 8 : 24, top = narrow ? 6 : 18, ph = narrow ? Math.round(clamp(H * 0.11, 30, 46)) : 58;
-      const chipH = narrow ? 20 : 26, pillH = narrow ? 20 : 26, pktH = narrow ? 20 : 24, wireH = narrow ? 6 : 8;
-      const rest = narrow ? 6 : 10;
-
-      const alice = kit.person(g, d, { x: m + ph * 0.42, y: top, h: ph }, { name: tr('Alice', 'Алиса'), device: 'laptop', side: 1, acting: t < T.go[0] + 0.2 });
-      const bob = kit.person(g, d, { x: W - m - ph * 0.42, y: top, h: ph }, { name: tr('Bob', 'Боб'), device: 'server', side: -1, acting: t >= T.bob[0] });
-      const wy = Math.round(top + ph * 0.6), x1 = alice.port.x + 2, x2 = bob.port.x - 2;
-
-      // The flip mark sits between Eve's tap and the packet at rest, so the packet visibly passes it
-      // and nothing covers the tap; Eve moves off centre only when the wire is too short for that.
-      const head4 = (b) => (narrow ? C.hex(b.subarray(0, 4)) + '…' : spaced(b, 4));
-      const restLeft = x2 - rest - kit.packet.measure(g, d, { h: pktH }, { label: head4(new Uint8Array(4)), sealed: true });
-      const markHalf = wireH * 0.8 + 3;
-      const flipX = Math.round(Math.min((W / 2 + restLeft) / 2, restLeft - 8 - markHalf));
-      const eveX = Math.round(Math.min(W / 2, flipX - markHalf - 16));
-      const eTop = wy + (narrow ? 8 : 18), eh = narrow ? Math.max(24, Math.round(ph * 0.76)) : 44;
-
-      const items = [];
-      const travel = (label, span, dir, sealed, role) => {
-        const w = kit.packet.measure(g, d, { h: pktH }, { label, sealed });
-        const f = ease(t, span[0], span[1]), a = x1 + rest + w / 2, b = x2 - rest - w / 2;
-        return { label, x: dir > 0 ? a + (b - a) * f : b - (b - a) * f, w, sealed, role, f, dir };
-      };
-      let shareA = null, shareB = null;
-      if (r.encrypt) {
-        shareA = travel(spaced(r.A, narrow ? 2 : 3), T.shareA, 1, false, 'open');
-        shareB = travel(spaced(r.B, narrow ? 2 : 3), T.shareB, -1, false, 'open');
-        for (const [it, span] of [[shareA, T.shareA], [shareB, T.shareB]]) it.alpha = Math.min(ease(t, span[0] - 0.2, span[0]), 1 - ease(t, span[1] + 0.05, span[1] + 0.35));
-        items.push(shareA, shareB);
-      }
-      const pkt = travel(r.encrypt ? head4(r.sent) : r.text.slice(0, 4) + '…', T.go, 1, r.encrypt, r.encrypt ? 'open' : 'plain');
-      pkt.alpha = ease(t, T.go[0] - 0.3, T.go[0]);
-      items.push(pkt);
-      const nearEve = items.some((it) => it.alpha > 0.5 && it.f > 0 && it.f < 1 && Math.abs(it.x - eveX) < it.w / 2 + 6);
-
-      // The flip is a red mark on the wire, not a person: nobody who changes messages is named yet.
-      kit.wire(g, d, { x1, x2, y: wy, h: wireH }, { tap: { x: eveX, y: eTop - 1 }, cut: r.flip ? flipX : null });
-      const eve = kit.person(g, d, { x: eveX, y: eTop, h: eh }, { name: tr('Eve', 'Ева'), attacker: true, acting: nearEve });
-
-      for (const it of items) {
-        if (!(it.alpha > 0)) continue;
-        g.save();
-        g.globalAlpha *= it.alpha;
-        let label = it.label;
-        if (it === pkt && r.flip && pkt.x >= flipX) {
-          const cut = r.encrypt ? FLIPPED * (narrow ? 2 : 3) : FLIPPED;
-          const ch = r.encrypt ? C.hex(r.wire.subarray(FLIPPED, FLIPPED + 1)) : String.fromCharCode(r.wire[FLIPPED]);
-          label = [{ text: label.slice(0, cut) }, { text: ch, role: 'bad' }, { text: label.slice(cut + ch.length) }];
+    d.draw(g => {
+      const w=d.w,h=d.h,r=run,t=clock,T=r.T,narrow=w<615,compact=w<390;
+      const pad=Math.max(8,Math.round(w*0.024)),gap=narrow?8:13;
+      const panelTop=Math.max(164,Math.round(h*0.405)),top=pad;
+      const cardW=(w-2*pad)*(narrow?0.41:0.36), cardH=panelTop-top-20;
+      const centre=w/2,routeY=top+cardH*0.32;
+      const opened=t>=T.bob[0],keyReady=r.encrypt && t>=T.key[0];
+      const hasCopy=t>=(T.go[0]+T.go[1])/2;
+      const type=(str,x,y,o={})=>kit.label(g,d,str,x,y,{size:narrow?12:14,color:'ink',align:'center',...o});
+      const text=(str,x,y,width,sz,opts={})=>{
+        const size=Math.max(12,sz);
+        g.save();g.font=(opts.italic?'italic ':'')+(opts.weight||600)+' '+size+'px Georgia, serif';
+        g.textAlign='center';g.textBaseline='middle';g.fillStyle=d.color(opts.role||'ink');
+        const words=str.split(' '),lines=[''];
+        for(const word of words) {
+          const j=lines.length-1, line=(lines[j]+' '+word).trim();
+          if(lines[j] && g.measureText(line).width>width) lines.push(word);
+          else lines[j]=line;
         }
-        kit.packet(g, d, { x: it.x, y: wy, h: pktH }, { label, sealed: it.sealed, role: it.role });
-        g.restore();
-      }
-
-      // Each person's things sit under them. On a desktop: a key row, then a message row, edge-aligned
-      // with the busts. On a compact stage: one row per person, the key under the person (dashed until
-      // it is computed) and the message on the inner side, so a long message still fits.
-      const size = pillH >= 24 ? 13 : 12, pillPad = 2 * Math.round(pillH * 0.42), markR = narrow ? 6 : 7;
-      const fit = (s, w) => { g.font = d.font(size, 500); return kit.fit(g, s, w - pillPad); };
-      const below = Math.max(alice.bottom, bob.bottom);
-      let chipY = 0, aliceY, bobY;
-      if (narrow) {
-        aliceY = Math.max(below, eve.bottom) + 6 + pillH / 2;
-        bobY = aliceY + pillH + 8;
-      } else {
-        chipY = below + 10 + chipH / 2;
-        aliceY = bobY = chipY + chipH / 2 + 8 + pillH / 2;
-      }
-      const rowsBottom = bobY + pillH / 2;
-
-      let inA = m, inB = W - m;
-      if (r.encrypt) {
-        const a = t >= T.key[0] ? ease(t, T.key[0], T.key[0] + 0.35) : 0, fresh = t < T.key[1] + 0.5, dy = narrow ? 0 : (1 - a) * 6;
-        const note = narrow ? null : num(256) + tr(' bits', ' бит');
-        const chip = (k, y, align, x) => {
-          let box = null;
-          if (narrow && a < 1) box = kit.key(g, d, { x, y, h: chipH, align }, { label: ' '.repeat(7), mono: true, ghost: true });
-          if (a > 0) {
-            g.save();
-            g.globalAlpha *= a;
-            box = kit.key(g, d, { x, y: y + dy, h: chipH, align }, { label: spaced(k, narrow ? 2 : 4), note, mono: true, fresh });
-            g.restore();
-          }
-          return box;
-        };
-        const ka = chip(r.keyA, narrow ? aliceY : chipY, 'left', m), kb = chip(r.keyB, narrow ? bobY : chipY, 'right', W - m);
-        if (narrow) { inA = ka.x1 + 8; inB = kb.x0 - 8; }
-      }
-      kit.packet(g, d, { x: inA, y: aliceY, h: pillH, align: 'left' }, { label: fit(r.text, narrow ? W - m - inA : W / 2 - m - 12), role: 'plain', mono: false });
-
-      const R = result(r), markW = R.ok === null ? 0 : 2 * markR + 6;
-      const resLabel = typeof R.label === 'string' ? fit(R.label, (narrow ? inB - m : W / 2 - m - 12) - markW) : R.label;
-      const markX = inB - kit.packet.measure(g, d, { h: pillH }, { label: resLabel, mono: false }) - 6 - markR;
-      if (t >= T.bob[0]) {
-        g.save();
-        g.globalAlpha *= ease(t, T.bob[0], T.bob[1]);
-        kit.packet(g, d, { x: inB, y: bobY, h: pillH, align: 'right' }, { label: resLabel, role: 'plain', fail: R.fail, mono: false });
-        if (R.ok !== null) kit.mark(g, d, { x: markX, y: bobY, r: markR }, { ok: R.ok });
-        g.restore();
-      }
-
-      // Eve's panel: what crossed the wire at her tap. It is laid out for the whole send, so nothing
-      // moves while it plays, and centred in the space left under the people. A wide stage gives each
-      // row its words in a column on the left and keeps the previous send underneath; a compact one has
-      // room for one key of colours over one grid of bytes.
-      const regionTop = rowsBottom + (narrow ? 6 : 14), regionH = H - (narrow ? 5 : 16) - regionTop;
-      const cols = 16, ASC = 14, pad = narrow ? 5 : 14, hexH = narrow ? 20 : 24, titleH = narrow ? 14 : 16, titleGap = narrow ? 4 : 12;
-      const chars = narrow ? 4 : 16, sw = 14;
-      const cur = rowsOf(r), shown = (it) => (it && it.f > 0 ? clamp(((it.x - eveX) * it.dir) / 40, 0, 1) : 0);
-      const gridH = (n, cell, gp, asc) => { const k = Math.ceil(n / cols); return k * (cell + (asc ? ASC : 0)) + (k - 1) * gp; };
-      const swatch = (role, x, y) => kit.box(g, d, { x, y: y - 5, w: 10, h: 10, r: 3 }, { role, alpha: 0.45, line: 1.5 });
-      const words = (text, x, y, color) => kit.label(g, d, text, x, y, { size: 12, color: color || 'ink-2' });
-      const title = (x, y, w) => kit.label(g, d, tr('What Eve sees', 'Что видит Ева'), x, y + titleH / 2, { weight: 600, maxW: w });
-
-      // A number sent in the open: a dashed outline with its owner's name until it passes Eve.
-      const share = (x, y, bytes, it, who) => {
-        const a = shown(it);
-        if (a < 1) kit.hex(g, d, { x, y, h: hexH, align: 'left' }, { text: ' '.repeat(chars + 1), mono: true, prefix: who, ghost: true });
-        g.save();
-        g.globalAlpha *= a;
-        const p = kit.hex(g, d, { x, y, h: hexH, align: 'left' }, { hex: bytes, chars, prefix: who });
-        g.restore();
-        return p.x1;
-      };
-      const shares = (x, y) => share(share(x, y, r.A, shareA, tr('Alice', 'Алиса')) + 8, y, r.B, shareB, tr('Bob', 'Боб'));
-
-      // Bytes Eve has not seen yet are dashed outlines. They are drawn here rather than by kit.bytes,
-      // which would print the characters of a plain row under its empty cells.
-      const bytes = (row, x, y, cell, gp, old, cellOf) => {
-        const geo = { x, y, w: cols * cell + (cols - 1) * gp, cell, gap: gp };
-        const opts = { bytes: row.bytes, ascii: row.ascii, role: row.role, cols, cell: cellOf };
-        if (old) { kit.bytes(g, d, geo, Object.assign(opts, { dim: true })); return; }
-        const a = shown(pkt);
-        if (a < 1) {
-          const rr = Math.max(3, Math.round(cell * 0.16));
-          for (const c of kit.wrap(row.bytes.length, geo, cell, cell + (row.ascii ? ASC : 0), gp, { cols }).cells) kit.box(g, d, { x: c.x, y: c.y, w: c.w, h: c.h, r: rr }, { ghost: true, line: cell < 24 ? 1.5 : 2 });
-        }
-        g.save();
-        g.globalAlpha *= a;
-        kit.bytes(g, d, geo, opts);
+        for (const [j,line] of lines.entries()) g.fillText(kit.fit(g,line,width),x,y+(j-(lines.length-1)/2)*(size+2));
         g.restore();
       };
-
-      if (narrow) {
-        const inner = W - 2 * m - 2 * pad;
-        const all = C.concat(...cur.map((row) => row.bytes)), split = cur[0].bytes.length, asc = !!cur[0].ascii;
-        const legend = cur.map((row) => ({ row, w: sw + kit.measure(g, d, row.label, { size: 12 }) }));
-        const legendW = legend.reduce((s, k) => s + k.w, 0) + 10 * (legend.length - 1), oneLine = legendW <= inner;
-        const legendH = oneLine ? 12 : legend.length * 16 - 4, sharesH = r.encrypt ? hexH + 4 : 0;
-        // The grid fills the panel when its gap stays small; otherwise the panel shrinks round it.
-        const gapOf = (cell) => Math.min((inner - cols * cell) / (cols - 1), Math.max(2, Math.round(cell * 0.15)));
-        const height = (cell) => 2 * pad + titleH + titleGap + sharesH + legendH + 4 + gridH(all.length, cell, gapOf(cell), asc);
-        let cell = Math.min(30, Math.floor((inner - (cols - 1) * 1.8) / cols));
-        while (cell > 17 && height(cell) > regionH) cell--;
-        // The row of numbers: its words, then two pills as kit.hex sizes them.
-        const sharesW = r.encrypt ? kit.measure(g, d, L.open, { size: 12 }) + 16 + 2 * (2 * Math.round(hexH * 0.45) + 6)
-          + kit.measure(g, d, tr('Alice', 'Алиса'), { size: 12, weight: 500 }) + kit.measure(g, d, tr('Bob', 'Боб'), { size: 12, weight: 500 })
-          + 2 * kit.measure(g, d, '0'.repeat(chars) + '…', { size: 12, mono: true, weight: 500 }) + 2 : 0;
-        const pw = 2 * pad + Math.min(inner, Math.ceil(Math.max(cols * cell + (cols - 1) * gapOf(cell), sharesW, oneLine ? legendW : Math.max(...legend.map((k) => k.w)))));
-        const h = height(cell), px = (W - pw) / 2, py = regionTop + Math.max(0, (regionH - h) / 2), x0 = px + pad;
-        kit.box(g, d, { x: px, y: py, w: pw, h }, { role: 'muted', alpha: 0.1 });
-        title(x0, py + pad, pw - 2 * pad);
-        let cy = py + pad + titleH + titleGap;
-        if (r.encrypt) {
-          shares(x0 + words(L.open, x0, cy + hexH / 2) + 8, cy + hexH / 2);
-          cy += sharesH;
+      const card=(x,receiver)=>{
+        const role=receiver?'work':'plain',name=receiver?tr('Bob','Боб'):tr('Alice','Алиса');
+        kit.stationery(g,d,x,top,cardW,cardH,role);
+        const ph=Math.min(narrow?36:55,cardH*.31);
+        const px=x+cardW*.5-(narrow?32:39),cy=top+ph*.5+11;
+        kit.cameo(g,d,px,cy-ph/2,ph,{name,side:receiver?-1:1,acting:receiver?opened:!hasCopy});
+        text(name,x+cardW*.5+(narrow?15:23),cy,cardW*.52,narrow?17:24,{italic:true,role});
+        const mid=top+cardH*.57;
+        let msg=receiver?(opened?(r.got?C.text(r.got):tr('Refused','Отклонено')):tr('Waiting…','Ждём…')):r.text;
+        const bad=receiver&&opened&&r.flip;
+        text(msg,x+cardW*.5,mid,cardW-18,compact?13:narrow?14:Math.min(22,cardW*.086),{role:bad?'bad':receiver&&!opened?'muted':'plain'});
+        const edge=top+cardH-21;
+        const slot=keyReady?C.hex((receiver?r.keyB:r.keyA).subarray(0,narrow?2:4))+'…':r.encrypt?tr('No key yet','Ключа нет'):tr('Open text','Открыто');
+        if (keyReady) kit.key(g,d,{x:x+cardW/2,y:edge,h:narrow?19:24},{label:slot,mono:true,role:'key'});
+        else type(slot,x+cardW/2,edge,{color:'ink-2',size:12});
+        if (receiver&&opened&&r.encrypt)kit.wax(g,d,x+cardW-15,top+14,narrow?10:17,r.got?'key':'bad',!!r.got);
+      };
+      const x1=pad+cardW,x2=w-x1;
+      kit.wire(g,d,{x1,x2,y:routeY,h:5},{role:'open',tap:{x:centre,y:routeY+cardH*.28}});
+      card(pad,false);card(w-pad-cardW,true);
+      const flight=(period,data,sealed,dir)=>{
+        if(t<period[0]||t>period[1])return;
+        const f=kit.phase(t,...period),ratio=dir===1?f:1-f;
+        const full=Math.min(x2-x1-8,92),ew=Math.min(narrow?40:58,full*.84),eh=ew*.59;
+        const cx=x1+ew/2+(x2-x1-ew)*ratio;
+        kit.cover(g,d,cx-ew/2,routeY-eh/2,ew,eh,sealed?'proof':'open',sealed?null:'open');
+        if(!narrow && cardH>155) {
+          const str=C.hex(data.subarray(0,3))+'…';
+          type(str,centre,routeY-eh*.5-12,{mono:true,color:'open',size:12,weight:650});
         }
-        let kx = x0;
-        for (const k of legend) {
-          swatch(k.row.role, kx, cy + 6);
-          words(k.row.label, kx + sw, cy + 6);
-          if (oneLine) kx += k.w + 10; else cy += 16;
-        }
-        cy += (oneLine ? 12 : -4) + 4;
-        bytes({ bytes: all, ascii: asc, role: cur[0].role }, x0, cy, cell, gapOf(cell), false, (i) => ({ role: i < split ? cur[0].role : cur[1].role }));
-      } else {
-        const colGap = 16, minGap = 4;
-        const labelCol = sw + Math.max(...[L.open, L.enc, L.tag, L.plain, L.prev].map((s) => kit.measure(g, d, s, { size: 12 })));
-        const avail = W - 2 * m - 2 * pad - labelCol - colGap, cellMax = Math.min(34, Math.floor((avail - (cols - 1) * minGap) / cols));
-        // At its widest cell the grid fills the panel edge to edge; a smaller cell keeps the minimum gap.
-        const gapOf = (cell) => (cell === cellMax ? (avail - cols * cell) / (cols - 1) : minGap);
-        const build = (withOld) => {
-          const rows = [];
-          if (r.encrypt) rows.push({ shares: true, label: L.open, before: 0 });
-          cur.forEach((row, i) => rows.push({ row, label: row.label, swatch: row.role, before: rows.length ? (i ? 8 : 12) : 0 }));
-          if (withOld) rowsOf(prev).forEach((row, i) => rows.push({ row, label: i ? '' : L.prev, old: true, before: i ? 4 : 18 }));
-          return rows;
-        };
-        const bodyH = (it, cell) => (it.shares ? hexH : gridH(it.row.bytes.length, cell, gapOf(cell), it.row.ascii));
-        const height = (rows, cell) => 2 * pad + titleH + titleGap + rows.reduce((s, it) => s + it.before + bodyH(it, cell), 0);
-        let rows = build(!!prev), cell = cellMax;
-        while (height(rows, cell) > regionH && cell > 24) cell--;
-        if (height(rows, cell) > regionH && prev) {
-          rows = build(false);
-          cell = cellMax;
-          while (height(rows, cell) > regionH && cell > 20) cell--;
-        }
-        const gp = gapOf(cell), lead = labelCol + colGap;
-        const pw = 2 * pad + lead + cols * cell + (cols - 1) * gp, h = height(rows, cell);
-        const px = (W - pw) / 2, py = regionTop + Math.max(0, (regionH - h) / 2), lx = px + pad, cx = lx + lead;
-        kit.box(g, d, { x: px, y: py, w: pw, h }, { role: 'muted', alpha: 0.1 });
-        title(lx, py + pad, pw - 2 * pad);
-        let cy = py + pad + titleH + titleGap;
-        for (const it of rows) {
-          cy += it.before;
-          if (it.label) {
-            const ly = cy + (it.shares ? hexH : cell + (it.row.ascii ? ASC : 0)) / 2;
-            if (it.swatch) swatch(it.swatch, lx, ly);
-            words(it.label, it.swatch ? lx + sw : lx, ly, it.old ? 'muted' : null);
-          }
-          if (it.shares) shares(cx, cy + hexH / 2);
-          else bytes(it.row, cx, cy, cell, gp, it.old);
-          cy += bodyH(it, cell);
-        }
+      };
+      if(r.encrypt) {
+        flight(T.shareA,r.A,false,1);flight(T.shareB,r.B,false,-1);
       }
-
-      const note = noteFor(r, t);
-      if (note !== shownNote) { shownNote = note; d.note(note); }
+      flight(T.go,r.wire,r.encrypt,1);
+      const eSize=Math.min(narrow?32:47,cardH*.25);
+      const eyeY=top+cardH*.58;
+      kit.cameo(g,d,centre,eyeY,eSize,{attacker:true,acting:hasCopy});
+      type(tr('Eve','Ева'),centre,eyeY+eSize+10,{weight:650,color:'bad'});
+      const panelH=h-panelTop-pad, edge=pad+gap, fieldW=w-edge*2;
+      kit.stationery(g,d,pad,panelTop,w-2*pad,panelH,'yellow');
+      const baseline=panelTop+20;
+      type(tr('Eve’s copy','Копия Евы'),edge+3,baseline,{align:'left',weight:720,size:narrow?15:18});
+      type(tr('Send ','Отправка ')+String(r.n).padStart(2,'0'),w-edge-3,baseline,{align:'right',size:narrow?12:14,weight:600,mono:true,color:'ink-2'});
+      const yHead=panelTop+49;
+      if(r.encrypt) {
+        for (const [who,data,period,k] of [[tr('Alice','Алиса'),r.A,T.shareA,0],[tr('Bob','Боб'),r.B,T.shareB,1]]) {
+          const xx=edge+fieldW*(k+0.5)*.5;
+          const value=t>=(period[0]+period[1])/2 ? C.hex(data.subarray(0,narrow?3:7))+'…':'—';
+          const str=who+'  '+value;
+          type(str,xx,yHead,{weight:600,size:narrow?12:14,mono:true,color:'open',maxW:fieldW*.48});
+        }
+      } else type(tr('No key exchange','Обмена ключами нет'),centre,yHead,{color:'ink-2'});
+      const old=prev && r.encrypt && prev.encrypt && prev.text===r.text && !narrow && panelH>=207;
+      const span=Math.min(fieldW-6,narrow?490:670);
+      const rows=r.ct>16?2:1, hLeft=panelH-72, dist=2;
+      const step=Math.min((span+dist)/16,34);
+      const room=old?31:0;
+      const rowHt=Math.min(step,Math.max(17,(hLeft-room-(r.encrypt?47:26))/(rows+(r.encrypt?1:0))));
+      const left=centre-(step*16-dist)/2;
+      const showCells=(data,y,role,active,ascii,offset)=>{
+        const n=data.length;
+        for(let i=0;i<n;i++){
+          const xx=left+(i%16)*step,yy=y+Math.floor(i/16)*rowHt,ww=step-dist,hh=rowHt-dist;
+          const isBad=r.flip&&i===FLIPPED&&!offset;
+          const tone=isBad?'bad':role;
+          const v=data[i];
+          const str=ascii?(v===32?'␣':String.fromCharCode(v)):v.toString(16).padStart(2,'0');
+          g.fillStyle=d.color(tone,isBad?0.26:active?0.105:0.03);
+          g.fillRect(xx,yy,ww,hh);
+          g.fillStyle=d.color(tone,active?0.8:0.3);g.fillRect(xx,yy+hh-1.3,ww,1.3);
+          if(isBad&&!active) type('×',xx+ww/2,yy+hh/2,{color:'bad',weight:700,size:16});
+          if(active) type(str,xx+ww/2,yy+hh/2,{mono:true,weight:isBad?750:550,size:compact?12:narrow?13:14,color:isBad?'bad':'ink'});
+        }
+        return y+Math.ceil(n/16)*rowHt;
+      };
+      const lineLab=(str,y,role)=>{
+        type(str,left,y+8,{weight:650,size:narrow?12:13,color:role,align:'left'});
+        return y+19;
+      };
+      const used=(r.encrypt?38:19)+rowHt*(rows+(r.encrypt?1:0))+room;
+      let yy=panelTop+64+Math.max(0,(hLeft-used)*.36);
+      yy=lineLab(r.encrypt?tr('Encrypted message','Зашифрованное сообщение'):tr('Message in the clear','Открытый текст'),yy,r.encrypt?'open':'plain');
+      yy=showCells(r.wire.subarray(0,r.ct),yy,r.encrypt?'open':'plain',hasCopy,!r.encrypt,false);
+      if(r.encrypt) {
+        yy=lineLab(tr('Check value','Проверочное значение'),yy+4,'proof');
+        yy=showCells(r.wire.subarray(r.ct),yy,'proof',hasCopy,false,true);
+      }
+      if(old) {
+        const text=tr('Previous send','Прошлая отправка')+'   '+C.hex(prev.wire.subarray(0,12),' ')+' …';
+        type(text,centre,yy+15,{size:12,color:'ink-2',mono:true,maxW:fieldW-10});
+      }
+      const message=noteFor(r,t);
+      if(message!==shownNote){shownNote=message;d.note(message);}
     });
   });
 })();
@@ -4294,6 +4565,18 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
         arcs: k ? [{ from: p, to: p + k, dir: 1, role: 'key', label: narrow ? null : '+' + num(k) }] : [],
         hand, handRole: 'ink',
       });
+
+      const frameW=Math.min(0.83*r,124),frameH=narrow?30:37;
+      const bx=cx-frameW/2,by=cy-frameH/2;
+      kit.stationery(g,d,bx,by,frameW,frameH,'yellow');
+      const sz=narrow?16:21;
+      g.save();
+      g.textAlign='center';g.textBaseline='middle';
+      g.font='bold '+sz+'px Georgia, serif';
+      g.fillStyle=d.color('plain');g.fillText(MSG[cur],cx-frameW*0.292,cy+1);
+      g.fillStyle=d.color('open');g.fillText(ct[cur],cx+frameW*0.292,cy+1);
+      g.restore();
+      kit.flow(g,d,{x1:cx-frameW*.115,y1:cy,x2:cx+frameW*.115,y2:cy},{role:'key'});
 
       // The dot under the current letter needs a free line under each row of the message: desktop only.
       // When the message wraps, the ciphertext keeps the same row pitch, so the two blocks match.
@@ -6939,6 +7222,19 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     g.beginPath();
     g.rect(x + 1, y + 1, w - 2, h - 2);
     g.clip();
+    const edgeLight=g.createLinearGradient(0,y,0,y+h);
+    edgeLight.addColorStop(0,d.color('ink',0.2));
+    edgeLight.addColorStop(0.38,d.color('hi',0.23));
+    edgeLight.addColorStop(0.7,d.color('hi',0.09));
+    edgeLight.addColorStop(1,d.color('ink',0.21));
+    g.fillStyle=edgeLight;g.fillRect(x,y,w,h);
+    if (w>22) {
+      g.fillStyle=d.color('yellow',0.85);
+      for(let j=0;j<2;j++) {
+        const l=j?x+w-1:x+1,dx=j?-4:4;
+        g.beginPath();g.moveTo(l,cy-3);g.lineTo(l+dx,cy);g.lineTo(l,cy+3);g.fill();
+      }
+    }
     const base = Math.floor(u);
     for (let j = base - 2; j <= base + 3; j++) {
       const dy = (j - u) * line, yy = cy + dy;
@@ -7092,6 +7388,17 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
         g.restore();
       }
 
+      g.save();
+      g.lineWidth=1;
+      for(const [a,b] of L.rot) {
+        for (const y of [a,b]) {
+          const ht=L.narrow?2.8:4;
+          g.fillStyle=d.color('yellow',0.63);
+          const wid=L.p*0.23;
+          for(let i=0;i<26;i++)g.fillRect(X(i)-wid/2,y-ht/2,wid,ht);
+        }
+      }
+      g.restore();
       // Plugboard: straight through, except the three cables.
       g.beginPath();
       for (let i = 0; i < 26; i++) if (OURS[i] === i) { g.moveTo(X(i), L.plug[1]); g.lineTo(X(i), L.plug[0]); }
@@ -7143,7 +7450,25 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
           g.fill();
         }
         if (!L.bare) {
-          kit.letters(g, d, { x: L.x0 + (L.p - L.cell) / 2, y, w: 26 * L.p, cell: L.cell, gap: L.p - L.cell }, { text: ABC, cols: 26, tile: (i) => active(i) || { role: 'muted' } });
+          const r=L.cell/2,cy=y+r;
+          g.save();
+          for(let i=0;i<26;i++) {
+            const st=active(i),x=X(i);
+            const role=st?st.role:'ink-2';
+            if(opaque&&st) {
+              const glow=g.createRadialGradient(x,cy,r*.35,x,cy,r*1.5);
+              glow.addColorStop(0,d.color(role,0.7));
+              glow.addColorStop(1,d.color(role,0));
+              g.fillStyle=glow;g.fillRect(x-r*1.5,cy-r*1.5,3*r,3*r);
+            }
+            g.beginPath();g.arc(x,cy,r,0,2*Math.PI);
+            g.fillStyle=d.color(opaque?'axis':'yellow',0.35);g.fill();
+            g.lineWidth=1;g.strokeStyle=d.color(role,0.85);g.stroke();
+            g.beginPath();g.arc(x,cy,r-1.6,0,2*Math.PI);
+            g.fillStyle=d.color(st?role:opaque?'bg':'ink');g.fill();
+            kit.label(g,d,ABC[i],x,cy+0.5,{size:Math.min(14,Math.max(12,L.cell*0.6)),align:'center',weight:st?700:550,color:st||!opaque?'bg':'ink-2'});
+          }
+          g.restore();
           return;
         }
         for (let i = 0; i < 26; i++) {
@@ -9916,6 +10241,16 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       });
       L.cells.forEach((c, i) => hits.push({ i, x: c.x - 2, y: c.y - 2, w: c.w + 4, h: c.h + 18 }));
 
+      for(let c=0;c<4;c++) {
+        const first=L.cells[c*4],last=L.cells[c*4+3];
+        const chosen=sel!==null && c===(sel>>2);
+        const y=first.y-4;
+        g.save();
+        g.beginPath();g.moveTo(first.x,y+1);g.lineTo(first.x,y-2);
+        g.lineTo(last.x+last.w,y-2);g.lineTo(last.x+last.w,y+1);
+        g.lineWidth=chosen?2:1;g.strokeStyle=d.color('plain',chosen?1:0.45);g.stroke();
+        g.restore();
+      }
       const top = rowY + letH + Math.max(minGap, space) + labelH;
       const cellOn = Math.max(16, Math.min(cellOff, narrow ? 40 : 52, Math.floor((W - 2 * m - 2 * opW - 9 * gap) / 12)));
       // While the message grid stands alone, its columns sit apart with an arrow before each one:
@@ -9939,7 +10274,13 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
         for (let r = 0; r < 4; r++) hits.push({ i: 4 * c + r, x: cx - gap / 2, y: gy + r * (cell + gap) - gap / 2, w: cell + gap, h: cell + gap });
         fade(g, 0.6 * (1 - f), () => {
           const x = cx - (lane + gap) / 2;
-          kit.flow(g, d, { x1: x, y1: gy + 4, x2: x, y2: gy + gw - 2 }, { role: 'plain' });
+          const active=sel!==null && c===(sel>>2);
+          kit.flow(g,d,{x1:x,y1:gy+4,x2:x,y2:gy+gw-2},{role:'plain',active});
+          if(active) {
+            const y=gy+(sel&3)*(cell+gap)+cell/2;
+            g.fillStyle=d.color('plain');
+            g.beginPath();g.moveTo(x-2,y-4);g.lineTo(x+5,y);g.lineTo(x-2,y+4);g.fill();
+          }
         });
       }
 
@@ -16432,6 +16773,27 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       }
     }
     kit.box(g, d, { x: x0 - 2, y, w: w + 4, h: lip, r: 2 }, { role: 'ink-2', alpha: 0.16, line: S.thin, ghost: o.ghost });
+    if(!o.ghost && w>14) {
+      g.save();
+      const ridge=Math.max(3,w*.085);
+      g.strokeStyle=d.color('ink-2',0.55);g.lineWidth=1;
+      g.beginPath();
+      for(let j=x0+2;j<x0+w;j+=ridge){
+        g.moveTo(j,y+1.3);g.lineTo(j,y+lip-1.3);
+      }
+      g.stroke();
+      g.beginPath();g.moveTo(x0+w*.2,y+lip+2);g.lineTo(x0+w*.2,y+h-7);
+      g.strokeStyle=d.color('hi',0.55);g.lineWidth=Math.max(1,w*.058);g.stroke();
+      if(w>22) {
+        g.beginPath();
+        for(let i=0;i<5;i++){
+          const v=y+h-6-i*(h-lip-11)/4;
+          g.moveTo(x0+w-2,v);g.lineTo(x0+w-(i%2?5:7),v);
+        }
+        g.strokeStyle=d.color('ink',0.5);g.lineWidth=1;g.stroke();
+      }
+      g.restore();
+    }
     let bottom = y + h;
     if (o.unit && total > 0.001 && !o.ghost) {
       const by = y + h + 4, bh = 6;
@@ -18912,15 +19274,19 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       hi: o.hi, dim: o.dim, ghost: o.ghost, fail: o.fail,
     });
     const st = { x: box.x + box.w - S.pad - STAMP_R, y: box.y + box.h - S.pad - STAMP_R + 4, r: STAMP_R };
+    if(!o.ghost) {
+      g.save();
+      g.globalAlpha*=o.dim?0.16:0.23;
+      kit.guilloche(g,d,box.x+box.w*0.61,box.y+box.h*0.49,Math.min(box.h,box.w)*0.42,'proof');
+      g.restore();
+    }
     if (o.stamp && o.stampLabel) {
       kit.label(g, d, o.stampLabel, st.x - STAMP_R - 8, st.y, { align: 'right', size: 12, color: o.stampRole || 'ink-2', alpha: o.dim ? S.dim : 1, maxW: box.w - 16 - S.pad - 2 * STAMP_R });
     }
     if (plain) {
       g.save();
       if (o.dim) g.globalAlpha *= S.dim;
-      g.beginPath();
-      g.arc(st.x, st.y, STAMP_R, 0, TAU);
-      kit.paint(g, d, { y: st.y - STAMP_R, h: 2 * STAMP_R }, { role: 'proof', alpha: 0.5 });
+      kit.wax(g,d,st.x,st.y,STAMP_R+1,'proof');
       g.restore();
     }
     let fw = 0;
@@ -19749,10 +20115,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       const tp = P(TOP), SR = 9;
       const signed = tr('signed by the log', 'подписана журналом'), lw = kit.measure(g, d, signed, { size: 12 });
       const side = tp.x + tw / 2 + 8 + 2 * SR + 6 + lw <= W - m ? 1 : -1, sx = tp.x + side * (tw / 2 + 8 + SR);
-      g.beginPath();
-      g.arc(sx, tp.y, SR, 0, TAU);
-      kit.paint(g, d, { y: tp.y - SR, h: 2 * SR }, { role: 'proof', alpha: 0.5 });
-      kit.mark(g, d, { x: sx, y: tp.y, r: 5 }, { ok });
+      kit.wax(g,d,sx,tp.y,SR+1,ok?'proof':'bad',!!ok);
       kit.label(g, d, signed, sx + side * (SR + 6), tp.y, { size: 12, color: 'ink-2', align: side > 0 ? 'left' : 'right' });
 
       // The certificates themselves; on a phone only the chosen one is named.
@@ -28468,6 +28831,115 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
           kit.label(g, d, NUMS.map((v) => num(v)).join(' + ') + ' = ' + num(96), d.w / 2, eqY + ch / 2 + 12, { align: 'center', size: 12, color: 'muted' });
         });
       }
+    });
+  });
+})();
+
+</script>
+<script>
+(function() {
+  const {kit,tr,num,util}=Explainer;
+  const C=kit.crypto;
+  Explainer.demo('sealed-letter', d => {
+    const key=C.sha256('Illustrated example, Alice and Bob');
+    const text='Veni, vidi, vici';
+    const labels=['A','B','C'];
+    const expected=8;
+    const nonce=n=>Uint8Array.from({length:12},(_,i)=>i===11?n:0);
+    const make=n=>C.seal(key,nonce(n),C.utf8(text));
+    let records,boxes=[],edition=0;
+    const choice=d.select({id:'letter',label:tr('Envelope','Конверт'),options:labels,value:'A'});
+    const selected=()=>records[labels.indexOf(choice.value)];
+    const count=()=>records.filter(r=>r.done).length;
+    function report() {
+      const r=selected();
+      if (count()===3) {
+        d.note(tr('Three correct decisions. The intact message numbered 8 is the only one to deliver.',
+          'Все три решения верны. Передать нужно только целое сообщение с номером 8.'));
+      } else if (r.done) {
+        d.note(tr('Decision recorded. Pick another envelope.', 'Решение принято. Выберите другой конверт.'));
+      } else {
+        d.note(tr('Bob expects 8. Check the number and the seal, then decide whether to deliver this message.',
+          'Боб ждёт номер 8. Проверьте номер и печать и решите, принять ли сообщение.'));
+      }
+    }
+    function reset() {
+      const valid=make(expected), changed=valid.slice();
+      changed[3]^=1;
+      records=[{n:7,wire:make(7)},{n:8,wire:changed},{n:8,wire:valid}];
+      const random=util.rng(416+edition++);
+      for(let i=2;i>0;i--) {
+        const j=random.int(0,i);
+        [records[i],records[j]]=[records[j],records[i]];
+      }
+      for (const r of records) {
+        r.got=C.open(key,nonce(r.n),r.wire);
+        r.accept=!!r.got && r.n===expected;
+      }
+      choice.set('A');
+      report();
+    }
+    choice.onChange(report);
+    function decide(yes) {
+      const r=selected();
+      if (r.done) {report();return;}
+      if (yes===r.accept) r.done=true;
+      const reason = !r.got ? tr('The check failed. The contents cannot be trusted.',
+        'Проверка не прошла. Содержимому нельзя доверять.') :
+        r.n!==expected ? tr('The check passes, but Bob already processed number 7.',
+          'Проверка пройдена, но Боб уже обработал номер 7.') :
+          tr('The check passes and this is the next number.','Проверка пройдена, и номер очередной.');
+      if (count()===3) report();
+      else d.note((r.done ? tr('Correct. ','Верно. ') : tr('Try again. ','Попробуйте ещё раз. '))+reason);
+    }
+    d.button({id:'deliver',label:tr('Deliver','Принять')},()=>decide(true));
+    d.button({id:'reject',label:tr('Reject','Отклонить')},()=>decide(false));
+    d.button({id:'reset',label:tr('Shuffle','Перемешать')},reset);
+    reset();
+    d.stage.addEventListener('click',e=>{
+      const rect=d.stage.getBoundingClientRect();
+      const x=(e.clientX-rect.left)*d.w/rect.width,y=(e.clientY-rect.top)*d.h/rect.height;
+      const i=boxes.findIndex(b=>x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h);
+      if(i>=0)choice.set(labels[i]);
+    });
+    d.draw(g=>{
+      const w=d.w,h=d.h,small=w<580,pad=small?9:21;
+      const r=selected(), gap=small?11:28;
+      const ew=Math.min((w-2*pad-2*gap-10)/3,h*0.36),eh=ew*0.61;
+      const cardW=Math.min(w-pad*2,690), x=(w-cardW)/2;
+      const y=small?57:67;
+      const say=(str,xx,yy,style={})=>kit.label(g,d,str,xx,yy,{align:'center',size:small?13:16,color:'ink',...style});
+      say(tr('Bob expects 8','Боб ждёт № 8'),x,pad+10,{align:'left',weight:680});
+      say(tr('Solved ','Решено ')+count()+'/3',w-x,pad+10,{align:'right',mono:true,color:'key',weight:680});
+      boxes=records.map((rec,i)=>{
+        const cx=w/2+(i-1)*(ew+gap),xx=cx-ew/2;
+        const tone=rec.done?rec.accept?'key':'bad':rec===r?'proof':'yellow';
+        kit.cover(g,d,xx,y,ew,eh,tone,rec.done?rec.accept:labels[i]);
+        say(labels[i]+'  ·  № '+num(rec.n),cx,y+eh+17,{mono:true,color:tone==='yellow'?'ink-2':tone,weight:700});
+        if(rec===r) {
+          g.lineWidth=2;g.strokeStyle=d.color(tone);g.strokeRect(xx-3,y-3,ew+6,eh+6);
+        }
+        return {x:xx,y:y-5,w:ew,h:eh+28};
+      });
+      const top=y+eh+44,hh=h-pad-top;
+      kit.stationery(g,d,x,top,cardW,hh,'yellow');
+      const xx=x+15,sz=small?12:14;
+      say(tr('Envelope ','Конверт ')+choice.value+'   ·   № '+num(r.n),xx,top+21,{align:'left',mono:true,weight:700});
+      const rows=[
+        [tr('Encrypted','Шифртекст'),r.wire.slice(0,16),'open'],
+        [tr('Check value','Метка'),r.wire.slice(16),'proof']
+      ];
+      const chars=Math.max(4,Math.min(16,Math.floor((cardW-148)/(sz*.61))-1));
+      for(const [i,[name,b,role]] of rows.entries()){
+        const yy=top+hh*(0.32+0.17*i);
+        say(name,xx,yy,{align:'left',size:sz,weight:650,color:role});
+        const printed=C.hex(b.subarray(0,Math.ceil(chars/2))).slice(0,chars);
+        say(printed+(chars<32?'…':''),w-xx,yy,{align:'right',size:sz,mono:true,color:'ink'});
+      }
+      const msg=r.done&&r.accept?C.text(r.got):r.got?tr('Valid seal','Печать верна'):tr('Invalid seal','Печать неверна');
+      const verdict=r.done?(r.accept?tr('Deliver','Принять'):tr('Reject','Отклонить')):'';
+      say(msg,w/2,top+hh*.72,{size:small?16:20,weight:700,color:r.got?'key':'bad'});
+      if(verdict)say(verdict,w/2,top+hh*.88,{color:r.accept?'key':'bad',weight:650});
     });
   });
 })();

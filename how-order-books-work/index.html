@@ -713,11 +713,20 @@ figure[data-demo=first-print] {
   .receipt .quote { padding:4px; }
 }
 
-#fig[data-demo=first-print] { margin-inline:calc(50% - min(430px,50vw - 16px)); }
-@media(min-width:801px) {
-  #fig .title-copy h1 { font-size:clamp(52px,6.2vw,68px); }
-  :lang(ru) #fig .title-copy h1 { font-size:clamp(43px,5.6vw,56px); }
-  #fig .title-copy .deck { font-size:19px; }
+#fig[data-demo=first-print] { margin-inline:calc(50% - min(520px,50vw - 16px)); }
+#fig[data-demo=first-print] .stage.dom {
+  aspect-ratio:16/9 !important;
+  grid-template-columns:100%;
+  justify-items:center;
+  background:var(--bg);
+}
+#fig[data-demo=first-print] .ticker { width:62.5%; grid-row:auto; margin:0; }
+
+@media(max-width:368px){
+ .demo .control.stepper{min-width:0;gap:6px}
+ .demo .control.stepper input[type=range]{min-width:40px}
+ .demo .control.stepper button{padding-inline:6px;font-size:14px}
+ .demo .control.stepper output{font-size:13px;min-width:3.3em}
 }
 
 :root{--role-buy:var(--c-blue);--role-sell:var(--c-orange);--role-trade:var(--c-aqua);--role-yours:var(--c-magenta);--role-signal:var(--c-violet);--role-fail:var(--c-red)}
@@ -1729,13 +1738,14 @@ figure[data-demo=first-print] {
     }
 
     _measure() {
-      const w = this.stage.clientWidth;
+      const width = this.stage.clientWidth;
+      const w = width && !this._dom ? Math.max(width, 358) : width;
       // Wide ratios leave no room on a phone, so narrow screens get a taller stage. Between a phone
       // and the full column (860px) the stage keeps the height it has at full width, down to 4:3:
       // a figure's text has a fixed size and does not shrink with the stage.
       const ratio = w < 520 ? Math.min(this._ratio, 4 / 3) : Math.max(4 / 3, Math.min(this._ratio, (this._ratio * w) / 860));
       this.stage.style.aspectRatio = String(ratio);
-      const h = this.stage.clientHeight;
+      const h = Math.round(this.stage.clientHeight * (width ? w / width : 1));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const changed = w !== this.w || h !== this.h || dpr !== this._dpr;
       this.w = w;
@@ -2003,7 +2013,7 @@ figure[data-demo=first-print] {
 
     pointer(h) {
       const st = this.stage;
-      const at = (e) => { const r = st.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+      const at = (e) => { const r = st.getBoundingClientRect(); return { x: (e.clientX - r.left) * this.w / r.width, y: (e.clientY - r.top) * this.h / r.height }; };
       let prev = null;
       const run = (fn, a, b) => { try { fn(a, b); } catch (e) { fail(this, 'pointer', e); } this.invalidate(); };
       if (h.down || h.drag) {
@@ -5584,10 +5594,12 @@ figure[data-demo=first-print] {
       <h1>${tr('How <em>order books</em> work','Как работает <em>биржевой стакан</em>')}</h1>
       <p class="deck">${tr('The last share of Kestrel traded for $50.01. What would you pay for the next hundred? What would you get for selling them?', 'Последняя сделка по акциям Kestrel прошла по 50,01 $. За сколько вы купите следующие сто акций? А за сколько продадите?')}</p>`;
     desk.innerHTML = engraving();
-    desk.prepend(copy);
     const note = d.el.querySelector('.note');
     note.setAttribute('role', 'status');
-    copy.append(d.el.querySelector('.controls'), note);
+    if (d.el.id !== 'fig') {
+      desk.prepend(copy);
+      copy.append(d.el.querySelector('.controls'), note);
+    }
     const print = desk.querySelector('.print');
     const change = side => {
       const p = side === 'buy' ? 5002 : side === 'sell' ? 5000 : 5001;
