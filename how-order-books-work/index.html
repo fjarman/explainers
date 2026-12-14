@@ -9,29 +9,30 @@
 <style>
 :root {
   color-scheme: light dark;
-  --bg: #f8f7f3;
-  --ink: #23221f;
-  --ink-2: #5a5852;
-  --muted: #8f8c84;
-  --grid: #e3e1d9;
-  --axis: #c6c3b8;
-  --wash: #efede7;
+  --bg: #fbf3e4;
+  --ink: #172d2c;
+  --ink-2: #394846;
+  --muted: #61645c;
+  --grid: #e1d9c9;
+  --axis: #b9af98;
+  --wash: #f1e7d4;
   /* Shading: the highlight and shadow of drawn spheres, pale beads, raised controls. */
-  --hi: #ffffff;
-  --shade: #2b2540;
-  --bead-hi: #ffffff;
-  --bead-lo: #d9d6cc;
-  --lift: #ffffff;
-  --knob: #7c848c;
-  --c-blue: #3b82de;
-  --c-orange: #f07f2e;
-  --c-aqua: #1fae8b;
-  --c-yellow: #e9a400;
-  --c-magenta: #e0719f;
-  --c-green: #4e9f2a;
-  --c-violet: #7563df;
-  --c-red: #e24e4a;
+  --hi: #fffbf1;
+  --shade: #362d20;
+  --bead-hi: #fbf3e4;
+  --bead-lo: #e2d8c4;
+  --lift: #fffaf0;
+  --knob: #274641;
+  --c-blue: #10649c;
+  --c-orange: #c34c11;
+  --c-aqua: #00816c;
+  --c-yellow: #a26b00;
+  --c-magenta: #a32c64;
+  --c-green: #537535;
+  --c-violet: #6551a5;
+  --c-red: #b32522;
   --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
@@ -39,53 +40,53 @@
    or when the reader picked the dark theme with the button in the corner. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #19191b;
-    --ink: #edece8;
-    --ink-2: #bdbbb2;
-    --muted: #85837c;
-    --grid: #2d2d2e;
-    --axis: #3f3e3d;
-    --wash: #262627;
-    --hi: #ffffff;
+    --bg: #152323;
+    --ink: #f2e6cd;
+    --ink-2: #d0c5b1;
+    --muted: #b8b4a7;
+    --grid: #354542;
+    --axis: #586963;
+    --wash: #1e322f;
+    --hi: #f2e6cd;
     --shade: #000000;
-    --bead-hi: #9a9995;
-    --bead-lo: #4c4c4d;
-    --lift: #3b3b3d;
-    --knob: #9aa1a8;
-    --c-blue: #5a9cf2;
-    --c-orange: #f08b47;
-    --c-aqua: #33bf99;
-    --c-yellow: #d9a520;
-    --c-magenta: #e27aa8;
-    --c-green: #6dbb48;
-    --c-violet: #9d8ff5;
-    --c-red: #ee6b68;
+    --bead-hi: #e7dccc;
+    --bead-lo: #475957;
+    --lift: #283e39;
+    --knob: #b4d6c2;
+    --c-blue: #72c1f6;
+    --c-orange: #ff995f;
+    --c-aqua: #55d1b2;
+    --c-yellow: #ffd680;
+    --c-magenta: #f78fb4;
+    --c-green: #a4cf7d;
+    --c-violet: #bba9f8;
+    --c-red: #ff7977;
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #19191b;
-  --ink: #edece8;
-  --ink-2: #bdbbb2;
-  --muted: #85837c;
-  --grid: #2d2d2e;
-  --axis: #3f3e3d;
-  --wash: #262627;
-  --hi: #ffffff;
+  --bg: #152323;
+  --ink: #f2e6cd;
+  --ink-2: #d0c5b1;
+  --muted: #b8b4a7;
+  --grid: #354542;
+  --axis: #586963;
+  --wash: #1e322f;
+  --hi: #f2e6cd;
   --shade: #000000;
-  --bead-hi: #9a9995;
-  --bead-lo: #4c4c4d;
-  --lift: #3b3b3d;
-  --knob: #9aa1a8;
-  --c-blue: #5a9cf2;
-  --c-orange: #f08b47;
-  --c-aqua: #33bf99;
-  --c-yellow: #d9a520;
-  --c-magenta: #e27aa8;
-  --c-green: #6dbb48;
-  --c-violet: #9d8ff5;
-  --c-red: #ee6b68;
+  --bead-hi: #e7dccc;
+  --bead-lo: #475957;
+  --lift: #283e39;
+  --knob: #b4d6c2;
+  --c-blue: #72c1f6;
+  --c-orange: #ff995f;
+  --c-aqua: #55d1b2;
+  --c-yellow: #ffd680;
+  --c-magenta: #f78fb4;
+  --c-green: #a4cf7d;
+  --c-violet: #bba9f8;
+  --c-red: #ff7977;
 }
 
 :root[data-theme="light"] { color-scheme: light; }
@@ -96,14 +97,14 @@ body.explainer {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 19px/1.65 var(--font);
+  font: 21px/1.56 var(--serif);
   overflow-x: hidden;
 }
 
 .explainer main {
-  max-width: 680px;
+  max-width: 670px;
   margin: 0 auto;
-  padding: 56px 20px 140px;
+  padding: 0 20px 110px;
 }
 
 .explainer h1 {
@@ -154,30 +155,6 @@ body.explainer {
   color: color-mix(in srgb, var(--c) 80%, var(--ink));
 }
 
-/* Fixed chips in the corner: the colour theme, and the link to the page in the other language. */
-.explainer .page-switches {
-  position: fixed;
-  top: 10px;
-  right: 12px;
-  z-index: 10;
-  display: flex;
-  gap: 6px;
-}
-.explainer .page-switches > * {
-  margin: 0;
-  padding: 3px 11px;
-  border: 1px solid var(--axis);
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--ink-2);
-  font: inherit;
-  font-size: 0.8rem;
-  line-height: 1.5;
-  text-decoration: none;
-  cursor: pointer;
-}
-.explainer .page-switches > *:hover { color: var(--ink); border-color: var(--ink-2); }
-
 /* Shown for a few seconds when the page returns to the place the reader left. */
 .explainer .resume-note {
   position: fixed;
@@ -191,7 +168,7 @@ body.explainer {
   max-width: calc(100vw - 32px);
   padding: 8px 10px 8px 16px;
   border: 1px solid var(--axis);
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--bg);
   box-shadow: 0 4px 16px color-mix(in srgb, var(--shade) 22%, transparent);
   color: var(--ink-2);
@@ -202,7 +179,7 @@ body.explainer {
   flex: none;
   padding: 4px 12px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--wash);
   color: var(--ink);
   font: inherit;
@@ -217,7 +194,7 @@ body.explainer {
 }
 
 /* Figures are wider than the text column: min(860px, viewport - 32px), centred on it. */
-figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
+figure.demo { margin: 2.3rem calc(50% - min(430px, 50vw - 16px)); }
 
 .demo .stage {
   position: relative;
@@ -317,10 +294,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 .demo input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 26px;
+  width: 13px;
   height: 26px;
   margin-top: -10px;
-  border-radius: 50%;
+  border-radius: 2px;
   background: var(--accent);
   border: 0;
   box-shadow: var(--knob-shadow);
@@ -333,9 +310,9 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 .demo input[type="range"]::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--accent); }
 
 .demo input[type="range"]::-moz-range-thumb {
-  width: 26px;
+  width: 13px;
   height: 26px;
-  border-radius: 50%;
+  border-radius: 2px;
   background: var(--accent);
   border: 0;
   box-shadow: var(--knob-shadow);
@@ -350,7 +327,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   color: var(--ink);
   background: var(--wash);
   border: 0;
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 6px 16px;
   min-height: 36px;
   cursor: pointer;
@@ -372,7 +349,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   padding: 3px;
   max-width: 100%;
   box-sizing: border-box;
-  border-radius: 20px;
+  border-radius: 2px;
   background: var(--wash);
 }
 /* An option's words may wrap: a long option must still fit a phone. Options that take more than
@@ -399,7 +376,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   width: 40px;
   height: 24px;
   margin: 0;
-  border-radius: 12px;
+  border-radius: 2px;
   background: var(--axis);
   cursor: pointer;
   transition: background 0.15s ease;
@@ -411,7 +388,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   left: 3px;
   width: 18px;
   height: 18px;
-  border-radius: 50%;
+  border-radius: 1px;
   background: var(--hi);
   box-shadow: 0 1px 2px color-mix(in srgb, var(--shade) 40%, transparent);
   transition: transform 0.15s ease;
@@ -434,8 +411,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 .demo .demo-error { position: absolute; inset: 0; aspect-ratio: auto; }
 
 @media (max-width: 560px) {
-  body.explainer { font-size: 17px; }
-  .explainer main { padding: 36px 18px 100px; }
+  body.explainer { font-size: 19px; }
+  .explainer main { padding: 0 18px 100px; }
   .explainer h1 { font-size: 2rem; }
   .explainer h2 { font-size: 1.4rem; }
   .demo .controls { gap: 6px 14px; }
@@ -455,6 +432,294 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   .demo .segmented button { padding: 4px 10px; font-size: 14px; line-height: 1.2; }
 }
 
+html { scroll-padding-top: 70px; }
+:root { --print: color-mix(in srgb, var(--c-orange) 81%, var(--ink)); }
+:focus-visible { outline: 2px solid var(--c-blue); outline-offset: 3px; }
+.explainer a.act {
+  text-decoration: underline;
+  text-decoration-thickness: .07em;
+  text-decoration-color: var(--print);
+  text-underline-offset: .17em;
+  color: var(--print);
+}
+.explainer a.act:hover { background: var(--wash); }
+.explainer section > p { text-wrap: pretty; }
+.explainer h2 { font-size: clamp(2.15rem,4.6vw,3.25rem); font-weight: 500; line-height: 1.06; letter-spacing: -.045em; margin: 0; text-wrap: balance; }
+.explainer h3 { font-size: 1.55rem; font-weight: 500; line-height: 1.25; font-style: italic; margin: 2.3rem 0 .85rem; text-wrap: balance; }
+.explainer section { scroll-margin-top: 16px; }
+.explainer section+section { margin-top: clamp(4rem,8vw,6.5rem); }
+.explainer li { margin-bottom: .9em; }
+.explainer p.aside { font: 16px/1.5 var(--font); }
+figure.demo {
+  position: relative;
+  font-family: var(--font);
+  font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--lift) 61%, var(--bg));
+  box-shadow: inset 0 1px var(--ink), inset 0 -1px var(--ink);
+  padding: 10px 0;
+}
+.demo .stage { isolation: isolate; }
+.demo .note {
+  font-size: 15px;
+  margin: 6px auto 0;
+  padding: 3px 10px;
+  color: var(--ink);
+}
+.demo .controls:not([hidden]) {
+  max-width: none;
+  background: var(--wash);
+  border-top: 1px dashed var(--axis);
+  margin: 12px 0 -8px;
+  padding: 12px 10px;
+}
+.demo .control output { font-family: var(--mono); font-size: .93em; }
+.demo .control .label { color: var(--ink); font-weight: 500; }
+.demo .button button, .demo .stepper button {
+  border: 1px solid var(--axis);
+  box-shadow: 0 1px 0 var(--axis);
+  background: var(--lift);
+  font-weight: 550;
+  font-size: 14px;
+  padding-inline: 12px;
+}
+.demo .button:first-child button, .demo .stepper button:last-of-type, .demo .segmented button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+  box-shadow: none;
+}
+.demo .segmented { background: var(--grid); padding: 2px; }
+.demo .segmented button { color: var(--ink); }
+.demo .segmented button:not([aria-pressed="true"]):hover { background: var(--lift); }
+.demo .button button:hover, .demo .stepper button:hover { border-color: var(--ink); transform: translateY(-1px); }
+.demo button:disabled:hover { transform: none; }
+.demo .control input[type=range] { --accent: var(--knob); }
+.demo .control[style] input[type=range] { --accent: inherit; }
+.demo input[type=range]::-webkit-slider-runnable-track { border-radius: 0; height: 4px; }
+.demo input[type=range]::-webkit-slider-thumb { margin-top: -11px; }
+.demo .control.toggle input { border: 1px solid var(--axis); }
+.publication {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  background: var(--bg);
+  box-shadow: inset 0 -1px var(--axis);
+  font: 14px/1.25 var(--font);
+}
+.publication::after {
+  content:"";
+  position:absolute;
+  bottom:0; left:0;
+  width:100%; height:2px;
+  background:var(--print);
+  transform-origin:0 0;
+  transform:scaleX(var(--place,0));
+}
+.imprint, .contents { max-width: 1100px; padding: 0 24px; margin: auto; }
+.imprint, .page-switches, .brand, .folio { display: flex; align-items: center; gap: 10px; }
+.imprint { min-height: 58px; }
+.brand { text-decoration: none; font: bold 21px/1 var(--serif); letter-spacing: -.04em; }
+.brand svg { width: 35px; height: 35px; }
+.folio { margin-left: auto; }
+.page-switches > *, .folio {
+  color: inherit;
+  font: 550 13px/1 var(--font);
+  min-height: 33px;
+  padding: 0 10px;
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid var(--axis);
+  cursor: pointer;
+  display: inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius: 2px;
+}
+.folio svg { width: 14px; }
+.page-switches > *:hover, .folio:hover { background: var(--wash); border-color: var(--ink); }
+.running-title { flex: 1; text-align:center; white-space: nowrap; overflow:hidden; text-overflow: ellipsis; padding: 0 2em; font: 13px/1.3 var(--mono); color: var(--ink-2); }
+.contents-shell { position:absolute; z-index:10; top:100%; left:0; right:0; background:var(--bg); box-shadow: 0 20px 30px #0002; border-bottom: 2px solid var(--ink); max-height: calc(100dvh - 72px); overflow-y:auto; overscroll-behavior: contain; }
+.contents { display:grid; gap: 10px 26px; grid-template-columns: repeat(3,minmax(0,1fr)); padding-block: 24px; }
+.contents b, .section-strip, .section-data, .title-note { font: 650 12px/1.4 var(--font); letter-spacing:.09em; text-transform: uppercase; }
+.contents b { display:block; color:var(--print); border-bottom: 1px solid var(--ink); padding-block: 8px; margin-bottom: 4px; }
+.contents a { display:flex; align-items:baseline; gap:10px; padding:8px 0; text-decoration:none; border-bottom: 1px dotted var(--axis); }
+.contents a::before { content: attr(data-page); font: 12px var(--mono); color:var(--print); }
+.contents a[aria-current], .contents a:hover { background: var(--wash); font-weight:600; }
+.section-head { margin: 0 calc(50% - min(430px,50vw - 18px)) 2rem; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink); display:grid; grid-template-columns: 1fr 180px; align-items:center; gap:12px; padding: 22px 0; }
+.section-head svg { width:100%; }
+.section-strip { color:var(--print); display:flex; align-items:center; gap:14px; margin-bottom:12px; }
+.section-strip span { letter-spacing: 0; font: 15px var(--mono); color:var(--ink); border-right:1px solid var(--ink); padding-right:12px; }
+.section-data { border-bottom: 1px solid var(--axis); font-weight:500; font-size: 11px; color:var(--ink-2); display:flex; align-items: center; justify-content:space-between; gap:10px; padding:0 12px 8px; margin:0 0 8px; }
+.section-data span { font: 12px var(--mono); letter-spacing:0; }
+.section-data span:last-child { color:var(--print); }
+.section-data a { text-decoration:none; color:var(--ink); }
+.section-data a:hover { text-decoration:underline; }
+[hidden] { display:none !important; }
+.explainer section > .front { margin-top:0; }
+figure[data-demo=first-print] {
+  margin: 0 calc(50% - min(550px,50vw - 24px)) 2.2rem;
+  padding: clamp(30px,4vw,58px) 0 clamp(18px,3vw,32px);
+  border-bottom: 4px double var(--ink);
+  box-shadow: none;
+  background: transparent;
+}
+#fig[data-demo=first-print] { margin: 0; }
+.demo[data-demo=first-print] .stage.dom {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.04fr);
+  align-items:center;
+  column-gap: 8px;
+  aspect-ratio: auto !important;
+}
+.title-copy { min-width:0; }
+.title-note { color: var(--print); display: flex; gap: 10px; align-items:center; letter-spacing: .13em; }
+.title-note::before { content:""; width: 36px; border-top: 3px solid currentColor; }
+.explainer .title-copy h1 {
+  font: 500 clamp(54px,7.55vw,96px)/.94 var(--serif);
+  letter-spacing:-.064em;
+  margin: 20px 0 22px;
+  text-wrap:balance;
+}
+:lang(ru) .title-copy h1 { font-size: clamp(47px,6.35vw,73px); line-height: 1; }
+.explainer .title-copy h1 em { font-weight: 400; }
+.explainer p.deck { max-width: 23em; font: clamp(19px,1.8vw,23px)/1.39 var(--serif); color: var(--ink-2); margin:0 0 1.2em; text-wrap: pretty; }
+.ticker {
+  color: var(--ink);
+  width: 100%;
+  display:block;
+  overflow:visible;
+  --metal: color-mix(in srgb,var(--bg),var(--ink) 15%);
+  --gold: color-mix(in srgb,var(--bg),var(--c-orange) 57%);
+  --glass: color-mix(in srgb,var(--bg),var(--c-aqua) 10%);
+}
+.ticker text { font-family:var(--mono); font-weight:600; letter-spacing: .025em; }
+.ticker .etched-name { font-family:var(--serif); font-weight:700; letter-spacing: .13em; }
+.demo[data-demo=first-print] .controls {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content: flex-start;
+  margin:0;
+  border:0;
+  padding:0;
+  background:none;
+}
+.demo[data-demo=first-print] .button button {
+  background:var(--c-blue);
+  color:var(--bg);
+  border:0;
+  box-shadow: none;
+  padding: 10px 19px;
+  min-height:44px;
+  font:600 15px/1 var(--font);
+  letter-spacing:-.01em;
+}
+.demo[data-demo=first-print] .button:nth-child(2) button { background:var(--c-orange); }
+.demo[data-demo=first-print] .button:last-child button { color:var(--ink-2); border:1px solid var(--axis); background: none; padding:10px 12px; }
+.demo[data-demo=first-print] .note {
+  line-height:1.42;
+  font-size:15px;
+  text-align:left;
+  padding:0;
+  margin:16px 0 0;
+  color:var(--ink);
+  min-height:4.3em;
+  max-width: 32em;
+  text-wrap: pretty;
+}
+.explainer .lead::first-letter { float:left; font: 4.15em/.84 var(--serif); color:var(--print); padding:.05em .07em 0 0; }
+@media(max-width: 1000px) {
+  .demo[data-demo=first-print] .button button { font-size:14px; padding-inline:13px; }
+  .title-copy h1 { margin-block: 18px; }
+  .contents { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:800px) {
+  .demo[data-demo=first-print] .stage.dom { grid-template-columns:1fr; }
+  .title-copy { display:contents; }
+  .explainer .title-copy h1 { text-wrap: balance; width: 100%; margin: .2em auto .18em; font-size:clamp(51px,11.4vw,70px); }
+  :lang(ru) .title-copy h1 { font-size:clamp(40px,9vw,60px); }
+  .ticker { grid-row:4; max-width: min(460px,93%); margin:0 auto 2px; }
+  .title-note { font-size:11px; }
+  .explainer p.deck { max-width:none; font-size:19px; margin: 0; }
+  .demo[data-demo=first-print] .controls { justify-content:center; }
+  .demo[data-demo=first-print] .note { text-align:center; max-width:none; margin: 12px auto 0; min-height:4.3em; }
+  .section-head { grid-template-columns:1fr 120px; }
+  .running-title { font-size:12px; padding-inline:6px; }
+  .brand { font-size:19px; }
+}
+@media(max-width:650px) {
+  .running-title { display:none; }
+  .imprint, .contents { padding-inline:14px; }
+  .imprint, .page-switches, .brand { gap:5px; }
+  .imprint { min-height:50px; }
+  .brand svg { width:28px; height:28px; }
+  .page-switches > *, .folio { font-size:12px; padding-inline:8px; }
+  .section-head { grid-template-columns: 1fr 23%; padding-block:16px; }
+  .section-head h2 { font-size: 1.96rem; }
+  .section-strip { font-size:10px; letter-spacing: .04em; gap:9px; margin-bottom:8px; }
+  .section-strip span { font-size:13px; padding-right:9px; }
+  .contents { grid-template-columns:1fr; padding-block: 10px 18px; }
+  figure[data-demo=first-print] { margin-inline:0; padding-block:24px 12px; margin-bottom:1.5em; }
+  .section-data { padding-inline:7px; font-size:10px; letter-spacing:.03em; }
+  .demo .note { font-size:14px; }
+  .demo .control { font-size:14px; }
+}
+@media(max-width:380px) {
+  .demo[data-demo=first-print] .button button, .demo[data-demo=first-print] .button:last-child button { font-size:13px; padding-inline:9px; }
+  .brand { font-size:16px; }
+  .brand svg { width:22px; }
+  .page-switches > *, .folio { padding-inline:6px; font-size:11px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .demo button { transition:none; }
+}
+
+
+.demo[data-demo=closing-ticket] .stage {
+  aspect-ratio:auto !important;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  align-items:start;
+  gap: 24px;
+  padding:18px;
+  box-sizing:border-box;
+  font: 14px/1.4 var(--font);
+}
+.receipt { min-width:0; }
+.receipt-id, .receipt-leg, .cash, .receipt li { display:flex; gap:6px; align-items:baseline; justify-content:space-between; }
+.receipt-id { border-block: 1px solid var(--ink); padding: 7px 0; }
+.receipt-id b { font: bold 18px var(--serif); }
+.receipt-id span { font-size:13px; }
+.receipt table { width:100%; border-collapse: collapse; text-align:center; font: 14px var(--mono); }
+.receipt th,.receipt td { padding: 5px 0; border-bottom:1px solid var(--axis); }
+.receipt th:first-child { text-align:left; }
+.receipt tr.too-high { opacity:.6; background:repeating-linear-gradient(-45deg,transparent 0 6px,var(--wash) 6px 9px); }
+.receipt .quote { display:inline-block; margin:2px; padding:4px 6px; border:1px solid currentColor; font-weight:600; border-left-width:4px; }
+.receipt .resting { color:var(--print); }
+.receipt .filled { color:color-mix(in srgb,var(--c-aqua) 74%,var(--ink)); }
+.receipt .quote.filled { background:color-mix(in srgb,var(--c-aqua) 14%,var(--lift)); }
+.receipt .quote.withdrawn { text-decoration:line-through; border:1px dashed; }
+.receipt .quote.current { outline: 2px solid var(--ink); outline-offset:1px; }
+.receipt-leg { margin-top:10px; font-size:13px; font-weight:550; }
+.receipt li { margin:0; padding:5px 0; border-bottom:1px dotted var(--axis); }
+.receipt li:last-child { color:color-mix(in srgb,var(--c-aqua) 74%,var(--ink)); }
+.receipt ol { font: 14px/1.3 var(--mono); padding:0; margin: 4px 0; }
+.receipt .cash { padding: 7px 0; font-size: 17px; font-weight:600; border-bottom:4px double var(--ink); }
+.receipt .cash strong { font: 650 20px var(--mono); }
+.explainer .visually-hidden { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; white-space:nowrap; }
+@media(max-width:720px) {
+  .demo[data-demo=closing-ticket] .stage { grid-template-columns:1fr; gap:16px; padding:8px 10px; }
+  .receipt table { font-size:13px; }
+  .receipt .quote { padding:4px; }
+}
+
+#fig[data-demo=first-print] { margin-inline:calc(50% - min(430px,50vw - 16px)); }
+@media(min-width:801px) {
+  #fig .title-copy h1 { font-size:clamp(52px,6.2vw,68px); }
+  :lang(ru) #fig .title-copy h1 { font-size:clamp(43px,5.6vw,56px); }
+  #fig .title-copy .deck { font-size:19px; }
+}
+
 :root{--role-buy:var(--c-blue);--role-sell:var(--c-orange);--role-trade:var(--c-aqua);--role-yours:var(--c-magenta);--role-signal:var(--c-violet);--role-fail:var(--c-red)}
 .role-buy{--c:var(--role-buy)}
 .role-sell{--c:var(--role-sell)}
@@ -468,21 +733,33 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <main>
 <h1>How order books work</h1>
 <section id="00-intro">
-<p>Open a broker app and look up Kestrel, a made-up company I will use throughout this page. Its shares are $50.01. A moment later they are 50.00, then 50.02. The number looks like a fact about the world, like the temperature outside. It is not. Nobody keeps a master copy of it, and at any instant there are several of it.</p>
+<p class="visually-hidden">Try a purchase and a sale at the same instant.</p>
 
-<p>Here is what sits behind that number. Kestrel trades on many exchanges at once; below are three of them, in New Jersey. Each keeps its own list of who wants to buy and sell at what price. Orders keep arriving, the lists keep changing, and the last trade on each wobbles. A thousand kilometres away in Chicago trades the E-mini, a futures contract: an agreement whose value follows the S&P 500, an index of 500 large US companies, so trading it is a way to bet on the whole stock market at once. Press <a class="act" data-act="hero" data-call="news">News in Chicago</a> and watch what happens when Chicago hears something first:</p>
+<figure class="demo" data-demo="first-print" data-ratio="2:1"></figure>
+
+<p class="lead">Two dollars separate the two receipts. On the tape, $50.01 records a trade that has already happened. The best buyer still waiting offers $50.00. The cheapest seller wants $50.02. To trade right now you need one of those people on the other side.</p>
+
+<p>Each exchange keeps a list of these waiting orders. Traders call it an <strong>order book</strong>. Now picture the same stock on three exchanges in New Jersey. Each keeps its own book. If someone in Chicago hears bad news about the whole market, who moves Kestrel’s three prices?</p>
+
+<p>Near Chicago, a futures contract called the E-mini follows the S&amp;P 500, an index of large US companies. Press <a class="act" data-act="hero" data-call="news">News in Chicago</a>. Watch the E-mini move first. The signal has about a thousand kilometres to travel. We’ll slow that trip down a thousand times.</p>
+
 <figure class="demo" data-demo="hero" data-ratio="16:9"></figure>
-<p>The news took about four milliseconds to reach New Jersey. Then all three lists moved, within a fraction of a millisecond of each other. No central computer told them to, and none of them asked the others. The firms and rules at work in that demo each get a section later; by the end of the page you will know who moved the lists, and why they agree.</p>
 
-<p>Start with the number on the phone. It is one of those lists' latest trades. Press <a class="act" data-act="app-number" data-call="buy">Buy 100</a> below and compare what you see with what you pay:</p>
+<p>Four milliseconds pass before the news reaches New Jersey. Then the three books change a fraction of a millisecond apart. No exchange commands the others to follow. We’ll come back to this race once you’ve seen what can make even one price move.</p>
+
+<p>Take one book and let the orders come and go. The phone shows its latest trade. Try <a class="act" data-act="app-number" data-call="buy">Buy 100</a>. Compare the price you saw when you pressed the button with the price on the receipt. Can they coincide?</p>
+
 <figure class="demo" data-demo="app-number" data-ratio="16:9"></figure>
-<p>The app showed the last trade on Nasdaq, and you paid the lowest price anyone was asking, which is a different number. (I am simplifying: in the US your order would usually take a detour on the way, which section 15 follows.) The page takes this apart in two halves. First one list on one exchange: how it turns a crowd of orders into trades and a price, and how a copy reaches everyone watching. Then many lists, in many places, and what holds them together.</p>
 
-<p>Two earlier pages met the basics in a section each: <a href="../money-markets-derivatives/index.html#07-exchange">Where strangers trade</a> and <a href="../how-uniswap-works/index.html#02-book">The order book</a>. You need neither; I recap what we use. Before we get to exchanges, though, we will gather a crowd in one room.</p>
+<p>They can, if a seller still offers enough shares at the last price when the order arrives. Our phone sends the order straight to this book. Section 15 follows the detours a real US retail order can take.</p>
+
+<p>At the end you’ll reconstruct a purchase of 500 shares across three exchanges. To get there, we’ll build a book from paper tickets, watch an exchange process them and find out how a trader can act on a price that has already disappeared.</p>
+
+<p class="aside">For shorter introductions, see <a href="../money-markets-derivatives/index.html#07-exchange">Where strangers trade</a> and <a href="../how-uniswap-works/index.html#02-book">The order book</a>. We’ll start here with everyone in one room.</p>
 </section>
 <section id="01-auction">
-<h2>One price for everyone</h2>
-<p>Let's start with the oldest way to give a crowd one price. Picture everyone who wants to trade Kestrel in one room at 9:30 in the morning. Each buyer has written on a slip how many shares they want and the most they will pay. Each seller has written how many they have and the least they will take.</p>
+<h2>One price for a roomful of traders</h2>
+<p>It’s 9:30. You have a room full of people who want to trade Kestrel and a pile of paper tickets. Each buyer wrote down a quantity and the most they’d pay. Each seller wrote down a quantity and the least they’d accept. Your job is to announce a single price.</p>
 
 <p>In a market with no organisation at all, pairs of such people meet and haggle, and every pair settles on its own price. Here nobody haggles. We collect every slip first, and only then look for a price.</p>
 
@@ -515,8 +792,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>The New York Stock Exchange called each stock twice a day until the 1870s. Then its members wanted to trade between the calls, and the exchange moved to trading at any moment. The next section builds that.</p>
 </section>
 <section id="02-book">
-<h2>Orders that wait</h2>
-<p>Let's give up the room and the bell. Orders arrive whenever they like, and each is dealt with the moment it arrives. If it can trade with something already waiting, it trades. If not, it waits in a list until something comes along that it can trade with. Step through twelve orders arriving in an empty market for Kestrel:</p>
+<h2>The queue behind each price</h2>
+<p>Take away the bell. Every ticket now gets its turn as soon as it arrives. If two orders can trade, the exchange matches them. Otherwise the new ticket waits. Start with an empty book and follow twelve arrivals. Look for a single ticket that trades twice.</p>
 <figure class="demo" data-demo="book-build" data-ratio="16:9"></figure>
 <p>The waiting orders sort themselves. <span class="role-buy">Orders to buy</span> collect below, the highest price at the top; <span class="role-sell">orders to sell</span> collect above, the lowest at the bottom. A new order only ever meets the best of the other side, and each <span class="role-trade">trade</span> pairs it with an order that was waiting; <a class="act" data-act="book-build" data-set="step=9">step 9</a> is a buy that trades at two prices at once. On this page buying is always drawn in blue, selling in orange and trades in aqua.</p>
 
@@ -526,7 +803,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <p>Now you join in. You want 100 shares and you name the most you will pay: that is a <strong>limit order</strong>. Move <span class="role-yours">your order</span> up and down the book and send it:</p>
 <figure class="demo" data-demo="book-limit" data-ratio="16:9"></figure>
-<p>Below 50.01 nothing happens at once. Your order becomes a bid at its price, behind everyone already there. At 50.01 or above it trades at once, and here is a detail that surprises people: it trades at 50.01 even if your limit was 50.03. In a book, a trade always happens at the resting order's price. Your limit is the worst you will accept, not what you offer to pay, and the incoming order keeps the difference.</p>
+<p>Below $50.01 your bid joins the back of the queue. Raise your limit to $50.03. In this book you still pay $50.01, because the seller was already waiting at that price. Your limit tells the engine when to stop.</p>
 
 <p>Each level is not one big order but several small ones, kept in the order they arrived. Switch the view to see them, and tap a level to open it:</p>
 <figure class="demo" data-demo="book-queue" data-ratio="16:9"></figure>
@@ -544,11 +821,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <p>Books moved from people's heads into computers over a few decades. The Toronto Stock Exchange started matching orders by computer in 1977, and Paris copied its system from 1986. In the US, rules that took effect in 1997 let the public compete with the firms that then quoted Nasdaq's prices, by putting limit orders that others could trade against in front of everyone.</p>
 
-<p>The book has one weakness built in. It offers only what people have left in it. A buyer who wants many shares at once is about to find out what that means.</p>
+<p>Look again at the best ask. You know the price of the first share. Do you know the price of the seven hundredth?</p>
 </section>
 <section id="03-market-orders">
-<h2>Taking what is there</h2>
-<p>Suppose you want 700 Kestrel shares right now and do not care to name a price. That is a <strong>market order</strong>: buy this many at whatever the book holds. But only 300 shares are waiting at the best ask. Set the size of your order and see what it takes:</p>
+<h2>How far will your order reach?</h2>
+<p>Buy 700 shares of Kestrel as soon as possible. Give no price limit. That’s a <strong>market order</strong>. But only 300 shares are waiting at the lowest ask. Start with those 300, then add another hundred. Which price on your receipt changes first?</p>
 <figure class="demo" data-demo="walk-book" data-ratio="16:9"></figure>
 <p>A market order walks up the asks, taking each level in turn. Your 700 shares come as 300 at 50.01 and 400 at 50.02, for an average of 50.0157. That is over half a cent a share more than the best ask you saw, a cost called <strong>slippage</strong>. Push the order to <a class="act" data-act="walk-book" data-set="size=3200">3,200 shares</a> and it empties every level, at an average of 50.0347, leaving no asks at all. The bigger the order, the worse its average price.</p>
 
@@ -579,8 +856,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Everything in this section depended on what was waiting in the book, and in what order it would be taken. Often several orders wait at the same price. Which goes first?</p>
 </section>
 <section id="04-priority">
-<h2>Who goes first</h2>
-<p>Back to Kestrel's 50.00 level, with its three bids of 100, 200 and 100 shares. A seller arrives who wants to sell 500 shares at once. Step through who gets them:</p>
+<h2>Your place in line</h2>
+<p>Put three tickets on the desk at $50.00. The first buyer wants 100 shares, the next wants 200, the last wants 100. A seller brings 500. As you step through the trades, follow the hundred shares that won’t fit at this price.</p>
 <figure class="demo" data-demo="fifo" data-ratio="16:9"></figure>
 <p>The oldest bid is filled first, then the next, then the next. When the level is used up, the last 100 shares move down to 49.99 and trade with the older of the two orders there. Best price first, and at the same price, first come first served. This is <strong>price-time priority</strong>. Nasdaq's own specification says its orders "wait to be matched in price-time priority", and Europe's big exchanges and most of the futures on CME, the Chicago exchange where the E-mini trades, work the same way.</p>
 
@@ -607,8 +884,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Price-time priority rewards being first, and first is often decided by millionths of a second; we will see where that leads in section 13. Both rules also share a limit: an order so far can say only buy or sell, how many and at what price.</p>
 </section>
 <section id="05-order-types">
-<h2>Saying more than buy or sell</h2>
-<p>So far an order has said three things: buy or sell, how many, and at what price. Traders want to say more. "Only if I can get all of it." "Only if my order waits in the book." "Show only a little at a time." "Follow the best price for me." "Sell if the price falls to 49.50." Each of these is a flag on the order that changes what the exchange does with it.</p>
+<h2>Instructions for the exchange</h2>
+<p>There’s room in the margin of an order ticket for a condition. Someone buying 700 shares might accept a partial purchase. Someone else might want all 700 immediately or none at all. The size and price on their two tickets can be identical. What should the exchange do with each?</p>
 
 <h3>How long an order lives</h3>
 
@@ -644,7 +921,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="06-engine">
 <h2>Inside the matching engine</h2>
-<p>Behind every book on this page is a program, the <strong>matching engine</strong>, or just the engine. Across all US stocks, engines like it faced about three million messages a second at the busiest moments, by a figure from around 2017. Every message has to be applied to the right book, in one order, and that order has to be the one everyone is later told about. Let's follow one order through one engine.</p>
+<p>A trader tries to withdraw a ticket just as another trader tries to take it. Your <strong>matching engine</strong>, the program that runs the book, has to put these two messages in order and tell everyone the same story afterwards. A peak estimate from around 2017 put US stock traffic at about three million messages a second across the market. Let’s trace just one.</p>
 
 <p>Exchanges deal not with you but with brokers and trading firms, which connect to the engine directly; your app's order reaches it through your broker. Exchanges do not publish their engines' insides, but firms that have built them, LMAX and Jane Street among them, describe designs like this one. Step through an order's trip through such an engine:</p>
 <figure class="demo" data-demo="pipeline" data-ratio="16:9"></figure>
@@ -683,8 +960,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>A fast engine is no use if the book is empty. Someone has to keep it full of orders worth trading with.</p>
 </section>
 <section id="07-makers">
-<h2>The ones who are always there</h2>
-<p>Kestrel's book has had bids and asks in it all day. Who puts them there? Not you or me: we come, trade and leave. A book stays full because some firms keep a bid and an ask in it from the open to the close, ready to trade with anyone.</p>
+<h2>Who keeps posting prices?</h2>
+<p>You’ve just bought the last hundred shares at the best ask. Almost immediately another sell ticket appears at the same price. Who keeps replacing those tickets? Imagine running a firm that tries to stay on both sides of the book throughout the day.</p>
 
 <p>Here is one such firm, keeping a bid at 50.00 and an ask at 50.01. Traders arrive, each buying or selling 100 shares at random:</p>
 <figure class="demo" data-demo="maker-spread" data-ratio="16:9"></figure>
@@ -717,8 +994,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Notice how the market makers acted. They did not trade much; they moved their quotes. That turns out to be how prices move in general.</p>
 </section>
 <section id="08-moves">
-<h2>How the price moves</h2>
-<p>Here is a question with a surprising answer. Can Kestrel's price move if nobody trades? Make a guess for each event:</p>
+<h2>A price can move without a trade</h2>
+<p>A seller withdraws the cheapest offer. What changes on the price ladder? What gets printed on the tape? Make a prediction for each event before you reveal the answer.</p>
 <figure class="demo" data-demo="no-trade-move" data-ratio="16:9"></figure>
 <p>Cancelling the three asks at 50.01 moves the mid from 50.005 to 50.01, with no trade at all. A buy of 100 trades but moves nothing, because 200 shares are still asked at 50.01. Prices move when the queues at the best prices empty or grow, and cancels empty them just as trades do. In one study of 50 large US stocks in 2010, quotes changed about 40 times for every trade.</p>
 
@@ -747,8 +1024,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Every bid and ask in this section sat on a whole cent. How fine a step a price can take is itself a rule, and it shapes everything above.</p>
 </section>
 <section id="09-ticks">
-<h2>The smallest step</h2>
-<p>Kestrel's spread is almost always one cent, and long queues wait at its best prices. That cent is the tick from section 02, the smallest step a quoted price may take, fixed by rule for US stocks priced at a dollar or more. Change a stock's price and its tick, and see what the book does:</p>
+<h2>The cost of a smaller tick</h2>
+<p>Kestrel’s best buyers are stuck in a long queue. Raising a bid by half a cent would put a buyer in front, but our book accepts only whole cents. That smallest step is the tick. Change the stock price and tick separately. What happens to the queue?</p>
 <figure class="demo" data-demo="tick-queue" data-ratio="16:9"></figure>
 <p>At $50, a cent is 2 basis points, hundredths of a percent, of the price. Traders would happily quote inside it if they could. They can't, so everyone piles onto the two best levels and the spread sits at one tick: Kestrel is <strong>tick-constrained</strong>. At <a class="act" data-act="tick-queue" data-set="price=500">$500</a> the same cent is tiny, quotes spread over several ticks and the queues are short.</p>
 
@@ -779,8 +1056,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Fees, rebates and queue lengths differ from exchange to exchange, and orders go wherever the deal is best. That is how one stock ends up with many books. First, though, there are two moments in every day when everyone wants the same price.</p>
 </section>
 <section id="10-open-close">
-<h2>The day's two auctions</h2>
-<p>Twice a day a book on its own is not enough. At 9:30 in New York, a night's worth of news has piled up orders that would trade at scattered prices if the book took them one by one. At 4:00, index funds all need to trade at the same official closing price, for reasons we will see below. Both moments go back to section 01: collect the orders, then cross them at one price.</p>
+<h2>Two auctions in a trading day</h2>
+<p>At 9:30 in New York, a whole night’s orders are waiting. Processing them one by one could give buyers very different prices. At 4 p.m. many index funds want the same official closing price. The solution in each case takes us back to the trading floor in section 01. Gather the tickets, then trade at a single price.</p>
 
 <h3>The open</h3>
 
@@ -809,8 +1086,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Notice that the imbalance was published to everyone at once, every second. How does one exchange tell thousands of programs everything that happens in its books, as it happens?</p>
 </section>
 <section id="11-feeds">
-<h2>A copy of the book for everyone</h2>
-<p>Thousands of programs want Kestrel's book: market makers, brokers, trading firms, data vendors. They want it within microseconds of every change, and the engine cannot hold a conversation with each of them. So it doesn't. It describes every change once, as a numbered message, and lets every listener rebuild the book for itself. That stream of descriptions is the exchange's market data <strong>feed</strong>. Nasdaq's is called TotalView-ITCH.</p>
+<h2>How to copy a moving book</h2>
+<p>The book on a trader’s screen is a copy. Thousands of programs need their own copies, and any missed cancellation can leave a buyer staring at an offer that no longer exists. The exchange broadcasts numbered changes. Each listener applies them in sequence to rebuild the book. This stream is a market data <strong>feed</strong>. Nasdaq calls its feed TotalView-ITCH.</p>
 
 <p>Step through a short stream of ITCH messages and watch a copy of the book being built from nothing:</p>
 <figure class="demo" data-demo="itch" data-ratio="16:9"></figure>
@@ -840,7 +1117,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="12-many">
 <h2>One share, eighteen books</h2>
-<p>So far Kestrel has had one book on one exchange. In reality it has many. Suppose a new exchange opens with lower fees or a faster engine. A broker can send orders there instead, and Kestrel now has two books. Nothing in the design of a book stops that, and in the US nothing in the rules does either.</p>
+<p>Put two copies of the same book side by side. They should agree. Now give the second one its own matching engine, its own queue and lower fees. Brokers begin sending it orders. From this moment on, how much should the two books agree?</p>
 
 <p>Here is how US share trading was divided up in three recent months:</p>
 <figure class="demo" data-demo="venues" data-ratio="16:9"></figure>
@@ -859,8 +1136,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Each book's price wanders with its own crowd, and the gap between them tends to grow, though it narrows at times; press <a class="act" data-act="drift" data-call="reset">Start again</a> for another day. One share now has two prices. The next section adds the people who fix that.</p>
 </section>
 <section id="13-arbitrage">
-<h2>What ties the books together</h2>
-<p>When Kestrel's ask on one venue is below its bid on another, there is money on the table. Buy on the first, sell on the second, at the same moment, and you profit without holding any risk. Someone who does this is an <strong>arbitrageur</strong>. Put one between the two venues and change how quickly it reacts:</p>
+<h2>Why prices converge</h2>
+<p>One exchange offers Kestrel for less than a buyer on another exchange will pay. An <strong>arbitrageur</strong> tries to buy on the first and sell on the second. If both orders fill and the gap covers costs, the difference is profit. What happens if one quote vanishes first? Change the reaction time.</p>
 <figure class="demo" data-demo="arb-gap" data-ratio="16:9"></figure>
 <p>Every gap that opens is closed by the arbitrageur's two trades: the buy lifts the cheap venue's price and the sell lowers the dear one's. The faster it reacts, the shorter each gap lasts; turn <a class="act" data-act="arb-gap" data-set="arb=false">the arbitrageur off</a> and a gap opens and stays open. This is the first answer to the question the page opened with. Nothing makes two books agree except people who are paid when they disagree.</p>
 
@@ -887,8 +1164,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Arbitrageurs keep the books close, but not identical. An order sent to one venue could still pay more there than the best price shown on another.</p>
 </section>
 <section id="14-nbbo">
-<h2>The best price in the country</h2>
-<p>Say a buy arrives at Cboe, whose best ask is 50.02, while Nasdaq shows 50.01. The buyer would want Nasdaq's price. In the US the rules see to that, and to apply them, someone has to know the best price across all exchanges at every moment.</p>
+<h2>The best price across exchanges</h2>
+<p>A buy reaches Cboe, where the cheapest seller wants $50.02. Nasdaq shows $50.01. Before you can ask whether US rules protect the better offer, you need to know who could see it and when.</p>
 
 <p>That best price is the national best bid and offer, the <strong>NBBO</strong>: the highest bid and the lowest ask over all exchanges. "Offer" is the rules' word for ask. Drag any exchange's quote and watch the NBBO:</p>
 <figure class="demo" data-demo="nbbo" data-ratio="16:9"></figure>
@@ -921,8 +1198,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>All of this assumes orders go to exchanges, where everyone can see them. About half of all US shares never do.</p>
 </section>
 <section id="15-dark">
-<h2>Trading off the books</h2>
-<p>The fund selling 50,000 Kestrel shares has a problem with everything so far. If it shows its order in a book, everyone sees a big seller, and the price falls before it has sold. It wants to trade without showing what it wants.</p>
+<h2>Where did your order go?</h2>
+<p>A fund needs to sell 50,000 shares of Kestrel. Posting the full ticket tells every reader of the feed that a large seller has arrived. Buyers might lower their bids before the fund gets a chance to sell. Can it find a buyer without announcing the size of its order?</p>
 
 <p>A <strong>dark pool</strong> is a venue that shows nothing. Orders wait in it unseen, and trades happen at a price borrowed from the public books, often the middle of the NBBO. Let buyers arrive:</p>
 <figure class="demo" data-demo="midpoint" data-ratio="16:9"></figure>
@@ -953,8 +1230,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>As the public book thins, its spread widens and its middle strays further from the value, and every dark trade inherits that error. Where the real tipping point lies, nobody knows; in its 2026 proposal the SEC itself asked whether its changes would make traders less willing to show orders. The public books still set the price everyone else borrows, and those books are set by people racing at the speed of light.</p>
 </section>
 <section id="16-speed">
-<h2>As fast as light</h2>
-<p>Section 13's races are won by microseconds, so whoever learns of news first wins. Where does Kestrel's news come from? Much of it from Chicago. The E-mini, a futures contract on the whole S&P 500, trades on CME's engine in Aurora, Illinois, and that is where most new information about the market shows up first. A study of 2005 to 2011 found that 91% of the price gaps between the E-mini and SPY, a fund in New York that tracks the S&P 500 and trades like a share (an exchange-traded fund, or ETF, section 19), began with a move in Chicago.</p>
+<h2>Four milliseconds from Chicago</h2>
+<p>Replay the news from our first experiment. The E-mini trades in Aurora, Illinois, near Chicago. SPY trades like a share and tracks the same S&amp;P 500 index. In one study of gaps between these two prices from 2005 to 2011, a move in Chicago came first 91% of the time. How quickly could a firm change its quotes in New Jersey?</p>
 
 <p>Aurora and Carteret are 1,179 km apart in a straight line. Send a signal along four routes and see when each arrives:</p>
 <figure class="demo" data-demo="route" data-ratio="16:9"></figure>
@@ -987,8 +1264,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>So some exchanges asked a different question: could the rules make microseconds stop mattering?</p>
 </section>
 <section id="17-fixes">
-<h2>Slowing the race</h2>
-<p>IEX, an exchange the SEC approved in 2016, put a long coil of fibre between its front door and its engine, and every incoming order waits 350 µs on the way in. That sounds like slowing everyone down equally. Watch what it does to a fast trader chasing a stale price:</p>
+<h2>Can a delay make a market fairer?</h2>
+<p>Put a coil of optical fibre in the path of an incoming order. IEX, an exchange the SEC approved in 2016, uses that extra distance to introduce a delay of 350 microseconds. The old price is still on the screen. Will it be there when the order emerges from the coil?</p>
 <figure class="demo" data-demo="bump" data-ratio="16:9"></figure>
 <p>IEX's own view of the other exchanges is not delayed. When the price moves on another exchange, a fast trader sitting next to that exchange learns of it almost at once. IEX, further away, needs about 300 µs to learn of it and reprice its pegged orders, but the fast trader's order is still in the coil. When the order reaches the engine there is nothing stale left to take. Turn <a class="act" data-act="bump" data-set="bump=false">the coil off</a> and the trader gets there first. The point of a <strong>speed bump</strong> is the asymmetry: everyone outside is slowed, and the exchange's own reaction is not.</p>
 
@@ -1015,8 +1292,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>All these designs live inside one engine, where one sequencer decides what came first. Between engines in different places, "first" is harder to define, and it matters whenever anyone, from a regulator to a researcher, rebuilds what happened across venues.</p>
 </section>
 <section id="18-clocks">
-<h2>What time is it?</h2>
-<p>Two exchanges each record an event: a trade at one and a cancel at the other, 50 km apart. Which happened first? Each exchange can only answer from what has reached it. Set the two times and what the signal travels through:</p>
+<h2>Which order arrived first?</h2>
+<p>You have two records on your desk. One exchange reports a trade. Another, 50 kilometres away, reports a cancellation. Could the trader who cancelled have seen the trade first? Change the times and the medium carrying the signal.</p>
 <figure class="demo" data-demo="two-venues" data-ratio="16:9"></figure>
 <p>Each site sees its own event at once and the other's about 245 µs later, over 50 km of fibre. (The measured delays between Kestrel's real venues in section 13 include equipment and the cables' detours, so they do not follow distance alone.) </p>
 
@@ -1043,8 +1320,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>These questions decide who traded first in a race, whether a quote was stale when it was taken, and which NBBO a trade should be judged against. Within New Jersey the differences are microseconds, and between Chicago and New York, milliseconds. Across the world, markets are not even open at the same time.</p>
 </section>
 <section id="19-world">
-<h2>Around the world</h2>
-<p>Kestrel trades in New Jersey from 9:30 to 4:00. The world does not stop at 4:00, and many companies' shares trade in two countries at once. What keeps one company's price in line across hours, borders and currencies?</p>
+<h2>Other ways to trade</h2>
+<p>At four in the afternoon Kestrel’s regular session ends. Now imagine shares of a company that trades in two countries. One market may be closed when the other moves. Even when both are open, their prices may be in different currencies. What keeps them close?</p>
 
 <p>First, the hours. Scrub through a weekday in New York time and see what is open:</p>
 <figure class="demo" data-demo="hours" data-ratio="5:2"></figure>
@@ -1077,8 +1354,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Where conversion is cheap, gaps usually stay under 1%. Where it is impossible, they last for years. Two stories remain: the days when the books empty, and the markets that have almost no rules at all.</p>
 </section>
 <section id="20-crashes">
-<h2>When the book empties</h2>
-<p>Everything so far assumed that the book has people in it. On the afternoon of 6 May 2010 it very nearly didn't. Step through the half hour:</p>
+<h2>When the bids disappear</h2>
+<p>Go back to the buyer who asked for 700 shares. We counted on finding the next price just one step away. What if traders pull their tickets from several levels at once? Follow the next half hour of trading on 6 May 2010.</p>
 <figure class="demo" data-demo="flash-crash" data-ratio="16:9"></figure>
 <p>A large trader began selling 75,000 E-mini contracts, about $4.1 billion, through a program that aimed at 9% of the market's volume "without regard to price or time". As prices fell, buyers withdrew and fast traders passed contracts back and forth among themselves. Arbitrageurs carried the fall from Chicago to the stocks in the index, as in section 16, and US stock indices fell a further 5 to 6% within minutes, 9 to 10% below the morning at the low. CME's engine paused the E-mini for five seconds at 2:45:28. Prices turned, and by about 3:00 most had recovered.</p>
 
@@ -1109,8 +1386,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>All of this is rules, enforced through one consolidated feed and one listing exchange per stock. The last market on this page has almost none of them.</p>
 </section>
 <section id="21-crypto">
-<h2>Books that never close</h2>
-<p>Bitcoin trades on dozens of exchanges around the world, 24 hours a day, every day. There is no NBBO, no SIP, no trade-through rule and no LULD. Each exchange's book is the only price its customers see. It is the whole page run again without the rules: only market makers and arbitrageurs are left to tie the books together.</p>
+<h2>A market without a closing bell</h2>
+<p>Keep the independent books and take away the US stock market’s common quotation system. Bitcoin trades around the clock on exchanges worldwide. They share no single US-style NBBO, SIP or LULD system. How far can trading alone bring their prices together?</p>
 
 <p>Here are four exchanges' books for one coin. Pick which one your app shows:</p>
 <figure class="demo" data-demo="crypto-venues" data-ratio="16:9"></figure>
@@ -1147,6 +1424,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>These are the sources I found most useful, roughly in the order of the page. Most are free to read.</p>
 
 <ul>
+<li>The US Securities and Exchange Commission on <a href="https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders">order types</a>. Compare the last price with a market order’s execution price, then check exactly what a limit protects.</li>
 <li><a href="https://www.cashmarket.deutsche-boerse.com/resource/blob/4942824/7f80f5406aab402eb2e5e2436ce0821a/data/T7_Release_14.1_-_Market_Model%20_Xetra.pdf">Deutsche Börse, Xetra T7 market model</a>. Section 11 works through six auction books step by step; the clearest statement of how an auction price is chosen.</li>
 <li><a href="https://martinfowler.com/articles/lmax.html">Martin Fowler, "The LMAX Architecture"</a> (2011). A programmer's account of a single-threaded matching engine with a journal and replicas, and of how its speed went from 10,000 to 6 million orders a second.</li>
 <li><a href="https://www.janestreet.com/tech-talks/building-an-exchange/">Brian Nigito, "How to Build an Exchange"</a>. A talk by someone who built one: sequencers, standbys, retransmitters and real message mixes.</li>
@@ -1159,12 +1437,22 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </ul>
 </section>
 <section id="23-final-words">
-<h2>Final words</h2>
-<p>Look at the phone again: Kestrel, $50.01. Behind that number is one trade in one book on one exchange. The book is a queue of other people's orders, kept full by market makers who are paid by the spread and wary of anyone who knows more. It is copied to thousands of listeners as numbered messages.</p>
+<h2>One purchase across three books</h2>
+<p>Back at the ticker, Kestrel’s last trade was $50.01. The best seller wanted $50.02. This time you need 500 shares and you’ll pay up to $50.03. Will the whole order go through?</p>
 
-<p>Seventeen other exchanges keep their own books of the same share, held to this one by arbitrageurs racing at nearly the speed of light, and by a rule that stops exchanges trading through a better price shown elsewhere. Your own order most likely never touched any of them: a wholesaler filled it at a price borrowed from them.</p>
+<p>Each ticket below offers 100 shares. Our fictional router starts with the cheapest offers. For ties it visits A, B, then C, taking the oldest ticket first within each queue. The books stay still apart from one possible cancellation. There are no fees. Any unfilled balance gets cancelled.</p>
 
-<p>Nobody keeps a master copy of the price. It stays the same everywhere only because people are paid to make it the same, and where they cannot get paid, as in Korea in 2018, it isn't.</p>
+<p>Step through the fills. Now let <a class="act" data-act="closing-ticket" data-set="cancel=true">A1 cancel first</a>. Before you raise the limit, predict which ticket will replace it.</p>
+
+<figure class="demo" data-demo="closing-ticket" data-ratio="3:1"></figure>
+
+<p>With all five sellers present, you pay $25,012, or $50.024 a share. The last print says $50.03. It reports just the fifth trade.</p>
+
+<p>Without A1 you get 400 shares. <a class="act" data-act="closing-ticket" data-set="size=500,cancel=true,cap=5004">Allow $50.04</a> and A3 supplies the missing hundred. The total rises by two dollars compared with the original purchase.</p>
+
+<p>The tape prints one price. To work out what your next purchase might cost, you now know what to ask. Who is waiting, how many shares do they have, and will they still be there when your order arrives?</p>
+
+<p class="aside"><a href="#00-intro">Return to the ticker</a> · <a href="#22-further-reading">Sources and further reading</a></p>
 </section>
 </main>
 <script>
@@ -1937,6 +2225,136 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   // Fixed chips in the corner: a button that switches the colour theme, and a link to the same
   // page in each other language (one per <link rel="alternate" hreflang> that build.mjs wrote).
   // A language link keeps the reader's place and carries any theme the reader picked.
+  function plate(chapter) {
+    const bid = 'var(--c-blue)', ask = 'var(--c-orange)', ink = 'currentColor', paper = 'var(--bg)';
+    const rect = (x,y,w,h,c=ink,f=paper) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" stroke="${c}" fill="${f}"/>`;
+    const path = (d,c=ink,w=1.6) => `<path stroke="${c}" d="${d}" stroke-width="${w}"/>`;
+    const dot = (x,y,r=3,c=ink) => `<circle cx="${x}" cy="${y}" r="${r}" stroke="${ink}" fill="${c}"/>`;
+    const rows = (n,fn) => Array.from({length:n},(_,i)=>fn(i)).join('');
+    const book = (x,y,depth=[28,19,12,17,22,31]) => rows(6,i=>{
+      const top=i<3,c=top?ask:bid, w=depth[i];
+      return w ? rect(top?x+2:x-w-2,y+i*9,w,6,c,c) : '';
+    }) + path(`M${x} ${y-5}v63`);
+    const tickets = (x,y,count=4,c=bid) => rows(count,i=>rect(x+i*12,y+i*3,41,24,c)+path(`M${x+i*12+6} ${y+i*3}v24m5-16h23m-23 5h14`,c));
+    const face = (x,y,r) => dot(x,y,r,paper)+dot(x,y,r-4,paper)+rows(12,i=>`<path transform="rotate(${i*30} ${x} ${y})" d="M${x} ${y-r+5}v3"/>`)+path(`M${x-5} ${y-12}l5 12 13 -8`,ask,2.6)+dot(x,y,2);
+    const skyline = (x,y) => path(`M${x} ${y}v-6l22 -14 22 14v6zm-2 26h48m-51 4h54`)+rows(6,i=>rect(x+i*8,y+2,3,22,ink,ink));
+    const track = path('M5 56H26V43H47V40H78V27H99V18H132V12H154',bid,2.8);
+    const bell = path('M59 19Q79 2 97 19Q107 32 106 46L116 56H41L51 46Q51 32 59 19ZM37 60H120M73 64Q78 71 85 64M71 9V5Q78 -1 85 5V9',ink,2.5)+path('M64 23Q73 10 92 19M112 29L136 20M112 38L141 39M47 28L22 19M43 38L14 39',ask,2.4);
+    const pair = book(36,10)+book(122,10);
+    const art = [
+      '',
+      path('M9 8H44V22H64V38H95V46H121V62H149',bid,3)+path('M9 58H47V47H64V38H95V20H120V9H149',ask,3)+path('M80 8V65',ink)+dot(80,38,5,paper),
+      book(80,10,[62,43,24,39,56,67]),
+      book(63,10,[64,54,33,28,42,51])+path('M150 47H91V21m-8 8l8-8 8 8',ink,3),
+      path('M8 35H147m-11-9 11 9-11 9')+tickets(24,18,5),
+      tickets(11,19,3)+tickets(88,19,3,ask),
+      path('M4 16H58V36H112V56H156M4 54H44V36H58M112 36H132V14H156')+rect(54,15,51,41)+rows(5,i=>rect(60,20+i*6,37,3,i%2?ask:bid)),
+      tickets(5,21,2)+tickets(100,21,2,ask)+path('M63 13V58M93 13V58M63 34H93m-7 -6l7 6 -7 6M70 28l-7 6 7 6'),
+      track+path('M5 46H44V29H70V15H90V7H154',ask,2.5)+dot(13,56)+dot(79,15)+dot(112,18),
+      path('M8 35H152')+rows(19,i=>path(`M${8+8*i} 35v${i%3?10:21}`,i%3?ink:bid))+path('M56 28V13H80V28',ask,2.5),
+      bell,
+      tickets(5,19,2)+path('M59 35H90M79 25L90 35 79 45')+tickets(99,19,2),
+      rows(3,i=>skyline(6+51*i,30)),
+      pair+path('M49 21H102m-9-7 9 7-9 7M106 51H58m9 -7-9 7 9 7',ink,2),
+      pair+path('M46 31H155M6 41H117',ink),
+      skyline(20,31)+rect(90,10,45,51)+rows(10,i=>path(`M94 ${13+i*5}l37 4`)),
+      skyline(10,30)+skyline(106,30)+path('M32 10Q74 -6 129 10M51 39l31-16-6 14 32-8-40 24 8-16Z',ask,2.4),
+      path('M6 43H23Q39 43 39 24C39 0 79 0 79 26S43 51 43 26C43 8 73 7 73 26S50 43 50 26C50 14 66 14 66 26Q65 43 93 43H153M144 35L153 43 144 51',bid,2.9),
+      face(52,35,30)+face(110,35,24),
+      dot(80,35,32,paper)+path('M48 35H112M53 17Q80 24 107 17M53 53Q80 45 107 53M80 3V67M80 3C58 17 58 53 80 67M80 3C102 17 102 53 80 67M23 12H47M114 59H137',bid,1.8),
+      path('M7 9H41V17H56V12H66V27H80V58H93V52H114V40H130V35H152',ask,3)+path('M7 65H152')+dot(80,58,4,ask),
+      path('M9 14C54 1 93 84 138 52C180 19 113 -9 80 37S-10 52 21 18Q42 3 77 37',bid,3)+dot(79,36,4,ask),
+      rect(28,8,51,54)+rect(79,8,51,54)+rows(7,i=>path(`M35 ${16+i*6}h37m14 0h37`)),
+      tickets(21,17,4,ask)+path('M103 37L118 51 142 17',bid,5)
+    ][chapter];
+    return `<svg viewBox="0 0 160 70" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">${art}</svg>`;
+  }
+
+  function edition(chips) {
+    const paper = document.querySelector('main');
+    const sections = Array.from(paper.querySelectorAll(':scope > section'));
+    if (!sections.length) return;
+    if (paper.querySelector('.title-copy h1')) paper.querySelector(':scope > h1')?.remove();
+    const groups = [
+      [0,tr('The trading floor','Торговый зал')],
+      [4,tr('Inside the exchange','Внутри биржи')],
+      [8,tr('Reading the tape','Читаем ленту')],
+      [12,tr('A divided market','Разные площадки')],
+      [16,tr('The race','Гонка')],
+      [19,tr('Beyond one market','За пределами рынка')]
+    ];
+    const bar = el('header',{class:'publication'});
+    const brand = el('a',{class:'brand',href:'#00-intro'});
+    brand.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M2 3l28 19 6-3 9 1-5 4-9 3-8 8-2 11-5-8-9 2 10-10 5-5L7 18l11 2L5 12l14 6L2 3Z"/><path fill="var(--c-orange)" d="M31 18L42 4 23 14Z"/></svg>Kestrel';
+    const running = el('span',{class:'running-title'});
+    const menu = el('button',{class:'folio',type:'button','aria-controls':'chapter-guide','aria-expanded':'false'});
+    menu.innerHTML = '<svg viewBox="0 0 14 12" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 1H14M0 6H14M0 11H14"/></svg>' + tr('Contents','Главы');
+    const shell = el('nav',{id:'chapter-guide',class:'contents-shell',hidden:'','aria-label':menu.textContent});
+    const guide = el('div',{class:'contents'});
+    shell.append(guide);
+    const names = sections.map(s=>s.querySelector('h2')?.textContent || tr('The first trade','Первая сделка'));
+    const links = [];
+    const number = i=>String(i).padStart(2,'0');
+    let group, groupName;
+    sections.forEach((s,i)=>{
+      const title = groups.find(g=>g[0]===i);
+      if (title) {
+        groupName = title[1];
+        group = el('div',{},[el('b',{text:groupName})]);
+        guide.append(group);
+      }
+      const a = el('a',{href:'#'+s.id,'data-page':number(i),text:names[i]});
+      group.append(a);
+      links.push(a);
+      const h = s.querySelector('h2');
+      if (h) {
+        const head = el('div',{class:'section-head'});
+        const left = el('div');
+        const caption = el('div',{class:'section-strip'},[el('span',{text:number(i)}),document.createTextNode(groupName)]);
+        left.append(caption,h);
+        head.append(left);
+        head.insertAdjacentHTML('beforeend',plate(i));
+        s.prepend(head);
+      }
+      s.querySelectorAll('figure').forEach((f,j)=>{
+        if (f.dataset.demo === 'first-print') return;
+        const code = number(i)+'.'+number(j+(i ? 1 : 0));
+        f.prepend(el('div',{class:'section-data'},[
+          el('span',{text:tr('FIG. ','РИС. ')+code}),
+          el('a',{href:'#'+s.id,text:names[i]}),
+          el('span',{text:'KSTR'})
+        ]));
+      });
+    });
+    const fold = open=>{
+      shell.hidden = !open;
+      menu.setAttribute('aria-expanded',String(open));
+      if (open) guide.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'});
+    };
+    menu.addEventListener('click',()=>fold(shell.hidden));
+    document.addEventListener('click',e=>{if(!shell.hidden && !menu.contains(e.target))fold(false);});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!shell.hidden){fold(false);menu.focus();}});
+    bar.addEventListener('focusout',e=>{if(e.relatedTarget&&!bar.contains(e.relatedTarget))fold(false);});
+    bar.append(el('div',{class:'imprint'},[brand,running,menu,chips]),shell);
+    document.body.prepend(bar);
+    let current = -1, pending = false;
+    function paint() {
+      pending = false;
+      const pos = scrollY / Math.max(1,document.documentElement.scrollHeight-innerHeight);
+      const next = sections.reduce((last,s,i)=>s.getBoundingClientRect().top<=innerHeight*.29 ? i : last,0);
+      bar.style.setProperty('--place',String(Math.max(0,Math.min(pos,1))));
+      if (current === next) return;
+      links[current]?.removeAttribute('aria-current');
+      links[next].setAttribute('aria-current','location');
+      current = next;
+      running.textContent = current ? number(current)+' / '+names[current] : tr('KSTR  ·  A fictional stock','KSTR  ·  Вымышленная акция');
+    }
+    addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(paint);}}, {passive:true});
+    addEventListener('resize',paint);
+    paint();
+  }
+
+
   function pageSwitches() {
     const system = matchMedia('(prefers-color-scheme: dark)');
     const isDark = () => (themeChoice() || (system.matches ? 'dark' : 'light')) === 'dark';
@@ -1971,7 +2389,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       });
       chips.appendChild(a);
     }
-    document.body.appendChild(chips);
+    edition(chips);
 
     // Where to start: the place a language link handed over, else an ordinary #anchor (the browser
     // has gone there already), else the place kept from the last visit.
@@ -2023,7 +2441,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   // Documented in API.md ("Shading"). The page's demos/_kit.js adds its scene items to this object.
 
   const TAU = Math.PI * 2;
-  const KIT = { STYLE: { line: 2, thin: 1.5, hair: 1, radius: 8, barRadius: 4, bar: 8, dim: 0.3 } };
+  const KIT = { STYLE: { line: 1.65, thin: 1.25, hair: 1, radius: 2, barRadius: 1, bar: 8, dim: 0.3 } };
   const stateBegin = (g, s) => {
     g.save();
     if (s.dim) g.globalAlpha *= KIT.STYLE.dim;
@@ -2038,10 +2456,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     stateBegin(g, s);
     if (!s.ghost) {
       const a = s.fail ? Math.min(s.alpha == null ? 0.25 : s.alpha, 0.3) : s.alpha == null ? 0.22 : s.alpha;
-      const gr = g.createLinearGradient(0, geo.y, 0, geo.y + Math.max(1, geo.h));
-      gr.addColorStop(0, d.color(role, a * 0.55));
-      gr.addColorStop(1, d.color(role, Math.min(1, a * 1.55)));
-      g.fillStyle = gr;
+      g.fillStyle = d.color(role, Math.min(1, a * 1.12));
       g.fill();
     }
     if (s.line !== 0) {
@@ -2054,50 +2469,26 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
   KIT.box = function (g, d, geo, s) {
     g.beginPath();
-    g.roundRect(geo.x, geo.y, geo.w, geo.h, geo.r == null ? Math.min(KIT.STYLE.radius, geo.w / 2, geo.h / 2) : geo.r);
+    g.roundRect(geo.x, geo.y, geo.w, geo.h, Math.min(geo.r ?? KIT.STYLE.radius, 2.5, geo.w / 2, geo.h / 2));
     KIT.paint(g, d, { y: geo.y, h: geo.h }, s);
   };
-
-  // Sphere gradients, one per context, colour and size. Each is centred on the origin and moved
-  // to its disc with the transform, so hundreds of spheres cost about what flat discs do.
-  const BALL_MIN = 2.6;
-  const grads = new WeakMap();
-  function ballGrad(g, d, role, r, kind) {
-    let m = grads.get(g);
-    if (!m) grads.set(g, (m = new Map()));
-    const q = Math.round(r * 2) / 2;
-    const key = kind + role + d.color(role) + d.color('bg') + q;
-    let gr = m.get(key);
-    if (!gr) {
-      gr = g.createRadialGradient(-q * 0.34, -q * 0.38, q * 0.06, 0, 0, q);
-      if (kind === 'pale') {
-        gr.addColorStop(0, d.color('bead-hi'));
-        gr.addColorStop(1, d.color('bead-lo'));
-      } else if (kind === 'light') {
-        gr.addColorStop(0, d.mix(role, 'bg', d.dark ? 0.4 : 0.84));
-        gr.addColorStop(1, d.mix(role, 'bg', d.dark ? 0.7 : 0.52));
-      } else {
-        gr.addColorStop(0, d.mix(role, 'hi', 0.5));
-        gr.addColorStop(0.55, d.color(role));
-        gr.addColorStop(1, d.mix(role, 'shade', 0.3));
-      }
-      if (m.size > 600) m.clear();
-      m.set(key, gr);
-    }
-    return gr;
-  }
 
   KIT.ball = function (g, d, geo, s) {
     s = s || {};
     const r = geo.r || 5, role = s.fail ? 'red' : s.role || 'ink-2', kind = s.kind || 'solid';
     stateBegin(g, s);
     if (!s.ghost) {
-      if (r < BALL_MIN) g.fillStyle = kind === 'pale' ? d.color('bead-lo') : kind === 'light' ? d.mix(role, 'bg', 0.6) : d.color(role);
-      else g.fillStyle = ballGrad(g, d, role, r, kind);
+      g.fillStyle = kind === 'pale' ? d.color('bead-lo') : kind === 'light' ? d.mix(role, 'bg', 0.58) : d.color(role);
       g.translate(geo.x, geo.y);
       g.beginPath();
       g.arc(0, 0, r, 0, TAU);
       g.fill();
+      if (r >= 4.5 && kind === 'solid') {
+        g.beginPath();
+        g.arc(0, 0, r * .38, 0, TAU);
+        g.fillStyle = d.color('bg');
+        g.fill();
+      }
       g.translate(-geo.x, -geo.y);
     }
     if (s.ghost || s.rim) {
@@ -2386,22 +2777,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
    kit.shares(n) -> '100 shares' / '100 акций';  kit.orders(n) -> '3 orders' / '3 заявки'
    kit.map.places                            the places and their coordinates (F1, F-Data)
 
-   STYLE (kit.STYLE holds the numbers; follow them in every section)
-   - Shapes: every shape is painted with kit.paint, kit.box (kit.sbox), kit.ball or kit.shadow (kit.cast),
-     the kit's items included, so it looks like the kit's and changes with it. A bare g.fill() and
-     g.stroke() pair is for lines, ticks, leaders and textures only (kit.line). A body is a translucent
-     fill of its role colour, lighter at the top, under a 2px outline of that colour; a neutral body is
-     role 'ink-2' at alpha 0.06 to 0.08 with stroke 'axis'. Round particles are kit.ball. Bodies sit on the
-     page background with no frame round the figure. No shadowBlur, no glow, no blur.
-   - Strokes: 2px outlines of bodies and wires (kit.STYLE.line); 1.5px inner detail, rings, curve
-     edges of a band (STYLE.thin); 1px leaders, ticks, grid and axes (STYLE.hair). Corners: 8px on bodies (STYLE.radius),
-     12px on a venue, 4px on bars and order blocks (STYLE.barRadius), chips and pills round to h/2.
-   - Text: 13px labels in 'ink-2' (12px where rows are tight, never smaller); values 14 to 15px weight
-     600 in 'ink'; axis ticks 12px 'muted'. Coloured text only where it names a role, through kit.ink.
-     Lay text out from its measured width (kit.textW and the measure functions), never from the English
-     length: Russian runs a fifth longer and must fit at 358px. No soft hyphens, no manual breaks.
-   - Spacing: 12px stage margin (8 to 10 on a phone), 8px padding inside bodies, 8 to 12px between
-     neighbours. Equal things get equal gaps and share an edge or a centre line.
+   STYLE
+   Orders are facing tickets. A solid edge leads, a perforated edge trails.
+   Ladder depth uses lengths in shares. Best prices have inked type on their side of the spine.
+   Trades are dots, messages are directional slips. Neutral plates carry exchange names.
    - Opaque: anything with text that may sit on a line (a chip, a pill, a packet with a label, a label
      on an arrow) is a 'bg' fill under its translucent body: kit.pill, kit.order and kit.packet do it.
    - Shadows: only under a large opaque body (the phone) or a chip in flight (state.lift), through
@@ -2433,7 +2812,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
   Object.assign(S, {
     label: 13, small: 12, value: 15, pad: 8, gap: 8, margin: 12,
-    chipH: 24, chipPad: 9, tagH: 17, inkMix: 0.3, band: 0.16, leader: 1,
+    chipH: 24, chipPad: 9, tagH: 17, inkMix: 0.21, band: 0.19, leader: 1,
   });
 
   // ---------------------------------------------------------------------------------------------
@@ -2634,12 +3013,28 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
   function backing(g, d, b) {
     g.beginPath();
-    g.roundRect(b.x, b.y, b.w, b.h, b.r == null ? S.radius : b.r);
+    g.roundRect(b.x, b.y, b.w, b.h, Math.min(2, b.r ?? S.radius, b.w / 2, b.h / 2));
     g.fillStyle = d.color('bg');
     g.fill();
   }
 
   // An opaque body: 'bg' under a translucent body of the role colour (neutral when role is null).
+  function ticket(g, d, b, role, headLeft, stub = false) {
+    if (b.h < 6 || b.w < 5) return;
+    const edge = headLeft ? b.x : b.x + b.w;
+    const way = headLeft ? 1 : -1;
+    const w = b.w > 22 && b.h > 16 ? 3.5 : 2;
+    g.save();
+    g.fillStyle = d.color(role, .94);
+    g.fillRect(edge, b.y, w * way, b.h);
+    if (stub && b.w > 25 && b.h > 14) {
+      const seam = edge + way * (b.w - 4);
+      g.fillStyle = d.color(role, .75);
+      for (let y = b.y + 2; y < b.y + b.h - 2; y += 4) g.fillRect(seam, y, 1, 2);
+    }
+    g.restore();
+  }
+
   function chip(g, d, b, s) {
     backing(g, d, b);
     const neutral = !s.role && !s.fail;
@@ -2711,7 +3106,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     s = s || {};
     const m = K.pill.measure(g, d, geo, s);
     const b = anchor(geo, m.w, m.h);
-    b.r = m.h / 2;
+    b.r = 2;
     g.save();
     if (s.dim) g.globalAlpha *= S.dim;
     if (s.lift) K.cast(g, d, b);
@@ -2750,12 +3145,13 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     s = s || {};
     const m = K.order.measure(g, d, geo, s);
     const b = anchor(geo, m.w, m.h);
-    b.r = m.h / 2;
+    b.r = 2;
     g.save();
     if (s.dim) g.globalAlpha *= S.dim;
     if (s.alpha != null) g.globalAlpha *= s.alpha;
     if (s.lift) K.cast(g, d, b);
     chip(g, d, b, { role: s.fail ? 'fail' : s.role || m.parts.side, ghost: s.ghost, fail: s.fail, alpha: 0.18 });
+    if (!s.ghost) ticket(g, d, b, s.fail ? 'fail' : s.role || m.parts.side, m.parts.side === 'buy', true);
     let x = b.x + m.pad;
     const cy = b.y + b.h / 2 + 0.5;
     text(g, d, m.parts.word, x, cy, { px: m.px, weight: 700, role: s.fail ? 'fail' : m.parts.side });
@@ -3022,6 +3418,25 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       fn();
       g.restore();
     };
+    for (const r of L.rows) inRow(r, () => {
+      if (L.pitch >= 13) {
+        if (r.k % 2 === 0) {
+          g.fillStyle = d.color('ink-2', .034);
+          g.fillRect(fullL, r.y - L.pitch / 2, fullW, L.pitch);
+        }
+        g.fillStyle = d.color('axis', .4);
+        g.fillRect(fullL, Math.round(r.y + L.pitch / 2), fullW, 1);
+      }
+      g.fillStyle = d.color('ink', .045);
+      g.fillRect(L.xBid0, r.y - L.pitch / 2, L.priceW, L.pitch);
+      if (r.level && r.price === (r.side === 'bid' ? L.bestBid : L.bestAsk) && !r.level.ghost) {
+        const buy = r.side === 'bid';
+        g.fillStyle = d.color(buy ? 'buy' : 'sell', .14);
+        g.fillRect(L.xBid0, r.top, L.priceW, r.h);
+        g.fillStyle = d.color(buy ? 'buy' : 'sell');
+        g.fillRect(buy ? L.xBid0 : L.xAsk0 - 2, r.top, 2, r.h);
+      }
+    });
     const hl = (s.highlight || []).slice();
     if (L.last) hl.push({ price: L.last.price, role: L.last.role || 'trade', label: L.last.label });
     const bandH = Math.max(L.barH, Math.min(L.fs + 4, L.pitch));
@@ -3055,7 +3470,14 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       const bar = (b, st) => {
         if (under && !st.ghost) backing(g, d, { x: b.x, y: b.y, w: b.w, h: b.h, r: rad(b) });
         if (b.w < 6 && !st.ghost) sbox(g, d, { x: b.x, y: b.y, w: b.w, h: b.h, r: Math.min(1, b.w / 2) }, { ...st, alpha: 0.7, line: 0 });
-        else sbox(g, d, { x: b.x, y: b.y, w: b.w, h: b.h, r: rad(b) }, st);
+        else {
+          sbox(g, d, { x: b.x, y: b.y, w: b.w, h: b.h, r: rad(b) }, { ...st, line: 1.15, alpha: .265 });
+          if (!st.ghost) {
+            const sl = st.fail ? 'fail' : st.role;
+            ticket(g, d, b, sl, r.side === 'ask', !!r.orders.length);
+            if (st.role === (lv.takeRole || 'yours') && lv.take > 0) hatch(g, d, b, sl);
+          }
+        }
       };
       if (lv.flash) K.flash(g, d, bandOf(r), { f: lv.flash });
       if (r.orders.length) {
@@ -3126,6 +3548,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       const best = (L.bestBid != null && r.k === kOf(L.bestBid)) || (L.bestAsk != null && r.k === kOf(L.bestAsk));
       const o = { px: L.fs, align: 'center', weight: h || best ? 600 : 400 };
       if (h && h.role && h.role !== 'ink') o.role = h.role;
+      else if (best && r.level && !r.level.ghost) o.role = r.side === 'bid' ? 'buy' : 'sell';
       else o.color = h || best || flashK.has(r.k) ? 'ink' : r.level ? 'ink-2' : 'muted';
       const ty = atK.has(r.k) ? atK.get(r.k) : r.y;
       inRow(r, () => text(g, d, L.pfmt(r.price), L.cx, ty + 0.5, o));
@@ -3254,6 +3677,23 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     return { blocks, head: { x: hx, y: geo.y + bh / 2 }, tail: { x: tx, y: geo.y + bh / 2 }, scale, blockH: bh, underH, side: head };
   }
 
+  function hatch(g, d, b, role) {
+    if (b.w < 4 || b.h < 4) return;
+    g.save();
+    g.beginPath();
+    g.rect(b.x, b.y, b.w, b.h);
+    g.clip();
+    g.beginPath();
+    for (let x = b.x - b.h; x < b.x + b.w; x += 6) {
+      g.moveTo(x, b.y + b.h);
+      g.lineTo(x + b.h, b.y);
+    }
+    g.strokeStyle = d.color(role, .36);
+    g.lineWidth = 1.15;
+    g.stroke();
+    g.restore();
+  }
+
   K.queue = function (g, d, geo, s) {
     s = s || {};
     const Q = queueLayout(g, d, geo, s);
@@ -3275,9 +3715,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
           if (b.eaten < o.size) lb = rb;
         }
         sbox(g, d, { ...eb, r: Math.min(r, eb.w / 2) }, { role: 'trade' });
+        hatch(g, d, eb, 'trade');
       } else {
         sbox(g, d, { ...b, r }, { role, ghost: o.ghost, fail: o.fail });
       }
+      if (!o.ghost && b.eaten < o.size) ticket(g, d, lb, o.fail ? 'fail' : role, Q.side === 'left', true);
       if (o.flash) K.flash(g, d, { ...b, r }, { f: o.flash });
       const lab = o.label != null ? String(o.label) : b.eaten >= o.size ? '' : num(o.size - b.eaten);
       if (s.labels !== false && lab) {
@@ -3326,7 +3768,37 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     g.lineTo(x + bw / 2, y);
     g.closePath();
     K.paint(g, d, { y: top, h: y - top }, { role: role || 'ink-2', alpha: role ? 0.3 : 0.16, stroke: role ? undefined : 'muted', ghost: s.ghost });
-    K.ball(g, d, { x, y: y - h + r, r }, role ? { role, ghost: s.ghost } : { kind: 'pale', rim: 'muted', ghost: s.ghost });
+    g.beginPath();
+    g.ellipse(x, y - h + r * 1.10, r * .84, r * .96, 0, 0, Math.PI * 2);
+    K.paint(g, d, { y: y - h, h: r * 2 }, { role: role || 'ink-2', alpha: .13, ghost: s.ghost, line: 1.3 });
+    if (!s.ghost) {
+      g.fillStyle = d.color(role || 'ink-2', .92);
+      g.beginPath();
+      g.moveTo(x - .88*r, y - h + r);
+      g.lineTo(x - .97*r, y - h + .4*r);
+      g.quadraticCurveTo(x, y - h - r*.48, x + .9*r, y - h + .53*r);
+      g.lineTo(x + .78*r, y - h + 1.17*r);
+      g.lineTo(x + .52*r, y - h + .61*r);
+      g.closePath();
+      g.fill();
+      const dip = top + r * 1.5;
+      g.beginPath();
+      g.moveTo(x - r * .83, top + r*.05);
+      g.lineTo(x, dip);
+      g.lineTo(x + r * .83, top + r*.05);
+      g.closePath();
+      g.fillStyle = d.color('bg');
+      g.fill();
+      g.fillStyle = d.color(role || 'ink-2');
+      g.beginPath();
+      g.moveTo(x, top + .08*r);
+      g.lineTo(x - .27*r, top + .89*r);
+      g.lineTo(x, dip);
+      g.lineTo(x + .27*r, top + .89*r);
+      g.closePath();
+      g.fill();
+      g.fillRect(x + .47*r, y - .7*r, .63*r, .25*r);
+    }
     let nameBox = null;
     if (s.name) {
       const w = textW(g, d, s.name, S.small, role ? 600 : 400);
@@ -3364,16 +3836,24 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     s = s || {};
     const m = venueMeasure(g, d, geo, s);
     const role = s.fail ? 'fail' : s.role || null;
-    const body = { x: geo.x, y: geo.y + m.tabH / 2, w: geo.w, h: geo.h - m.tabH / 2, r: 12 };
-    const tab = { x: geo.x + 12, y: geo.y, w: Math.min(m.tabW, geo.w - 24), h: m.tabH, r: m.tabH / 2 };
+    const body = { x: geo.x, y: geo.y + m.tabH / 2, w: geo.w, h: geo.h - m.tabH / 2, r: 2 };
+    const tab = { x: geo.x + 12, y: geo.y, w: Math.min(m.tabW, geo.w - 24), h: m.tabH, r: 1 };
     g.save();
     if (s.dim) g.globalAlpha *= S.dim;
     sbox(g, d, body, {
       role: role || 'ink-2', alpha: s.dark ? (role ? 0.3 : 0.2) : role ? 0.12 : 0.06,
       stroke: role ? undefined : s.dark ? 'muted' : 'axis', ghost: s.ghost,
     });
+    if (!s.ghost) {
+      g.fillStyle = d.color(role || 'ink-2', .8);
+      g.fillRect(body.x, body.y - 1, body.w, 2);
+      g.fillStyle = d.color(role || 'ink-2', .38);
+      g.fillRect(body.x, body.y + 3, body.w, 1);
+      if (s.dark) hatch(g, d, { ...body, w: 5 }, role || 'ink-2');
+    }
     backing(g, d, tab);
     sbox(g, d, tab, { role: role || 'ink-2', alpha: role ? 0.2 : 0.08, stroke: role ? undefined : s.dark ? 'muted' : 'axis', ghost: s.ghost });
+    if (!s.ghost) ticket(g, d, tab, role || 'ink', true, true);
     if (s.dark && !s.ghost) {
       // the dark variant's dashed name tab
       g.beginPath();
@@ -3487,7 +3967,23 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     }
     if (s.label) return K.pill(g, d, { x: p.x, y: p.y }, { text: s.label, role: s.fail ? 'fail' : role, ghost: s.ghost, dim: s.dim, lift: s.lift });
     const r = s.r || 5;
-    K.ball(g, d, { x: p.x, y: p.y, r }, { role, fail: s.fail, ghost: s.ghost, dim: s.dim, rim: s.rim });
+    g.save();
+    if (s.dim) g.globalAlpha *= S.dim;
+    g.translate(p.x, p.y);
+    if (geo.path) g.rotate(p.a);
+    g.beginPath();
+    g.moveTo(-r, -r * .76);
+    g.lineTo(r * .34, -r * .76);
+    g.lineTo(r, 0);
+    g.lineTo(r * .34, r * .76);
+    g.lineTo(-r, r * .76);
+    g.closePath();
+    K.paint(g, d, { y: -r, h: r*2 }, { role: s.fail ? 'fail' : role, ghost: s.ghost, alpha: 1, line: 1, stroke: s.rim || 'bg' });
+    if (r >= 4 && !s.ghost) {
+      g.fillStyle = d.color('bg');
+      g.fillRect(-r * .48, -r * .44, 1.3, r * .88);
+    }
+    g.restore();
     return { x: p.x - r, y: p.y - r, w: 2 * r, h: 2 * r };
   };
   K.packet.measure = function (g, d, geo, s) {
@@ -3548,6 +4044,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     g.save();
     if (s.dim) g.globalAlpha *= S.dim;
 
+    if (plot.w > 100 && plot.h > 36) {
+      g.fillStyle = d.color('ink-2', .045);
+      const n = Math.max(4, 2 * Math.round(plot.w / 140));
+      for (let i = 0; i < n; i += 2) g.fillRect(plot.x + i * plot.w / n, plot.y, plot.w / n, plot.h);
+    }
     // the vmark labels' pills, placed first so no grid line runs through them
     const pills = [];
     for (const m of s.vmarks || []) {
@@ -3749,6 +4250,16 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       const pm = K.pill.measure(g, d, {}, { text: lab });
       const cx = clamp(xx, geo.x + pm.w / 2, geo.x + geo.w - pm.w / 2);
       cand = { xx, v, lab, cx, box: { x: cx - pm.w / 2, y: plot.y + 2, w: pm.w, h: pm.h } };
+    }
+    if (A.step >= 3) {
+      for (let k = A.k0; k <= A.k1; k++) {
+        const xx = plot.x + (k - A.k0) * A.step;
+        const volume = A.at(k * A.tick).volume;
+        const bar = {x: xx + 1, y: y(volume), w: A.step - 2, h: y(0) - y(volume)};
+        g.fillStyle = d.color('trade', .12);
+        g.fillRect(bar.x, bar.y, bar.w, bar.h);
+        if (cand && Math.abs(cand.xx - x(k * A.tick)) < 1) hatch(g, d, bar, 'trade');
+      }
     }
     for (const v of A.vt) {
       const yy = Math.round(y(v)) + 0.5;
@@ -4092,6 +4603,13 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     const ay = Math.round(TL.axisY) + 0.5;
     g.save();
     if (s.dim) g.globalAlpha *= S.dim;
+    g.fillStyle = d.color('ink', .065);
+    g.fillRect(TL.x0, ay - 3.5, TL.x1 - TL.x0, 7);
+    if (s.now != null) {
+      const stop = clamp(TL.x(s.now), TL.x0, TL.x1);
+      g.fillStyle = d.color(s.nowRole || 'signal', .18);
+      g.fillRect(TL.x0, ay - 3.5, stop - TL.x0, 7);
+    }
     K.line(g, d, [{ x: TL.x0, y: ay }, { x: TL.x1, y: ay }], { color: 'axis', width: S.thin });
     const fmt = s.fmt || ((t) => num(t));
     let list = s.ticks ? s.ticks.map((q) => (typeof q === 'object' ? q : { t: q, label: fmt(q) })) : null;
@@ -4192,7 +4710,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     if (s.dim) g.globalAlpha *= S.dim;
     K.cast(g, d, body, { alpha: 0.12 });
     backing(g, d, body);
-    sbox(g, d, body, { role, alpha: 0.3 });
+    sbox(g, d, body, { role: 'ink', alpha: .94, line: 1 });
+    g.fillStyle = d.color('bg', .85);
+    g.fillRect(body.x + body.w * .37, body.y + bez * .72, body.w * .26, 1.75);
+    g.fillRect(body.x + body.w * .31, body.y + body.h - bez * .92, body.w * .38, 2);
     backing(g, d, screen);
     sbox(g, d, screen, { role, alpha: 0.05, line: S.thin });
 
@@ -4330,6 +4851,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     if (s.dim) g.globalAlpha *= S.dim;
     for (const c of R.cells) {
       const it = c.it;
+      if (R.dir !== 'line' && it.label && it.role) {
+        g.fillStyle = d.color(it.role, .72);
+        const yy = c.y + (R.dir === 'column' ? 17 : R.lpx + 3);
+        g.fillRect(c.x, yy, Math.min(28, c.w * .5), 1.3);
+      }
       const vo = { weight: 600, role: it.role || null, color: 'ink' };
       if (R.dir === 'line') {
         if (it.label) text(g, d, it.label, c.x, c.y + c.h / 2, { px: R.lpx, color: 'ink-2' });
@@ -4760,7 +5286,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       // ---- the tape of the last 8 seconds: each venue's last price, and the E-mini in percent ----
       const t1 = M.t, t0 = M.t - 8;
       const REF = 50.005;
-      const series = M.venues.map((v) => ({ kind: 'step', role: 'trade', width: 1.5, alpha: 0.6, dots: true, r: 3, tag: v.short, pts: v.trades.map((q) => ({ t: q.t, p: q.p / 100 })) }));
+      const series = M.venues.map((v, i) => ({ kind: 'step', role: 'trade', width: 1.8, alpha: .84, dash: [[], [6, 2], [2, 2]][i], dots: true, r: 3, tag: v.short, pts: v.trades.map((q) => ({ t: q.t, p: q.p / 100 })) }));
       series.push({ kind: 'step', role: 'ink-2', width: 1.5, tag: eTag, pts: M.eminiPts.map((q) => ({ t: q.t, p: REF * (1 + q.p / 100) })) });
       let lo = Infinity, hi = -Infinity;
       for (const sr of series) {
@@ -4948,6 +5474,144 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     });
   });
 })();
+(function () {
+  const { tr, num } = Explainer;
+  const repeat = (count, part) => Array.from({length: count}, (_, i) => part(i)).join('');
+
+  function gear(x, y, r, n, rev) {
+    const spokes = 6;
+    return `<g transform="translate(${x} ${y}) scale(${r / 50})"><g class="wheel" data-turn="${rev}">
+      ${repeat(n, i => `<path transform="rotate(${360 * i / n})" d="M-3-46l.6-7h5l.5 7" fill="var(--gold)" stroke-width="1.65"/>`)}
+      <circle r="47" fill="var(--gold)" stroke-width="2"/>
+      <circle r="44" fill="url(#lathe)" stroke-width="1"/>
+      <circle r="37" fill="var(--metal)" stroke-width="2"/>
+      <circle r="34.5" fill="url(#shadow-lines)" stroke-width=".8"/>
+      ${repeat(spokes, i => `<path transform="rotate(${360 * i / spokes})" d="M-5-5L-2.8-36h6L5-5" fill="var(--gold)" stroke-width="1.5"/>`)}
+      <circle r="12" fill="var(--gold)" stroke-width="2"/><circle r="7" fill="var(--bg)"/>
+      <path d="M-4 4L4-4" stroke-width="2.5"/>
+    </g></g>`;
+  }
+
+  function engraving() {
+    return `<svg class="ticker" viewBox="0 0 540 454" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round">
+      <defs>
+        <pattern id="lathe" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M1 0V4" stroke-width=".8"/></pattern>
+        <pattern id="shadow-lines" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(42)"><path d="M1 0V5" stroke-width="1.5"/></pattern>
+        <pattern id="nickel" width="7" height="4" patternUnits="userSpaceOnUse"><path d="M0 1H7" stroke-width=".85"/></pattern>
+        <linearGradient id="rim">
+          <stop stop-color="currentColor" offset="0"/><stop stop-color="var(--gold)" offset=".12"/><stop stop-color="var(--bg)" offset=".2"/>
+          <stop stop-color="var(--gold)" offset=".29"/><stop stop-color="var(--gold)" offset=".51"/><stop stop-color="var(--bg)" offset=".68"/>
+          <stop stop-color="var(--gold)" offset=".78"/><stop stop-color="currentColor" offset="1"/>
+        </linearGradient>
+      </defs>
+      <circle cx="275" cy="205" r="190" fill="var(--glass)" stroke="none"/>
+      ${repeat(52, i => `<path opacity=".52" stroke-width="${i%4?1:1.8}" transform="rotate(${i*5 - 127.5} 275 205)" d="M275 12v${i%4?5:10}"/>`)}
+      <ellipse cx="273" cy="379" rx="213" ry="21" stroke="none" fill="url(#shadow-lines)" opacity=".7"/>
+      <ellipse cx="275" cy="374" rx="172" ry="22" stroke-width="3" fill="currentColor"/>
+      <path d="M104 350V372C113 401 437 401 446 372V350" fill="url(#rim)" stroke-width="3"/>
+      <path d="M104 350V372C113 401 437 401 446 372V350" fill="url(#lathe)"/>
+      <path d="M102 351Q102 363 148 367C204 374 404 375 441 359Q451 352 444 349L426 336H124Z" fill="var(--metal)" stroke-width="3"/>
+      <path d="M117 345C126 372 424 372 433 345" stroke-width="3"/>
+      <path d="M125 302V337C132 362 418 362 425 337V302Z" fill="currentColor"/>
+      <path d="M131 315V336C143 356 407 356 419 336V315" stroke="var(--gold)" stroke-width="1"/>
+      <rect x="206" y="324" width="138" height="24" rx="3" fill="url(#rim)" stroke-width="3"/>
+      <g fill="currentColor"><circle cx="214" cy="336" r="1.8"/><circle cx="336" cy="336" r="1.8"/></g>
+      <text class="etched-name" x="275" y="341" fill="currentColor" stroke="none" text-anchor="middle" font-size="15">KESTREL</text>
+      <ellipse cx="275" cy="300" rx="157" ry="21" fill="url(#rim)" stroke-width="4"/>
+      <path d="M132 291V170C132 103 177 49 249 42Q254 39 260 27H290Q296 39 301 42C373 49 418 103 418 170V291C405 314 145 314 132 291Z" fill="var(--glass)" stroke-width="3"/>
+      <path d="M139 287V172C139 101 190 51 252 48M411 289V170Q404 61 299 48" stroke-width="1.4"/>
+      <path d="M143 288V170Q143 110 190 77Q159 110 157 184V290Z" fill="url(#nickel)" stroke="none"/>
+      <path d="M408 289V170Q405 104 352 74Q394 111 396 173V292Z" fill="url(#shadow-lines)" stroke="none"/>
+      <rect x="255" y="27" width="40" height="11" rx="4" fill="url(#rim)" stroke-width="2"/>
+      <ellipse cx="275" cy="21" rx="13" ry="12" fill="url(#rim)" stroke-width="2"/>
+      <path d="M160 275L190 246H353L390 273V290C361 300 193 300 160 290Z" fill="currentColor"/>
+      <path d="M162 271C215 282 358 282 388 271M165 285Q280 298 385 285" stroke="var(--gold)"/>
+      <rect x="197" y="137" width="135" height="113" fill="url(#nickel)"/>
+      <rect x="200" y="132" width="7" height="141" fill="url(#rim)" stroke-width="2"/>
+      <rect x="297" y="130" width="13" height="146" fill="url(#rim)" stroke-width="2"/>
+      <rect x="180" y="99" width="13" height="170" fill="url(#rim)" stroke-width="2"/>
+      <path d="M166 114H292V129H166Z" fill="var(--metal)" stroke-width="2"/>
+      <path d="M210 104H276V141H210Z" fill="url(#rim)" stroke-width="2"/>
+      <rect x="210" y="104" width="66" height="37" fill="url(#nickel)"/>
+      <path d="M281 181V104L357 78L350 160Z" stroke-width="3" fill="var(--gold)"/>
+      <path d="M287 170V108L350 86L345 158Z" fill="url(#shadow-lines)"/>
+      ${gear(338,155,59,32,1)}
+      ${gear(231,201,55,30,-1)}
+      ${gear(310,237,30,16,-2)}
+      <g stroke-width="2.25">
+        <path d="M338 155L369 271H347L328 161Z" fill="url(#rim)"/>
+        <circle cx="338" cy="155" r="10" fill="var(--gold)"/><circle cx="338" cy="155" r="5" fill="currentColor"/>
+        <path d="M169 267L222 197L233 205L196 268Z" fill="url(#rim)"/>
+        <path d="M231 202L182 267"/>
+        <circle cx="231" cy="201" r="12" fill="var(--metal)"/><circle cx="231" cy="201" r="6" fill="currentColor"/>
+      </g>
+      <g fill="url(#rim)" stroke-width="2.1">
+        ${[165,262,368].map(x=>`<path transform="translate(${x} 219)" d="M-6 54V9H6V54M-11 45H11V55H-11ZM-8 5H8V16H-8Z"/><circle cx="${x}" cy="217" r="7"/>`).join('')}
+      </g>
+      <path d="M156 79Q193 45 239 44M329 56Q393 78 405 148" stroke="var(--bg)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M163 177Q164 107 235 72M165 198v-7" stroke="var(--bg)" opacity=".85" stroke-width="8" stroke-linecap="round"/>
+      <path d="M139 281C176 303 390 303 412 281" stroke-width="1"/>
+      <path d="M115 289Q144 306 274 306T435 289V302C411 329 142 329 115 302Z" fill="url(#rim)" stroke-width="2.8"/>
+      <path d="M115 296C140 321 406 321 435 296" stroke-width="1.3"/>
+      <path d="M389 237H458V258H389Z" fill="url(#rim)" stroke-width="2"/>
+      <path d="M390 244H457V252H390Z" fill="url(#nickel)"/>
+      <circle cx="447" cy="241" r="21" fill="var(--gold)" stroke-width="3"/>
+      <circle cx="447" cy="241" r="17" fill="url(#shadow-lines)"/><circle cx="447" cy="241" r="6" fill="var(--bg)"/>
+      <path d="M449 224C536 224 545 351 486 401L451 398C526 316 470 261 447 259Q464 248 449 224Z" fill="var(--metal)" stroke-width="2.4"/>
+      <path d="M449 224C536 224 545 351 486 401L451 398C526 316 470 261 447 259Q464 248 449 224Z" fill="url(#nickel)"/>
+      <path d="M30 367Q86 375 95 394T93 432Q86 408 21 399L33 386Z" fill="var(--gold)" stroke-width="2.5"/>
+      <path d="M30 367Q86 375 95 394T93 432Q86 408 21 399L33 386Z" fill="url(#shadow-lines)"/>
+      <g transform="rotate(-3 270 404)">
+        <path d="M50 371Q89 376 82 407Q74 444 112 440H443Q510 437 516 369Q507 382 466 380L105 371Z" fill="var(--lift)" stroke-width="2.5"/>
+        <path d="M83 380L463 388Q493 388 504 383M93 430L434 432Q486 431 493 415" stroke="var(--c-orange)" stroke-width="2" stroke-dasharray="5,4"/>
+        <text x="273" y="420" text-anchor="middle" font-size="33" fill="currentColor" stroke="none" class="print"></text>
+      </g>
+      <g fill="var(--bg)" stroke="none"><path d="M0 115h132v69H0zM401 115h139v69H401z"/></g>
+      <g fill="currentColor" stroke="none" font-size="17" text-anchor="middle">
+        <text x="64" y="139" fill="var(--c-blue)">${tr('BID','БИД')}</text><text x="476" y="139" fill="var(--c-orange)">${tr('ASK','АСК')}</text>
+        <text x="64" y="167" font-size="24">${num(50,2)}</text><text x="476" y="167" font-size="24">${num(50.02,2)}</text>
+      </g>
+      <path class="bid-line" d="M12 178H119L154 214" stroke="var(--c-blue)" stroke-width="2"/>
+      <path class="ask-line" d="M528 178H429L398 209" stroke="var(--c-orange)" stroke-width="2"/>
+    </svg>`;
+  }
+
+  Explainer.demo('first-print', d => {
+    const desk = d.dom();
+    const copy = document.createElement('div');
+    copy.className = 'title-copy';
+    copy.innerHTML = `<div class="title-note">${tr('Market mechanics','Механика рынка')}</div>
+      <h1>${tr('How <em>order books</em> work','Как работает <em>биржевой стакан</em>')}</h1>
+      <p class="deck">${tr('The last share of Kestrel traded for $50.01. What would you pay for the next hundred? What would you get for selling them?', 'Последняя сделка по акциям Kestrel прошла по 50,01 $. За сколько вы купите следующие сто акций? А за сколько продадите?')}</p>`;
+    desk.innerHTML = engraving();
+    desk.prepend(copy);
+    const note = d.el.querySelector('.note');
+    note.setAttribute('role', 'status');
+    copy.append(d.el.querySelector('.controls'), note);
+    const print = desk.querySelector('.print');
+    const change = side => {
+      const p = side === 'buy' ? 5002 : side === 'sell' ? 5000 : 5001;
+      const price = tr('$','') + num(p / 100,2) + tr('', ' $');
+      print.textContent = 'KSTR  100 × ' + price;
+      print.style.fill = side ? 'var(--c-aqua)' : 'currentColor';
+      desk.querySelector('.ask-line').style.strokeWidth = side === 'buy' ? 5 : 2;
+      desk.querySelector('.bid-line').style.strokeWidth = side === 'sell' ? 5 : 2;
+      if (side && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        print.animate([{transform:'translateX(28px)',opacity:.05},{transform:'translateX(0)',opacity:1}], {duration:330});
+        desk.querySelectorAll('.wheel').forEach(w => w.animate([{transform:'rotate(0)'},{transform:'rotate(' + (+w.dataset.turn * 60) + 'deg)'}], {duration:540,easing:'ease-out'}));
+      }
+      d.note(side === 'buy' ? tr('You paid $5,002. The cheapest seller wanted $50.02 a share. The tape now shows your trade.', 'Вы заплатили 5 002 $. Самый дешёвый продавец просил 50,02 $ за акцию. На ленте теперь ваша сделка.')
+        : side === 'sell' ? tr('You received $5,000. The highest buyer offered $50.00 a share. What kept you from getting $50.01?', 'Вы получили 5 000 $. Лучший покупатель предложил 50,00 $ за акцию. Почему не удалось получить 50,01 $?')
+          : tr('Try either side. Each trade starts from the same two offers for this fictional stock.', 'Попробуйте обе стороны. Для каждой сделки с вымышленными акциями мы восстанавливаем исходные заявки.'));
+    };
+    d.button({id:'buy',label:tr('Buy 100','Купить 100')}, () => change('buy'));
+    d.button({id:'sell',label:tr('Sell 100','Продать 100')}, () => change('sell'));
+    d.button({id:'reset',label:tr('Reset','Сброс')}, () => change(''));
+    change('');
+    d.update(() => {});
+  });
+})();
+
 
 </script>
 <script>
@@ -22610,7 +23274,6 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       const narrow = W < 520;
       const lpx = narrow ? 12 : 13;
 
-      // ---- the grid: twelve exchanges, a ball for each one at the best price ----
       const longL = [
         fmt(tr('best ask {0}', 'лучший аск {0}'), num(50.01, 2)),
         fmt(tr('best bid {0}, 5 ms ago', 'лучший бид {0}, 5 мс назад'), num(50, 2)),
@@ -22619,13 +23282,12 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       const shortL = [tr('ask', 'аск'), tr('bid, 5 ms ago', 'бид, 5 мс назад'), tr('bid, now', 'бид, сейчас')];
       const cntW = kit.textW(g, d, num(12), 15, 600) + 4;
       const gridFor = (w, maxPitch) => {
-        // the long labels only where the balls keep a radius of 7 px or more
-        for (const [labels, minP] of [[longL, 26], [shortL, 17]]) {
+        for (const [labels, minP] of [[longL, 26], [shortL, 0]]) {
           const lw = Math.max(...labels.map((s) => kit.textW(g, d, s, lpx, 400)));
           const p = (w - lw - 12 - 10 - cntW) / N;
           if (p >= minP) {
             const pitch = Math.min(p, maxPitch);
-            const rr = clamp(pitch * 0.27, 5, 12);
+            const rr = clamp(pitch * .33, 2, 12);
             return { labels, lw, pitch, rr, rowH: Math.max(2 * rr + 12, 22), w: lw + 12 + N * pitch + 10 + cntW };
           }
         }
@@ -22734,9 +23396,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
         for (let i = 0; i < N; i++) {
           const x = bx0 + G.pitch * (i + 0.5);
           const here = i < row.n;
-          // now: an exchange that left the bid in the last 5 ms is a pale bead, one never there an outline
-          if (row.live && !here && i < b5) kit.ball(g, d, { x, y: cy, r: G.rr }, { role: 'buy', kind: 'light' });
-          else kit.ball(g, d, { x, y: cy, r: G.rr }, { ghost: true });
+          const box = {x: x - G.rr, y: cy - G.rr, w: 2 * G.rr, h: 2 * G.rr, r: 1};
+          const left = row.live && !here && i < b5;
+          kit.sbox(g, d, box, { role: left ? 'buy' : 'ink-2', alpha: left ? .12 : .03, stroke: 'axis', line: 1 });
+          if (left) kit.line(g, d, [{x: box.x, y: box.y + box.h}, {x: box.x + box.w, y: box.y}], {role:'buy',width:1.5});
           let a = here ? 1 : 0;
           if (row.live) {
             const mv = C.moves.filter((q) => q.i === i).pop();
@@ -22745,7 +23408,9 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
           if (a > 0.01) {
             g.save();
             g.globalAlpha *= a;
-            kit.ball(g, d, { x, y: cy, r: G.rr }, { role: row.role, rim: 'bg' });
+            kit.sbox(g, d, box, {role: row.role, alpha: .8, line: 1});
+            g.fillStyle = d.color('bg', .73);
+            g.fillRect(box.x + 2, cy, box.w - 4, 1.25);
             g.restore();
           }
         }
@@ -27840,6 +28505,70 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     });
   });
 })();
+
+</script>
+<script>
+(function () {
+  const { tr, num } = Explainer;
+  const stock = [
+    ['A1', 5002, 100], ['A2', 5002, 100], ['B1', 5002, 100],
+    ['B2', 5003, 100], ['C1', 5003, 100], ['A3', 5004, 100],
+    ['B3', 5004, 100], ['C2', 5004, 100],
+  ];
+  const money = (cents, digits = 2) => tr('$', '') + num(cents / 100, digits) + tr('', ' $');
+
+  Explainer.demo('closing-ticket', d => {
+    const stage = d.dom();
+    const qty = d.slider({id:'size',label:tr('Buy','Купить'),min:100,max:800,step:100,value:500,role:'buy',format:Explainer.kit.shares});
+    const cap = d.slider({id:'cap',label:tr('Limit','Лимит'),min:5002,max:5004,step:1,value:5003,role:'yours',format:money});
+    const race = d.toggle({id:'cancel',label:tr('A1 cancels first','A1 успевает отменить заявку'),value:false});
+    let focus = null;
+    const fills = () => stock.filter(([id,p]) => p <= cap.value && !(race.value && id === 'A1')).slice(0,qty.value / 100);
+    d.button({id:'single', label:tr('Next fill','Следующая сделка')}, () => {
+      focus = focus === null ? 1 : focus % fills().length + 1;
+    });
+    d.button({id:'reset', label:tr('Show total','Весь итог')}, () => {focus = null;});
+    for (const c of [qty,cap,race]) c.onChange(() => {focus = null;});
+    d.el.querySelector('.note').setAttribute('role','status');
+    d.update(() => {
+      const eligible = fills();
+      const hits = eligible.slice(0,focus ?? eligible.length);
+      const total = hits.reduce((n,[,price,shares]) => n + price * shares, 0);
+      const filled = hits.length * 100;
+      const last = hits[hits.length - 1];
+      const row = p => {
+        const cells = ['A','B','C'].map(v => {
+          const orders = stock.filter(([id,price]) => price === p && id[0] === v);
+          return `<td>${orders.map(ticket => {
+            const i = hits.indexOf(ticket);
+            const state = race.value && ticket[0] === 'A1' ? 'withdrawn' : i >= 0 ? 'filled' : 'resting';
+            return `<span class="quote ${state} ${focus !== null && ticket === last ? 'current' : ''}">${ticket[0]}</span>`;
+          }).join('') || '·'}</td>`;
+        }).join('');
+        return `<tr class="${p > cap.value ? 'too-high' : ''}"><th scope="row">${num(p/100,2)}</th>${cells}</tr>`;
+      };
+      stage.innerHTML = `<div class="receipt">
+        <div class="receipt-id"><b>KSTR</b> <span>${tr('100 shares per ticket','По 100 акций в заявке')}</span></div>
+        <table><thead><tr><th>${tr('Ask','Аск')}</th><th>A</th><th>B</th><th>C</th></tr></thead>
+        <tbody>${[5004,5003,5002].map(row).join('')}</tbody></table>
+        <div class="receipt-leg">
+          <span class="resting">${tr('Waiting','Ждёт')}</span>
+          <span class="filled">${tr('Traded','Сделка')}</span>
+          <s>${tr('Cancelled','Снята')}</s>
+        </div></div>
+        <div class="receipt total">
+        <div class="receipt-id"><b>${tr('Execution report','Отчёт о сделках')}</b><span>${filled} / ${qty.value}</span></div>
+        <ol>${hits.map(([id,p],i) => `<li><b>${id}</b><span>100 × ${money(p)}</span><strong>${money(p*100,0)}</strong></li>`).join('')}</ol>
+        <div class="cash"><span>${tr('Paid','Сумма')}</span> <strong>${money(total,0)}</strong></div>
+        </div>`;
+      const end = hits.length === eligible.length;
+      const missing = qty.value - filled;
+      const left = missing ? (end ? tr(' Unfilled shares cancelled — ', ' Отменён остаток — ') : tr(' Shares left to buy — ',' Осталось купить — ')) + num(missing) + '.' : tr(' Filled in full.', ' Исполнено полностью.');
+      d.note(tr('Last trade at ', 'Последняя сделка по ') + money(last[1]) + tr('. Average price ', '. Средняя цена ') + money(total / filled, 4) + '.' + left);
+    });
+  });
+})();
+
 
 </script>
 </body>

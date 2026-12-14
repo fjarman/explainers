@@ -9,28 +9,28 @@
 <style>
 :root {
   color-scheme: light dark;
-  --bg: #f8f7f3;
-  --ink: #23221f;
-  --ink-2: #5a5852;
-  --muted: #8f8c84;
-  --grid: #e3e1d9;
-  --axis: #c6c3b8;
-  --wash: #efede7;
+  --bg: #f5f6fc;
+  --ink: #171735;
+  --ink-2: #45476b;
+  --muted: #61678b;
+  --grid: #dfe1f2;
+  --axis: #b4b9da;
+  --wash: #ebedfa;
   /* Shading: the highlight and shadow of drawn spheres, pale beads, raised controls. */
   --hi: #ffffff;
-  --shade: #2b2540;
-  --bead-hi: #ffffff;
-  --bead-lo: #d9d6cc;
+  --shade: #130931;
+  --bead-hi: #f5f2ff;
+  --bead-lo: #c4c7dc;
   --lift: #ffffff;
-  --knob: #7c848c;
-  --c-blue: #3b82de;
-  --c-orange: #f07f2e;
-  --c-aqua: #1fae8b;
-  --c-yellow: #e9a400;
-  --c-magenta: #e0719f;
-  --c-green: #4e9f2a;
-  --c-violet: #7563df;
-  --c-red: #e24e4a;
+  --knob: #d04d16;
+  --c-blue: #215cc6;
+  --c-orange: #d84e0b;
+  --c-aqua: #008477;
+  --c-yellow: #e9a700;
+  --c-magenta: #c01a84;
+  --c-green: #00844b;
+  --c-violet: #7149e6;
+  --c-red: #d3304c;
   --font: system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
@@ -39,53 +39,53 @@
    or when the reader picked the dark theme with the button in the corner. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #19191b;
-    --ink: #edece8;
-    --ink-2: #bdbbb2;
-    --muted: #85837c;
-    --grid: #2d2d2e;
-    --axis: #3f3e3d;
-    --wash: #262627;
+    --bg: #131324;
+    --ink: #f3f3ff;
+    --ink-2: #c4c6dc;
+    --muted: #a5acc8;
+    --grid: #31334b;
+    --axis: #565b7c;
+    --wash: #212339;
     --hi: #ffffff;
-    --shade: #000000;
-    --bead-hi: #9a9995;
-    --bead-lo: #4c4c4d;
-    --lift: #3b3b3d;
-    --knob: #9aa1a8;
-    --c-blue: #5a9cf2;
-    --c-orange: #f08b47;
-    --c-aqua: #33bf99;
-    --c-yellow: #d9a520;
-    --c-magenta: #e27aa8;
-    --c-green: #6dbb48;
-    --c-violet: #9d8ff5;
-    --c-red: #ee6b68;
+    --shade: #090415;
+    --bead-hi: #f1f6ff;
+    --bead-lo: #867ca1;
+    --lift: #35394f;
+    --knob: #ff9762;
+    --c-blue: #70b6ff;
+    --c-orange: #ff9259;
+    --c-aqua: #63dfd4;
+    --c-yellow: #ffd559;
+    --c-magenta: #ff89d3;
+    --c-green: #60e895;
+    --c-violet: #bca1ff;
+    --c-red: #ff6562;
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #19191b;
-  --ink: #edece8;
-  --ink-2: #bdbbb2;
-  --muted: #85837c;
-  --grid: #2d2d2e;
-  --axis: #3f3e3d;
-  --wash: #262627;
+  --bg: #131324;
+  --ink: #f3f3ff;
+  --ink-2: #c4c6dc;
+  --muted: #a5acc8;
+  --grid: #31334b;
+  --axis: #565b7c;
+  --wash: #212339;
   --hi: #ffffff;
-  --shade: #000000;
-  --bead-hi: #9a9995;
-  --bead-lo: #4c4c4d;
-  --lift: #3b3b3d;
-  --knob: #9aa1a8;
-  --c-blue: #5a9cf2;
-  --c-orange: #f08b47;
-  --c-aqua: #33bf99;
-  --c-yellow: #d9a520;
-  --c-magenta: #e27aa8;
-  --c-green: #6dbb48;
-  --c-violet: #9d8ff5;
-  --c-red: #ee6b68;
+  --shade: #090415;
+  --bead-hi: #f1f6ff;
+  --bead-lo: #867ca1;
+  --lift: #35394f;
+  --knob: #ff9762;
+  --c-blue: #70b6ff;
+  --c-orange: #ff9259;
+  --c-aqua: #63dfd4;
+  --c-yellow: #ffd559;
+  --c-magenta: #ff89d3;
+  --c-green: #60e895;
+  --c-violet: #bca1ff;
+  --c-red: #ff6562;
 }
 
 :root[data-theme="light"] { color-scheme: light; }
@@ -153,30 +153,6 @@ body.explainer {
   font-weight: 650;
   color: color-mix(in srgb, var(--c) 80%, var(--ink));
 }
-
-/* Fixed chips in the corner: the colour theme, and the link to the page in the other language. */
-.explainer .page-switches {
-  position: fixed;
-  top: 10px;
-  right: 12px;
-  z-index: 10;
-  display: flex;
-  gap: 6px;
-}
-.explainer .page-switches > * {
-  margin: 0;
-  padding: 3px 11px;
-  border: 1px solid var(--axis);
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--ink-2);
-  font: inherit;
-  font-size: 0.8rem;
-  line-height: 1.5;
-  text-decoration: none;
-  cursor: pointer;
-}
-.explainer .page-switches > *:hover { color: var(--ink); border-color: var(--ink-2); }
 
 /* Shown for a few seconds when the page returns to the place the reader left. */
 .explainer .resume-note {
@@ -440,6 +416,106 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   .demo .control.slider input[type="range"] { order: 3; flex: 1 0 100%; }
   .demo .control.stepper .label { display: none; }
 }
+.explainer .page-switches{position:fixed;z-index:10;top:0;right:0;left:0;height:56px;padding:0 max(18px,(100vw - 1040px)/2);display:flex;align-items:center;gap:22px;font:600 14px/1.24 var(--font);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(15px);border-bottom:1px solid var(--grid)}
+.page-switches>*{display:flex;align-items:center;gap:11px;color:var(--ink);border:none;background:none;cursor:pointer;padding:0;font:inherit;text-decoration:none;white-space:nowrap}
+.page-switches .lens-home{flex:1 1 auto;min-width:0}
+.lens-home svg{width:27px;height:34px;flex:none;color:var(--title)}
+.lens-home span{overflow:hidden;text-overflow:ellipsis}
+.page-switches>*:hover,.page-switches .lang-switch:hover{color:var(--title)}
+.page-switches button[popovertarget]{background:var(--tone);color:var(--title);border-radius:4px;padding:7px 14px}
+.page-switches button[popovertarget]::after{content:"⌄";line-height:1;transform:translateY(-2px)}
+.reading-line{position:absolute;bottom:-1px;left:0;width:100%;height:2px;background:var(--hot);transform-origin:left}
+#contents{inset:64px max(12px,(100vw - 1100px)/2) auto auto;margin:0;max-height:78dvh;overflow:auto;overscroll-behavior:contain;width:min(92vw,405px);box-sizing:border-box;background:var(--surface);color:var(--ink);border:1px solid var(--axis);border-radius:5px;box-shadow:0 18px 80px #060b392b;padding:14px;font:15px/1.4 var(--font)}
+#contents a{display:flex;gap:14px;padding:8px 11px;text-decoration:none;border-radius:7px}
+#contents a span{font:13px/1.6 var(--mono);color:var(--muted)}
+#contents a:hover,#contents a[aria-current]{background:var(--tone);color:var(--title)}
+#contents strong{display:block;font:690 12px/1.35 var(--mono);color:var(--title);margin:20px 0 6px 11px;text-transform:uppercase}
+
+:root {
+ --film:#121226;--paper:#f8f8ff;--fresh:#66f4c0;--signal:#ff985c;--caption:#c2c4e6;--rack:#525478;
+ --tile:#b8b0ed;--tile-dim:#5a5288;--sky:#464691;--gold:#ffbc32;--prop:#47e099;
+ --surface:#fff;--hot:#ec6026;--title:#ac370d;--tone:#ffdfce;--layer:#fff;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--surface:#1e2037;--hot:#ff9a5e;--title:#ffad75;--tone:#41293a;--layer:#18192d}}
+:root[data-theme="dark"]{--surface:#1e2037;--hot:#ff9a5e;--title:#ffad75;--tone:#41293a;--layer:#18192d}
+html{scroll-padding-top:72px}
+body.explainer{--edge:calc(50% - min(510px,50vw - 20px));font:19px/1.73 var(--font);letter-spacing:-.009em}
+.explainer main{padding-top:102px;max-width:672px}
+#opening{margin:0 var(--edge);display:flex;justify-content:center;align-items:center;font:600 12px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);gap:18px}
+#opening span+span:before{content:"/";color:var(--hot);margin-right:18px}
+.explainer h1,.explainer h2,.explainer h3{line-height:1.08;letter-spacing:-.032em;text-wrap:balance}
+.explainer h1{text-align:center;margin:15px var(--edge) 18px;font:760 clamp(40px,8.8vw,107px)/1 var(--font);letter-spacing:-.034em;word-spacing:.045em}
+.explainer h1 em{font-style:normal;color:var(--ink);text-shadow: .036em .018em #fd8351,-.027em -.012em #4cddc4}
+.explainer:lang(ru) h1{font-size:clamp(37px,6.5vw,78px);letter-spacing:-.028em;line-height:1.075}
+.explainer h2{font-size:clamp(30px,4.2vw,48px);margin:2.1em 0 .65em}
+.explainer h2[data-index]::before{content:attr(data-index);display:block;width:max-content;font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--title);margin-bottom:15px;border-left:13px solid var(--hot);padding-left:10px}
+.explainer h3{font-size:1.38em;line-height:1.28}
+.explainer [class*="role-"]{color:color-mix(in srgb,var(--c) 80%,var(--ink))}
+.explainer a.act{color:var(--title);font-weight:590;text-decoration-color:color-mix(in srgb,var(--hot) 64%,transparent);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.explainer a.act:hover{background:var(--tone)}
+.explainer a:focus-visible,.explainer button:focus-visible{outline:3px solid var(--hot);outline-offset:4px}
+[id="00-intro"]>p:first-child{font-size:clamp(18px,2vw,22px);line-height:1.47;letter-spacing:-.02em;text-wrap:balance;text-align:center;margin:0 auto}
+.reel{text-align:center;margin:125px var(--edge) 0}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:28px 12px;background:var(--film);color:var(--paper);position:relative;margin-bottom:28px}
+.strip:before,.strip:after{content:"";height:8px;position:absolute;left:12px;right:10px;top:9px;background:repeating-linear-gradient(90deg,var(--bg) 0 11px,transparent 11px 25px)}
+.strip:after{top:auto;bottom:9px}
+.strip div{position:relative}
+.strip canvas{display:block;width:100%;image-rendering:pixelated}
+.strip span{display:block;font:540 12px/1.2 var(--mono);text-align:center;color:var(--caption);padding:9px 0 3px}
+.reel small{font:650 13px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--title)}
+.reel h2.reel-title{margin:14px 0 18px;font-size:clamp(36px,5.4vw,66px)}
+.reel p{max-width:555px;margin:auto;text-wrap:balance;color:var(--ink-2);font-size:1.13em;line-height:1.45}
+.explainer .reel+h2{margin-top:1.5em}
+.explainer .reading-line{background:linear-gradient(90deg,var(--c-violet),var(--c-magenta),var(--hot))}
+.explainer .lens-home svg{width:24px}
+figure.demo{padding-top:14px;background:var(--surface);box-shadow:0 0 0 1px var(--grid),0 9px 30px #1513380a;margin-block:2.35em;border-radius:10px;letter-spacing:0}
+.demo .stage{min-height:275px}
+.demo .note{padding:5px 14px;margin:8px auto 0;font-size:15px;line-height:1.42;color:var(--ink-2)}
+.demo .note::before{content:var(--id);font:660 12px var(--mono);margin-right:11px;color:var(--title)}
+.demo .controls{max-width:none;padding:13px 18px;gap:8px 20px;margin:12px 0 0;background:var(--layer);border-top:1px solid var(--grid);border-radius:0 0 10px 10px}
+.demo .control{gap:10px}
+.demo .control output{min-width:3em;font-weight:650}
+.demo button{font-weight:580;padding:7px 13px;border-radius:5px}
+.demo .segmented button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.demo input[type=range]::-webkit-slider-thumb{height:22px;width:13px;border-radius:2px;margin-top:-8px;box-shadow:0 0 0 2px var(--surface);background:var(--accent)}
+.demo[data-demo="hero-scene"],.demo[data-demo="frame-inspector"]{margin:32px var(--edge) 2.4em;padding-top:0;overflow:hidden;background:var(--film);border-radius:12px;box-shadow:0 12px 46px #1717351f}
+:is(.demo[data-demo="hero-scene"],.demo[data-demo="frame-inspector"]) .note{color:var(--paper);margin:0 auto;padding:7px 13px}
+:is(.demo[data-demo="hero-scene"],.demo[data-demo="frame-inspector"]) .note::before{color:var(--signal)}
+.demo[data-demo="hero-scene"] .stage{min-height:355px}
+.demo[data-demo="frame-inspector"] .stage{min-height:340px}
+@media(max-width:730px){
+ .demo .control.slider{flex-wrap:wrap;gap:0 9px;flex-basis:100%}
+ .demo .control.slider .label{white-space:normal;flex:1 1 auto}
+ .demo .control.slider input[type=range]{order:3;flex:1 0 100%}
+ .demo .control.slider output{min-width:0;text-align:right}
+ .demo .controls{gap:8px 12px;font-size:14px;padding:10px 12px}
+ .demo .control.stepper{gap:6px}
+ .demo .stepper button{padding:5px 9px}
+ .demo .control.stepper output{font-size:13px}
+ .demo .control.toggle .label{white-space:normal}
+ .explainer main{padding-top:84px}
+ .explainer .page-switches{height:50px;gap:13px;font-size:13px;padding:0 14px}
+ .page-switches button[popovertarget]{padding:7px 9px}
+ .page-switches .lens-home{gap:6px}
+ #opening{font-size:10px;gap:7px;letter-spacing:.02em}
+ #opening span+span:before{margin-right:7px}
+ body.explainer{font-size:17px;--edge:calc(50% - 50vw + 12px)}
+ .strip{gap:3px;padding:16px 5px;margin-bottom:15px}
+ .strip:before,.strip:after{height:5px;left:5px;right:5px;top:5px;background-size:100%;background-image:repeating-linear-gradient(90deg,var(--bg) 0 6px,transparent 6px 13px)}
+ .strip:after{top:auto;bottom:6px}
+ .strip span{font-size:11px;padding:6px 0 1px}
+ .reel{margin-top:85px}
+ .demo .note{font-size:14px}
+ .demo[data-demo="hero-scene"]{margin-top:22px}
+}
+@media(max-width:520px){.page-switches .lens-home span{display:none}.demo[data-demo="hero-scene"] .stage{min-height:calc(75vw + 82px)}}
+@media(max-width:370px){.strip span{font-size:10px}.demo .control.stepper button{font-size:13px;padding:5px 6px}}
+:root{--vellum:#242547}
+.demo .control.slider{flex-basis:365px}
+.demo .control.slider .label{white-space:normal;overflow-wrap:break-word}
+.demo[data-demo="acc-wait"] .control.slider{flex-basis:100%}
+@media(max-width:730px){.demo .control.slider{flex-basis:100%}}
+.demo .note{box-sizing:border-box}
 
 :root{--role-cpu:var(--c-blue);--role-gpu:var(--c-orange);--role-mem:var(--c-aqua);--role-ray:var(--c-magenta);--role-ai:var(--c-violet);--role-bad:var(--c-red)}
 .role-cpu{--c:var(--role-cpu)}
@@ -454,17 +530,17 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <main>
 <h1>Как работает графический процессор</h1>
 <section id="00-intro">
-<p>У хорошего игрового экрана сегодня 8&nbsp;294&nbsp;400&nbsp;пикселей, и он может показывать 240&nbsp;картинок в секунду. Это два миллиарда пикселей в секунду, причём в самом требовательном режиме игры цвет каждого из них получают, прослеживая лучи света по комнате. Двадцать лет назад на вычисления такого рода компьютеры киностудии тратили часы ради одной-единственной картинки. Эта страница&nbsp;— о машине, которая с этим справляется, о видеокарте, и о том, как много в этом подвиге держится на умении его не совершать.</p>
-<p>Ниже&nbsp;— маленькая сцена: пол, ящик, шар и лампа, на экране 96 на 72&nbsp;пикселя, который останется с нами до конца. Ползунок перерисовывает её так, как умела каждая эпоха графики: от новейшего способа справа и <a class="act" data-act="hero-scene" data-set="era=0">до самого начала</a>, до голых отрезков. Потяните картинку, чтобы повернуть камеру, и следите за столбиками рядом: они считают малые вычисления, которых требует каждый кадр (по одному на каждый перемещённый угол, каждый проверенный пиксель, каждый прослеженный луч):</p>
+<p>Откуда на золотом шаре отражение? Проведите по нему белой чертой. По одну сторону от неё останется сетка из совершенно прямых линий.</p>
 <figure class="demo" data-demo="hero-scene" data-ratio="16:9"></figure>
-<p>Если двигать ползунок влево, картинка сначала покрывается шумом, а затем по очереди теряет мягкие тени, отражения, затем тени и блики вообще, текстуры и, наконец, поверхности.</p>
-<p>Если вправо, каждый шаг делает её лучше, и каждый обходится дороже: 174&nbsp;вычисления для отрезков, около 52&nbsp;тысяч, когда свет и тени рассчитаны в каждом пикселе, около 550&nbsp;тысяч, когда прослеживаются лучи, около 865&nbsp;тысяч для путей и ещё около 60&nbsp;тысяч, чтобы убрать с них шум. Только последний шаг идёт в обратную сторону. Он рассчитывает четверть пикселей, остальные восстанавливает и снова опускает счёт за кадр ниже 300&nbsp;тысяч.</p>
-<p>В этом ползунке спрятано пятьдесят лет работы, и сделана она в три хода. Сначала люди нашли вычисления, из которых получается картинка. Потом построили аппаратуру, которая выполняет эти вычисления быстрее и, главное, одновременно. А в последние годы нашли способы большую часть вычислений не делать вовсе. Мы пройдём эти шаги в том порядке, в каком людям пришлось их изобретать, а сцена и экран останутся с нами на всём пути, с несколькими небольшими изменениями, на которые я укажу.</p>
-<p>Эта страница опирается на две предыдущие. <a href="../../how-cpus-work/ru/index.html">«Как работает процессор»</a> объясняет команды, такт, кэши, конвейер и ядра процессора; <a href="../../how-operating-systems-work/ru/index.html">«Как работает операционная система»</a>&nbsp;— ядро системы, системные вызовы, прерывания и драйверы. Если эти слова вам в новинку, начните с них.</p>
-<p>Но прежде всего нам нужен экран, на котором ничего нет.</p>
+<p><strong>Графический процессор</strong>, или <strong>GPU</strong>, превращает эти линии в картинку справа. Потяните за саму сцену, чтобы повернуть камеру. У зелёного ящика есть задняя стенка, хотя вы её и не видите. Может ли она отразиться в шаре?</p>
+<p><a class="act" data-act="hero-scene" data-set="era=1,split=0,run=false">Залейте треугольники цветом</a>. Из сетки получились сплошные поверхности. <a class="act" data-act="hero-scene" data-set="era=3,run=true">Раскачайте лампу</a>. Теперь ящик отбрасывает тень. <a class="act" data-act="hero-scene" data-set="era=4">Проследите за отражённым светом</a> и посмотрите на нижнюю часть шара.</p>
+<p>Каждая полоска соответствует одному способу нарисовать сцену. Счётчик учитывает работу модели, в том числе перемещение вершин, проверку пикселей и трассировку лучей. Шкала логарифмическая, чтобы на ней помещался даже самый дешёвый способ. Для точного сравнения смотрите на числа. Каждую операцию мы считаем за единицу, хотя в настоящем процессоре время их выполнения может сильно отличаться.</p>
+<p>Сравните <a class="act" data-act="hero-scene" data-set="era=6,split=0">седьмой способ</a> с <a class="act" data-act="hero-scene" data-set="era=7">восьмым</a>. Посмотрите на зелёные цифры. Было 6 912 точек, в которых мы вычисляли цвет, осталось 1 728. Откуда взялись остальные цвета?</p>
+<p>Во всех восьми частях нас ждёт одна сцена с ящиком, шаром, лампой и плиточным полом. Сначала разберёмся, что рисовать. Затем разделим работу между тысячами исполнителей. Наконец, выясним, какую часть вычислений можно пропустить. Проверим свою догадку на движущемся ящике.</p>
+<p>Если захочется вспомнить, что такое команда или такт, загляните в статью <a href="../../how-cpus-work/ru/index.html">«Как работает процессор»</a>. О том, как программы общаются с видеокартой, рассказывает статья <a href="../../how-operating-systems-work/ru/index.html">«Как работает операционная система»</a>.</p>
 </section>
 <section id="01-screen">
-<h2>1. Экран — это память</h2>
+<h2>Экран — это память</h2>
 <p>Начнём с самого экрана. Это ряды точек, каждую из которых можно сделать ярче или темнее. За ним стоят две вещи: блок <span class="role-mem">памяти</span>, где на каждую точку приходится одно число, и схема, которая обходит эту память строка за строкой, сверху вниз, и выставляет каждой точке яркость по найденному числу. Ниже слева&nbsp;— память, справа&nbsp;— участок экрана. Щёлкните по любой ячейке памяти, чтобы изменить её число, и поймайте момент, когда это заметит экран. Ползунок задаёт, как часто читается вся память:</p>
 <figure class="demo" data-demo="scr-scan" data-ratio="16:9"></figure>
 <p>Точка меняется, только когда бегущая метка в очередной раз доходит до её ячейки. Экран понятия не имеет, что такое картинка. Он показывает те числа, которые лежат в памяти в момент чтения. Память и схема размещаются вместе на плате, вставленной в компьютер: это <strong>видеокарта</strong>, и в этом месте нашей истории она ничего другого собой не представляет.</p>
@@ -492,7 +568,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Итак, картинка&nbsp;— это блок чисел, и показать её&nbsp;— задача решённая. Не решено другое: кто вычисляет эти числа, причём 60&nbsp;раз в секунду, если на экране должно что-то двигаться. В этом месте нашей истории это процессор.</p>
 </section>
 <section id="02-drawing">
-<h2>2. Процессор рисует</h2>
+<h2>Процессор рисует</h2>
 <p>Процессор рисует, записывая байты в кадровый буфер, и для каждой фигуры кто-то должен вычислить, какие именно байты. Возьмём простейшую фигуру&nbsp;— отрезок между двумя пикселями. Точный отрезок проходит между центрами пикселей, поэтому в каждом столбце приходится выбирать один из двух пикселей. Перетаскивайте концы отрезка ниже или <a class="act" data-act="draw-line" data-call="example">загрузите разобранный пример</a>:</p>
 <figure class="demo" data-demo="draw-line" data-ratio="16:9"></figure>
 <p>Метод, который здесь показан, придумал в 1962&nbsp;году в IBM инженер по фамилии Брезенхэм&nbsp;— для перьевого графопостроителя. Метод идёт вдоль отрезка столбец за столбцом и ведёт одно-единственное число, которое показывает, насколько точный отрезок ушёл от строки, в которой сейчас рисуют.</p>
@@ -516,7 +592,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Эту идею стоит запомнить, потому что вся остальная страница&nbsp;— вариации на её тему: послать карте короткое описание, а пиксели пусть трогает сама карта. Но схема копирования помогает только программе, которая копирует. В том же обзоре отмечалось, что программы, работающие с изображениями, ничего от неё не выигрывали, а игра, которая для каждого кадра вычисляет каждый пиксель заново,&nbsp;— как раз такая программа. Для игр, которые вот-вот должны были появиться, пиксели нужно было вычислять, причём из чего-то, что на пиксели совсем не похоже.</p>
 </section>
 <section id="03-space">
-<h2>3. Три измерения на плоском экране</h2>
+<h2>Три измерения на плоском экране</h2>
 <p>Мир, у которого есть глубина, нельзя хранить в виде пикселей: сделайте один шаг, и изменится каждый пиксель. Поэтому его хранят как фигуры в пространстве, а пиксели вычисляют по этим фигурам заново для каждого кадра. Вот наша сцена в виде прозрачной модели; она нарисована крупно, поэтому пол выходит за края картинки. Пройдите по шагам, чтобы увидеть, из чего она сделана, и потяните её, чтобы повернуть:</p>
 <figure class="demo" data-demo="sp-mesh" data-ratio="16:9"></figure>
 <p>Это два списка. В одном&nbsp;— точки в пространстве, по три числа на каждую: x идёт слева направо, y&nbsp;— снизу вверх, а z&nbsp;— от дальнего к ближнему. В другом&nbsp;— треугольники, и каждый называет три точки из первого списка. Пол&nbsp;— это 4&nbsp;точки и 2&nbsp;треугольника, ящик&nbsp;— 8 и 12, а шар, который на самом деле совсем не круглый,&nbsp;— 162 и 320. Точка вместе со своими числами называется <strong>вершиной</strong>, и вся сцена&nbsp;— это 174&nbsp;<strong>вершины</strong> и 334&nbsp;треугольника. Треугольники выбраны потому, что три точки всегда лежат в одной плоскости, так что треугольник нельзя изогнуть.</p>
@@ -545,7 +621,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Пока работы немного: 174&nbsp;преобразования на кадр. Но картинка сделана из проволоки. Сквозь ящик виден пол, сквозь шар&nbsp;— ящик, и ни у чего нет поверхности. Треугольники нужно залить.</p>
 </section>
 <section id="04-triangles">
-<h2>4. Как залить треугольник</h2>
+<h2>Как залить треугольник</h2>
 <p>Залить треугольник&nbsp;— значит решить для каждого пикселя, принадлежит ли он треугольнику. Пиксели квадратные, а рёбра треугольника пересекают их под любым углом, так что нужно правило. Видеокарты пользуются самым грубым из возможных: пиксель принадлежит треугольнику, если точка в его центре лежит внутри. Перетаскивайте вершины ниже или <a class="act" data-act="tri-inside" data-call="sliver">сожмите треугольник в тонкий клин</a>:</p>
 <figure class="demo" data-demo="tri-inside" data-ratio="16:9"></figure>
 <p>Пиксель, который накрыт почти наполовину, но чей центр оказался чуть снаружи, остаётся пустым, а достаточно тонкий клин проскальзывает между центрами и <span class="role-bad">пропадает из строки</span> целиком. Зато вопрос теперь касается одной точки и трёх прямых. Найти пиксели треугольника&nbsp;— значит <strong>растеризовать</strong> его, а то, что этим занимается, называется <strong>растеризатором</strong>.</p>
@@ -574,7 +650,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>А картинка верна только по счастливой случайности. Треугольники в списке идут так: сначала пол, потом ящик, потом шар, и этой камере такой порядок как раз подходит. В большинстве других порядков <span class="role-bad">дальние треугольники ложатся поверх ближних</span>.</p>
 </section>
 <section id="05-depth">
-<h2>5. Что впереди</h2>
+<h2>Что впереди</h2>
 <p>Очевидное лекарство&nbsp;— сортировка. Перед каждым кадром расставим треугольники по расстоянию от камеры и начнём рисовать с самых дальних, чтобы более близкие их закрывали: так художник пишет небо раньше деревьев. Пройдите по шагам, как при этом рисуется наша сцена:</p>
 <figure class="demo" data-demo="dep-sort" data-ratio="16:9"></figure>
 <p>Здесь это почти срабатывает, а называется способ <strong>алгоритмом художника</strong>. (Сначала мне пришлось разрезать два огромных треугольника пола на двенадцать полос: у треугольника, который тянется от дальнего края до самой камеры, нет одного расстояния, по которому его можно сортировать.)</p>
@@ -599,7 +675,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Задача скрытых поверхностей решена, ценой ещё одного блока памяти размером с кадровый буфер. То, что мы видим теперь, сплошное, правильно перекрывается и плоское: каждый предмет одного ровного цвета. Но ящик&nbsp;— это не зелёный куб.</p>
 </section>
 <section id="06-textures">
-<h2>6. Картинки на треугольниках</h2>
+<h2>Картинки на треугольниках</h2>
 <p>Чтобы смоделировать подробности настоящей поверхности, все её доски, швы и царапины, понадобились бы миллионы крошечных треугольников. Обходной путь проложила диссертация, которую Кэтмелл написал в 1974&nbsp;году: подробности рисуют на маленькой картинке, а картинку натягивают на несколько больших треугольников. Каждая вершина получает ещё два числа, и они говорят, какое место картинки должно оказаться в этой вершине. Потяните за три ручки на картинке ниже:</p>
 <figure class="demo" data-demo="tex-map" data-ratio="16:9"></figure>
 <p>Такая картинка называется <strong>текстурой</strong>, а её пиксели&nbsp;— <strong>текселями</strong>, чтобы не путать их с пикселями экрана. Два числа в каждой вершине&nbsp;— это <strong>текстурные координаты</strong>. Они меняются от 0 до 1 от края до края картинки, и обычно их обозначают u и v. Двигайте ручки, и картинка будет скользить и растягиваться на треугольнике, а сам треугольник останется на месте.</p>
@@ -628,7 +704,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Теперь в нашей сцене есть доски и пол в шахматную клетку. Но выглядит она как вырезанная из бумаги: каждая поверхность ровно настолько ярка, насколько ярка её текстура, куда бы она ни была обращена. Ничто на картинке не знает, где лампа.</p>
 </section>
 <section id="07-light">
-<h2>7. Свет</h2>
+<h2>Свет</h2>
 <p>Правило, по которому поверхность получает свою яркость, записали в 1760&nbsp;году: поверхность ярче всего, когда обращена к свету прямо, и тем тусклее, чем сильнее от него отвёрнута. Чтобы применить правило, нужно уметь сказать, куда обращена поверхность. Для этого есть стрелка длиной в одну единицу, торчащая из поверхности под прямым углом,&nbsp;— её <strong>нормаль</strong>. Перетаскивайте лампу вокруг кусочка поверхности ниже и наклоняйте саму поверхность:</p>
 <figure class="demo" data-demo="li-facing" data-ratio="16:9"></figure>
 <p>Яркость&nbsp;— это косинус угла между нормалью и направлением на лампу. А для двух стрелок единичной длины косинус находится без всякой тригонометрии. Перемножьте числа x обеих стрелок, перемножьте их числа y (а в пространстве ещё и числа z) и сложите произведения. Для двух стрелок, с которых картинка начинается, это 0&nbsp;×&nbsp;0,6&nbsp;+ 1&nbsp;×&nbsp;0,8&nbsp;= 0,8, косинус угла в 37&nbsp;градусов между ними. Эта сумма называется <strong>скалярным произведением</strong>, и она будет возвращаться снова и снова.</p>
@@ -656,7 +732,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>За всё, что улучшило картинку после раздела 4, заплачено по разу на каждый пиксель. И как ни мало каждое вычисление, их было больше, чем мог осилить <span class="role-cpu">процессор</span> середины 1990-х.</p>
 </section>
 <section id="08-accelerator">
-<h2>8. Процессор упирается в стену</h2>
+<h2>Процессор упирается в стену</h2>
 <p>На дворе 1996&nbsp;год. Всё, о чём шла речь в последних четырёх разделах, уже есть в учебниках, а в быстром домашнем компьютере стоит Pentium, который делает 100&nbsp;миллионов тактов в секунду или чуть больше.</p>
 <p>Сопоставим с этим пиксели одного кадра. (Программу, которая рисует сцены, называют рендерером, а отрисовку кадра&nbsp;— рендерингом.) Рендерер игры Quake уложил текстурированный пиксель примерно в 10&nbsp;тактов, экономя на всём: никакой фильтрации, одно деление на 16&nbsp;пикселей, а свет рассчитан заранее и заготовлен в виде картинок. Выберите экран и частоту кадров, а затем <a class="act" data-act="acc-wall" data-set="divide=true">дайте каждому пикселю собственное деление</a>:</p>
 <figure class="demo" data-demo="acc-wall" data-ratio="16:9"></figure>
@@ -682,7 +758,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>За три года узкое место переехало с пикселей на этапы, которые выполняются для каждой вершины; вместе их называют геометрией. Прежде чем отправиться за ним туда, надо посмотреть, как программа и карта вообще разговаривают друг с другом.</p>
 </section>
 <section id="09-driver">
-<h2>9. Как говорить с видеокартой</h2>
+<h2>Как говорить с видеокартой</h2>
 <p>Картой управляют, записывая числа в её регистры, а регистры у каждого производителя свои. Игру, которая писала бы в них напрямую, пришлось бы писать заново для каждой карты. Попробуйте: смените карту ниже, а затем <a class="act" data-act="drv-api" data-set="api=true">дайте программе вызывать API</a>:</p>
 <figure class="demo" data-demo="drv-api" data-ratio="16:9"></figure>
 <p>Выход&nbsp;— согласованный список вызовов вроде «использовать эту текстуру» и «нарисовать эти треугольники»: программа вправе их делать, а каждая карта обязана так или иначе их выполнить. Такой список называется <strong>API</strong> (application programming interface, программный интерфейс). Между API и картой стоит переводчик, написанный производителем карты,&nbsp;— <strong>драйвер</strong> в том же смысле, что и на <a href="../../how-operating-systems-work/ru/index.html#14-devices">странице об операционной системе</a>. Два таких API живы до сих пор: OpenGL, появившийся в 1992&nbsp;году, и Direct3D компании Microsoft, появившийся в 1996-м.</p>
@@ -706,7 +782,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Итак, программа описывает кадр несколькими сотнями вызовов, драйвер превращает их в команды, а карта выполняет их, пользуясь собственной памятью. Этапам, которые карта не выполняет, всё это никак не помогает. Вернёмся в 1999&nbsp;год, к процессору, который по-прежнему преобразует каждую вершину.</p>
 </section>
 <section id="10-geometry">
-<h2>10. Геометрия переезжает на карту</h2>
+<h2>Геометрия переезжает на карту</h2>
 <p>Доля процессора в работе над кадром зависит от того, от чего доля карты не зависит: от числа треугольников. Сделайте сетку шара мельче и сравните две полоски:</p>
 <figure class="demo" data-demo="geo-bound" data-ratio="16:9"></figure>
 <p>С каждым шагом мелкости треугольников в шаре становится вчетверо больше. Картинка почти не меняется, и работа <span class="role-gpu">карты</span>, которая зависит от числа покрытых пикселей, почти не растёт, пока треугольники не станут мельче наших пикселей. А полоска <span class="role-cpu">процессора</span> каждый раз удлиняется вчетверо, ведь каждую вершину нужно преобразовать и осветить. Между тем как раз мелких сеток и круглых форм и хотели создатели игр. Уже в 1997&nbsp;году авторы Quake задумывали продолжение, которое отказалось бы работать на любой карте, не способной рисовать 300&nbsp;000&nbsp;треугольников в секунду.</p>
@@ -730,7 +806,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Каждый новый эффект означал новую схему, а новая схема&nbsp;— ожидание следующего чипа. С переключателями пора было расставаться.</p>
 </section>
 <section id="11-shaders">
-<h2>11. Программа для каждого пикселя</h2>
+<h2>Программа для каждого пикселя</h2>
 <p>В 2001&nbsp;году появился чип нового рода. На месте фиксированных этапов преобразования и освещения и фиксированного этапа текстурирования в нём было нечто иное: места, где выполняется маленькая программа, которую приносит игра. Программ две. Первая запускается по разу на каждую вершину. Ей передают числа этой вершины, а она должна ответить, куда вершина попадёт; что она делает в промежутке&nbsp;— её дело. Поменяйте её вторую строку:</p>
 <figure class="demo" data-demo="sh-vertex" data-ratio="16:9"></figure>
 <p>Этап, который выполняет программу, уже не может быть неизменной схемой. Ему нужны процессоры: маленькие машины, которые выбирают команды программы и выполняют их, каждый раз для одной вершины или одного пикселя. В чипе 2001&nbsp;года был один такой процессор для вершин и нечто куда более скромное для пикселей, как мы ещё увидим; через три-четыре года в чипах стояло уже по целому ряду тех и других. Растеризация, проверка глубины и запись остались схемами.</p>
@@ -755,7 +831,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Зато начало значить другое. В чипе тех лет стояли процессоры двух видов: несколько для вершинных шейдеров и в несколько раз больше для пиксельных. Ни одна сцена не загружает их ровно в такой пропорции.</p>
 </section>
 <section id="12-cores">
-<h2>12. Тысячи маленьких ядер</h2>
+<h2>Тысячи маленьких ядер</h2>
 <p>В старшем чипе Nvidia 2005&nbsp;года было 8&nbsp;процессоров для вершинных шейдеров и 24 для пиксельных. Дайте ему сцены разного рода, а потом <a class="act" data-act="co-idle" data-set="unified=true">поставьте любой процессор на любую работу</a>:</p>
 <figure class="demo" data-demo="co-idle" data-ratio="16:9"></figure>
 <p>В сцене из нескольких больших треугольников вершин мало, а пикселей много, и вершинные процессоры <span class="role-bad">простаивают</span>. В сцене из множества крошечных треугольников всё наоборот. Если же процессоры одного вида и каждый выполняет тот шейдер, который ждёт своей очереди, не простаивает никто. Так был устроен GeForce&nbsp;8800 компании Nvidia, вышедший в ноябре 2006&nbsp;года: 128&nbsp;одинаковых маленьких процессоров. (Чип одной игровой приставки был устроен так годом раньше.) Эти маленькие процессоры я буду называть <strong>ядрами GPU</strong>; сама Nvidia называла их потоковыми процессорами (stream processors), а позже&nbsp;— ядрами CUDA (CUDA cores).</p>
@@ -783,7 +859,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Итак, к концу 2006&nbsp;года на видеокарте стояло больше сотни маленьких процессоров общего назначения со своей памятью, которые выполняли одну программу сразу над множеством кусочков данных. Выполняли они только шейдеры. И это заметили.</p>
 </section>
 <section id="13-compute">
-<h2>13. Компьютер, который заодно рисует</h2>
+<h2>Компьютер, который заодно рисует</h2>
 <p>Вообще-то заметили на несколько лет раньше, когда шейдеры были ещё маленькими. Раз пиксельный шейдер умеет умножать и складывать, а текстура&nbsp;— всего лишь таблица чисел, графический процессор можно обманом заставить делать вычисления, не имеющие никакого отношения к картинкам. Пройдите этот трюк по шагам для двух списков по 16&nbsp;чисел:</p>
 <figure class="demo" data-demo="cmp-disguise" data-ratio="16:9"></figure>
 <p>Списки становятся текстурами. Вычисление становится пиксельным шейдером. Стоит нарисовать один прямоугольник нужного размера, и растеризатор запустит шейдер по разу на каждый элемент, а ответом будет картинка, которую читают обратно как числа. В 2004&nbsp;году исследователи из Стэнфорда упаковали этот трюк в язык программирования. Он работал, но мучительно: каждое число приходилось выдавать за цвет, каждый список&nbsp;— за картинку, а каждую программу&nbsp;— за рисование.</p>
@@ -807,7 +883,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Так что графический процессор&nbsp;— это не более быстрый компьютер. Это машина для работы одного вида: одно и то же малое вычисление над миллионами независимых кусочков данных, где мало приходится решать и мало копировать. Графика&nbsp;— работа именно такого вида. В годы после появления CUDA учёные нашли работу такого же вида в медицинских снимках, в движении молекул и в орбитах звёзд. А потом она нашлась в таком месте, что это изменило саму компанию, делавшую эти чипы.</p>
 </section>
 <section id="14-networks">
-<h2>14. Почему нейронным сетям это подходит</h2>
+<h2>Почему нейронным сетям это подходит</h2>
 <p>Это место&nbsp;— нейронная сеть, и раз уж от неё зависит конец этой страницы, соберём такую сеть, начав с самой маленькой её детали. Нейрон получает на вход несколько чисел, умножает каждое на своё собственное число, которое называется <strong>весом</strong>, складывает результаты, прибавляет ещё одно своё число, смещение, и передаёт сумму дальше; если же сумма отрицательна, он передаёт ноль. Меняйте веса и перетаскивайте точку, чтобы менять входы:</p>
 <figure class="demo" data-demo="nn-neuron" data-ratio="16:9"></figure>
 <p>Это весь механизм. Раскрашенный квадрат показывает выход нейрона для каждой пары входов: по одну сторону от прямой&nbsp;— склон, по другую&nbsp;— ноль. Веса наклоняют и поворачивают эту прямую, а смещение сдвигает её.</p>
@@ -836,7 +912,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>А вот с чем не поможет никакая схема: все эти веса нужно где-то хранить.</p>
 </section>
 <section id="15-datacentre">
-<h2>15. От игровой видеокарты к дата-центру</h2>
+<h2>От игровой видеокарты к дата-центру</h2>
 <p>Исследователи обучали небольшие сети на GPU ещё с середины 2000-х. В&nbsp;2009 году группа из Стэнфорда сообщила, что работа, на которую у процессора уходило несколько недель, на игровой видеокарте заняла около суток. А в&nbsp;2012 году трое исследователей&nbsp;— Крижевский, Суцкевер и Хинтон&nbsp;— выступили на ежегодном конкурсе, где нужно распознать, что изображено на фотографии. Сравните время обучения, а потом результат конкурса:</p>
 <figure class="demo" data-demo="dc-alexnet" data-ratio="16:9"></figure>
 <p>В&nbsp;их сети было 60&nbsp;миллионов весов. Её обучали на наборе из 1,2&nbsp;миллиона картинок пять-шесть дней, на двух игровых видеокартах по 3&nbsp;гигабайта, и для 15,3&nbsp;% тестовых картинок верного ответа не оказалось среди пяти её лучших догадок; у лучшего из остальных участников таких промахов было 26,2&nbsp;%. (15,3&nbsp;%&nbsp;— это семь сетей вместе. Одна сеть давала 18,2&nbsp;%.)</p>
@@ -856,7 +932,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Вот куда ушёл GPU, пока игроки смотрели в другую сторону. Теперь вернёмся к играм, прихватив с собой тензорное ядро: у картинки на экране была беда, с которой все эти ядра GPU так и не справились. Несмотря на все шейдеры, она оставалась набором трюков.</p>
 </section>
 <section id="16-fakes">
-<h2>16. Поддельный свет</h2>
+<h2>Поддельный свет</h2>
 <p>Вернёмся к картинке&nbsp;— туда, где мы оставили её в конце <a href="#11-shaders">раздела&nbsp;11</a>. Вот наша сцена, какой её нарисовал бы GPU 2004 года, со светом в каждом пикселе. Сдвиньте лампу и последите за полом вокруг ящика и шара:</p>
 <figure class="demo" data-demo="fk-none" data-ratio="16:9"></figure>
 <p>Тёмные стороны ящика и шара поворачиваются вслед за лампой, а пол рядом с ними остаётся полностью освещённым. Ничто не отбрасывает тени. Причина&nbsp;— правило из <a href="#11-shaders">раздела&nbsp;11</a>: каждый фрагмент закрашивается, зная только о самом себе. А быть в тени&nbsp;— это факт о чём-то другом, о том, что стоит между тобой и лампой, и спросить о чём-то другом пиксельный шейдер не может. <a class="act" data-act="fk-none" data-set="truth=true">Отметьте, где должны быть тени</a>.</p>
@@ -882,7 +958,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Каждая из подделок отвечает на один и тот же вопрос&nbsp;— «что было бы видно из этой точки в том направлении?»&nbsp;— и ищет ответ в картинке, заготовленной на этот случай. А можно ответить на него напрямую.</p>
 </section>
 <section id="17-rays">
-<h2>17. По следу света в обратную сторону</h2>
+<h2>По следу света в обратную сторону</h2>
 <p>Этот способ начинается с того, что растеризатор выворачивают наизнанку. Растеризатор берёт каждый треугольник и спрашивает, какие пиксели тот покрывает. Можно наоборот: брать каждый пиксель и спрашивать, какой треугольник из него виден. Посмотрите, как оба заполняют экран:</p>
 <figure class="demo" data-demo="ray-order" data-ratio="16:9"></figure>
 <p>Оба приходят к одной и той же картинке: совпадают все 6&nbsp;912&nbsp;пикселей. Это одни и те же два цикла, только вложенные в обратном порядке. Отличается вопрос, который задают в середине. Справа это вопрос о прямой.</p>
@@ -910,7 +986,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Киностудии могут ждать один кадр часами, и к 2006 году они уже трассировали лучи. Для игры число проверок нужно было сократить в тысячи раз, прежде чем браться за что-то ещё.</p>
 </section>
 <section id="18-boxes">
-<h2>18. Коробки в коробках</h2>
+<h2>Коробки в коробках</h2>
 <p>Большинство этих проверок нелепы. Луч, который проходит далеко слева от шара, по очереди проверяют на пересечение с каждым из 320&nbsp;его треугольников. Окружим шар воображаемой коробкой и сначала проверим, попадает ли луч в коробку. Ниже луч сам ходит по сцене; его можно и перетащить:</p>
 <figure class="demo" data-demo="box-skip" data-ratio="16:9"></figure>
 <p>Коробку, грани которой идут вдоль осей, проверить очень дёшево: несколько вычитаний и умножений. Если луч пролетает мимо неё, все 320&nbsp;треугольников внутри пропускаются по цене одной проверки. Такая коробка называется <strong>ограничивающей коробкой</strong>.</p>
@@ -938,7 +1014,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>А настоящему свету, как выясняется, нужны именно сотни.</p>
 </section>
 <section id="19-paths">
-<h2>19. Игра случая</h2>
+<h2>Игра случая</h2>
 <p>Присмотритесь к тому, что дают три вида лучей, рядом с той же сценой, где свет прослежен дальше. Правой картинке нужно несколько секунд, чтобы устояться, а различия тонкие, так что, возможно, вы захотите <a class="act" data-act="pt-missing" data-set="boost=true">усилить разницу</a>:</p>
 <figure class="demo" data-demo="pt-missing" data-ratio="16:9"></figure>
 <p>Слева края теней как ножом обрезаны, потому что лампа считается точкой. Стороны, отвёрнутые от лампы, залиты одним ровным тоном: это константа 0,2, которую я добавил в <a href="#07-light">разделе&nbsp;7</a> взамен всего света, что приходит на поверхность от других поверхностей.</p>
@@ -967,7 +1043,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Трассировка путей&nbsp;— тот самый метод, которому подражала каждая подделка из <a href="#16-fakes">раздела&nbsp;16</a>, и в расчёте на пиксель он наконец стал по карману: на нашей сцене один путь на каждый пиксель&nbsp;— это около 865&nbsp;тысяч вычислений на кадр, вместе с коробками. Просто пикселей слишком много.</p>
 </section>
 <section id="20-upscaling">
-<h2>20. Отрисовать меньше пикселей</h2>
+<h2>Отрисовать меньше пикселей</h2>
 <p>Экран 4K&nbsp;— это 8&nbsp;294&nbsp;400&nbsp;пикселей, в 1&nbsp;200&nbsp;раз больше, чем на нашем маленьком. При 60&nbsp;кадрах в секунду получается полмиллиарда пикселей в секунду, и каждому нужен свой путь. В 2025&nbsp;году старшая игровая видеокарта Nvidia, RTX&nbsp;5090, показывала на таком экране Cyberpunk&nbsp;2077 в режиме с трассировкой путей и выдавала меньше 30&nbsp;кадров в секунду.</p>
 <p>Самый грубый выход&nbsp;— отрисовать меньше пикселей, а картинку растянуть. Вот наша сцена, отрисованная в 48 на 36, то есть с четвертью пикселей, и растянутая до полного размера. Я добавил тонкий шест и сделал клетки пола мельче, чтобы картинке было что терять. Перетаскивайте лупу по обеим картинкам:</p>
 <figure class="demo" data-demo="up-stretch" data-ratio="16:9"></figure>
@@ -999,7 +1075,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Игра с трассировкой путей, которая выдавала меньше 30&nbsp;кадров в секунду, теперь выдаёт от 65 до 90 с небольшим, смотря какой режим и кто измерял: частота кадров выросла в два-три раза. (Не в четыре, как можно было бы надеяться при четверти пикселей: восстановление само отнимает время.) А многие экраны способны показывать 240.</p>
 </section>
 <section id="21-frames">
-<h2>21. Придуманные кадры</h2>
+<h2>Придуманные кадры</h2>
 <p>Последний приём&nbsp;— самый дерзкий. Если известны два готовых кадра и их векторы движения, кадр для момента между ними можно собрать, ничего не отрисовывая: взять каждый пиксель и сдвинуть его вдоль стрелки на часть её длины. Двигайте ползунок между двумя отрисованными кадрами и <a class="act" data-act="fg-between" data-set="fade=true">сравните с простым смешением A и B</a>:</p>
 <figure class="demo" data-demo="fg-between" data-ratio="16:9"></figure>
 <p>При смешении видны два бледных ящика. При сдвиге пикселей ящик один, и стоит он посередине. Кадр, сделанный таким способом,&nbsp;— это <strong>сгенерированный кадр</strong>, в отличие от <strong>отрисованного кадра</strong>, а само их изготовление&nbsp;— <strong>генерация кадров</strong>. Nvidia представила её в 2022&nbsp;году, и сборкой кадра там занимается <span class="role-ai">сеть</span>. Всё это происходит на GPU, уже после того как игра закончила свою работу, поэтому частота кадров умножается, даже когда игру сдерживает процессор.</p>
@@ -1027,7 +1103,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Остаётся один вопрос. Что же это за машина, которая всё это делает?</p>
 </section>
 <section id="22-today">
-<h2>22. Внутри RTX 5090</h2>
+<h2>Внутри RTX 5090</h2>
 <p>RTX&nbsp;5090 поступила в продажу 30&nbsp;января 2025&nbsp;года по цене 1&nbsp;999&nbsp;долларов. Вот она в конце ряда чипов, которые встретились на этой странице. Пройдитесь по ряду и поменяйте то, что отложено на графике:</p>
 <figure class="demo" data-demo="now-ladder" data-ratio="16:9"></figure>
 <p>От первой Voodoo 1996&nbsp;года до этой карты число транзисторов выросло примерно с миллиона до 92,2&nbsp;миллиарда, примерно в 92&nbsp;000&nbsp;раз, а память&nbsp;— с 4&nbsp;мегабайт до 32&nbsp;гигабайт, в 8&nbsp;000&nbsp;раз. Цена в долларах тех лет выросла примерно в семь раз, а с поправкой на инфляцию&nbsp;— чуть больше чем втрое.</p>
@@ -1050,12 +1126,13 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>А память? Заполните её&nbsp;— тем, что нужно игре, или весами сети:</p>
 <figure class="demo" data-demo="now-memory" data-ratio="16:9"></figure>
 <p>Одна картинка 4K занимает 33&nbsp;мегабайта, а кадр собирается из десятков промежуточных картинок, как показал <a href="#16-fakes">раздел 16</a>. Набор текстур одной поверхности, по 4&nbsp;096&nbsp;текселей на сторону, занимает 64&nbsp;мегабайта даже в сжатом виде. Сети апскейлинга и генерации кадров вместе занимают около гигабайта. В тот же объём помещаются веса сети с 13&nbsp;миллиардами параметров по 16&nbsp;бит на каждый или с 30&nbsp;миллиардами по 8&nbsp;бит, и это второе, ради чего такую карту покупают.</p>
-<h3>Кадр без приёмов</h3>
-<p>Так в чём же волшебство? Вот счёт за картинку 4K с трассировкой путей при 240&nbsp;кадрах в секунду, когда включены все приёмы последних пяти разделов. Выключайте их по одному:</p>
+<h3>Что именно мы считаем?</h3>
+<p>Представьте экран 4K с частотой 240 кадров в секунду. За секунду на нём сменяется почти два миллиарда пикселей. Сколько проверок понадобится, если каждый луч проверять на пересечение с каждым треугольником?</p>
 <figure class="demo" data-demo="now-without" data-ratio="16:9"></figure>
-<p>Без коробок каждому лучу в сцене из миллиона треугольников понадобился бы миллион проверок вместо нынешних примерно 47: работы в двадцать тысяч раз больше. Без шумоподавителя картинке понадобилось бы что-то около тысячи путей на пиксель вместо одного. Без апскейлинга&nbsp;— вчетверо больше пикселей. Без сгенерированных кадров&nbsp;— вчетверо больше кадров. Всё это круглые числа, перемноженные друг на друга, но суть как раз в их произведении: кадр на экране требует примерно в триста миллионов раз меньше работы, чем потребовал бы прямолинейный способ.</p>
-<p>RTX&nbsp;5090&nbsp;— очень быстрая машина. По грубой прикидке, за секунду она выполняет столько арифметики, сколько первая Voodoo осилила бы за сутки. Но картинка возможна потому, что большую часть вычислений для неё никто не делает.</p>
-<p>У этого своя цена. Большая часть того, что доходит до глаза,&nbsp;— восстановленная картинка: восстановленная хорошо, сетями, которые обучены тому, как такие картинки выглядят, и всё же на ней бывают шлейфы, смазанные места и отставание от руки. В 2026&nbsp;году самый новый шаг зашёл ещё дальше: сеть генерирует освещение и вид материалов для каждого готового кадра. Это наименее проверенная часть всего рассказа, и последним этот шаг не станет.</p>
+<p><a class="act" data-act="now-without" data-set="boxes=false,denoise=true,quarter=true,generate=true">Уберите коробки.</a> Теперь луч в нашей модели проверяет миллион треугольников. С деревом мы насчитали около 47 проверок. Округлим отношение до 20 000.</p>
+<p><a class="act" data-act="now-without" data-set="boxes=true,denoise=true,quarter=false,generate=false">Оставьте коробки и нарисуйте каждый пиксель каждого кадра.</a> Число проб выросло вчетверо дважды. В каждой сетке в четыре раза больше точек, да и самих сеток в четыре раза больше.</p>
+<p>Ещё мы заменили тысячу путей одним и добавили шумоподавитель. Если перемножить все четыре множителя, то <em>число проверок пересечения</em> изменится в 320 миллионов раз. Это грубое сравнение двух воображаемых задач. Мы не учитываем время на подавление шума, восстановление картинки, генерацию кадров и вывод на экран.</p>
+<p>У нас остался вопрос из первой сцены. Что может пойти не так в трёх кадрах между двумя нарисованными?</p>
 </section>
 <section id="23-reading">
 <h2>Что почитать дальше</h2>
@@ -1072,10 +1149,14 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </ul>
 </section>
 <section id="24-final">
-<h2>Напоследок</h2>
-<p>Вернёмся к двум миллиардам пикселей в секунду. Теперь они должны казаться не такой уж загадкой. За экраном стоит блок памяти, который выводится на экран строка за строкой. Числа в него пришли из треугольников: разобраться, какой из них впереди, помог второй блок памяти, который помнит расстояния, а цвет дала небольшая программа, запущенная по разу на каждый пиксель на тысячах маленьких ядер GPU, которым ничего не нужно друг от друга. Там, где картинка должна была быть правдивой, по дереву коробок шли лучи, примерно один путь на пиксель, а их шумные ответы сглаживались пробами, взятыми взаймы у соседей и у прошлого.</p>
-<p>А пятнадцать пикселей из каждых шестнадцати в том кадре, который их показал, вообще не вычислялись. Их восстановили из прежних кадров или придумали между двумя кадрами.</p>
-<p>Пятьдесят лет графическая аппаратура училась делать свои вычисления быстрее. Последние несколько лет она учится понимать, какие из них можно пропустить.</p>
+<h2>Какие пиксели мы нарисовали?</h2>
+<p>За четыре кадра мы видим четыре картинки по 6 912 пикселей. Нарисуем одну вдвое меньше по ширине и высоте, а три промежуточные получим из неё и следующей нарисованной картинки. В скольких точках сцены придётся вычислить цвет на каждую группу?</p>
+<figure class="demo" data-demo="frame-inspector" data-ratio="16:9"></figure>
+<p>Одна сетка 48 × 36 даёт 1 728 проб на 27 648 показанных пикселей. Это <strong>одна проба на шестнадцать пикселей</strong>. Второй опорный кадр начинает следующую группу. Там мы его и учтём, ровно один раз.</p>
+<p>Слева мы для сравнения рисуем эталон в полном разрешении. Справа увеличиваем маленькую картинку, смешивая цвета соседей. Промежуточные кадры получаем из цветов в одной и той же точке экрана в двух опорных кадрах. Мы специально упростили метод, чтобы понять, зачем таким системам, как <a href="https://www.nvidia.com/en-us/geforce/news/dlss4-multi-frame-generation-ai-innovations/">DLSS 4</a>, нужны сведения о движении.</p>
+<p><a class="act" data-act="frame-inspector" data-set="motion=0,frame=2,quarter=false,between=true,error=true">Остановите ящик и включите полное разрешение</a>. Оранжевый цвет отмечает пиксели, где хотя бы один канал отличается от эталона на 8% полного диапазона или больше. Картинки совпадают. Теперь <a class="act" data-act="frame-inspector" data-set="motion=90">сдвиньте ящик</a>. Почему оранжевое видно с двух сторон? <a class="act" data-act="frame-inspector" data-set="error=false">Посмотрите на картинку</a>.</p>
+<p>Там, где в одном кадре видна доска, в другом лежит плитка. Если смешать их цвета, дерево станет полупрозрачным. <a class="act" data-act="frame-inspector" data-set="between=false,error=true">Нарисуйте каждый кадр</a>, и эти ошибки исчезнут. Верните маленькую сетку, чтобы увидеть, сколько деталей потеряется только из-за разрешения. Зелёный счётчик учитывает лишь новые пробы. На восстановление и отрисовку эталона тоже уходит время.</p>
+<p><a class="act" data-act="hero-scene" data-set="era=7,split=51,run=true">Вернитесь к шару</a>. Его контур складывается из треугольников. Отражение зависит и от того, что скрыто от камеры. А часть цвета, который вы видите сейчас, пришла из уже прошедшего мгновения.</p>
 </section>
 </main>
 <script>
@@ -1231,11 +1312,12 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     }
 
     _measure() {
-      const w = this.stage.clientWidth;
+      const width = this.stage.clientWidth;
+      const w = width && !this._dom ? Math.max(width,350) : width;
       // Wide ratios leave no room on a phone, so narrow screens get a taller stage.
-      const ratio = w < 520 ? Math.min(this._ratio, 4 / 3) : this._ratio;
+      const ratio = w < 700 ? Math.min(this._ratio, Math.max(4 / 3, w / 424)) : this._ratio;
       this.stage.style.aspectRatio = String(ratio);
-      const h = this.stage.clientHeight;
+      const h = Math.round(this.stage.clientHeight * (w / width || 1));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const changed = w !== this.w || h !== this.h || dpr !== this._dpr;
       this.w = w;
@@ -1521,7 +1603,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
     pointer(h) {
       const st = this.stage;
-      const at = (e) => { const r = st.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+      const at = (e) => { const r = st.getBoundingClientRect(); return { x: (e.clientX - r.left)*this.w/r.width, y: (e.clientY - r.top)*this.h/r.height }; };
       let prev = null;
       const run = (fn, a, b) => { try { fn(a, b); } catch (e) { fail(this, 'pointer', e); } this.invalidate(); };
       if (h.down || h.drag) {
@@ -1643,23 +1725,39 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     }
     // Every demo is set up at load, so each figure has its final height and the page never jumps
     // while scrolling. Pixels and frames are spent only near the viewport.
-    for (const f of figures) mount(f);
+    for (const f of figures) {
+      f.id = 'experiment-' + f.dataset.demo;
+      mount(f);
+    }
 
-    const near = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        const d = demos.get(e.target.dataset.demo);
-        if (d) d._setNear(e.isIntersecting);
+    const nearby=new Set();
+    const syncVisibility=d=>{
+      const rect=d.stage.getBoundingClientRect();
+      const visible=d._near && rect.bottom>1 && rect.top<innerHeight-1;
+      if(d.visible===visible)return;
+      d.visible=visible;
+      if(!visible)active.delete(d);
+      else if(d._dirty || (d._tick && d.playing))wake(d);
+    };
+    const near=new IntersectionObserver(entries=>{
+      for(const e of entries){
+        const d=demos.get(e.target.closest("figure").dataset.demo);
+        if(!d)continue;
+        if(e.isIntersecting)nearby.add(d);
+        else nearby.delete(d);
+        d._setNear(e.isIntersecting);
+        syncVisibility(d);
       }
-    }, { rootMargin: '100% 0px' });
-    const seen = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        const d = demos.get(e.target.dataset.demo);
-        if (!d) continue;
-        d.visible = e.isIntersecting;
-        if (d.visible && (d._dirty || (d._tick && d.playing))) wake(d);
+    },{rootMargin:'100% 0px'});
+    const seen=new IntersectionObserver(entries=>{
+      for(const e of entries){
+        const d=demos.get(e.target.closest("figure").dataset.demo);
+        if(d)syncVisibility(d);
       }
     });
-    for (const f of figures) if (demos.has(f.dataset.demo)) { near.observe(f); seen.observe(f); }
+    for(const f of figures)if(demos.has(f.dataset.demo)){near.observe(f);seen.observe(demos.get(f.dataset.demo).stage);}
+    // A fast scroll can move a figure offscreen before the observer delivers the next batch.
+    addEventListener('scroll',()=>nearby.forEach(syncVisibility),{passive:true});
 
     document.addEventListener('click', (e) => {
       const a = e.target.closest && e.target.closest('[data-act]');
@@ -1670,9 +1768,12 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       if (!d) return;
       try { applyAct(d, a.dataset.set, a.dataset.call); } catch (err) { warn(d.id, err.message); }
       const r = f.getBoundingClientRect();
-      if (r.top < 0 || r.bottom > innerHeight) f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (r.top < 56 || r.bottom > innerHeight) f.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth', block: r.height>innerHeight-65?'start':'center' });
     });
 
+    for (const a of document.querySelectorAll('a[data-act]')) {
+      if (!a.hasAttribute('href')) a.href = '#experiment-' + a.dataset.act;
+    }
     pageSwitches();
   }
 
@@ -1743,6 +1844,92 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   // Fixed chips in the corner: a button that switches the colour theme, and a link to the same
   // page in each other language (one per <link rel="alternate" hreflang> that build.mjs wrote).
   // A language link keeps the reader's place and carries any theme the reader picked.
+  function publication(chips) {
+    const title=document.querySelector('main h1');
+    if(!title)return;
+    const parts=[
+      ['01-screen',tr('Fill the screen','Заполняем экран'),tr('Which number in memory controls the colour of one square on the screen?','Какое число в памяти задаёт цвет квадратика на экране?'),tr('Memory','Память'),tr('Scan','Развёртка'),tr('Display','Экран')],
+      ['03-space',tr('Hide the far side','Прячем дальние грани'),tr('Two triangles cover one pixel. Which one gets to paint it?','Два треугольника закрывают один пиксель. Какой из них задаст цвет?'),tr('Edges','Рёбра'),tr('Depth','Глубина'),tr('Surface','Грани')],
+      ['06-textures',tr('Give light a surface','Включаем свет'),tr('The planks stay put while a highlight moves. Which values can we paint once and keep?','Блик движется, а доски остаются на месте. Что можно нарисовать один раз и сохранить?'),tr('Material','Материал'),tr('Light','Свет'),tr('Shadow','Тень')],
+      ['08-accelerator',tr('Hand off the picture','Передаём кадр видеокарте'),tr('Would you send every finished pixel across a cable, or just the recipe for drawing it?','Что пересылать по проводам — готовые пиксели или команды для их отрисовки?'),tr('Vertices','Вершины'),tr('Triangles','Треугольники'),tr('Pixels','Пиксели')],
+      ['12-cores',tr('Divide up the image','Делим работу'),tr('A thousand workers get the same instruction. What can they do while one waits for a number?','Тысяча исполнителей получает одну команду. Что делать остальным, пока один ждёт данные?'),tr('One tile','Один блок'),tr('A group','Группа'),tr('All tiles','Все блоки')],
+      ['16-fakes',tr('Look beyond the frame','За краем экрана'),tr('Can the ball reflect a part of the crate the camera cannot see?','Может ли в шаре отразиться грань ящика, которую не видит камера?'),tr('Image','Кадр'),tr('Surface angle','Наклон'),tr('Reflection','Отражение')],
+      ['19-paths',tr('Borrow a neighbour’s light','Свет соседей'),tr('A single random path gives a noisy answer. Where is it safe to borrow more samples?','Один случайный путь даёт шумный результат. У каких соседей можно брать образцы?'),tr('One path','Один путь'),tr('Near colours','Соседи'),tr('Fine detail','Детали')],
+      ['21-frames',tr('Find the missing frame','Между кадрами'),tr('The crate has moved. Can we tell what was behind it without drawing the scene again?','Ящик сдвинулся. Можно ли узнать, что он закрывал, не рисуя сцену заново?'),tr('Before','До'),tr('Halfway','Между'),tr('After','После')]
+    ];
+    const sections=Array.from(document.querySelectorAll('main > section[id]'));
+    const nav=el('nav',{id:'contents',popover:'auto','aria-label':tr('Contents','Содержание')});
+    const button=el('button',{type:'button',popovertarget:'contents',text:tr('Contents','Содержание')});
+    const brand=el('a',{href:'#opening',class:'lens-home','aria-label':tr('Back to the scene','К началу')});
+    brand.innerHTML='<svg viewBox="0 0 36 36" fill="currentColor"><path d="M3 3h13v13H3zm17 0h13v13H20zM3 20h13v13H3z"/><path fill="var(--c-green)" d="M20 20h13v13H20z"/></svg>';
+    const current=el('span');
+    brand.append(current);
+    const progress=el('i',{class:'reading-line','aria-hidden':'true'});
+    const count=String(demos.size);
+    const legend=el('div',{id:'opening'},[
+      el('span',{text:tr('96 × 72 pixels','96 × 72 пикселя')}),
+      el('span',{text:tr('01 scene','01 сцена')}),
+      el('span',{text:tr(count+' experiments',count+' опытов')})
+    ]);
+    title.before(legend);
+    const word=tr('GPU','графический'), [left,right]=title.textContent.split(word);
+    title.replaceChildren(left,el('em',{text:word}),right);
+    document.querySelectorAll('figure[data-demo]').forEach((f,i)=>{
+      f.dataset.number=String(i+1).padStart(3,'0');
+      f.style.setProperty("--id",JSON.stringify("◆ "+f.dataset.number));
+      const canvas=f.querySelector('canvas');
+      const lead=f.previousElementSibling;
+      if(canvas&&lead?.tagName==='P'){
+        if(!lead.id)lead.id='lead-'+f.dataset.demo;
+        canvas.setAttribute('aria-describedby',lead.id);
+      }
+    });
+    let part=0;
+    const links=sections.map((s,i)=>{
+      const h=s.querySelector('h2');
+      const n=String(i).padStart(2,'0');
+      const p=parts.find(row=>s.id===row[0]);
+      if(h)h.dataset.index=tr('Section ','Раздел ')+n;
+      if(p){
+        part+=1;
+        nav.append(el('strong',{text:part+' / '+p[1]}));
+        const film=el('div',{class:'strip'});
+        for(let idx=0;idx<3;idx++){
+          const img=el('canvas',{width:'192',height:'144','aria-hidden':'true'});
+          film.append(el('div',{},[img,el('span',{text:p[3+idx]})]));
+          KIT.still(img.getContext('2d'),demos.get('hero-scene'),part,idx);
+        }
+        const num=tr('Reel ','Часть ')+String(part).padStart(2,'0');
+        s.prepend(el('div',{class:'reel'},[film,el('small',{text:num}),el('h2',{class:'reel-title',text:p[1]}),el('p',{text:p[2]})]));
+      }
+      const link=el('a',{href:'#'+s.id},[el('span',{text:n}),document.createTextNode(h?h.textContent:tr('The scene','Первая сцена'))]);
+      link.addEventListener('click',()=>nav.hidePopover?.());
+      nav.append(link);
+      return link;
+    });
+    chips.prepend(brand);
+    chips.append(button,progress);
+    document.body.append(nav);
+    let active=-1,queued=false;
+    function update(){
+      queued=false;
+      const page=document.documentElement;
+      progress.style.transform='scaleX('+Math.min(1,Math.max(0,scrollY/Math.max(1,page.scrollHeight-innerHeight)))+')';
+      let i=0;
+      while(i+1<sections.length && sections[i+1].getBoundingClientRect().top<innerHeight*.33)i++;
+      if(scrollY+innerHeight>=page.scrollHeight-2)i=sections.length-1;
+      if(i===active)return;
+      links[active]?.removeAttribute('aria-current');
+      links[i].setAttribute('aria-current','location');active=i;
+      current.textContent=i===0?title.textContent:links[i].lastChild.textContent;
+    }
+    const refresh=()=>{if(!queued){queued=true;requestAnimationFrame(update)}};
+    addEventListener('scroll',refresh,{passive:true});addEventListener('resize',refresh);
+    nav.addEventListener('toggle',()=>{if(nav.matches(':popover-open'))nav.scrollTop=links[active].offsetTop-nav.clientHeight/2});
+    update();
+  }
+
+
   function pageSwitches() {
     const system = matchMedia('(prefers-color-scheme: dark)');
     const isDark = () => (themeChoice() || (system.matches ? 'dark' : 'light')) === 'dark';
@@ -1764,7 +1951,17 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
     const hashNow = () => {
       const p = placeNow(), parts = [];
-      if (p) parts.push('at=' + p.id + ':' + p.part.toFixed(3));
+      const view = document.elementFromPoint(innerWidth/2,innerHeight*PROBE)?.closest('figure[data-demo]');
+      if (view) {
+        const r=view.getBoundingClientRect();
+        parts.push('at='+view.id+':'+((innerHeight*PROBE-r.top)/r.height).toFixed(3));
+        const c=Array.from(demos.get(view.dataset.demo).controls.values()).find(c=>c.kind==='stepper');
+        if(c)parts.push('step='+c.value);
+        if(['hero-scene','frame-inspector'].includes(view.dataset.demo)) {
+          const values=Array.from(demos.get(view.dataset.demo).controls.values()).filter(c=>c.kind!=='button').map(c=>Number(c.value));
+          parts.push('values='+values.join('_'));
+        }
+      } else if (p) parts.push('at=' + p.id + ':' + p.part.toFixed(3));
       if (themeChoice()) parts.push('t=' + themeChoice());
       return parts.length ? '#' + parts.join(',') : '';
     };
@@ -1777,13 +1974,30 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       });
       chips.appendChild(a);
     }
+    publication(chips);
     document.body.appendChild(chips);
 
     // Where to start: the place a language link handed over, else an ordinary #anchor (the browser
     // has gone there already), else the place kept from the last visit.
     const m = /^#at=([a-z0-9-]+):([0-9.]+)/.exec(location.hash);
-    if (m) goToPlace(m[1], +m[2]);
-    else if (!location.hash || /^#t=/.test(location.hash)) resumePlace();
+    if (m) {
+      const step=location.hash.match(/,step=(\d+)/);
+      const demo=demos.get(m[1].replace(/^experiment-/,''));
+      if (demo && step) Array.from(demo.controls.values()).find(c=>c.kind==='stepper')?.set(+step[1]);
+      const values=location.hash.match(/,values=([0-9._]+)/);
+      if(values&&demo&&['hero-scene','frame-inspector'].includes(demo.id)){
+        const chosen=values[1].split('_').map(Number);
+        Array.from(demo.controls.values()).filter(c=>c.kind!=='button').forEach((c,i)=>{
+          if(Number.isFinite(chosen[i]))c.set(c.kind==='toggle'?Boolean(chosen[i]):c.kind==='select'?(c.options.find(o=>String(o)===String(chosen[i]))??c.value):util.clamp(chosen[i],c.min,c.max));
+        });
+      }
+      goToPlace(m[1], +m[2]);
+    }
+    else if (/^#(?:experiment-|\d\d-)/.test(location.hash)) {
+      const jump = () => document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'start'});
+      jump();
+      requestAnimationFrame(jump);
+    } else if (!location.hash || /^#t=/.test(location.hash)) resumePlace();
     rememberPlace();
   }
 
@@ -1829,7 +2043,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   // Documented in API.md ("Shading"). The page's demos/_kit.js adds its scene items to this object.
 
   const TAU = Math.PI * 2;
-  const KIT = { STYLE: { line: 2, thin: 1.5, hair: 1, radius: 8, barRadius: 4, bar: 8, dim: 0.3 } };
+  const KIT = { STYLE: { line: 2, thin: 1.5, hair: 1, radius: 2, barRadius: 1, bar: 8, dim: 0.3 } };
   const stateBegin = (g, s) => {
     g.save();
     if (s.dim) g.globalAlpha *= KIT.STYLE.dim;
@@ -1845,14 +2059,14 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     if (!s.ghost) {
       const a = s.fail ? Math.min(s.alpha == null ? 0.25 : s.alpha, 0.3) : s.alpha == null ? 0.22 : s.alpha;
       const gr = g.createLinearGradient(0, geo.y, 0, geo.y + Math.max(1, geo.h));
-      gr.addColorStop(0, d.color(role, a * 0.55));
-      gr.addColorStop(1, d.color(role, Math.min(1, a * 1.55)));
+      gr.addColorStop(0, d.color(role, a * .86));
+      gr.addColorStop(1, d.color(role, Math.min(1, a > 1 ? 1 : a * 1.03)));
       g.fillStyle = gr;
       g.fill();
     }
     if (s.line !== 0) {
       g.strokeStyle = s.ghost ? d.color('axis') : d.color(s.fail ? 'red' : s.stroke || role);
-      g.lineWidth = s.line || KIT.STYLE.line;
+      g.lineWidth = s.line || 1.25;
       g.stroke();
     }
     g.restore();
@@ -1860,7 +2074,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
   KIT.box = function (g, d, geo, s) {
     g.beginPath();
-    g.roundRect(geo.x, geo.y, geo.w, geo.h, geo.r == null ? Math.min(KIT.STYLE.radius, geo.w / 2, geo.h / 2) : geo.r);
+    g.roundRect(geo.x, geo.y, geo.w, geo.h, Array.isArray(geo.r) ? geo.r : Math.max(0,Math.min(geo.r ?? 2,geo.w/2,geo.h/2,3)));
     KIT.paint(g, d, { y: geo.y, h: geo.h }, s);
   };
 
@@ -2278,20 +2492,20 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     const black = d.dark ? mix3(three(d.color('bg')), three(d.color('grid')), 0.55) : three(d.color('ink'));
     const white = three(d.color('hi'));
     const grey = (t) => f(mix3(black, white, t));
-    const green = f(three(d.color('green')));
+    const green = f(three(d.color('prop')));
     p = {
       key,
       black: f(black),
       white: f(white),
       floor: grey(0.52),
-      floorA: grey(0.68),
-      floorB: grey(0.4),
+      floorA: f(three(d.color("tile"))),
+      floorB: f(three(d.color("tile-dim"))),
       crate: green,
       seam: mix3(green, f(black), 0.62),
-      ball: f(three(d.color('yellow'))),
+      ball: f(three(d.color('gold'))),
       pole: grey(0.88),
       lamp: f(white),
-      sky: grey(0.16),
+      sky: f(three(d.color("sky"))),
       fog: grey(0.58),
     };
     return paintCache.set(key, p);
@@ -3774,6 +3988,14 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     if (s.dim) g.globalAlpha *= ST.dim;
     g.imageSmoothingEnabled = false;
     g.drawImage(e.cv, r.x, r.y, r.w, r.h);
+    if(r.w>155&&!s.dim&&!['hero','plan','still'].includes(id)){
+      g.save();g.lineWidth=1.5;g.strokeStyle=d.color('axis');
+      for(const ox of [0,1])for(const oy of [0,1]){
+        const x=r.x+r.w*ox+(ox?3:-3),y=r.y+r.h*oy+(oy?3:-3);
+        g.beginPath();g.moveTo(x+(ox?-9:9),y);g.lineTo(x,y);g.lineTo(x,y+(oy?-9:9));g.stroke();
+      }
+      g.restore();
+    }
     if (s.grid && sc >= 4) {
       g.strokeStyle = d.color('muted', 0.4);
       g.lineWidth = 1;
@@ -4002,6 +4224,9 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     const fits = names.every((t) => g.measureText(t).width <= bw - 10);
     for (let i = 0; i < n; i++) {
       box(g, d, { x: sx(i), y, w: bw, h: bh, r: 6 }, { role: who(i), alpha: active(i) ? 0.3 : 0.12, dim: !active(i) && s.dimIdle !== false });
+      if (active(i)) {
+        g.fillStyle=d.color(who(i));g.fillRect(sx(i)+1,y+1,bw-2,3);
+      }
       if (i < n - 1) {
         const ax = sx(i) + bw + 2, ax2 = sx(i + 1) - 2, ay = y + bh / 2;
         if (!(s.bus != null && i + 1 === s.bus)) kit.line(g, d, [[ax, ay], [ax2, ay]], { role: 'axis', width: ST.thin, arrow: true, head: 6 });
@@ -4206,12 +4431,24 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     };
     const groups = new Map();
     for (let i = 0; i < n; i++) { const k = s.state ? s.state(i) || 'idle' : 'work'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(i); }
-    const rr = Math.min(3, size / 4);
+    const rr = 0;
     for (const [k, list] of groups) {
       g.beginPath();
       for (const i of list) { const q = at(i); rrect(g, q.x, q.y, q.w, q.h, rr); }
       kit.paint(g, d, { y: y0, h: Hg }, Object.assign({ line: size < 9 ? 1 : 1.5 }, looks[k] || looks.idle));
     }
+    if(size>=10) for(const [state,items] of groups){
+      g.fillStyle=d.color(state==='masked'?'bad':state==='wait'?'mem':role,.85);
+      for(const i of items){
+        const {x,y}=at(i),u=size/6;
+        if(state==='work'){
+          for(let k=0;k<3;k++) g.fillRect(x+u*(1.1+1.5*k),y+u*1.4,.85*u,3.2*u);
+        }else if(state==='wait'||state==='masked'){
+          g.fillRect(x+u,y+2.6*u,u*4,u*.8);
+        }
+      }
+    }
+
     return { at, size, cols, rows, x: x0, y: y0, w: Wg, h: Hg };
   };
 
@@ -4260,6 +4497,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     if (s.extra) {
       const x2 = at(v + s.extra);
       if (x2 > xv + 1) box(g, d, { x: xv, y, w: Math.max(bh, x2 - xv), h: bh, r: bh / 2 }, { role, alpha: 0.16, line: 1.5, dim: s.dim });
+    }
+    if (w>=92) {
+      g.fillStyle=d.color('bg',.8);
+      for(let m=1;m<16;m++)g.fillRect(x+m*w/16-.5,y,1,bh);
     }
     h += bh;
     if (s.marks && s.marks.length) {
@@ -4405,7 +4646,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
         const txt = num(t, s.digits || 0) + (s.unit ? ' ' + s.unit : '');
         g.font = d.font(12);
         const w = g.measureText(txt).width;
-        if (x - w / 2 > last + 6) { kit.label(g, d, txt, x, y + 16, { size: 12, align: 'center', color: 'muted' }); last = x + w / 2; }
+        const at=clamp(x,w/2+2,d.w-w/2-2); if (at - w / 2 > last + 6) { kit.label(g, d, txt, at, y + 16, { size: 12, align: 'center', color: 'muted' }); last = x + w / 2; }
       }
       g.stroke();
     }
@@ -4446,6 +4687,46 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   };
 })();
 
+(() => {
+  const K=Explainer.kit;
+  K.still=(g,d,n,k)=>{
+    const scene={cam:{turn:[0,-.4,.4,-.18,.32,-.1,-.32,.34,0][n]},crate:n===8?(k-1)*.86:0};
+    const opt={scene,light:'pixel',tex:'correct',filter:'bilinear',shadow:{size:64,bias:.35}};
+    const raster=o=>K.picture(d,{...opt,...o});
+    const img=raster({}),P=K.paints(d), out=K.buffer(96,72);
+    let src=img;
+    if(n===2)src=k===0?raster({mode:'outline'}):k===1?K.depthView(d,img):K.picture(d,{scene,light:'off'});
+    if(n===3&&k!==2)src=K.picture(d,{scene,tex:'correct',light:k?'vertex':'off'});
+    if(n===4&&!k)src=raster({mode:'outline'});
+    if(n===4&&k===1)src=K.picture(d,{scene,light:'off'});
+    if(n===6&&k===2)src=K.trace({scene,paints:P,mode:'mirror'}).finish();
+    if(n===7&&k<2)src=K.trace({scene,paints:P,mode:'path',spp:1,seed:512,clamp:1}).finish();
+    out.color.set(src.color);
+    for(let y=0;y<72;y++)for(let x=0;x<96;x++){
+      const i=y*96+x,o=img.obj[i];
+      for(let c=0;c<3;c++){
+        const a=i*3+c;
+        if(n===1&&k===0)out.color[a]=x%3===c?img.color[3*(y*96+3*Math.floor(x/3))+c]:.08;
+        if(n===1&&k===1&&y>=36)out.color[a]=y===36?P.white[c]:P.black[c];
+        if(n===5){
+          const v=Math.abs(Math.floor(x/12)-4)+Math.abs(Math.floor(y/12)-3);
+          if(v>[0,2,8][k])out.color[a]*=.29;
+          if(!(x%12&&y%12))out.color[a]=P.white[c]*.5;
+        }
+        if(n===6&&k===1&&o)out.color[a]=.5+.5*img.normal[a];
+        if(n===7&&k===1){
+          let sum=0,t=0;
+          for(let j=Math.max(0,y-2);j<=Math.min(71,y+2);j++)for(let h=Math.max(0,x-2);h<=Math.min(95,x+2);h++){
+            if(o===img.obj[j*96+h]){sum+=src.color[3*(j*96+h)+c];t++}
+          }
+          out.color[a]=sum/t;
+        }
+      }
+    }
+    K.screen(g,d,{x:0,y:0,w:192,h:144},{pic:out,id:'still',shadow:false});
+  };
+})();
+
 </script>
 <script>
 (function () {
@@ -4454,17 +4735,6 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   const { clamp } = Explainer.util;
   const kit = Explainer.kit;
 
-  // The eight ways, in the order history found them. Ways 0 to 3 rasterise, 4 to 7 trace.
-  const NAMES = () => [
-    tr('lines', 'отрезки'),
-    tr('flat triangles', 'одноцветные треугольники'),
-    tr('textures, 1996', 'текстуры, 1996'),
-    tr('light at every pixel, 2004', 'свет в каждом пикселе, 2004'),
-    tr('rays, 2018', 'лучи, 2018'),
-    tr('paths, 2019', 'пути, 2019'),
-    tr('paths, noise removed', 'пути, шум убран'),
-    tr('a quarter of the pixels, 2023', 'четверть пикселей, 2023'),
-  ];
   const NOTES = () => [
     tr('All 334 triangles as outlines: you see through everything', 'Все 334 треугольника контурами: всё видно насквозь'),
     tr('Triangles filled in plain paint; at each pixel the nearest one wins', 'Треугольники залиты краской; в каждом пикселе побеждает ближний'),
@@ -4494,7 +4764,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   const BACKGROUND = 60000;  // tests per frame for the bills of the ways not on screen
 
   Explainer.demo('hero-scene', (d) => {
-    const era = d.slider({ id: 'era', label: tr('Drawn the way of', 'Способ рисования'), min: 0, max: LAST, step: 1, value: LAST, format: (v) => NAMES()[v] });
+    const era = d.slider({ id: 'era', label: tr('Render', 'Режим'), min: 0, max: LAST, step: 1, value: LAST, format: v=>'0'+(v+1)+' / 08' });
     const run = d.toggle({ id: 'run', label: tr('Swing the lamp', 'Качать лампу'), value: true });
 
     let swing = 0, turn = 0, lamp = 0;
@@ -4515,8 +4785,6 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     function leave() { job = null; jobKind = ''; }
     function recolour() { leave(); pic = null; front = spare = null; }
     era.onChange((v) => { if (KIND[v] !== jobKind) leave(); });   // ways 5 and 6 share one kept picture
-
-    d.pointer({ axis: 'x', drag: (p, dd) => { turn = clamp(turn + dd.x * 0.006, -1.2, 1.2); } });
 
     // A path-traced frame arrives row by row; each row is blended into the kept picture as it
     // lands. The kept picture starts as whatever was on the screen, so a new frame enters at KEEP
@@ -4675,81 +4943,111 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       if (done) startJob(kind, P);
     });
 
-    // Wide: the screen, and beside it the bills and the pixels meter. Narrow: the screen as large
-    // as the stage allows, the bars in a slim column beside it, the two numbers beneath.
-    function layout() {
-      const p = kit.pad(d);
-      if (!kit.narrow(d)) {
-        const sideW = clamp(d.w * 0.3, 210, 300);
-        const screen = kit.fitRect({ x: p, y: p, w: d.w - 2 * p - sideW - 24, h: d.h - 2 * p }, 4 / 3);
-        screen.x = p;
-        const sx = screen.x + screen.w + 24;
-        return { screen, chart: { x: sx, y: p, w: d.w - p - sx, h: d.h - 2 * p - 64 }, meter: { x: sx, y: d.h - p - 40, w: d.w - p - sx } };
+    const labels = () => tr(
+      ['Wireframe','Flat colour','Textures','Shading','Reflections','Paths','Denoised','¼ samples'],
+      {ru:['Каркас','Заливка','Текстуры','Свет','Отражения','Пути','Без шума','¼ проб']});
+    const type = (g,s,x,y,size,colour,align='left',w=900,weight=550) => {
+      g.fillStyle=colour; g.font=d.font(size,weight);g.textAlign=align;g.textBaseline='middle';g.fillText(s,x,y,w);
+    };
+    const layout = () => {
+      const narrow=d.w<636, p=narrow?11:19, gap=narrow?12:24;
+      const outer={x:p,y:p,w:d.w-2*p,h:d.h-2*p};
+      const r=kit.fitRect({...outer,w:narrow?outer.w:outer.w*.64,h:narrow?outer.h-106:outer.h},4/3);
+      r.x=narrow?(d.w-r.w)/2:p;
+      r.y=narrow?p:(d.h-r.h)/2;
+      const x=narrow?p:r.x+r.w+gap, y=narrow?r.y+r.h+gap:p;
+      return {r,narrow,x,y,w:d.w-p-x,h:d.h-p-y};
+    };
+    let grab='';
+    const compare=d.slider({id:'split',label:tr('Wireframe','Каркас'),min:0,max:100,step:1,value:51,format:v=>v+'%'});
+    const pointer=(pt,dd)=>{
+      const {r,narrow,x,y,w,h}=layout();
+      if(!dd) {
+        const divider=r.x+r.w*compare.value/100;
+        grab=pt.x>=x&&pt.x<x+w&&pt.y>=y&&pt.y<y+h?'era':
+             Math.abs(pt.x-divider)<25&&era.value?'cut':'camera';
       }
-      const colW = 72, gap = 10, below = 46;
-      let sw = d.w - 2 * p - colW - gap;
-      sw = Math.min(sw, (d.h - 2 * p - below - 6) * 4 / 3);
-      const screen = { x: p, y: p, w: sw, h: sw * 3 / 4 };
-      return { narrow: true, screen, col: { x: p + sw + gap, y: p, w: d.w - p - (p + sw + gap), h: screen.h }, below: { x: p, y: screen.y + screen.h + 6, w: d.w - 2 * p } };
-    }
-
-    const fmt = (v) => (v >= 1e6 ? num(v / 1e6) + tr(' million', ' млн') : num(v));
-    function bars(g, X, Y, base, bw, e) {
-      for (let k = 0; k < WAYS; k++) {
-        const x = X(k) - bw / 2, b = bills[k];
-        if (b == null) { kit.box(g, d, { x, y: base - 16, w: bw, h: 16, r: Math.min(3, bw / 2) }, { ghost: true }); continue; }
-        const top = Y(b);
-        kit.box(g, d, { x, y: top, w: bw, h: base - top, r: Math.min(3, bw / 2) }, k === e ? { role: 'gpu', alpha: 0.55 } : { role: 'gpu', alpha: 0.14, line: 1.5 });
+      if(grab==='cut')compare.set(clamp(Math.round((pt.x-r.x)*100/r.w),0,100));
+      if(grab==='camera'&&dd)turn=clamp(turn+dd.x*.006,-1.2,1.2);
+      if(grab==='era') {
+        const i=Math.floor(narrow?(pt.x-x)*8/w:(pt.y-y-36)*8/(h-84));
+        if(i>=0&&i<8&&i!==era.value)era.set(i);
       }
-      kit.ball(g, d, { x: X(e), y: base + 8, r: 4 }, { role: 'gpu' });
-    }
-
-    d.draw((g) => {
-      const L = layout(), e = era.value;
-      kit.screen(g, d, L.screen, { pic, id: 'hero', shadow: !L.narrow });
-      const worked = e === LAST ? ALL / 4 : ALL;
-      const pixels = {
-        label: tr('Pixels worked out', 'Рассчитано пикселей'),
-        text: num(worked) + tr(' of ', ' из ') + num(ALL),
-        value: worked, max: ALL, role: 'gpu', extra: ALL - worked,
+    };
+    d.pointer({axis:'x',down:p=>pointer(p),drag:pointer});
+    d.draw(g=>{
+      const {r,narrow,x,y,w,h}=layout(), e=era.value;
+      const bg=d.color('film'), white=d.color('paper'), fade=d.color('caption'), hot=d.color('signal'), cool=d.color('fresh');
+      g.fillStyle=bg; g.fillRect(0,0,d.w,d.h);
+      const live=pic||kit.picture(d,{...RASTER[3],scene:view()});
+      kit.screen(g,d,r,{pic:live,id:'hero',shadow:false});
+      const X=r.x+r.w*compare.value/100, Y=r.y+r.h*.52;
+      if(e&&compare.value>0){
+        g.save();g.beginPath();g.rect(r.x,r.y,X-r.x,r.h);g.clip();
+        g.translate(r.x,r.y);
+        const mesh=kit.scene(view());
+        const pts=Array.from({length:mesh.nv},(_,i)=>kit.project(mesh,mesh.vp.subarray(i*3,i*3+3),r));
+        g.fillStyle=d.color('vellum');g.fillRect(0,0,r.w,r.h);
+        g.fillStyle=d.color('paper',.14);
+        for(let j=0;j<r.h;j+=14)for(let i=0;i<r.w;i+=14)g.fillRect(i,j,1.5,1.5);
+        for(const obj of [1,2,3]){
+          g.beginPath();
+          for(let i=0;i<mesh.nt;i++)if(mesh.tobj[i]===obj){
+            const [a,b,c]=mesh.tris[i].v.map(v=>pts[v]);
+            g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.lineTo(c.x,c.y);g.closePath();
+          }
+          g.strokeStyle=d.color(['','tile','fresh','gold'][obj],obj===3?.68:.9);
+          g.lineWidth=obj===3?.78:1.45;
+          g.stroke();
+        }
+        g.restore();
+      }
+      if(e&&compare.value>0&&compare.value<100){
+        g.fillStyle=white;g.fillRect(X-1,r.y,2,r.h);
+        g.beginPath();g.arc(X,Y,16,0,Math.PI*2);g.fill();
+        g.lineWidth=2;g.strokeStyle=bg;
+        for(const side of [-1,1]){g.beginPath();g.moveTo(X+3*side,Y-5);g.lineTo(X+8*side,Y);g.lineTo(X+3*side,Y+5);g.stroke()}
+      }
+      const label=tr('Work per frame','Работа на кадр');
+      const value=bills[e]!=null?num(bills[e]):'…';
+      const amount=e===LAST?ALL/4:ALL;
+      const note=tr('Render grid','Точек в сетке');
+      const frac=num(amount)+' / '+num(ALL);
+      const bar=(i,x0,y0,bw,bh,vertical)=>{
+        if(!bills[i])return;
+        const length=clamp((Math.log10(bills[i])-1)/(Math.log10(2e6)-1),.01,1);
+        g.fillStyle=i===e?hot:d.color('rack');
+        if(vertical)g.fillRect(x0,y0+bh*(1-length),bw,bh*length);
+        else g.fillRect(x0,y0,bw*length,bh);
       };
-      d.note(NOTES()[e]);
-
-      if (L.narrow) {
-        // the bills as a slim log column: hairlines at 100, 10,000 and a million
-        const C = L.col, top = C.y + 4, base = C.y + C.h - 14;
-        const Y = (v) => base - (Math.log10(v) - 1) / (Math.log10(2e6) - 1) * (base - top);
-        const step = C.w / WAYS, X = (k) => C.x + (k + 0.5) * step;
-        g.strokeStyle = d.color('grid');
-        g.lineWidth = 1;
-        g.beginPath();
-        for (const v of [100, 1e4, 1e6]) { const yy = Math.round(Y(v)) + 0.5; g.moveTo(C.x, yy); g.lineTo(C.x + C.w, yy); }
-        g.stroke();
-        g.strokeStyle = d.color('axis');
-        g.beginPath(); g.moveTo(C.x, Math.round(base) + 0.5); g.lineTo(C.x + C.w, Math.round(base) + 0.5); g.stroke();
-        bars(g, X, Y, base, clamp(step * 0.64, 4, 14), e);
-        // beneath the screen: this way's sums per frame, then the pixels meter
-        const B = L.below;
-        const label = kit.label(g, d, tr('Sums per frame', 'Вычислений на кадр'), B.x, B.y + 12, { size: 12 });
-        if (bills[e] != null) kit.label(g, d, num(bills[e]), B.x + B.w, B.y + 12, { size: 13, weight: 600, color: 'ink', align: 'right', max: B.w - label.w - 8 });
-        kit.meter(g, d, { x: B.x, y: B.y + 17, w: B.w }, pixels);
-        return;
+      if(narrow){
+        type(g,labels()[e],x,y+9,14,hot,'left',w*.46,700);
+        type(g,value+' '+tr('units','ед.'),x+w,y+9,14,white,'right',w*.52);
+        for(let i=0;i<8;i++){
+          const a=x+i*w/8;
+          bar(i,a+2,y+24,w/8-4,h-62,true);
+          type(g,String(i+1),a+w/16,y+h-28,11,i===e?hot:fade,'center');
+        }
+      }else{
+        type(g,label.toUpperCase(),x,y+12,12,fade,'left',w*.56,700);
+        type(g,value,x+w,y+12,20,white,'right',w*.44,690);
+        const dy=(h-84)/8;
+        for(let i=0;i<8;i++){
+          const yy=y+36+(i+.5)*dy;
+          if(i===e){g.fillStyle=d.color('rack',.25);g.fillRect(x-6,yy-dy*.48,w+12,dy*.96)}
+          type(g,'0'+(i+1),x,yy,12,i===e?hot:fade,'left',w*.1);
+          type(g,labels()[i],x+w*.12,yy,14,i===e?hot:white,'left',w*.43,i===e?750:490);
+          bar(i,x+w*.58,yy-5,w*.42,10,false);
+        }
       }
-
-      // the bill of this way, then the bill of every way on a logarithmic scale
-      const C = L.chart;
-      let y = C.y;
-      for (const line of kit.wrap(g, d, tr('Sums per frame', 'Вычислений на кадр'), C.w, 13)) { kit.label(g, d, line, C.x, y + 13, { max: C.w }); y += 17; }
-      if (bills[e] != null) kit.label(g, d, num(bills[e]), C.x, y + 16, { size: 14, weight: 600, color: 'ink', max: C.w });
-      y += 26;
-      const ax = kit.axis(g, d, { x: C.x, y, w: C.w, h: C.y + C.h - y }, {
-        x: { min: -0.6, max: LAST + 0.6, ticks: [], hide: true },
-        y: { min: 10, max: 2e6, log: true, ticks: [100, 1e4, 1e6], format: fmt },
-      });
-      bars(g, ax.X, ax.Y, ax.Y(10), clamp(ax.plot.w / (WAYS + 0.2) * 0.62, 5, 22), e);
-
-      // how many pixels were worked out this frame; the lighter rest came from earlier frames
-      kit.meter(g, d, L.meter, pixels);
+      const base=y+h-(narrow?9:25);
+      type(g,note,x,base,13,fade,'left',w*.56);
+      type(g,frac,x+w,base,14,cool,'right',w*.43,650);
+      if(!narrow){
+        g.fillStyle=d.color('rack');g.fillRect(x,y+h-9,w,6);
+        g.fillStyle=cool;g.fillRect(x,y+h-9,w*amount/ALL,6);
+      }
+      d.note(NOTES()[e]);
     });
   });
 })();
@@ -9461,7 +9759,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       const c = R.counts, k = size.value, f = SIZES[k][0] * SIZES[k][1] / OURS;
       // per-pixel counts grow with the pixels (Z21); the vertices do not
       const perPixel = c.bill - c.vertices, total = c.vertices + perPixel * f, filled = c.vertices + c.tests * f;
-      const narrow = kit.narrow(d), p = kit.pad(d);
+      const narrow = d.w < 652, p = kit.pad(d);
       let box;
       if (narrow) box = { x: p, y: p, w: d.w - 2 * p, h: d.h - 2 * p };
       else {
@@ -10821,7 +11119,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       // Z10: 28 operations to transform a vertex; its light sum, each centre tested and each
       // fragment count one each.
       const cpu = c.vertices * 28 + c.lightSums, card = c.tests + c.fragments;
-      const p = kit.pad(d), narrow = kit.narrow(d);
+      const p = kit.pad(d), narrow = d.w < 754;
       let scr, side;
       if (!narrow) {
         const sp = kit.split(d, { aspect: 4 / 3, side: 0.4, min: 240, gap: 24 });
@@ -10959,7 +11257,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     ];
   }
   function drawTerms(g, d, box, list, head) {
-    const narrow = kit.narrow(d), size = narrow ? 12 : 13;
+    const narrow = d.w < 754, size = narrow ? 12 : 13;
     const lines = kit.wrap(g, d, head, box.w, size);
     const headH = lines.length * (size + 4) + 8;
     const rowH = clamp((box.h - headH) / list.length, 20, 32);
@@ -10997,7 +11295,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       const R = panel(d, o);
       const p = kit.pad(d);
       let scr, side;
-      if (!kit.narrow(d)) {
+      if (d.w >= 754) {
         const sp = kit.split(d, { aspect: 4 / 3, side: 0.42, min: 260, gap: 24 });
         scr = sp.main; side = sp.side;
       } else {
@@ -11006,7 +11304,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
         side = { x: scr.x + scr.w + 12, y: p, w: d.w - p - scr.x - scr.w - 12, h: d.h - 2 * p };
       }
       kit.screen(g, d, scr, { pic: R, id: 'knobs' });
-      drawTerms(g, d, side, terms(Object.assign({ short: kit.narrow(d) }, o)), tr('One built-in formula, worked out at every vertex and mixed across each triangle',
+      drawTerms(g, d, side, terms(Object.assign({ short: d.w < 754 }, o)), tr('One built-in formula, worked out at every vertex and mixed across each triangle',
         'Одна встроенная формула: считается в каждой вершине и смешивается по треугольнику'));
       const n = R.counts.lightSums;
       d.note(n ? num(n) + ' ' + W.lightSums(n) + tr(' a frame, all at the vertices, for each lamp that is on', ' за кадр, все в вершинах, для каждой включённой лампы')
@@ -19613,6 +19911,87 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       sy = scr.y + scr.h + 10;
       sy += frameStrip(g, d, { x: side.x, y: sy, w: side.w }, (t * 3) % 8, !T.generate.value);
       if (!T.denoise.value && acc) kit.label(g, d, (narrow ? tr('paths: ', 'путей: ') : tr('paths per pixel so far: ', 'путей на пиксель: ')) + num(acc.pass) + tr(' of ', ' из ') + num(1000), side.x, sy + 12, { size: 12, color: 'ink-2', max: side.w });
+    });
+  });
+})();
+
+</script>
+<script>
+(() => {
+  const {kit:K,tr,num}=Explainer;
+  Explainer.demo('frame-inspector',d=>{
+    const move=d.slider({id:'motion',label:tr('Travel','Сдвиг'),min:0,max:100,step:1,value:65,format:n=>n+'%'});
+    const frame=d.slider({id:'frame',label:tr('Frame','Кадр'),min:0,max:3,step:1,value:2,format:n=>(n+1)+' / 4'});
+    const quarter=d.toggle({id:'quarter',label:tr('Quarter resolution','Четверть точек'),value:true});
+    const between=d.toggle({id:'between',label:tr('Blend in between','Смешать кадры'),value:true});
+    const error=d.toggle({id:'error',label:tr('Show error','Показать ошибку'),value:false});
+    let key='',sequence=[];
+    const render=(j,q)=>{
+      const scale=q?2:1;
+      const out=K.picture(d,{scene:{crate:(j/2-1)*move.value/100},w:96/scale,h:72/scale,light:'pixel',tex:'correct',filter:'bilinear',shadow:{size:64,bias:.35}});
+      return q?K.upscale(out,96,72,'bilinear'):out;
+    };
+    function rebuild(){
+      const s=[K.paints(d).key,move.value,quarter.value,between.value].join('|');
+      if(key===s)return;
+      key=s;
+      const a=render(0,quarter.value),b=render(4,quarter.value);
+      sequence=Array.from({length:4},(_,j)=>{
+        const ref=render(j,false),diff=K.buffer(96,72),out=between.value?K.buffer(96,72):render(j,quarter.value);
+        let count=0;
+        for(let i=0;i<6912;i++){
+          let gap=0;
+          for(let c=i*3;c<i*3+3;c++){
+            if(between.value)out.color[c]=a.color[c]*(1-j/4)+b.color[c]*(j/4);
+            gap=Math.max(gap,Math.abs(ref.color[c]-out.color[c]));
+          }
+          if(gap>=.08)count++;
+          diff.color.set(gap>=.08?[1,.35+.55*gap,.16]:[.15,.16,.31],i*3);
+        }
+        return {ref,diff,out,count};
+      });
+    }
+    let strip;
+    let anchor;
+    d.pointer({
+      axis:'x',
+      down:p=>{
+        const onStrip=strip&&p.y>=strip.y&&p.y<strip.end;
+        if(onStrip)frame.set(Math.floor((p.x-strip.x)/strip.w));
+        anchor={x:p.x,j:frame.value,onStrip};
+      },
+      drag:p=>frame.set(anchor.onStrip?Math.floor((p.x-strip.x)/strip.w):anchor.j+Math.round((p.x-anchor.x)*4/d.w))
+    });
+    d.draw(g=>{
+      rebuild();
+      const j=frame.value,s=sequence[j],W=d.w,H=d.h,small=W<570,p=small?12:22;
+      const white=d.color('paper'),mute=d.color('caption'),hot=d.color('signal'),mint=d.color('fresh');
+      const label=(v,x,y,w,c=white,size=14,align='center')=>{
+        g.fillStyle=c;g.font=d.font(size,620);g.textAlign=align;g.textBaseline='middle';g.fillText(v,x,y,w);
+      };
+      g.fillStyle=d.color('film');g.fillRect(0,0,W,H);
+      const work=(quarter.value?1728:6912)*(between.value?1:4);
+      const y=small?53:48;
+      label(tr('Samples per four frames','Проб на четыре кадра'),p,p+5,W*.52,mute,small?13:15,'left');
+      label(num(work)+' / '+num(27648),W-p,p+5,W*.39,mint,small?14:19,'right');
+      const w=(W-3*p)/2, h=(H-y-82)*.67, t=y+19;
+      const show=(src,x,txt,id)=>{
+        const q=K.fitRect({x,y:t,w,h},4/3);
+        label(txt,x+w/2,y,w,id==='ref'?white:hot);
+        K.screen(g,d,q,{pic:src,shadow:false,id});
+      };
+      show(s.ref,p,tr('Full render','Полный расчёт'),'ref');
+      show(error.value?s.diff:s.out,2*p+w,error.value?tr('Pixels over threshold','Выше порога'):tr('Your version','Ваш вариант'),'out');
+      const base=t+h+14,cell=(W-2*p)/4;
+      strip={y:base-10,end:H,x:p,w:cell};
+      for(let i=0;i<4;i++){
+        const q=K.fitRect({x:p+i*cell+4,y:base,w:cell-8,h:H-base-39},4/3);
+        K.screen(g,d,q,{pic:sequence[i].out,id:'frame'+i,shadow:false});
+        const real=!between.value||!i;
+        if(i===j){g.lineWidth=2;g.strokeStyle=hot;g.strokeRect(q.x-2,q.y-2,q.w+4,q.h+4)}
+        label((i+1)+'  '+(real?tr('Draw','Расчёт'):tr('Mix','Смесь')),p+(i+.5)*cell,H-19,cell-6,real?mint:mute,small?12:14);
+      }
+      d.note(tr('Frame ','Кадр ')+(j+1)+tr('  ·  Pixels over the error threshold — ','  ·  Пикселей с ошибкой выше порога — ')+num(s.count)+' / '+num(6912)+'.');
     });
   });
 })();

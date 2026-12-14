@@ -9,28 +9,28 @@
 <style>
 :root {
   color-scheme: light dark;
-  --bg: #f8f7f3;
-  --ink: #23221f;
-  --ink-2: #5a5852;
-  --muted: #8f8c84;
-  --grid: #e3e1d9;
-  --axis: #c6c3b8;
-  --wash: #efede7;
+  --bg: #f5f6fc;
+  --ink: #171735;
+  --ink-2: #45476b;
+  --muted: #61678b;
+  --grid: #dfe1f2;
+  --axis: #b4b9da;
+  --wash: #ebedfa;
   /* Shading: the highlight and shadow of drawn spheres, pale beads, raised controls. */
   --hi: #ffffff;
-  --shade: #2b2540;
-  --bead-hi: #ffffff;
-  --bead-lo: #d9d6cc;
+  --shade: #130931;
+  --bead-hi: #f5f2ff;
+  --bead-lo: #c4c7dc;
   --lift: #ffffff;
-  --knob: #7c848c;
-  --c-blue: #3b82de;
-  --c-orange: #f07f2e;
-  --c-aqua: #1fae8b;
-  --c-yellow: #e9a400;
-  --c-magenta: #e0719f;
-  --c-green: #4e9f2a;
-  --c-violet: #7563df;
-  --c-red: #e24e4a;
+  --knob: #d04d16;
+  --c-blue: #215cc6;
+  --c-orange: #d84e0b;
+  --c-aqua: #008477;
+  --c-yellow: #e9a700;
+  --c-magenta: #c01a84;
+  --c-green: #00844b;
+  --c-violet: #7149e6;
+  --c-red: #d3304c;
   --font: system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
@@ -39,53 +39,53 @@
    or when the reader picked the dark theme with the button in the corner. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #19191b;
-    --ink: #edece8;
-    --ink-2: #bdbbb2;
-    --muted: #85837c;
-    --grid: #2d2d2e;
-    --axis: #3f3e3d;
-    --wash: #262627;
+    --bg: #131324;
+    --ink: #f3f3ff;
+    --ink-2: #c4c6dc;
+    --muted: #a5acc8;
+    --grid: #31334b;
+    --axis: #565b7c;
+    --wash: #212339;
     --hi: #ffffff;
-    --shade: #000000;
-    --bead-hi: #9a9995;
-    --bead-lo: #4c4c4d;
-    --lift: #3b3b3d;
-    --knob: #9aa1a8;
-    --c-blue: #5a9cf2;
-    --c-orange: #f08b47;
-    --c-aqua: #33bf99;
-    --c-yellow: #d9a520;
-    --c-magenta: #e27aa8;
-    --c-green: #6dbb48;
-    --c-violet: #9d8ff5;
-    --c-red: #ee6b68;
+    --shade: #090415;
+    --bead-hi: #f1f6ff;
+    --bead-lo: #867ca1;
+    --lift: #35394f;
+    --knob: #ff9762;
+    --c-blue: #70b6ff;
+    --c-orange: #ff9259;
+    --c-aqua: #63dfd4;
+    --c-yellow: #ffd559;
+    --c-magenta: #ff89d3;
+    --c-green: #60e895;
+    --c-violet: #bca1ff;
+    --c-red: #ff6562;
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #19191b;
-  --ink: #edece8;
-  --ink-2: #bdbbb2;
-  --muted: #85837c;
-  --grid: #2d2d2e;
-  --axis: #3f3e3d;
-  --wash: #262627;
+  --bg: #131324;
+  --ink: #f3f3ff;
+  --ink-2: #c4c6dc;
+  --muted: #a5acc8;
+  --grid: #31334b;
+  --axis: #565b7c;
+  --wash: #212339;
   --hi: #ffffff;
-  --shade: #000000;
-  --bead-hi: #9a9995;
-  --bead-lo: #4c4c4d;
-  --lift: #3b3b3d;
-  --knob: #9aa1a8;
-  --c-blue: #5a9cf2;
-  --c-orange: #f08b47;
-  --c-aqua: #33bf99;
-  --c-yellow: #d9a520;
-  --c-magenta: #e27aa8;
-  --c-green: #6dbb48;
-  --c-violet: #9d8ff5;
-  --c-red: #ee6b68;
+  --shade: #090415;
+  --bead-hi: #f1f6ff;
+  --bead-lo: #867ca1;
+  --lift: #35394f;
+  --knob: #ff9762;
+  --c-blue: #70b6ff;
+  --c-orange: #ff9259;
+  --c-aqua: #63dfd4;
+  --c-yellow: #ffd559;
+  --c-magenta: #ff89d3;
+  --c-green: #60e895;
+  --c-violet: #bca1ff;
+  --c-red: #ff6562;
 }
 
 :root[data-theme="light"] { color-scheme: light; }
@@ -153,30 +153,6 @@ body.explainer {
   font-weight: 650;
   color: color-mix(in srgb, var(--c) 80%, var(--ink));
 }
-
-/* Fixed chips in the corner: the colour theme, and the link to the page in the other language. */
-.explainer .page-switches {
-  position: fixed;
-  top: 10px;
-  right: 12px;
-  z-index: 10;
-  display: flex;
-  gap: 6px;
-}
-.explainer .page-switches > * {
-  margin: 0;
-  padding: 3px 11px;
-  border: 1px solid var(--axis);
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--ink-2);
-  font: inherit;
-  font-size: 0.8rem;
-  line-height: 1.5;
-  text-decoration: none;
-  cursor: pointer;
-}
-.explainer .page-switches > *:hover { color: var(--ink); border-color: var(--ink-2); }
 
 /* Shown for a few seconds when the page returns to the place the reader left. */
 .explainer .resume-note {
@@ -440,6 +416,106 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   .demo .control.slider input[type="range"] { order: 3; flex: 1 0 100%; }
   .demo .control.stepper .label { display: none; }
 }
+.explainer .page-switches{position:fixed;z-index:10;top:0;right:0;left:0;height:56px;padding:0 max(18px,(100vw - 1040px)/2);display:flex;align-items:center;gap:22px;font:600 14px/1.24 var(--font);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(15px);border-bottom:1px solid var(--grid)}
+.page-switches>*{display:flex;align-items:center;gap:11px;color:var(--ink);border:none;background:none;cursor:pointer;padding:0;font:inherit;text-decoration:none;white-space:nowrap}
+.page-switches .lens-home{flex:1 1 auto;min-width:0}
+.lens-home svg{width:27px;height:34px;flex:none;color:var(--title)}
+.lens-home span{overflow:hidden;text-overflow:ellipsis}
+.page-switches>*:hover,.page-switches .lang-switch:hover{color:var(--title)}
+.page-switches button[popovertarget]{background:var(--tone);color:var(--title);border-radius:4px;padding:7px 14px}
+.page-switches button[popovertarget]::after{content:"⌄";line-height:1;transform:translateY(-2px)}
+.reading-line{position:absolute;bottom:-1px;left:0;width:100%;height:2px;background:var(--hot);transform-origin:left}
+#contents{inset:64px max(12px,(100vw - 1100px)/2) auto auto;margin:0;max-height:78dvh;overflow:auto;overscroll-behavior:contain;width:min(92vw,405px);box-sizing:border-box;background:var(--surface);color:var(--ink);border:1px solid var(--axis);border-radius:5px;box-shadow:0 18px 80px #060b392b;padding:14px;font:15px/1.4 var(--font)}
+#contents a{display:flex;gap:14px;padding:8px 11px;text-decoration:none;border-radius:7px}
+#contents a span{font:13px/1.6 var(--mono);color:var(--muted)}
+#contents a:hover,#contents a[aria-current]{background:var(--tone);color:var(--title)}
+#contents strong{display:block;font:690 12px/1.35 var(--mono);color:var(--title);margin:20px 0 6px 11px;text-transform:uppercase}
+
+:root {
+ --film:#121226;--paper:#f8f8ff;--fresh:#66f4c0;--signal:#ff985c;--caption:#c2c4e6;--rack:#525478;
+ --tile:#b8b0ed;--tile-dim:#5a5288;--sky:#464691;--gold:#ffbc32;--prop:#47e099;
+ --surface:#fff;--hot:#ec6026;--title:#ac370d;--tone:#ffdfce;--layer:#fff;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--surface:#1e2037;--hot:#ff9a5e;--title:#ffad75;--tone:#41293a;--layer:#18192d}}
+:root[data-theme="dark"]{--surface:#1e2037;--hot:#ff9a5e;--title:#ffad75;--tone:#41293a;--layer:#18192d}
+html{scroll-padding-top:72px}
+body.explainer{--edge:calc(50% - min(510px,50vw - 20px));font:19px/1.73 var(--font);letter-spacing:-.009em}
+.explainer main{padding-top:102px;max-width:672px}
+#opening{margin:0 var(--edge);display:flex;justify-content:center;align-items:center;font:600 12px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);gap:18px}
+#opening span+span:before{content:"/";color:var(--hot);margin-right:18px}
+.explainer h1,.explainer h2,.explainer h3{line-height:1.08;letter-spacing:-.032em;text-wrap:balance}
+.explainer h1{text-align:center;margin:15px var(--edge) 18px;font:760 clamp(40px,8.8vw,107px)/1 var(--font);letter-spacing:-.034em;word-spacing:.045em}
+.explainer h1 em{font-style:normal;color:var(--ink);text-shadow: .036em .018em #fd8351,-.027em -.012em #4cddc4}
+.explainer:lang(ru) h1{font-size:clamp(37px,6.5vw,78px);letter-spacing:-.028em;line-height:1.075}
+.explainer h2{font-size:clamp(30px,4.2vw,48px);margin:2.1em 0 .65em}
+.explainer h2[data-index]::before{content:attr(data-index);display:block;width:max-content;font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--title);margin-bottom:15px;border-left:13px solid var(--hot);padding-left:10px}
+.explainer h3{font-size:1.38em;line-height:1.28}
+.explainer [class*="role-"]{color:color-mix(in srgb,var(--c) 80%,var(--ink))}
+.explainer a.act{color:var(--title);font-weight:590;text-decoration-color:color-mix(in srgb,var(--hot) 64%,transparent);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.explainer a.act:hover{background:var(--tone)}
+.explainer a:focus-visible,.explainer button:focus-visible{outline:3px solid var(--hot);outline-offset:4px}
+[id="00-intro"]>p:first-child{font-size:clamp(18px,2vw,22px);line-height:1.47;letter-spacing:-.02em;text-wrap:balance;text-align:center;margin:0 auto}
+.reel{text-align:center;margin:125px var(--edge) 0}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:28px 12px;background:var(--film);color:var(--paper);position:relative;margin-bottom:28px}
+.strip:before,.strip:after{content:"";height:8px;position:absolute;left:12px;right:10px;top:9px;background:repeating-linear-gradient(90deg,var(--bg) 0 11px,transparent 11px 25px)}
+.strip:after{top:auto;bottom:9px}
+.strip div{position:relative}
+.strip canvas{display:block;width:100%;image-rendering:pixelated}
+.strip span{display:block;font:540 12px/1.2 var(--mono);text-align:center;color:var(--caption);padding:9px 0 3px}
+.reel small{font:650 13px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--title)}
+.reel h2.reel-title{margin:14px 0 18px;font-size:clamp(36px,5.4vw,66px)}
+.reel p{max-width:555px;margin:auto;text-wrap:balance;color:var(--ink-2);font-size:1.13em;line-height:1.45}
+.explainer .reel+h2{margin-top:1.5em}
+.explainer .reading-line{background:linear-gradient(90deg,var(--c-violet),var(--c-magenta),var(--hot))}
+.explainer .lens-home svg{width:24px}
+figure.demo{padding-top:14px;background:var(--surface);box-shadow:0 0 0 1px var(--grid),0 9px 30px #1513380a;margin-block:2.35em;border-radius:10px;letter-spacing:0}
+.demo .stage{min-height:275px}
+.demo .note{padding:5px 14px;margin:8px auto 0;font-size:15px;line-height:1.42;color:var(--ink-2)}
+.demo .note::before{content:var(--id);font:660 12px var(--mono);margin-right:11px;color:var(--title)}
+.demo .controls{max-width:none;padding:13px 18px;gap:8px 20px;margin:12px 0 0;background:var(--layer);border-top:1px solid var(--grid);border-radius:0 0 10px 10px}
+.demo .control{gap:10px}
+.demo .control output{min-width:3em;font-weight:650}
+.demo button{font-weight:580;padding:7px 13px;border-radius:5px}
+.demo .segmented button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.demo input[type=range]::-webkit-slider-thumb{height:22px;width:13px;border-radius:2px;margin-top:-8px;box-shadow:0 0 0 2px var(--surface);background:var(--accent)}
+.demo[data-demo="hero-scene"],.demo[data-demo="frame-inspector"]{margin:32px var(--edge) 2.4em;padding-top:0;overflow:hidden;background:var(--film);border-radius:12px;box-shadow:0 12px 46px #1717351f}
+:is(.demo[data-demo="hero-scene"],.demo[data-demo="frame-inspector"]) .note{color:var(--paper);margin:0 auto;padding:7px 13px}
+:is(.demo[data-demo="hero-scene"],.demo[data-demo="frame-inspector"]) .note::before{color:var(--signal)}
+.demo[data-demo="hero-scene"] .stage{min-height:355px}
+.demo[data-demo="frame-inspector"] .stage{min-height:340px}
+@media(max-width:730px){
+ .demo .control.slider{flex-wrap:wrap;gap:0 9px;flex-basis:100%}
+ .demo .control.slider .label{white-space:normal;flex:1 1 auto}
+ .demo .control.slider input[type=range]{order:3;flex:1 0 100%}
+ .demo .control.slider output{min-width:0;text-align:right}
+ .demo .controls{gap:8px 12px;font-size:14px;padding:10px 12px}
+ .demo .control.stepper{gap:6px}
+ .demo .stepper button{padding:5px 9px}
+ .demo .control.stepper output{font-size:13px}
+ .demo .control.toggle .label{white-space:normal}
+ .explainer main{padding-top:84px}
+ .explainer .page-switches{height:50px;gap:13px;font-size:13px;padding:0 14px}
+ .page-switches button[popovertarget]{padding:7px 9px}
+ .page-switches .lens-home{gap:6px}
+ #opening{font-size:10px;gap:7px;letter-spacing:.02em}
+ #opening span+span:before{margin-right:7px}
+ body.explainer{font-size:17px;--edge:calc(50% - 50vw + 12px)}
+ .strip{gap:3px;padding:16px 5px;margin-bottom:15px}
+ .strip:before,.strip:after{height:5px;left:5px;right:5px;top:5px;background-size:100%;background-image:repeating-linear-gradient(90deg,var(--bg) 0 6px,transparent 6px 13px)}
+ .strip:after{top:auto;bottom:6px}
+ .strip span{font-size:11px;padding:6px 0 1px}
+ .reel{margin-top:85px}
+ .demo .note{font-size:14px}
+ .demo[data-demo="hero-scene"]{margin-top:22px}
+}
+@media(max-width:520px){.page-switches .lens-home span{display:none}.demo[data-demo="hero-scene"] .stage{min-height:calc(75vw + 82px)}}
+@media(max-width:370px){.strip span{font-size:10px}.demo .control.stepper button{font-size:13px;padding:5px 6px}}
+:root{--vellum:#242547}
+.demo .control.slider{flex-basis:365px}
+.demo .control.slider .label{white-space:normal;overflow-wrap:break-word}
+.demo[data-demo="acc-wait"] .control.slider{flex-basis:100%}
+@media(max-width:730px){.demo .control.slider{flex-basis:100%}}
+.demo .note{box-sizing:border-box}
 
 :root{--role-cpu:var(--c-blue);--role-gpu:var(--c-orange);--role-mem:var(--c-aqua);--role-ray:var(--c-magenta);--role-ai:var(--c-violet);--role-bad:var(--c-red)}
 .role-cpu{--c:var(--role-cpu)}
@@ -454,17 +530,17 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <main>
 <h1>How a GPU works</h1>
 <section id="00-intro">
-<p>A good gaming screen today has 8,294,400 pixels and can show 240 pictures a second. That is two billion pixels a second, and in a game's most demanding mode the colour of each one comes from following rays of light around a room, a kind of sum on which, twenty years ago, a film studio's computers spent hours for a single picture. This page is about the machine that does it, the graphics card, and about how much of the feat turns out to be done by not doing it.</p>
-<p>Below is a small scene: a floor, a crate, a ball and a lamp, on a screen of 96 by 72 pixels that will stay with us to the end. The slider redraws it the way each era of graphics could, from the newest on the right <a class="act" data-act="hero-scene" data-set="era=0">all the way back</a> to bare lines. Drag on the picture to turn the camera, and keep an eye on the bars beside it, which count the small sums each frame needs (one for each corner moved, each pixel tested, each ray followed):</p>
+<p>Where does the reflection in that gold ball come from? Drag the white divider across it. On one side you’ll find a web of perfectly straight lines.</p>
 <figure class="demo" data-demo="hero-scene" data-ratio="16:9"></figure>
-<p>Going left, the picture first turns noisy, then loses in turn its soft shadows, its reflections, its shadows and highlights altogether, its textures and finally its surfaces.</p>
-<p>Going right, every step makes it better and every step costs more: 174 sums for the lines, about 52 thousand with light and shadows worked out at every pixel, about 550 thousand once rays are followed, about 865 thousand for paths, and some 60 thousand more to take the noise out of them. Only the last step runs the other way. It works out a quarter of the pixels, rebuilds the rest, and brings the bill back down to under 300 thousand.</p>
-<p>Fifty years of work are hidden in that slider, and they came in three moves. First, people found the sums that make a picture. Then they built hardware to do the sums faster and, above all, side by side. And lately they have found ways to leave most of the sums out. We'll take the steps in the order in which people were forced to invent them, and the scene and the screen will stay with us all the way, with a few small changes that I'll point out.</p>
-<p>The page builds on two earlier ones. <a href="../how-cpus-work/index.html">How a CPU works</a> explains instructions, the clock's tick, caches, the pipeline and cores; <a href="../how-operating-systems-work/index.html">How an operating system works</a> explains the kernel, system calls, interrupts and drivers. If those words are new to you, start there.</p>
-<p>Before any of that we need a screen with nothing on it.</p>
+<p>The <strong>graphics processing unit</strong>, or <strong>GPU</strong>, has to turn those lines into the picture on the right. Drag anywhere else on the scene to turn the camera. The green crate has a back, even when you can’t see it. Could its hidden side show up in the ball?</p>
+<p><a class="act" data-act="hero-scene" data-set="era=1,split=0,run=false">Fill the triangles</a>. The web closes up into solid surfaces. <a class="act" data-act="hero-scene" data-set="era=3,run=true">Swing the lamp</a>. Now the crate casts a shadow. <a class="act" data-act="hero-scene" data-set="era=4">Follow reflected light</a> and look at the bottom of the ball.</p>
+<p>Each bar stands for a way of drawing the same scene. The number counts work in our model, including moving corners, testing pixels and following rays. The bars use a logarithmic scale so even the cheapest method shows up. For a fair comparison, use the numbers. A unit here is a tally mark, and different operations can take very different times on hardware.</p>
+<p>Now compare <a class="act" data-act="hero-scene" data-set="era=6,split=0">method seven</a> with <a class="act" data-act="hero-scene" data-set="era=7">method eight</a>. Look at the green count. The grid we sample shrinks from 6,912 points to 1,728. Where do the other colours come from?</p>
+<p>We’ll keep this set, a crate, a ball, a lamp and a tiled floor, through eight reels. First we’ll work out what to draw. Then we’ll split the job across thousands of workers. Finally we’ll find out what we can get away with skipping. A moving crate will put that last choice to the test.</p>
+<p>If you’d like a refresher on instructions and clock ticks, try <a href="../how-cpus-work/index.html">How a CPU works</a>. For the software that talks to a graphics card, see <a href="../how-operating-systems-work/index.html">How an operating system works</a>.</p>
 </section>
 <section id="01-screen">
-<h2>1. The screen is memory</h2>
+<h2>The screen is memory</h2>
 <p>Let's start with the screen itself. It is a grid of dots, each of which can be made brighter or darker. Behind it sit two things: a block of <span class="role-mem">memory</span> with one number for every dot, and a circuit that walks through that memory row by row, top to bottom, and sets each dot to the number it finds. Below, the memory is on the left and a patch of screen on the right. Click any cell of the memory to change its number, and watch for the moment the screen notices. The slider changes how often the whole memory is read:</p>
 <figure class="demo" data-demo="scr-scan" data-ratio="16:9"></figure>
 <p>The dot changes only when the walking marker next reaches its cell. The screen has no idea what a picture is. It shows whatever numbers are in memory at the moment they are read. The memory and the circuit sit together on a board plugged into the computer: a <strong>graphics card</strong>, which at this point in the story is nothing more than that.</p>
@@ -492,7 +568,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>So a picture is a block of numbers, and showing it is a solved problem. What is not solved is who works the numbers out, 60 times a second if anything is to move. At this point in the story that is the CPU.</p>
 </section>
 <section id="02-drawing">
-<h2>2. The CPU draws</h2>
+<h2>The CPU draws</h2>
 <p>The CPU draws by writing bytes into the framebuffer, and for every shape somebody has to work out which bytes. Take the simplest shape, a straight line between two pixels. The true line passes between pixel centres, so in every column one of two pixels has to be chosen. Drag the ends of the line below, or <a class="act" data-act="draw-line" data-call="example">load the worked example</a>:</p>
 <figure class="demo" data-demo="draw-line" data-ratio="16:9"></figure>
 <p>The method on show was devised in 1962 at IBM, by an engineer named Bresenham, for a pen plotter. It walks along the line one column at a time and keeps a single running number that says how far the true line has drifted from the row being drawn.</p>
@@ -516,7 +592,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>The idea is worth remembering, because the rest of this page is variations on it: send the card a short description and let the card touch the pixels. But a copying circuit only helps a program that copies. The same survey remarked that programs working on images gained nothing from it, and a game that computes every pixel afresh for each frame is such a program. For the games that were about to arrive the pixels had to be computed, and from something that does not look like pixels at all.</p>
 </section>
 <section id="03-space">
-<h2>3. Three dimensions on a flat screen</h2>
+<h2>Three dimensions on a flat screen</h2>
 <p>A world with depth cannot be stored as pixels: take one step and every pixel changes. So it is stored as shapes in space, and the pixels are worked out from the shapes again for every frame. Here is our scene as a see-through model, drawn large, so the floor runs off the edges of the picture. Step through to see what it is made of, and drag to turn it:</p>
 <figure class="demo" data-demo="sp-mesh" data-ratio="16:9"></figure>
 <p>It is two lists. One holds points in space, three numbers each: x runs from left to right, y from down to up, and z from far to near. The other holds triangles, each naming three of the points. The floor is 4 points and 2 triangles, the crate 8 and 12, and the ball, which is not round at all, 162 and 320. A point with its numbers is called a <strong>vertex</strong> (plural <strong>vertices</strong>), and the whole scene is 174 vertices and 334 triangles. Triangles are used because three points always lie in one flat plane, so a triangle cannot be bent.</p>
@@ -545,7 +621,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>So far the work is small: 174 transforms a frame. But the picture is made of wire. You can see the floor through the crate and the crate through the ball, and nothing has a surface. The triangles have to be filled.</p>
 </section>
 <section id="04-triangles">
-<h2>4. Filling a triangle</h2>
+<h2>Filling a triangle</h2>
 <p>Filling a triangle means deciding, for every pixel, whether it belongs to the triangle. Pixels are squares and a triangle's edges cut across them at any angle, so a rule is needed. The rule graphics cards use is the bluntest one possible: a pixel belongs to the triangle if the point at its centre is inside. Drag the corners below, or <a class="act" data-act="tri-inside" data-call="sliver">squeeze the triangle into a sliver</a>:</p>
 <figure class="demo" data-demo="tri-inside" data-ratio="16:9"></figure>
 <p>A pixel that is nearly half covered, but whose centre lies just outside, is left empty, and a thin enough sliver slips between the centres and <span class="role-bad">vanishes from a row</span> altogether. In exchange the question has become one about a point and three straight lines. Finding the pixels of a triangle is called <strong>rasterising</strong> it, and whatever does it is a <strong>rasteriser</strong>.</p>
@@ -574,7 +650,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>And the picture is right only by luck. The triangles happen to be listed floor first, then crate, then ball, which suits this camera. In most other orders <span class="role-bad">far triangles are drawn over near ones</span>.</p>
 </section>
 <section id="05-depth">
-<h2>5. What is in front</h2>
+<h2>What is in front</h2>
 <p>The obvious cure is to sort. Before each frame, put the triangles in order of their distance from the camera and draw the farthest first, so that nearer ones cover them, the way a painter lays in the sky before the trees. Step through our scene drawn this way:</p>
 <figure class="demo" data-demo="dep-sort" data-ratio="16:9"></figure>
 <p>It very nearly works here, and it is called the <strong>painter's algorithm</strong>. (I first had to cut the floor's two huge triangles into twelve strips: a triangle that reaches from the far edge to the camera's feet has no one distance to sort by.)</p>
@@ -599,7 +675,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Hidden surfaces are solved, for the price of one more block of memory the size of the framebuffer. What we see now is solid, correctly overlapped and flat: every object one unbroken colour. A crate is not a green box.</p>
 </section>
 <section id="06-textures">
-<h2>6. Pictures on triangles</h2>
+<h2>Pictures on triangles</h2>
 <p>The detail of a real surface, its planks and seams and scratches, would take millions of tiny triangles to model. The shortcut, pioneered in Catmull's thesis of 1974, is to paint the detail in a small picture and stretch the picture over a few large triangles. Each vertex is given two more numbers that say which spot of the picture belongs there. Drag the three handles on the picture below:</p>
 <figure class="demo" data-demo="tex-map" data-ratio="16:9"></figure>
 <p>The picture is a <strong>texture</strong>, and its pixels are called <strong>texels</strong> to keep them apart from the screen's. The two numbers at each vertex are <strong>texture coordinates</strong>. They run from 0 to 1 across the picture and are usually written u and v. Slide the handles and the picture slides and stretches on the triangle, while the triangle itself stays where it is.</p>
@@ -628,7 +704,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Our scene now has planks and a chequered floor. It also looks like a paper cut-out, because every surface is exactly as bright as its texture, whichever way it faces. Nothing in the picture knows where the lamp is.</p>
 </section>
 <section id="07-light">
-<h2>7. Light</h2>
+<h2>Light</h2>
 <p>The rule that gives a surface its brightness was written down in 1760: a surface is brightest when it faces the light squarely, and dimmer the more it is turned away. To use the rule we must be able to say which way a surface faces. That is an arrow one unit long standing straight out of it, the surface's <strong>normal</strong>. Drag the lamp around the piece of surface below, and tilt the surface:</p>
 <figure class="demo" data-demo="li-facing" data-ratio="16:9"></figure>
 <p>The brightness is the cosine of the angle between the normal and the direction to the lamp. And for two arrows one unit long, the cosine needs no trigonometry. Multiply the arrows' x numbers, multiply their y numbers (and, in space, their z numbers), and add the products. For the two arrows the picture starts with, that is 0 × 0.6 + 1 × 0.8 = 0.8, which is the cosine of the 37 degrees between them. This sum is the <strong>dot product</strong>, and it will keep coming back.</p>
@@ -656,7 +732,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Everything that has made the picture better since section 4 has been paid for once per pixel. And small as each sum is, there were more of them than <span class="role-cpu">the CPU</span> of the mid-1990s could do.</p>
 </section>
 <section id="08-accelerator">
-<h2>8. The CPU hits the wall</h2>
+<h2>The CPU hits the wall</h2>
 <p>It is 1996. Everything in the last four sections is in the textbooks, and a fast home computer has a Pentium running at 100 million clock cycles a second or a little more.</p>
 <p>Count a frame's pixels against that. (Software that draws scenes is called a renderer, and drawing a frame is rendering it.) The renderer of the game Quake got a textured pixel down to about 10 cycles by cutting every corner: no filtering, one division per 16 pixels, and lighting worked out beforehand and stored as pictures. Choose a screen and a frame rate, then <a class="act" data-act="acc-wall" data-set="divide=true">give every pixel its own division</a>:</p>
 <figure class="demo" data-demo="acc-wall" data-ratio="16:9"></figure>
@@ -682,7 +758,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>In three years the bottleneck had moved from the pixels to the per-vertex stages, which are known together as the geometry. Before following it there, we need to see how a program and a card talk to each other at all.</p>
 </section>
 <section id="09-driver">
-<h2>9. Talking to the card</h2>
+<h2>Talking to the card</h2>
 <p>A card is driven by writing numbers into its registers, and every maker's registers are different. A game that wrote to them directly would have to be written again for each card. Try it: change the card below, then <a class="act" data-act="drv-api" data-set="api=true">let the program call an API</a>:</p>
 <figure class="demo" data-demo="drv-api" data-ratio="16:9"></figure>
 <p>The fix is an agreed list of calls, such as "use this texture" and "draw these triangles", which a program may make and every card must somehow honour. Such a list is an <strong>API</strong> (application programming interface). Between the API and the card sits the card maker's own translator, a <strong>driver</strong> in the sense of <a href="../how-operating-systems-work/index.html#14-devices">the operating-system page</a>. Two such APIs have lasted: OpenGL, of 1992, and Microsoft's Direct3D, of 1996.</p>
@@ -706,7 +782,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>So a program describes its frame in a few hundred calls, the driver turns them into commands, and the card works through them from its own memory. None of that helps with the stages the card does not do. Back to 1999, and the CPU still transforming every vertex.</p>
 </section>
 <section id="10-geometry">
-<h2>10. Geometry moves to the card</h2>
+<h2>Geometry moves to the card</h2>
 <p>The CPU's share of a frame depends on something the card's share does not: the number of triangles. Make the ball finer below and compare the two bars:</p>
 <figure class="demo" data-demo="geo-bound" data-ratio="16:9"></figure>
 <p>Each step in fineness multiplies the ball's triangles by four. The picture hardly changes, and the <span class="role-gpu">card's</span> work, which depends on the pixels covered, barely moves until the triangles become smaller than our pixels. The <span class="role-cpu">CPU's</span> bar quadruples each time, since every vertex has to be transformed and lit. And finer, rounder things were exactly what game makers wanted. By 1997 the makers of Quake were planning a successor that would refuse to run on any card unable to draw 300,000 triangles a second.</p>
@@ -730,7 +806,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Each new effect meant a new circuit, and a new circuit meant waiting for the next chip. The switches had to go.</p>
 </section>
 <section id="11-shaders">
-<h2>11. A program for every pixel</h2>
+<h2>A program for every pixel</h2>
 <p>In 2001 a new kind of chip replaced the fixed transform-and-light stages, and the fixed texturing stage, with something else: places to run a small program supplied by the game. The first of the two programs runs once for every vertex. It is handed that vertex's numbers and must say where the vertex goes; what it does in between is its own business. Change its second line below:</p>
 <figure class="demo" data-demo="sh-vertex" data-ratio="16:9"></figure>
 <p>A stage that runs a program can no longer be a fixed circuit. It needs processors: small machines that fetch the program's instructions and carry them out, for one vertex at a time or one pixel. The chip of 2001 had one for vertices and something far more limited for pixels, as we'll see; within three or four years chips carried a row of each. Rasterising, the depth test and the write stayed circuits.</p>
@@ -755,7 +831,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Something else had started to. A chip of those years carried two kinds of processor, a few that ran vertex shaders and several times as many that ran pixel shaders. No scene uses them in exactly that proportion.</p>
 </section>
 <section id="12-cores">
-<h2>12. Thousands of small cores</h2>
+<h2>Thousands of small cores</h2>
 <p>Nvidia's leading chip of 2005 had 8 processors for vertex shaders and 24 for pixel shaders. Feed it scenes of different kinds below, then <a class="act" data-act="co-idle" data-set="unified=true">let every processor do either job</a>:</p>
 <figure class="demo" data-demo="co-idle" data-ratio="16:9"></figure>
 <p>A scene of a few large triangles has few vertices and many pixels, and the vertex processors <span class="role-bad">sit idle</span>. A scene of many tiny triangles turns it round. With a single kind of processor that runs whichever shader is waiting, nothing is idle. Nvidia's GeForce 8800 of November 2006 was built that way, with 128 identical small processors. (The chip of a games console had been, a year earlier.) I'll call these small processors <strong>GPU cores</strong>; Nvidia has called them stream processors and, later, CUDA cores.</p>
@@ -783,7 +859,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>By the end of 2006, then, a graphics card held over a hundred small general-purpose processors, with their own memory, running one program on many pieces of data at once. All they ran was shaders. People noticed.</p>
 </section>
 <section id="13-compute">
-<h2>13. A computer that happens to draw</h2>
+<h2>A computer that happens to draw</h2>
 <p>People had noticed a few years earlier, in fact, when shaders were still small. If a pixel shader can multiply and add, and a texture is only a grid of numbers, then a GPU can be tricked into doing sums that have nothing to do with pictures. Step through the trick for two lists of 16 numbers:</p>
 <figure class="demo" data-demo="cmp-disguise" data-ratio="16:9"></figure>
 <p>The lists become textures. The sum becomes a pixel shader. Drawing one rectangle of the right size makes the rasteriser run the shader once per element, and the answer is a picture, read back as numbers. In 2004 researchers at Stanford wrapped the trick in a programming language. It worked, and it was painful: every number had to pass for a colour, every list for a picture and every program for a drawing.</p>
@@ -807,7 +883,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>So a GPU is not a faster computer. It is a machine for one shape of work: the same small sum, on millions of independent pieces of data, with little deciding and little copying. Graphics has that shape. In the years after CUDA, scientists found it in medical scans, in the motion of molecules and in the orbits of stars. Then it turned up somewhere that changed the company that made the chips.</p>
 </section>
 <section id="14-networks">
-<h2>14. Why neural networks fit</h2>
+<h2>Why neural networks fit</h2>
 <p>That somewhere is the neural network, and since the end of this page depends on it, let's build one from its smallest part. A neuron takes a few numbers in, multiplies each by a number of its own called a <strong>weight</strong>, adds the results together with one more number of its own, its bias, and passes the sum on, unless the sum is negative, in which case it passes on zero. Change the weights below, and drag the point to change the inputs:</p>
 <figure class="demo" data-demo="nn-neuron" data-ratio="16:9"></figure>
 <p>That is the entire mechanism. The tinted square shows the neuron's output for every pair of inputs: a slope on one side of a line and zero on the other. The weights tilt and turn the line, and the bias slides it.</p>
@@ -836,7 +912,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>What no circuit helps with is that all those weights have to be kept somewhere.</p>
 </section>
 <section id="15-datacentre">
-<h2>15. From gaming card to datacentre</h2>
+<h2>From gaming card to datacentre</h2>
 <p>Researchers had been training small networks on GPUs since the mid-2000s. In 2009 a group at Stanford reported that a job of several weeks on a CPU took about a day on a gaming card. Then in 2012 three researchers, Krizhevsky, Sutskever and Hinton, entered a yearly contest in recognising what is in a photograph. Compare the training times, and then the contest's result:</p>
 <figure class="demo" data-demo="dc-alexnet" data-ratio="16:9"></figure>
 <p>Their network had 60 million weights. It was trained on 1.2 million pictures for five to six days, on two gaming cards of 3 gigabytes each, and for 15.3% of the test pictures the right answer was not among its five best guesses, where the best other entry missed for 26.2%. (The 15.3% was seven networks combined. One alone scored 18.2%.)</p>
@@ -856,7 +932,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>That is where the GPU went while nobody playing games was looking. We now go back to games, taking the tensor core with us, because the picture on the screen had a problem that all those cores had not solved. For all its shaders, it was still a collection of tricks.</p>
 </section>
 <section id="16-fakes">
-<h2>16. Faking light</h2>
+<h2>Faking light</h2>
 <p>Back to the picture, where we left it at the end of <a href="#11-shaders">section 11</a>. Here is our scene as a GPU of 2004 would draw it, lit at every pixel. Move the lamp and watch the floor round the crate and the ball:</p>
 <figure class="demo" data-demo="fk-none" data-ratio="16:9"></figure>
 <p>The dark sides of the crate and the ball turn with the lamp, and the floor beside them stays fully lit. Nothing casts a shadow. The reason is the rule of <a href="#11-shaders">section 11</a>: each fragment is shaded knowing only itself. To be in shadow is a fact about something else, about whatever stands between you and the lamp, and a pixel shader cannot ask about something else. <a class="act" data-act="fk-none" data-set="truth=true">Mark where the shadows ought to be</a>.</p>
@@ -882,7 +958,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Each of the fakes answers the same question, "what would be seen from this point in that direction?", by looking in a picture stored for the purpose. There is a way to answer it directly.</p>
 </section>
 <section id="17-rays">
-<h2>17. Following light backwards</h2>
+<h2>Following light backwards</h2>
 <p>It starts by turning the rasteriser inside out. The rasteriser takes each triangle and asks which pixels it covers. The other way round is to take each pixel and ask which triangle it sees. Watch both fill the screen:</p>
 <figure class="demo" data-demo="ray-order" data-ratio="16:9"></figure>
 <p>Both finish with the same picture, and all 6,912 pixels agree. They are the same two loops, nested in the opposite order. What differs is the question asked in the middle. On the right it is a question about a line.</p>
@@ -910,7 +986,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Film studios can wait hours for a frame, and by 2006 they were tracing rays. For a game, the count of tests had to come down by a factor of thousands before anything else could happen.</p>
 </section>
 <section id="18-boxes">
-<h2>18. Boxes inside boxes</h2>
+<h2>Boxes inside boxes</h2>
 <p>Most of those tests are absurd. A ray that passes well to the left of the ball is tested against each of its 320 triangles in turn. Put an imaginary box round the ball, and test the ray against the box first. The ray below sweeps across the scene; you can also drag it:</p>
 <figure class="demo" data-demo="box-skip" data-ratio="16:9"></figure>
 <p>A box whose sides line up with the axes is very cheap to test, a few subtractions and multiplications. If the ray misses it, all 320 triangles inside are skipped for the price of one test. Such a box is called a <strong>bounding box</strong>.</p>
@@ -938,7 +1014,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Hundreds, it turns out, is what true light needs.</p>
 </section>
 <section id="19-paths">
-<h2>19. A game of chance</h2>
+<h2>A game of chance</h2>
 <p>Look closely at what three kinds of ray produce, beside the same scene with light followed further. The right-hand picture takes a few seconds to settle, and the differences are subtle, so you may want to <a class="act" data-act="pt-missing" data-set="boost=true">exaggerate them</a>:</p>
 <figure class="demo" data-demo="pt-missing" data-ratio="16:9"></figure>
 <p>On the left the shadows have knife edges, because the lamp is treated as a point. The sides turned away from the lamp are one flat tone: the constant 0.2 that I added in <a href="#07-light">section 7</a>, standing in for all the light that reaches a surface by way of other surfaces.</p>
@@ -967,7 +1043,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Path tracing is the method that every fake of <a href="#16-fakes">section 16</a> was imitating, and it has finally become affordable per pixel: on our scene one path for every pixel is about 865 thousand sums a frame, boxes included. There are just too many pixels.</p>
 </section>
 <section id="20-upscaling">
-<h2>20. Rendering fewer pixels</h2>
+<h2>Rendering fewer pixels</h2>
 <p>A 4K screen has 8,294,400 pixels, 1,200 times as many as our small one. At 60 frames per second that is half a billion pixels a second, each wanting its path. In 2025 Nvidia's top gaming card, the RTX 5090, ran the path-traced mode of Cyberpunk 2077 on such a screen at under 30 frames per second.</p>
 <p>The blunt way out is to render fewer pixels and stretch the picture. Here is our scene rendered at 48 by 36, a quarter of the pixels, and stretched to full size. I've added a thin pole and made the floor's squares finer, to give it something to lose. Drag the lens over the two:</p>
 <figure class="demo" data-demo="up-stretch" data-ratio="16:9"></figure>
@@ -999,7 +1075,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>The path-traced game that ran at under 30 frames per second now runs at 65 to 90-odd, depending on the mode and on who measured: two or three times the frame rate. (Not the four one might hope for from a quarter of the pixels, since the rebuilding takes time of its own.) Many screens can show 240.</p>
 </section>
 <section id="21-frames">
-<h2>21. Inventing frames</h2>
+<h2>Inventing frames</h2>
 <p>The last trick is the boldest. If two finished frames and their motion vectors are known, a frame for a moment between them can be put together without rendering anything: take every pixel and move it part of the way along its arrow. Move the slider between the two rendered frames, and <a class="act" data-act="fg-between" data-set="fade=true">compare a plain cross-fade</a>:</p>
 <figure class="demo" data-demo="fg-between" data-ratio="16:9"></figure>
 <p>A cross-fade shows two faint crates. Moving the pixels shows one crate, in between. A frame made this way is a <strong>generated frame</strong>, as against a <strong>rendered frame</strong>, and making them is <strong>frame generation</strong>. Nvidia introduced it in 2022, with a <span class="role-ai">network</span> doing the assembling. It all happens on the GPU after the game has finished its own work, so it multiplies the frame rate even when it is the CPU that is holding the game back.</p>
@@ -1027,7 +1103,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Which leaves one question. What sort of machine does all this?</p>
 </section>
 <section id="22-today">
-<h2>22. Inside the RTX 5090</h2>
+<h2>Inside the RTX 5090</h2>
 <p>The RTX 5090 went on sale on 30 January 2025 at 1,999 dollars. Here it is at the end of the line of chips this page has met. Move along the line, and change what is plotted:</p>
 <figure class="demo" data-demo="now-ladder" data-ratio="16:9"></figure>
 <p>From the first Voodoo of 1996 to this card, the transistor count went from about a million to 92.2 billion, about 92,000 times as many, and the memory from 4 megabytes to 32 gigabytes, 8,000 times as much. The price went up about seven times as printed, or a little over three times once inflation is taken out.</p>
@@ -1050,12 +1126,13 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>And the memory? Fill it, with a game's things or with a network's weights:</p>
 <figure class="demo" data-demo="now-memory" data-ratio="16:9"></figure>
 <p>One 4K picture is 33 megabytes, and a frame is built from dozens of in-between pictures, as <a href="#16-fakes">section 16</a> showed. One surface's set of textures, at 4,096 texels a side, is 64 megabytes even when compressed. The networks for upscaling and for generating frames take about a gigabyte between them. The same block holds the weights of a network of 13 billion parameters at 16 bits each, or 30 billion at 8, which is the other thing this card is bought for.</p>
-<h3>The frame without the tricks</h3>
-<p>So what is the magic? Here is the bill for a path-traced 4K picture at 240 frames per second, with every trick of the last five sections switched on. Switch them off one at a time:</p>
+<h3>What are we counting?</h3>
+<p>Imagine a 4K display at 240 frames per second. That’s nearly two billion pixel positions every second. If each ray had to test every triangle, what would happen to that number?</p>
 <figure class="demo" data-demo="now-without" data-ratio="16:9"></figure>
-<p>Without the boxes, each ray into a scene of a million triangles would test all million where it now tests about 47: twenty thousand times the work. Without the denoiser the picture would want something like a thousand paths per pixel in place of one. Without upscaling, four times the pixels. Without generated frames, four times the frames. These are round numbers multiplied together, but their product is the point: the frame on the screen costs about a three-hundred-millionth of what the straightforward method would.</p>
-<p>The RTX 5090 is a very fast machine. By a rough reckoning it does as much arithmetic in a second as the first Voodoo could in a day. But the picture is possible because most of its sums are never done.</p>
-<p>That has a cost of its own. Most of what reaches the eye is reconstruction: good reconstruction, by networks trained on what such pictures look like, which can still ghost, smear and lag behind the hand. In 2026 the newest step went further still, with a network that generates the lighting and the look of materials for each finished frame. It is the least tested part of this story, and it will not be the last.</p>
+<p><a class="act" data-act="now-without" data-set="boxes=false,denoise=true,quarter=true,generate=true">Remove the boxes.</a> In the model a ray now tests a million triangles. We estimated about 47 tests using a tree. Rounding the ratio gives a factor of 20,000.</p>
+<p><a class="act" data-act="now-without" data-set="boxes=true,denoise=true,quarter=false,generate=false">Keep the boxes and draw every pixel of every frame.</a> We’ve multiplied the number of samples by four in each of two places. The grid now has four times as many pixels, and we draw four times as many grids.</p>
+<p>The model also trades a thousand paths for one plus a denoiser. Multiply the four factors together and the <em>count of intersection tests</em> changes by a factor of 320 million. That’s a rough comparison of two imaginary workloads. It leaves out the time spent on the denoiser, reconstruction, generating frames and displaying them.</p>
+<p>We still owe the opening scene one answer. What can go wrong in those three frames between the ones we draw?</p>
 </section>
 <section id="23-reading">
 <h2>Further reading</h2>
@@ -1072,10 +1149,14 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </ul>
 </section>
 <section id="24-final">
-<h2>Final words</h2>
-<p>Go back to the two billion pixels a second. They should look less like a mystery now. Behind the screen is a block of memory, read out row by row. The numbers in it came from triangles, sorted out by a second block of memory that remembers distances, and coloured by a small program run once for each pixel, on thousands of small cores that need nothing from one another. Where the picture had to be true, rays walked a tree of boxes, about one path to a pixel, and their noisy answers were smoothed with samples borrowed from neighbours and from the past.</p>
-<p>And fifteen pixels in every sixteen were not worked out at all in the frame that showed them. They were rebuilt from earlier frames, or made up between two.</p>
-<p>Graphics hardware spent fifty years learning to do its sums faster. It has spent the last few learning which of them it can skip.</p>
+<h2>Which pixels did we draw?</h2>
+<p>Four frames go past. Each has 6,912 pixels. Suppose we draw one at half the width and half the height and fill the next three in between that image and the next one we draw. How many new samples of the scene do we need per group?</p>
+<figure class="demo" data-demo="frame-inspector" data-ratio="16:9"></figure>
+<p>One grid of 48 × 36 gives us 1,728 samples for 27,648 displayed pixels. That’s <strong>one sample per sixteen pixels</strong>. The first frame of the following group serves as the next endpoint. We count it once, in its own group.</p>
+<p>In this experiment the left image is a reference we draw at full resolution for comparison. The right image enlarges the smaller render by blending neighbouring colours. In between renders it mixes the colours at the same screen position in two frames. That’s deliberately crude. It lets us see why a system like <a href="https://www.nvidia.com/en-us/geforce/news/dlss4-multi-frame-generation-ai-innovations/">DLSS 4</a> needs more information about motion.</p>
+<p><a class="act" data-act="frame-inspector" data-set="motion=0,frame=2,quarter=false,between=true,error=true">Stop the crate and use the full grid</a>. Orange marks any pixel where a colour channel differs from the reference by at least 8% of its full range. The two frames agree. Now <a class="act" data-act="frame-inspector" data-set="motion=90">send the crate across the floor</a>. Why is there orange at both edges? <a class="act" data-act="frame-inspector" data-set="error=false">Check the picture</a>.</p>
+<p>One frame shows a plank where another shows a tile. Blending the colours makes wood look transparent. <a class="act" data-act="frame-inspector" data-set="between=false,error=true">Draw every frame</a> and those errors disappear. Turn the smaller grid back on to isolate the cost in detail. The green count covers new scene samples only. Reconstruction and our reference view take work too.</p>
+<p><a class="act" data-act="hero-scene" data-set="era=7,split=51,run=true">Return to the ball</a>. Its outline comes from triangles. Its reflection depends on things outside the camera’s view. And some of the colour you see now came from a moment that has already gone by.</p>
 </section>
 </main>
 <script>
@@ -1231,11 +1312,12 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     }
 
     _measure() {
-      const w = this.stage.clientWidth;
+      const width = this.stage.clientWidth;
+      const w = width && !this._dom ? Math.max(width,350) : width;
       // Wide ratios leave no room on a phone, so narrow screens get a taller stage.
-      const ratio = w < 520 ? Math.min(this._ratio, 4 / 3) : this._ratio;
+      const ratio = w < 700 ? Math.min(this._ratio, Math.max(4 / 3, w / 424)) : this._ratio;
       this.stage.style.aspectRatio = String(ratio);
-      const h = this.stage.clientHeight;
+      const h = Math.round(this.stage.clientHeight * (w / width || 1));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const changed = w !== this.w || h !== this.h || dpr !== this._dpr;
       this.w = w;
@@ -1521,7 +1603,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
     pointer(h) {
       const st = this.stage;
-      const at = (e) => { const r = st.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+      const at = (e) => { const r = st.getBoundingClientRect(); return { x: (e.clientX - r.left)*this.w/r.width, y: (e.clientY - r.top)*this.h/r.height }; };
       let prev = null;
       const run = (fn, a, b) => { try { fn(a, b); } catch (e) { fail(this, 'pointer', e); } this.invalidate(); };
       if (h.down || h.drag) {
@@ -1643,23 +1725,39 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     }
     // Every demo is set up at load, so each figure has its final height and the page never jumps
     // while scrolling. Pixels and frames are spent only near the viewport.
-    for (const f of figures) mount(f);
+    for (const f of figures) {
+      f.id = 'experiment-' + f.dataset.demo;
+      mount(f);
+    }
 
-    const near = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        const d = demos.get(e.target.dataset.demo);
-        if (d) d._setNear(e.isIntersecting);
+    const nearby=new Set();
+    const syncVisibility=d=>{
+      const rect=d.stage.getBoundingClientRect();
+      const visible=d._near && rect.bottom>1 && rect.top<innerHeight-1;
+      if(d.visible===visible)return;
+      d.visible=visible;
+      if(!visible)active.delete(d);
+      else if(d._dirty || (d._tick && d.playing))wake(d);
+    };
+    const near=new IntersectionObserver(entries=>{
+      for(const e of entries){
+        const d=demos.get(e.target.closest("figure").dataset.demo);
+        if(!d)continue;
+        if(e.isIntersecting)nearby.add(d);
+        else nearby.delete(d);
+        d._setNear(e.isIntersecting);
+        syncVisibility(d);
       }
-    }, { rootMargin: '100% 0px' });
-    const seen = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        const d = demos.get(e.target.dataset.demo);
-        if (!d) continue;
-        d.visible = e.isIntersecting;
-        if (d.visible && (d._dirty || (d._tick && d.playing))) wake(d);
+    },{rootMargin:'100% 0px'});
+    const seen=new IntersectionObserver(entries=>{
+      for(const e of entries){
+        const d=demos.get(e.target.closest("figure").dataset.demo);
+        if(d)syncVisibility(d);
       }
     });
-    for (const f of figures) if (demos.has(f.dataset.demo)) { near.observe(f); seen.observe(f); }
+    for(const f of figures)if(demos.has(f.dataset.demo)){near.observe(f);seen.observe(demos.get(f.dataset.demo).stage);}
+    // A fast scroll can move a figure offscreen before the observer delivers the next batch.
+    addEventListener('scroll',()=>nearby.forEach(syncVisibility),{passive:true});
 
     document.addEventListener('click', (e) => {
       const a = e.target.closest && e.target.closest('[data-act]');
@@ -1670,9 +1768,12 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       if (!d) return;
       try { applyAct(d, a.dataset.set, a.dataset.call); } catch (err) { warn(d.id, err.message); }
       const r = f.getBoundingClientRect();
-      if (r.top < 0 || r.bottom > innerHeight) f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (r.top < 56 || r.bottom > innerHeight) f.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth', block: r.height>innerHeight-65?'start':'center' });
     });
 
+    for (const a of document.querySelectorAll('a[data-act]')) {
+      if (!a.hasAttribute('href')) a.href = '#experiment-' + a.dataset.act;
+    }
     pageSwitches();
   }
 
@@ -1743,6 +1844,92 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   // Fixed chips in the corner: a button that switches the colour theme, and a link to the same
   // page in each other language (one per <link rel="alternate" hreflang> that build.mjs wrote).
   // A language link keeps the reader's place and carries any theme the reader picked.
+  function publication(chips) {
+    const title=document.querySelector('main h1');
+    if(!title)return;
+    const parts=[
+      ['01-screen',tr('Fill the screen','Заполняем экран'),tr('Which number in memory controls the colour of one square on the screen?','Какое число в памяти задаёт цвет квадратика на экране?'),tr('Memory','Память'),tr('Scan','Развёртка'),tr('Display','Экран')],
+      ['03-space',tr('Hide the far side','Прячем дальние грани'),tr('Two triangles cover one pixel. Which one gets to paint it?','Два треугольника закрывают один пиксель. Какой из них задаст цвет?'),tr('Edges','Рёбра'),tr('Depth','Глубина'),tr('Surface','Грани')],
+      ['06-textures',tr('Give light a surface','Включаем свет'),tr('The planks stay put while a highlight moves. Which values can we paint once and keep?','Блик движется, а доски остаются на месте. Что можно нарисовать один раз и сохранить?'),tr('Material','Материал'),tr('Light','Свет'),tr('Shadow','Тень')],
+      ['08-accelerator',tr('Hand off the picture','Передаём кадр видеокарте'),tr('Would you send every finished pixel across a cable, or just the recipe for drawing it?','Что пересылать по проводам — готовые пиксели или команды для их отрисовки?'),tr('Vertices','Вершины'),tr('Triangles','Треугольники'),tr('Pixels','Пиксели')],
+      ['12-cores',tr('Divide up the image','Делим работу'),tr('A thousand workers get the same instruction. What can they do while one waits for a number?','Тысяча исполнителей получает одну команду. Что делать остальным, пока один ждёт данные?'),tr('One tile','Один блок'),tr('A group','Группа'),tr('All tiles','Все блоки')],
+      ['16-fakes',tr('Look beyond the frame','За краем экрана'),tr('Can the ball reflect a part of the crate the camera cannot see?','Может ли в шаре отразиться грань ящика, которую не видит камера?'),tr('Image','Кадр'),tr('Surface angle','Наклон'),tr('Reflection','Отражение')],
+      ['19-paths',tr('Borrow a neighbour’s light','Свет соседей'),tr('A single random path gives a noisy answer. Where is it safe to borrow more samples?','Один случайный путь даёт шумный результат. У каких соседей можно брать образцы?'),tr('One path','Один путь'),tr('Near colours','Соседи'),tr('Fine detail','Детали')],
+      ['21-frames',tr('Find the missing frame','Между кадрами'),tr('The crate has moved. Can we tell what was behind it without drawing the scene again?','Ящик сдвинулся. Можно ли узнать, что он закрывал, не рисуя сцену заново?'),tr('Before','До'),tr('Halfway','Между'),tr('After','После')]
+    ];
+    const sections=Array.from(document.querySelectorAll('main > section[id]'));
+    const nav=el('nav',{id:'contents',popover:'auto','aria-label':tr('Contents','Содержание')});
+    const button=el('button',{type:'button',popovertarget:'contents',text:tr('Contents','Содержание')});
+    const brand=el('a',{href:'#opening',class:'lens-home','aria-label':tr('Back to the scene','К началу')});
+    brand.innerHTML='<svg viewBox="0 0 36 36" fill="currentColor"><path d="M3 3h13v13H3zm17 0h13v13H20zM3 20h13v13H3z"/><path fill="var(--c-green)" d="M20 20h13v13H20z"/></svg>';
+    const current=el('span');
+    brand.append(current);
+    const progress=el('i',{class:'reading-line','aria-hidden':'true'});
+    const count=String(demos.size);
+    const legend=el('div',{id:'opening'},[
+      el('span',{text:tr('96 × 72 pixels','96 × 72 пикселя')}),
+      el('span',{text:tr('01 scene','01 сцена')}),
+      el('span',{text:tr(count+' experiments',count+' опытов')})
+    ]);
+    title.before(legend);
+    const word=tr('GPU','графический'), [left,right]=title.textContent.split(word);
+    title.replaceChildren(left,el('em',{text:word}),right);
+    document.querySelectorAll('figure[data-demo]').forEach((f,i)=>{
+      f.dataset.number=String(i+1).padStart(3,'0');
+      f.style.setProperty("--id",JSON.stringify("◆ "+f.dataset.number));
+      const canvas=f.querySelector('canvas');
+      const lead=f.previousElementSibling;
+      if(canvas&&lead?.tagName==='P'){
+        if(!lead.id)lead.id='lead-'+f.dataset.demo;
+        canvas.setAttribute('aria-describedby',lead.id);
+      }
+    });
+    let part=0;
+    const links=sections.map((s,i)=>{
+      const h=s.querySelector('h2');
+      const n=String(i).padStart(2,'0');
+      const p=parts.find(row=>s.id===row[0]);
+      if(h)h.dataset.index=tr('Section ','Раздел ')+n;
+      if(p){
+        part+=1;
+        nav.append(el('strong',{text:part+' / '+p[1]}));
+        const film=el('div',{class:'strip'});
+        for(let idx=0;idx<3;idx++){
+          const img=el('canvas',{width:'192',height:'144','aria-hidden':'true'});
+          film.append(el('div',{},[img,el('span',{text:p[3+idx]})]));
+          KIT.still(img.getContext('2d'),demos.get('hero-scene'),part,idx);
+        }
+        const num=tr('Reel ','Часть ')+String(part).padStart(2,'0');
+        s.prepend(el('div',{class:'reel'},[film,el('small',{text:num}),el('h2',{class:'reel-title',text:p[1]}),el('p',{text:p[2]})]));
+      }
+      const link=el('a',{href:'#'+s.id},[el('span',{text:n}),document.createTextNode(h?h.textContent:tr('The scene','Первая сцена'))]);
+      link.addEventListener('click',()=>nav.hidePopover?.());
+      nav.append(link);
+      return link;
+    });
+    chips.prepend(brand);
+    chips.append(button,progress);
+    document.body.append(nav);
+    let active=-1,queued=false;
+    function update(){
+      queued=false;
+      const page=document.documentElement;
+      progress.style.transform='scaleX('+Math.min(1,Math.max(0,scrollY/Math.max(1,page.scrollHeight-innerHeight)))+')';
+      let i=0;
+      while(i+1<sections.length && sections[i+1].getBoundingClientRect().top<innerHeight*.33)i++;
+      if(scrollY+innerHeight>=page.scrollHeight-2)i=sections.length-1;
+      if(i===active)return;
+      links[active]?.removeAttribute('aria-current');
+      links[i].setAttribute('aria-current','location');active=i;
+      current.textContent=i===0?title.textContent:links[i].lastChild.textContent;
+    }
+    const refresh=()=>{if(!queued){queued=true;requestAnimationFrame(update)}};
+    addEventListener('scroll',refresh,{passive:true});addEventListener('resize',refresh);
+    nav.addEventListener('toggle',()=>{if(nav.matches(':popover-open'))nav.scrollTop=links[active].offsetTop-nav.clientHeight/2});
+    update();
+  }
+
+
   function pageSwitches() {
     const system = matchMedia('(prefers-color-scheme: dark)');
     const isDark = () => (themeChoice() || (system.matches ? 'dark' : 'light')) === 'dark';
@@ -1764,7 +1951,17 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
     const hashNow = () => {
       const p = placeNow(), parts = [];
-      if (p) parts.push('at=' + p.id + ':' + p.part.toFixed(3));
+      const view = document.elementFromPoint(innerWidth/2,innerHeight*PROBE)?.closest('figure[data-demo]');
+      if (view) {
+        const r=view.getBoundingClientRect();
+        parts.push('at='+view.id+':'+((innerHeight*PROBE-r.top)/r.height).toFixed(3));
+        const c=Array.from(demos.get(view.dataset.demo).controls.values()).find(c=>c.kind==='stepper');
+        if(c)parts.push('step='+c.value);
+        if(['hero-scene','frame-inspector'].includes(view.dataset.demo)) {
+          const values=Array.from(demos.get(view.dataset.demo).controls.values()).filter(c=>c.kind!=='button').map(c=>Number(c.value));
+          parts.push('values='+values.join('_'));
+        }
+      } else if (p) parts.push('at=' + p.id + ':' + p.part.toFixed(3));
       if (themeChoice()) parts.push('t=' + themeChoice());
       return parts.length ? '#' + parts.join(',') : '';
     };
@@ -1777,13 +1974,30 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       });
       chips.appendChild(a);
     }
+    publication(chips);
     document.body.appendChild(chips);
 
     // Where to start: the place a language link handed over, else an ordinary #anchor (the browser
     // has gone there already), else the place kept from the last visit.
     const m = /^#at=([a-z0-9-]+):([0-9.]+)/.exec(location.hash);
-    if (m) goToPlace(m[1], +m[2]);
-    else if (!location.hash || /^#t=/.test(location.hash)) resumePlace();
+    if (m) {
+      const step=location.hash.match(/,step=(\d+)/);
+      const demo=demos.get(m[1].replace(/^experiment-/,''));
+      if (demo && step) Array.from(demo.controls.values()).find(c=>c.kind==='stepper')?.set(+step[1]);
+      const values=location.hash.match(/,values=([0-9._]+)/);
+      if(values&&demo&&['hero-scene','frame-inspector'].includes(demo.id)){
+        const chosen=values[1].split('_').map(Number);
+        Array.from(demo.controls.values()).filter(c=>c.kind!=='button').forEach((c,i)=>{
+          if(Number.isFinite(chosen[i]))c.set(c.kind==='toggle'?Boolean(chosen[i]):c.kind==='select'?(c.options.find(o=>String(o)===String(chosen[i]))??c.value):util.clamp(chosen[i],c.min,c.max));
+        });
+      }
+      goToPlace(m[1], +m[2]);
+    }
+    else if (/^#(?:experiment-|\d\d-)/.test(location.hash)) {
+      const jump = () => document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'start'});
+      jump();
+      requestAnimationFrame(jump);
+    } else if (!location.hash || /^#t=/.test(location.hash)) resumePlace();
     rememberPlace();
   }
 
@@ -1829,7 +2043,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   // Documented in API.md ("Shading"). The page's demos/_kit.js adds its scene items to this object.
 
   const TAU = Math.PI * 2;
-  const KIT = { STYLE: { line: 2, thin: 1.5, hair: 1, radius: 8, barRadius: 4, bar: 8, dim: 0.3 } };
+  const KIT = { STYLE: { line: 2, thin: 1.5, hair: 1, radius: 2, barRadius: 1, bar: 8, dim: 0.3 } };
   const stateBegin = (g, s) => {
     g.save();
     if (s.dim) g.globalAlpha *= KIT.STYLE.dim;
@@ -1845,14 +2059,14 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     if (!s.ghost) {
       const a = s.fail ? Math.min(s.alpha == null ? 0.25 : s.alpha, 0.3) : s.alpha == null ? 0.22 : s.alpha;
       const gr = g.createLinearGradient(0, geo.y, 0, geo.y + Math.max(1, geo.h));
-      gr.addColorStop(0, d.color(role, a * 0.55));
-      gr.addColorStop(1, d.color(role, Math.min(1, a * 1.55)));
+      gr.addColorStop(0, d.color(role, a * .86));
+      gr.addColorStop(1, d.color(role, Math.min(1, a > 1 ? 1 : a * 1.03)));
       g.fillStyle = gr;
       g.fill();
     }
     if (s.line !== 0) {
       g.strokeStyle = s.ghost ? d.color('axis') : d.color(s.fail ? 'red' : s.stroke || role);
-      g.lineWidth = s.line || KIT.STYLE.line;
+      g.lineWidth = s.line || 1.25;
       g.stroke();
     }
     g.restore();
@@ -1860,7 +2074,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
   KIT.box = function (g, d, geo, s) {
     g.beginPath();
-    g.roundRect(geo.x, geo.y, geo.w, geo.h, geo.r == null ? Math.min(KIT.STYLE.radius, geo.w / 2, geo.h / 2) : geo.r);
+    g.roundRect(geo.x, geo.y, geo.w, geo.h, Array.isArray(geo.r) ? geo.r : Math.max(0,Math.min(geo.r ?? 2,geo.w/2,geo.h/2,3)));
     KIT.paint(g, d, { y: geo.y, h: geo.h }, s);
   };
 
@@ -2278,20 +2492,20 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     const black = d.dark ? mix3(three(d.color('bg')), three(d.color('grid')), 0.55) : three(d.color('ink'));
     const white = three(d.color('hi'));
     const grey = (t) => f(mix3(black, white, t));
-    const green = f(three(d.color('green')));
+    const green = f(three(d.color('prop')));
     p = {
       key,
       black: f(black),
       white: f(white),
       floor: grey(0.52),
-      floorA: grey(0.68),
-      floorB: grey(0.4),
+      floorA: f(three(d.color("tile"))),
+      floorB: f(three(d.color("tile-dim"))),
       crate: green,
       seam: mix3(green, f(black), 0.62),
-      ball: f(three(d.color('yellow'))),
+      ball: f(three(d.color('gold'))),
       pole: grey(0.88),
       lamp: f(white),
-      sky: grey(0.16),
+      sky: f(three(d.color("sky"))),
       fog: grey(0.58),
     };
     return paintCache.set(key, p);
@@ -3774,6 +3988,14 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     if (s.dim) g.globalAlpha *= ST.dim;
     g.imageSmoothingEnabled = false;
     g.drawImage(e.cv, r.x, r.y, r.w, r.h);
+    if(r.w>155&&!s.dim&&!['hero','plan','still'].includes(id)){
+      g.save();g.lineWidth=1.5;g.strokeStyle=d.color('axis');
+      for(const ox of [0,1])for(const oy of [0,1]){
+        const x=r.x+r.w*ox+(ox?3:-3),y=r.y+r.h*oy+(oy?3:-3);
+        g.beginPath();g.moveTo(x+(ox?-9:9),y);g.lineTo(x,y);g.lineTo(x,y+(oy?-9:9));g.stroke();
+      }
+      g.restore();
+    }
     if (s.grid && sc >= 4) {
       g.strokeStyle = d.color('muted', 0.4);
       g.lineWidth = 1;
@@ -4002,6 +4224,9 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     const fits = names.every((t) => g.measureText(t).width <= bw - 10);
     for (let i = 0; i < n; i++) {
       box(g, d, { x: sx(i), y, w: bw, h: bh, r: 6 }, { role: who(i), alpha: active(i) ? 0.3 : 0.12, dim: !active(i) && s.dimIdle !== false });
+      if (active(i)) {
+        g.fillStyle=d.color(who(i));g.fillRect(sx(i)+1,y+1,bw-2,3);
+      }
       if (i < n - 1) {
         const ax = sx(i) + bw + 2, ax2 = sx(i + 1) - 2, ay = y + bh / 2;
         if (!(s.bus != null && i + 1 === s.bus)) kit.line(g, d, [[ax, ay], [ax2, ay]], { role: 'axis', width: ST.thin, arrow: true, head: 6 });
@@ -4206,12 +4431,24 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     };
     const groups = new Map();
     for (let i = 0; i < n; i++) { const k = s.state ? s.state(i) || 'idle' : 'work'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(i); }
-    const rr = Math.min(3, size / 4);
+    const rr = 0;
     for (const [k, list] of groups) {
       g.beginPath();
       for (const i of list) { const q = at(i); rrect(g, q.x, q.y, q.w, q.h, rr); }
       kit.paint(g, d, { y: y0, h: Hg }, Object.assign({ line: size < 9 ? 1 : 1.5 }, looks[k] || looks.idle));
     }
+    if(size>=10) for(const [state,items] of groups){
+      g.fillStyle=d.color(state==='masked'?'bad':state==='wait'?'mem':role,.85);
+      for(const i of items){
+        const {x,y}=at(i),u=size/6;
+        if(state==='work'){
+          for(let k=0;k<3;k++) g.fillRect(x+u*(1.1+1.5*k),y+u*1.4,.85*u,3.2*u);
+        }else if(state==='wait'||state==='masked'){
+          g.fillRect(x+u,y+2.6*u,u*4,u*.8);
+        }
+      }
+    }
+
     return { at, size, cols, rows, x: x0, y: y0, w: Wg, h: Hg };
   };
 
@@ -4260,6 +4497,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     if (s.extra) {
       const x2 = at(v + s.extra);
       if (x2 > xv + 1) box(g, d, { x: xv, y, w: Math.max(bh, x2 - xv), h: bh, r: bh / 2 }, { role, alpha: 0.16, line: 1.5, dim: s.dim });
+    }
+    if (w>=92) {
+      g.fillStyle=d.color('bg',.8);
+      for(let m=1;m<16;m++)g.fillRect(x+m*w/16-.5,y,1,bh);
     }
     h += bh;
     if (s.marks && s.marks.length) {
@@ -4405,7 +4646,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
         const txt = num(t, s.digits || 0) + (s.unit ? ' ' + s.unit : '');
         g.font = d.font(12);
         const w = g.measureText(txt).width;
-        if (x - w / 2 > last + 6) { kit.label(g, d, txt, x, y + 16, { size: 12, align: 'center', color: 'muted' }); last = x + w / 2; }
+        const at=clamp(x,w/2+2,d.w-w/2-2); if (at - w / 2 > last + 6) { kit.label(g, d, txt, at, y + 16, { size: 12, align: 'center', color: 'muted' }); last = x + w / 2; }
       }
       g.stroke();
     }
@@ -4446,6 +4687,46 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   };
 })();
 
+(() => {
+  const K=Explainer.kit;
+  K.still=(g,d,n,k)=>{
+    const scene={cam:{turn:[0,-.4,.4,-.18,.32,-.1,-.32,.34,0][n]},crate:n===8?(k-1)*.86:0};
+    const opt={scene,light:'pixel',tex:'correct',filter:'bilinear',shadow:{size:64,bias:.35}};
+    const raster=o=>K.picture(d,{...opt,...o});
+    const img=raster({}),P=K.paints(d), out=K.buffer(96,72);
+    let src=img;
+    if(n===2)src=k===0?raster({mode:'outline'}):k===1?K.depthView(d,img):K.picture(d,{scene,light:'off'});
+    if(n===3&&k!==2)src=K.picture(d,{scene,tex:'correct',light:k?'vertex':'off'});
+    if(n===4&&!k)src=raster({mode:'outline'});
+    if(n===4&&k===1)src=K.picture(d,{scene,light:'off'});
+    if(n===6&&k===2)src=K.trace({scene,paints:P,mode:'mirror'}).finish();
+    if(n===7&&k<2)src=K.trace({scene,paints:P,mode:'path',spp:1,seed:512,clamp:1}).finish();
+    out.color.set(src.color);
+    for(let y=0;y<72;y++)for(let x=0;x<96;x++){
+      const i=y*96+x,o=img.obj[i];
+      for(let c=0;c<3;c++){
+        const a=i*3+c;
+        if(n===1&&k===0)out.color[a]=x%3===c?img.color[3*(y*96+3*Math.floor(x/3))+c]:.08;
+        if(n===1&&k===1&&y>=36)out.color[a]=y===36?P.white[c]:P.black[c];
+        if(n===5){
+          const v=Math.abs(Math.floor(x/12)-4)+Math.abs(Math.floor(y/12)-3);
+          if(v>[0,2,8][k])out.color[a]*=.29;
+          if(!(x%12&&y%12))out.color[a]=P.white[c]*.5;
+        }
+        if(n===6&&k===1&&o)out.color[a]=.5+.5*img.normal[a];
+        if(n===7&&k===1){
+          let sum=0,t=0;
+          for(let j=Math.max(0,y-2);j<=Math.min(71,y+2);j++)for(let h=Math.max(0,x-2);h<=Math.min(95,x+2);h++){
+            if(o===img.obj[j*96+h]){sum+=src.color[3*(j*96+h)+c];t++}
+          }
+          out.color[a]=sum/t;
+        }
+      }
+    }
+    K.screen(g,d,{x:0,y:0,w:192,h:144},{pic:out,id:'still',shadow:false});
+  };
+})();
+
 </script>
 <script>
 (function () {
@@ -4454,17 +4735,6 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   const { clamp } = Explainer.util;
   const kit = Explainer.kit;
 
-  // The eight ways, in the order history found them. Ways 0 to 3 rasterise, 4 to 7 trace.
-  const NAMES = () => [
-    tr('lines', 'отрезки'),
-    tr('flat triangles', 'одноцветные треугольники'),
-    tr('textures, 1996', 'текстуры, 1996'),
-    tr('light at every pixel, 2004', 'свет в каждом пикселе, 2004'),
-    tr('rays, 2018', 'лучи, 2018'),
-    tr('paths, 2019', 'пути, 2019'),
-    tr('paths, noise removed', 'пути, шум убран'),
-    tr('a quarter of the pixels, 2023', 'четверть пикселей, 2023'),
-  ];
   const NOTES = () => [
     tr('All 334 triangles as outlines: you see through everything', 'Все 334 треугольника контурами: всё видно насквозь'),
     tr('Triangles filled in plain paint; at each pixel the nearest one wins', 'Треугольники залиты краской; в каждом пикселе побеждает ближний'),
@@ -4494,7 +4764,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   const BACKGROUND = 60000;  // tests per frame for the bills of the ways not on screen
 
   Explainer.demo('hero-scene', (d) => {
-    const era = d.slider({ id: 'era', label: tr('Drawn the way of', 'Способ рисования'), min: 0, max: LAST, step: 1, value: LAST, format: (v) => NAMES()[v] });
+    const era = d.slider({ id: 'era', label: tr('Render', 'Режим'), min: 0, max: LAST, step: 1, value: LAST, format: v=>'0'+(v+1)+' / 08' });
     const run = d.toggle({ id: 'run', label: tr('Swing the lamp', 'Качать лампу'), value: true });
 
     let swing = 0, turn = 0, lamp = 0;
@@ -4515,8 +4785,6 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     function leave() { job = null; jobKind = ''; }
     function recolour() { leave(); pic = null; front = spare = null; }
     era.onChange((v) => { if (KIND[v] !== jobKind) leave(); });   // ways 5 and 6 share one kept picture
-
-    d.pointer({ axis: 'x', drag: (p, dd) => { turn = clamp(turn + dd.x * 0.006, -1.2, 1.2); } });
 
     // A path-traced frame arrives row by row; each row is blended into the kept picture as it
     // lands. The kept picture starts as whatever was on the screen, so a new frame enters at KEEP
@@ -4675,81 +4943,111 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       if (done) startJob(kind, P);
     });
 
-    // Wide: the screen, and beside it the bills and the pixels meter. Narrow: the screen as large
-    // as the stage allows, the bars in a slim column beside it, the two numbers beneath.
-    function layout() {
-      const p = kit.pad(d);
-      if (!kit.narrow(d)) {
-        const sideW = clamp(d.w * 0.3, 210, 300);
-        const screen = kit.fitRect({ x: p, y: p, w: d.w - 2 * p - sideW - 24, h: d.h - 2 * p }, 4 / 3);
-        screen.x = p;
-        const sx = screen.x + screen.w + 24;
-        return { screen, chart: { x: sx, y: p, w: d.w - p - sx, h: d.h - 2 * p - 64 }, meter: { x: sx, y: d.h - p - 40, w: d.w - p - sx } };
+    const labels = () => tr(
+      ['Wireframe','Flat colour','Textures','Shading','Reflections','Paths','Denoised','¼ samples'],
+      {ru:['Каркас','Заливка','Текстуры','Свет','Отражения','Пути','Без шума','¼ проб']});
+    const type = (g,s,x,y,size,colour,align='left',w=900,weight=550) => {
+      g.fillStyle=colour; g.font=d.font(size,weight);g.textAlign=align;g.textBaseline='middle';g.fillText(s,x,y,w);
+    };
+    const layout = () => {
+      const narrow=d.w<636, p=narrow?11:19, gap=narrow?12:24;
+      const outer={x:p,y:p,w:d.w-2*p,h:d.h-2*p};
+      const r=kit.fitRect({...outer,w:narrow?outer.w:outer.w*.64,h:narrow?outer.h-106:outer.h},4/3);
+      r.x=narrow?(d.w-r.w)/2:p;
+      r.y=narrow?p:(d.h-r.h)/2;
+      const x=narrow?p:r.x+r.w+gap, y=narrow?r.y+r.h+gap:p;
+      return {r,narrow,x,y,w:d.w-p-x,h:d.h-p-y};
+    };
+    let grab='';
+    const compare=d.slider({id:'split',label:tr('Wireframe','Каркас'),min:0,max:100,step:1,value:51,format:v=>v+'%'});
+    const pointer=(pt,dd)=>{
+      const {r,narrow,x,y,w,h}=layout();
+      if(!dd) {
+        const divider=r.x+r.w*compare.value/100;
+        grab=pt.x>=x&&pt.x<x+w&&pt.y>=y&&pt.y<y+h?'era':
+             Math.abs(pt.x-divider)<25&&era.value?'cut':'camera';
       }
-      const colW = 72, gap = 10, below = 46;
-      let sw = d.w - 2 * p - colW - gap;
-      sw = Math.min(sw, (d.h - 2 * p - below - 6) * 4 / 3);
-      const screen = { x: p, y: p, w: sw, h: sw * 3 / 4 };
-      return { narrow: true, screen, col: { x: p + sw + gap, y: p, w: d.w - p - (p + sw + gap), h: screen.h }, below: { x: p, y: screen.y + screen.h + 6, w: d.w - 2 * p } };
-    }
-
-    const fmt = (v) => (v >= 1e6 ? num(v / 1e6) + tr(' million', ' млн') : num(v));
-    function bars(g, X, Y, base, bw, e) {
-      for (let k = 0; k < WAYS; k++) {
-        const x = X(k) - bw / 2, b = bills[k];
-        if (b == null) { kit.box(g, d, { x, y: base - 16, w: bw, h: 16, r: Math.min(3, bw / 2) }, { ghost: true }); continue; }
-        const top = Y(b);
-        kit.box(g, d, { x, y: top, w: bw, h: base - top, r: Math.min(3, bw / 2) }, k === e ? { role: 'gpu', alpha: 0.55 } : { role: 'gpu', alpha: 0.14, line: 1.5 });
+      if(grab==='cut')compare.set(clamp(Math.round((pt.x-r.x)*100/r.w),0,100));
+      if(grab==='camera'&&dd)turn=clamp(turn+dd.x*.006,-1.2,1.2);
+      if(grab==='era') {
+        const i=Math.floor(narrow?(pt.x-x)*8/w:(pt.y-y-36)*8/(h-84));
+        if(i>=0&&i<8&&i!==era.value)era.set(i);
       }
-      kit.ball(g, d, { x: X(e), y: base + 8, r: 4 }, { role: 'gpu' });
-    }
-
-    d.draw((g) => {
-      const L = layout(), e = era.value;
-      kit.screen(g, d, L.screen, { pic, id: 'hero', shadow: !L.narrow });
-      const worked = e === LAST ? ALL / 4 : ALL;
-      const pixels = {
-        label: tr('Pixels worked out', 'Рассчитано пикселей'),
-        text: num(worked) + tr(' of ', ' из ') + num(ALL),
-        value: worked, max: ALL, role: 'gpu', extra: ALL - worked,
+    };
+    d.pointer({axis:'x',down:p=>pointer(p),drag:pointer});
+    d.draw(g=>{
+      const {r,narrow,x,y,w,h}=layout(), e=era.value;
+      const bg=d.color('film'), white=d.color('paper'), fade=d.color('caption'), hot=d.color('signal'), cool=d.color('fresh');
+      g.fillStyle=bg; g.fillRect(0,0,d.w,d.h);
+      const live=pic||kit.picture(d,{...RASTER[3],scene:view()});
+      kit.screen(g,d,r,{pic:live,id:'hero',shadow:false});
+      const X=r.x+r.w*compare.value/100, Y=r.y+r.h*.52;
+      if(e&&compare.value>0){
+        g.save();g.beginPath();g.rect(r.x,r.y,X-r.x,r.h);g.clip();
+        g.translate(r.x,r.y);
+        const mesh=kit.scene(view());
+        const pts=Array.from({length:mesh.nv},(_,i)=>kit.project(mesh,mesh.vp.subarray(i*3,i*3+3),r));
+        g.fillStyle=d.color('vellum');g.fillRect(0,0,r.w,r.h);
+        g.fillStyle=d.color('paper',.14);
+        for(let j=0;j<r.h;j+=14)for(let i=0;i<r.w;i+=14)g.fillRect(i,j,1.5,1.5);
+        for(const obj of [1,2,3]){
+          g.beginPath();
+          for(let i=0;i<mesh.nt;i++)if(mesh.tobj[i]===obj){
+            const [a,b,c]=mesh.tris[i].v.map(v=>pts[v]);
+            g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.lineTo(c.x,c.y);g.closePath();
+          }
+          g.strokeStyle=d.color(['','tile','fresh','gold'][obj],obj===3?.68:.9);
+          g.lineWidth=obj===3?.78:1.45;
+          g.stroke();
+        }
+        g.restore();
+      }
+      if(e&&compare.value>0&&compare.value<100){
+        g.fillStyle=white;g.fillRect(X-1,r.y,2,r.h);
+        g.beginPath();g.arc(X,Y,16,0,Math.PI*2);g.fill();
+        g.lineWidth=2;g.strokeStyle=bg;
+        for(const side of [-1,1]){g.beginPath();g.moveTo(X+3*side,Y-5);g.lineTo(X+8*side,Y);g.lineTo(X+3*side,Y+5);g.stroke()}
+      }
+      const label=tr('Work per frame','Работа на кадр');
+      const value=bills[e]!=null?num(bills[e]):'…';
+      const amount=e===LAST?ALL/4:ALL;
+      const note=tr('Render grid','Точек в сетке');
+      const frac=num(amount)+' / '+num(ALL);
+      const bar=(i,x0,y0,bw,bh,vertical)=>{
+        if(!bills[i])return;
+        const length=clamp((Math.log10(bills[i])-1)/(Math.log10(2e6)-1),.01,1);
+        g.fillStyle=i===e?hot:d.color('rack');
+        if(vertical)g.fillRect(x0,y0+bh*(1-length),bw,bh*length);
+        else g.fillRect(x0,y0,bw*length,bh);
       };
-      d.note(NOTES()[e]);
-
-      if (L.narrow) {
-        // the bills as a slim log column: hairlines at 100, 10,000 and a million
-        const C = L.col, top = C.y + 4, base = C.y + C.h - 14;
-        const Y = (v) => base - (Math.log10(v) - 1) / (Math.log10(2e6) - 1) * (base - top);
-        const step = C.w / WAYS, X = (k) => C.x + (k + 0.5) * step;
-        g.strokeStyle = d.color('grid');
-        g.lineWidth = 1;
-        g.beginPath();
-        for (const v of [100, 1e4, 1e6]) { const yy = Math.round(Y(v)) + 0.5; g.moveTo(C.x, yy); g.lineTo(C.x + C.w, yy); }
-        g.stroke();
-        g.strokeStyle = d.color('axis');
-        g.beginPath(); g.moveTo(C.x, Math.round(base) + 0.5); g.lineTo(C.x + C.w, Math.round(base) + 0.5); g.stroke();
-        bars(g, X, Y, base, clamp(step * 0.64, 4, 14), e);
-        // beneath the screen: this way's sums per frame, then the pixels meter
-        const B = L.below;
-        const label = kit.label(g, d, tr('Sums per frame', 'Вычислений на кадр'), B.x, B.y + 12, { size: 12 });
-        if (bills[e] != null) kit.label(g, d, num(bills[e]), B.x + B.w, B.y + 12, { size: 13, weight: 600, color: 'ink', align: 'right', max: B.w - label.w - 8 });
-        kit.meter(g, d, { x: B.x, y: B.y + 17, w: B.w }, pixels);
-        return;
+      if(narrow){
+        type(g,labels()[e],x,y+9,14,hot,'left',w*.46,700);
+        type(g,value+' '+tr('units','ед.'),x+w,y+9,14,white,'right',w*.52);
+        for(let i=0;i<8;i++){
+          const a=x+i*w/8;
+          bar(i,a+2,y+24,w/8-4,h-62,true);
+          type(g,String(i+1),a+w/16,y+h-28,11,i===e?hot:fade,'center');
+        }
+      }else{
+        type(g,label.toUpperCase(),x,y+12,12,fade,'left',w*.56,700);
+        type(g,value,x+w,y+12,20,white,'right',w*.44,690);
+        const dy=(h-84)/8;
+        for(let i=0;i<8;i++){
+          const yy=y+36+(i+.5)*dy;
+          if(i===e){g.fillStyle=d.color('rack',.25);g.fillRect(x-6,yy-dy*.48,w+12,dy*.96)}
+          type(g,'0'+(i+1),x,yy,12,i===e?hot:fade,'left',w*.1);
+          type(g,labels()[i],x+w*.12,yy,14,i===e?hot:white,'left',w*.43,i===e?750:490);
+          bar(i,x+w*.58,yy-5,w*.42,10,false);
+        }
       }
-
-      // the bill of this way, then the bill of every way on a logarithmic scale
-      const C = L.chart;
-      let y = C.y;
-      for (const line of kit.wrap(g, d, tr('Sums per frame', 'Вычислений на кадр'), C.w, 13)) { kit.label(g, d, line, C.x, y + 13, { max: C.w }); y += 17; }
-      if (bills[e] != null) kit.label(g, d, num(bills[e]), C.x, y + 16, { size: 14, weight: 600, color: 'ink', max: C.w });
-      y += 26;
-      const ax = kit.axis(g, d, { x: C.x, y, w: C.w, h: C.y + C.h - y }, {
-        x: { min: -0.6, max: LAST + 0.6, ticks: [], hide: true },
-        y: { min: 10, max: 2e6, log: true, ticks: [100, 1e4, 1e6], format: fmt },
-      });
-      bars(g, ax.X, ax.Y, ax.Y(10), clamp(ax.plot.w / (WAYS + 0.2) * 0.62, 5, 22), e);
-
-      // how many pixels were worked out this frame; the lighter rest came from earlier frames
-      kit.meter(g, d, L.meter, pixels);
+      const base=y+h-(narrow?9:25);
+      type(g,note,x,base,13,fade,'left',w*.56);
+      type(g,frac,x+w,base,14,cool,'right',w*.43,650);
+      if(!narrow){
+        g.fillStyle=d.color('rack');g.fillRect(x,y+h-9,w,6);
+        g.fillStyle=cool;g.fillRect(x,y+h-9,w*amount/ALL,6);
+      }
+      d.note(NOTES()[e]);
     });
   });
 })();
@@ -9461,7 +9759,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       const c = R.counts, k = size.value, f = SIZES[k][0] * SIZES[k][1] / OURS;
       // per-pixel counts grow with the pixels (Z21); the vertices do not
       const perPixel = c.bill - c.vertices, total = c.vertices + perPixel * f, filled = c.vertices + c.tests * f;
-      const narrow = kit.narrow(d), p = kit.pad(d);
+      const narrow = d.w < 652, p = kit.pad(d);
       let box;
       if (narrow) box = { x: p, y: p, w: d.w - 2 * p, h: d.h - 2 * p };
       else {
@@ -10821,7 +11119,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       // Z10: 28 operations to transform a vertex; its light sum, each centre tested and each
       // fragment count one each.
       const cpu = c.vertices * 28 + c.lightSums, card = c.tests + c.fragments;
-      const p = kit.pad(d), narrow = kit.narrow(d);
+      const p = kit.pad(d), narrow = d.w < 754;
       let scr, side;
       if (!narrow) {
         const sp = kit.split(d, { aspect: 4 / 3, side: 0.4, min: 240, gap: 24 });
@@ -10959,7 +11257,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     ];
   }
   function drawTerms(g, d, box, list, head) {
-    const narrow = kit.narrow(d), size = narrow ? 12 : 13;
+    const narrow = d.w < 754, size = narrow ? 12 : 13;
     const lines = kit.wrap(g, d, head, box.w, size);
     const headH = lines.length * (size + 4) + 8;
     const rowH = clamp((box.h - headH) / list.length, 20, 32);
@@ -10997,7 +11295,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       const R = panel(d, o);
       const p = kit.pad(d);
       let scr, side;
-      if (!kit.narrow(d)) {
+      if (d.w >= 754) {
         const sp = kit.split(d, { aspect: 4 / 3, side: 0.42, min: 260, gap: 24 });
         scr = sp.main; side = sp.side;
       } else {
@@ -11006,7 +11304,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
         side = { x: scr.x + scr.w + 12, y: p, w: d.w - p - scr.x - scr.w - 12, h: d.h - 2 * p };
       }
       kit.screen(g, d, scr, { pic: R, id: 'knobs' });
-      drawTerms(g, d, side, terms(Object.assign({ short: kit.narrow(d) }, o)), tr('One built-in formula, worked out at every vertex and mixed across each triangle',
+      drawTerms(g, d, side, terms(Object.assign({ short: d.w < 754 }, o)), tr('One built-in formula, worked out at every vertex and mixed across each triangle',
         'Одна встроенная формула: считается в каждой вершине и смешивается по треугольнику'));
       const n = R.counts.lightSums;
       d.note(n ? num(n) + ' ' + W.lightSums(n) + tr(' a frame, all at the vertices, for each lamp that is on', ' за кадр, все в вершинах, для каждой включённой лампы')
@@ -19613,6 +19911,87 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       sy = scr.y + scr.h + 10;
       sy += frameStrip(g, d, { x: side.x, y: sy, w: side.w }, (t * 3) % 8, !T.generate.value);
       if (!T.denoise.value && acc) kit.label(g, d, (narrow ? tr('paths: ', 'путей: ') : tr('paths per pixel so far: ', 'путей на пиксель: ')) + num(acc.pass) + tr(' of ', ' из ') + num(1000), side.x, sy + 12, { size: 12, color: 'ink-2', max: side.w });
+    });
+  });
+})();
+
+</script>
+<script>
+(() => {
+  const {kit:K,tr,num}=Explainer;
+  Explainer.demo('frame-inspector',d=>{
+    const move=d.slider({id:'motion',label:tr('Travel','Сдвиг'),min:0,max:100,step:1,value:65,format:n=>n+'%'});
+    const frame=d.slider({id:'frame',label:tr('Frame','Кадр'),min:0,max:3,step:1,value:2,format:n=>(n+1)+' / 4'});
+    const quarter=d.toggle({id:'quarter',label:tr('Quarter resolution','Четверть точек'),value:true});
+    const between=d.toggle({id:'between',label:tr('Blend in between','Смешать кадры'),value:true});
+    const error=d.toggle({id:'error',label:tr('Show error','Показать ошибку'),value:false});
+    let key='',sequence=[];
+    const render=(j,q)=>{
+      const scale=q?2:1;
+      const out=K.picture(d,{scene:{crate:(j/2-1)*move.value/100},w:96/scale,h:72/scale,light:'pixel',tex:'correct',filter:'bilinear',shadow:{size:64,bias:.35}});
+      return q?K.upscale(out,96,72,'bilinear'):out;
+    };
+    function rebuild(){
+      const s=[K.paints(d).key,move.value,quarter.value,between.value].join('|');
+      if(key===s)return;
+      key=s;
+      const a=render(0,quarter.value),b=render(4,quarter.value);
+      sequence=Array.from({length:4},(_,j)=>{
+        const ref=render(j,false),diff=K.buffer(96,72),out=between.value?K.buffer(96,72):render(j,quarter.value);
+        let count=0;
+        for(let i=0;i<6912;i++){
+          let gap=0;
+          for(let c=i*3;c<i*3+3;c++){
+            if(between.value)out.color[c]=a.color[c]*(1-j/4)+b.color[c]*(j/4);
+            gap=Math.max(gap,Math.abs(ref.color[c]-out.color[c]));
+          }
+          if(gap>=.08)count++;
+          diff.color.set(gap>=.08?[1,.35+.55*gap,.16]:[.15,.16,.31],i*3);
+        }
+        return {ref,diff,out,count};
+      });
+    }
+    let strip;
+    let anchor;
+    d.pointer({
+      axis:'x',
+      down:p=>{
+        const onStrip=strip&&p.y>=strip.y&&p.y<strip.end;
+        if(onStrip)frame.set(Math.floor((p.x-strip.x)/strip.w));
+        anchor={x:p.x,j:frame.value,onStrip};
+      },
+      drag:p=>frame.set(anchor.onStrip?Math.floor((p.x-strip.x)/strip.w):anchor.j+Math.round((p.x-anchor.x)*4/d.w))
+    });
+    d.draw(g=>{
+      rebuild();
+      const j=frame.value,s=sequence[j],W=d.w,H=d.h,small=W<570,p=small?12:22;
+      const white=d.color('paper'),mute=d.color('caption'),hot=d.color('signal'),mint=d.color('fresh');
+      const label=(v,x,y,w,c=white,size=14,align='center')=>{
+        g.fillStyle=c;g.font=d.font(size,620);g.textAlign=align;g.textBaseline='middle';g.fillText(v,x,y,w);
+      };
+      g.fillStyle=d.color('film');g.fillRect(0,0,W,H);
+      const work=(quarter.value?1728:6912)*(between.value?1:4);
+      const y=small?53:48;
+      label(tr('Samples per four frames','Проб на четыре кадра'),p,p+5,W*.52,mute,small?13:15,'left');
+      label(num(work)+' / '+num(27648),W-p,p+5,W*.39,mint,small?14:19,'right');
+      const w=(W-3*p)/2, h=(H-y-82)*.67, t=y+19;
+      const show=(src,x,txt,id)=>{
+        const q=K.fitRect({x,y:t,w,h},4/3);
+        label(txt,x+w/2,y,w,id==='ref'?white:hot);
+        K.screen(g,d,q,{pic:src,shadow:false,id});
+      };
+      show(s.ref,p,tr('Full render','Полный расчёт'),'ref');
+      show(error.value?s.diff:s.out,2*p+w,error.value?tr('Pixels over threshold','Выше порога'):tr('Your version','Ваш вариант'),'out');
+      const base=t+h+14,cell=(W-2*p)/4;
+      strip={y:base-10,end:H,x:p,w:cell};
+      for(let i=0;i<4;i++){
+        const q=K.fitRect({x:p+i*cell+4,y:base,w:cell-8,h:H-base-39},4/3);
+        K.screen(g,d,q,{pic:sequence[i].out,id:'frame'+i,shadow:false});
+        const real=!between.value||!i;
+        if(i===j){g.lineWidth=2;g.strokeStyle=hot;g.strokeRect(q.x-2,q.y-2,q.w+4,q.h+4)}
+        label((i+1)+'  '+(real?tr('Draw','Расчёт'):tr('Mix','Смесь')),p+(i+.5)*cell,H-19,cell-6,real?mint:mute,small?12:14);
+      }
+      d.note(tr('Frame ','Кадр ')+(j+1)+tr('  ·  Pixels over the error threshold — ','  ·  Пикселей с ошибкой выше порога — ')+num(s.count)+' / '+num(6912)+'.');
     });
   });
 })();

@@ -9,83 +9,86 @@
 <style>
 :root {
   color-scheme: light dark;
-  --bg: #f8f7f3;
-  --ink: #23221f;
-  --ink-2: #5a5852;
-  --muted: #8f8c84;
-  --grid: #e3e1d9;
-  --axis: #c6c3b8;
-  --wash: #efede7;
-  /* Shading: the highlight and shadow of drawn spheres, pale beads, raised controls. */
+  --bg: #f6f6fc;
+  --ink: #161d39;
+  --ink-2: #3e4c68;
+  --muted: #61708a;
+  --grid: #d7ddec;
+  --axis: #95a5c3;
+  --wash: #e9edf8;
   --hi: #ffffff;
-  --shade: #2b2540;
-  --bead-hi: #ffffff;
-  --bead-lo: #d9d6cc;
+  --shade: #12183d;
+  --bead-hi: #faffff;
+  --bead-lo: #a7b7d4;
   --lift: #ffffff;
-  --knob: #7c848c;
-  --c-blue: #3b82de;
-  --c-orange: #f07f2e;
-  --c-aqua: #1fae8b;
-  --c-yellow: #e9a400;
-  --c-magenta: #e0719f;
-  --c-green: #4e9f2a;
-  --c-violet: #7563df;
-  --c-red: #e24e4a;
+  --knob: #5545cb;
+  --c-blue: #126bd1;
+  --c-orange: #cb5907;
+  --c-aqua: #008476;
+  --c-yellow: #bc820b;
+  --c-magenta: #bd358d;
+  --c-green: #388432;
+  --c-violet: #7043c2;
+  --c-red: #cc304e;
   --font: system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --plate-paper: #fafcff;
+  --plate-type: #bfd7ff;
+  --plate-empty: #55e8be;
+  --plate-live: #60c7ff;
+  --plate-gold: #ffe094;
+  --plate-old: #ff9755;
+  --plate-night: #090e27;
+  --plate-sky: #233967;
 }
-
-/* Dark colours: when the system asks for them and the reader has not picked the light theme,
-   or when the reader picked the dark theme with the button in the corner. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #19191b;
-    --ink: #edece8;
-    --ink-2: #bdbbb2;
-    --muted: #85837c;
-    --grid: #2d2d2e;
-    --axis: #3f3e3d;
-    --wash: #262627;
-    --hi: #ffffff;
-    --shade: #000000;
-    --bead-hi: #9a9995;
-    --bead-lo: #4c4c4d;
-    --lift: #3b3b3d;
-    --knob: #9aa1a8;
-    --c-blue: #5a9cf2;
-    --c-orange: #f08b47;
-    --c-aqua: #33bf99;
-    --c-yellow: #d9a520;
-    --c-magenta: #e27aa8;
-    --c-green: #6dbb48;
-    --c-violet: #9d8ff5;
-    --c-red: #ee6b68;
+  --bg: #0f1224;
+  --ink: #f3f5ff;
+  --ink-2: #ced5ec;
+  --muted: #a0b1d0;
+  --grid: #2a344f;
+  --axis: #596888;
+  --wash: #1c233c;
+  --hi: #ffffff;
+  --shade: #080b18;
+  --bead-hi: #bdcdef;
+  --bead-lo: #69789d;
+  --lift: #323f66;
+  --knob: #9b8dff;
+  --c-blue: #62bdff;
+  --c-orange: #ffaa65;
+  --c-aqua: #64dfc6;
+  --c-yellow: #ffc454;
+  --c-magenta: #ff88c1;
+  --c-green: #8bd875;
+  --c-violet: #ba9bff;
+  --c-red: #ff687e;
   }
 }
-
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #19191b;
-  --ink: #edece8;
-  --ink-2: #bdbbb2;
-  --muted: #85837c;
-  --grid: #2d2d2e;
-  --axis: #3f3e3d;
-  --wash: #262627;
+  --bg: #0f1224;
+  --ink: #f3f5ff;
+  --ink-2: #ced5ec;
+  --muted: #a0b1d0;
+  --grid: #2a344f;
+  --axis: #596888;
+  --wash: #1c233c;
   --hi: #ffffff;
-  --shade: #000000;
-  --bead-hi: #9a9995;
-  --bead-lo: #4c4c4d;
-  --lift: #3b3b3d;
-  --knob: #9aa1a8;
-  --c-blue: #5a9cf2;
-  --c-orange: #f08b47;
-  --c-aqua: #33bf99;
-  --c-yellow: #d9a520;
-  --c-magenta: #e27aa8;
-  --c-green: #6dbb48;
-  --c-violet: #9d8ff5;
-  --c-red: #ee6b68;
+  --shade: #080b18;
+  --bead-hi: #bdcdef;
+  --bead-lo: #69789d;
+  --lift: #323f66;
+  --knob: #9b8dff;
+  --c-blue: #62bdff;
+  --c-orange: #ffaa65;
+  --c-aqua: #64dfc6;
+  --c-yellow: #ffc454;
+  --c-magenta: #ff88c1;
+  --c-green: #8bd875;
+  --c-violet: #ba9bff;
+  --c-red: #ff687e;
 }
 
 :root[data-theme="light"] { color-scheme: light; }
@@ -458,6 +461,242 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   .demo .segmented button { padding: 4px 10px; font-size: 14px; line-height: 1.2; }
 }
 
+.explainer main { padding-top: 76px; max-width: 662px; }
+.explainer p, .explainer li { text-wrap: pretty; }
+.explainer p { letter-spacing: -.01em; }
+.explainer h1, .explainer h2, .explainer h3 { text-wrap: balance; }
+.explainer h1, .explainer h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.05em;
+}
+.explainer h1 { font-size: clamp(46px, 8vw, 87px); margin: 0 0 20px; }
+.explainer h1 em { font-weight: inherit; color: var(--c-violet); }
+.explainer h2 { margin: 0 0 1.8rem; font-size: clamp(35px, 6vw, 60px); line-height: 1.04; }
+.explainer h3 { margin: 2.5em 0 .7em; font-size: 1.36rem; line-height: 1.25; letter-spacing: -.032em; }
+.explainer section { scroll-margin-top: 56px; }
+.explainer section + section { margin-top: clamp(66px, 10vw, 112px); }
+.explainer a.act {
+  color: color-mix(in srgb, var(--c-violet) 78%, var(--ink));
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 54%, transparent);
+  text-decoration-thickness: .09em;
+  font-weight: 550;
+  cursor: pointer;
+}
+.explainer a.act:hover { background: var(--wash); }
+.explainer :focus-visible { outline: 2px solid var(--knob); outline-offset: 3px; }
+.explainer figure.demo {
+  margin-block: 44px;
+  background-color: color-mix(in srgb, var(--bg) 47%, var(--hi));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--axis) 50%, transparent), 0 8px 22px -16px color-mix(in srgb, var(--shade) 38%, transparent);
+  border-radius: 4px;
+  font-family: var(--font);
+  overflow: clip;
+}
+.explainer figure.demo:has(:focus-visible) { overflow: visible; }
+.explainer figure.demo .stage {
+  background-color: color-mix(in srgb, var(--bg) 45%, var(--hi));
+  background-image: linear-gradient(135deg, color-mix(in srgb, var(--bg) 40%, transparent), transparent), linear-gradient(90deg, color-mix(in srgb, var(--axis) 8%, transparent) 1px, transparent 1px);
+  background-size: auto, 8.333% 100%;
+}
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) .explainer figure.demo,
+  :root:not([data-theme="light"]) .explainer figure.demo .stage { background-color: color-mix(in srgb, var(--bg) 64%, var(--wash)); }
+}
+:root[data-theme="dark"] .explainer figure.demo,
+:root[data-theme="dark"] .explainer figure.demo .stage { background-color: color-mix(in srgb, var(--bg) 64%, var(--wash)); }
+.explainer figure.demo .note {
+  margin: 0 auto;
+  padding: 12px 16px 16px;
+  max-width: 760px;
+  text-wrap: balance;
+  font-size: 15px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.explainer figure.demo .controls {
+  max-width: none;
+  border-top: 1px solid var(--grid);
+  background-color: var(--wash);
+  margin: 0;
+  padding: 14px max(10px, min(5vw - 30px, 64px));
+  gap: 10px 20px;
+}
+.explainer figure.demo .controls.wide { padding-left: 10px; padding-right: 10px; }
+.demo .controls[hidden], .demo .note[hidden] { display: none; }
+.demo button, .demo .segmented {
+  border-radius: 5px;
+  color: var(--ink);
+  background: var(--lift);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--axis) 50%, var(--grid)), 0 1px 0 var(--axis);
+}
+.demo .segmented { background: color-mix(in srgb, var(--grid) 56%, var(--wash)); padding: 2px; box-shadow: none; }
+.demo .segmented button { background: transparent; box-shadow: none; border-radius: 4px; }
+.demo .segmented button[aria-pressed="true"] { color: var(--bg); background: var(--ink); box-shadow: none; }
+.demo button:not([disabled]):hover { background: var(--c-violet); color: var(--bg); }
+.demo button:active { transform: translateY(1px); }
+.demo :is(.control.slider, .control.stepper) input[type="range"] { --track: color-mix(in srgb, var(--accent) 15%, var(--axis)); }
+.demo input[type="range"]::-webkit-slider-runnable-track { height: 5px; border-radius: 1px; }
+.demo input[type="range"]::-webkit-slider-thumb {
+  height: 25px;
+  width: 18px;
+  border: 2px solid var(--bg);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.demo input[type="range"]::-moz-range-thumb { height: 22px; width: 15px; border-radius: 4px; border: 2px solid var(--bg); }
+.demo .control.toggle input { border-radius: 5px; background: var(--muted); }
+.demo .control.toggle input::after { border-radius: 3px; }
+.demo .control.toggle input:checked { background: var(--accent); }
+.demo .control output { font-variant-numeric: tabular-nums; }
+.demo .control.stepper output { font-size: 14px; }
+.explainer [id="00-intro"] > p:first-child { font-size: clamp(18px, 2vw, 22px); line-height: 1.45; letter-spacing: -.022em; }
+.explainer figure[data-demo="revision"] { margin-top: 28px; }
+.explainer :is([data-demo="revision"], [data-demo="write-cost"]).demo {
+  background: var(--plate-night);
+  box-shadow: 0 14px 38px -22px color-mix(in srgb, var(--c-violet) 85%, var(--shade));
+}
+.explainer :is([data-demo="revision"], [data-demo="write-cost"]).demo .note {
+  color: var(--plate-type);
+  background: var(--plate-night);
+  padding: 11px 16px 15px;
+  max-width: 100%;
+}
+.explainer :is([data-demo="revision"], [data-demo="write-cost"]).demo .controls {
+  border: none;
+  padding-inline: 18px;
+}
+@media (max-width: 560px) {
+  .explainer main { padding-top: 65px; }
+  .explainer figure.demo { margin-block: 30px; }
+  .explainer figure.demo .controls { gap: 6px 10px; padding-block: 10px; }
+  .explainer figure.demo .note { font-size: 14px; padding: 7px 12px 13px; }
+  .explainer .demo button { min-height: 36px; }
+  .explainer h1 { font-size: clamp(35px, 11vw, 52px); }
+  .explainer :is([data-demo="revision"], [data-demo="write-cost"]).demo .controls { padding-inline: 12px; }
+}
+
+.explainer figure.demo { scroll-margin-top: 58px; }
+.explainer .page-switches {
+  inset: 0 0 auto;
+  height: 46px;
+  gap: 8px;
+  align-items: center;
+  padding: 0 clamp(10px, 3vw, 44px);
+  background: color-mix(in srgb, var(--bg) 96%, transparent);
+  box-shadow: 0 1px var(--grid);
+}
+.explainer .page-switches > *, .directory button {
+  background: none;
+  border-radius: 3px;
+  color: var(--ink);
+  font: 550 14px/1.5 var(--font);
+  padding: 4px 9px;
+}
+.explainer .page-switches > .open-index { display: inline-flex; align-items: center; gap: 6px; padding-left: 4px; }
+.explainer :is(.page-switches, .edition, .directory, .slice) svg {
+  stroke: var(--ink-2);
+  fill: none;
+  stroke-width: 1.65;
+  width: 32px;
+  flex: 0 0 auto;
+}
+.explainer :is(.page-switches, .edition, .directory, .slice) path + path {
+  stroke: var(--c-violet);
+  stroke-width: 3;
+}
+.explainer .page-switches .current-chapter {
+  min-width: 0;
+  margin-right: auto;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: default;
+  color: var(--ink-2);
+  border: 0;
+  font-size: 13px;
+}
+.explainer .page-switches .depth {
+  display: flex;
+  flex: 1;
+  border: 0;
+  max-width: 460px;
+  padding: 0;
+  margin-inline: 1.5vw;
+  gap: 3px;
+}
+.depth a { flex: 1; height: 36px; display: flex; align-items: center; }
+.depth a::before {
+  content: "";
+  background: var(--grid);
+  width: 100%;
+  height: 5px;
+}
+.depth a.past::before { background: var(--c-violet); }
+.depth a.here::before {
+  height: 12px;
+  background: linear-gradient(to right, var(--c-violet) var(--read), var(--axis) var(--read));
+}
+.depth a:hover::before, .depth a:focus-visible::before { background: var(--c-magenta); height: 14px; }
+.explainer .directory {
+  width: min(830px, 94vw);
+  max-height: 80vh;
+  border: none;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 5px;
+  box-shadow: 0 18px 64px -10px var(--shade);
+}
+.directory::backdrop { background: color-mix(in srgb, var(--shade) 73%, transparent); }
+.directory header { display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--grid); padding: 12px 18px; }
+.directory button { border: 1px solid var(--axis); cursor: pointer; }
+.directory nav { display: grid; gap: 2px 18px; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(10, auto); grid-auto-flow: column; padding: 14px; }
+.directory a { display: flex; align-items: center; gap: 9px; padding: 12px 10px; font-size: 15px; line-height: 1.35; text-decoration: none; scroll-margin-top: 66px; }
+.directory a[aria-current] { background: var(--grid); }
+.directory a:hover { background: var(--wash); }
+.explainer .directory svg { width: 43px; stroke-width: 2.6; }
+.explainer .directory svg path + path { stroke-width: 4; }
+.directory a span:first-child { color: var(--c-violet); font: 12px var(--mono); }
+.explainer .edition, .explainer .slice {
+  color: var(--c-violet);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 600 12px/1.4 var(--mono);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.explainer .edition { margin-bottom: 14px; }
+.explainer .edition svg { width: 49px; stroke-width: 2.3; }
+.explainer .slice { margin: 0 0 20px; }
+.explainer .slice svg { width: clamp(82px, 10vw, 120px); }
+.explainer .slice:after {
+  content: "";
+  flex: 1;
+  height: 8px;
+  background: repeating-linear-gradient(90deg, var(--axis) 0 1px, transparent 1px 6px);
+  mask-image: linear-gradient(90deg, #000, transparent);
+}
+@media(max-width: 780px) {
+  .directory nav { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
+  .explainer .page-switches .depth { position: absolute; top: 39px; left: 0; right: 0; margin: 0; max-width: none; pointer-events: none; }
+  .depth a { visibility: hidden; height: 8px; }
+  .depth a:before { visibility: visible; height: 3px; }
+  .depth a.here:before { height: 4px; }
+}
+@media(max-width: 560px) {
+  .explainer .page-switches { gap: 4px; }
+  .explainer .page-switches > * { font-size: 13px; padding-inline: 6px; }
+  .explainer .page-switches .current-chapter { font-size: 12px; }
+  .explainer .edition { font-size: 11px; margin-bottom: 10px; }
+  .explainer .page-switches .open-index { margin-right: auto; }
+  .explainer .page-switches .current-chapter { display: none; }
+}
+
 :root{--role-valid:var(--c-blue);--role-stale:var(--c-orange);--role-free:var(--c-aqua);--role-charge:var(--c-magenta);--role-signal:var(--c-violet);--role-fail:var(--c-red)}
 .role-valid{--c:var(--role-valid)}
 .role-stale{--c:var(--role-stale)}
@@ -471,19 +710,22 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <main>
 <h1>Как работают SSD</h1>
 <section id="00-intro">
-<p>Скопируйте файл 50&nbsp;ГБ на настольном компьютере 2009&nbsp;года&nbsp;— и успеете заварить чай: копирование займёт почти семь минут. На компьютере, купленном в этом году, оно займёт меньше четырёх секунд. Изменился накопитель&nbsp;— та часть компьютера, которая хранит ваши файлы, пока питание выключено. Ниже пять настоящих накопителей, по одному от каждого поколения, выполняют одну и ту же задачу по одним часам. Посмотрите на копирование, а потом <a class="act" data-act="hero" data-set="job=reads">дайте им вторую задачу</a>: прочитать тысячу мелких кусков, разбросанных по всему накопителю, по одному:</p>
+<p>Вы меняете строчку и сохраняете файл. Программа видит новую версию. А внутри твердотельного накопителя, или <strong>SSD</strong>, старые биты остались на месте. Какие из них он прочитает?</p>
+<figure class="demo" data-demo="revision" data-ratio="2:1"></figure>
+<p>Проследите за белой линией. <a class="act" data-act="revision" data-set="address=5,phase=before">До сохранения</a> по адресу 5 лежит первая версия. <a class="act" data-act="revision" data-set="phase=write">Запишите новую</a>. Теперь в памяти обе версии, но при чтении по-прежнему находится первая. <a class="act" data-act="revision" data-set="phase=mapped">Обновите карту адресов</a>, и результат поменяется. Старые биты остались там, где были.</p>
+<p>Каждый слой на рисунке обозначает одну <strong>страницу</strong> флеш-памяти. В нашей маленькой модели восемь страниц образуют <strong>блок</strong>. Стереть можно только целый блок. Прежде чем снова занять зачёркнутую страницу, придётся разобраться с семью соседними. В конце вы сами решите, сколько из них нужно спасти.</p>
+<h3>Два способа попросить данные</h3>
+<p>Как при таком количестве работы накопитель умудряется читать почти 15 гигабайт в секунду? Дадим пяти накопителям файл на 50 ГБ. В этой гонке учитывается только чтение при копировании. Скорость последовательного чтения возьмём из характеристик каждой модели. Время на запись копии считать не будем. Через 15 секунд часы пойдут быстрее.</p>
 <figure class="demo" data-demo="hero" data-ratio="16:9"></figure>
-<p>Копирование ускорялось ступенями. Каждый накопитель обгоняет предыдущий где вдвое, а где в шесть с небольшим раз, и новейший заканчивает в 118&nbsp;раз раньше жёсткого диска.</p>
-<p>С мелкими кусками история другая. SATA SSD (SATA&nbsp;— более старый из двух способов подключить накопитель, PCIe&nbsp;— более новый; о них раздел&nbsp;12) примерно в 140&nbsp;раз быстрее жёсткого диска, а дальше почти ничего не происходит: самый быстрый из накопителей, для которых цифра опубликована, всего вдвое быстрее SATA SSD, а производитель новейшего эту цифру уже вовсе не публикует.</p>
-<p>У большого скачка простая причина. Отправьте один и тот же запрос накопителям обоих видов:</p>
+<p>Первому накопителю требуется 400 секунд. Последний справляется за 3,4 секунды, примерно в 118 раз быстрее. Теперь <a class="act" data-act="hero" data-set="job=reads">прочитайте тысячу разбросанных фрагментов</a>. За каждым следующим обращаемся, только когда получен предыдущий.</p>
+<p>Уже первый SSD опережает жёсткий диск примерно в 140 раз. Самая быстрая модель, для которой опубликован такой показатель, обгоняет первый SSD всего вдвое. Для пятой модели производитель не приводит сопоставимого числа. Посмотрите, что внутри накопителя приходит в движение при каждом запросе.</p>
 <figure class="demo" data-demo="inside" data-ratio="16:9"></figure>
-<p>Жёсткий диск читает, двигая детали: пластина должна повернуться, а рычаг&nbsp;— качнуться. <strong>SSD</strong>, твердотельный накопитель,&nbsp;— это небольшая плата, на которой стоят <strong>контроллер</strong> (маленький компьютер, управляющий накопителем), немного оперативной памяти и несколько микросхем флеш-памяти, и не движется на ней ничего, кроме электронов. Он отвечает за миллионные доли секунды (микросекунды, мкс), а диску нужны тысячные (миллисекунды, мс).</p>
-<p>Остальное не так очевидно, потому что сама флеш-память вовсе не быстра. Чтение из неё занимает десятки микросекунд, а запись&nbsp;— намного больше. Поверх записанного писать нельзя. Каждый её участок изнашивается, и при каждом чтении она ошибается в нескольких битах. Своей скоростью SSD обязан тому, что построено вокруг флеш-памяти, и всякий раз, когда одна часть переставала быть самой медленной, её место занимала другая. Эта страница следит за тем, как самая медленная часть переходит с места на место.</p>
-<p>Она опирается на две предыдущие страницы: «<a href="../../how-cpus-work/ru/index.html">Как работает процессор</a>» (оттуда нужны транзисторы) и «<a href="../../how-operating-systems-work/ru/index.html">Как работает операционная система</a>» (оттуда&nbsp;— файлы и ядро). Прежде чем вскрывать SSD, посмотрим на машину, которую он заменил.</p>
+<p>Жёсткий диск перемещает рычаг и вращает пластину. На плате SSD <strong>контроллер</strong> управляет накопителем, в оперативной памяти лежат рабочие данные, а микросхемы флеш-памяти хранят файл даже без питания. SSD отвечает за миллионные доли секунды, микросекунды (мкс). Диску нужны тысячные доли, миллисекунды (мс).</p>
+<p>Нам пригодятся транзистор из статьи «<a href="../../how-cpus-work/ru/index.html">Как работает процессор</a>», а также файлы и ядро из статьи «<a href="../../how-operating-systems-work/ru/index.html">Как работает операционная система</a>». Для начала снимем крышку жёсткого диска.</p>
 </section>
 <section id="01-disk">
-<h2>Игла над вращающимся диском</h2>
-<p>Жёсткий диск в этой гонке&nbsp;— Seagate Barracuda 7200.12, распространённый настольный накопитель 2009&nbsp;года ёмкостью 1&nbsp;ТБ. Внутри него пластины, покрытые магнитной плёнкой, делают 7&nbsp;200&nbsp;оборотов в минуту. Биты лежат вдоль круговых дорожек, а рычаг несёт крохотную головку, которая читает всё, что проходит под ней. Чтобы прочитать одно место, рычаг должен добраться до нужной дорожки, а пластина&nbsp;— подвезти это место к головке. Пройдите по шагам одно чтение небольшого куска, 4&nbsp;КБ:</p>
+<h2>В ожидании оборота</h2>
+<p>Запросим 4 КБ у Seagate Barracuda 7200.12, настольного диска 2009 года ёмкостью 1 ТБ. Биты лежат на круговых дорожках магнитных пластин. Пластины делают 7200 оборотов в минуту. На рычаге закреплена крошечная читающая головка. Пусть накопитель точно знает, где ваши данные. Головка уже вышла на нужную дорожку. Чего ещё ей приходится ждать?</p>
 <figure class="demo" data-demo="disk-read" data-ratio="16:9"></figure>
 <p>Чтение ждёт дважды. Сначала рычаг: у этого накопителя в среднем 8,5&nbsp;мс, это <strong>перемещение головки</strong> (seek). Потом пластину: в среднем пол-оборота, 4,2&nbsp;мс, это <strong>поворот пластины</strong>. Само чтение 4&nbsp;КБ, пока они проходят под головкой, занимает 0,03&nbsp;мс. Вместе получается 12,7&nbsp;мс&nbsp;— <strong>время доступа</strong> накопителя. <a class="act" data-act="disk-read" data-call="again">Попробуйте другое место</a>: оба ожидания зависят от того, где головка стояла и куда ей нужно попасть, а само чтение остаётся тонкой полоской.</p>
 <h3>Вращать быстрее</h3>
@@ -505,10 +747,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Поэтому это ограничение стали обходить. Вот три обычных приёма: диски на 15&nbsp;000&nbsp;об/мин, вроде только что описанного, несколько дисков рядом и хранение недавно использованных данных в оперативной памяти:</p>
 <figure class="demo" data-demo="disk-tricks" data-ratio="16:9"></figure>
 <p>Каждый приём увеличивает число чтений в секунду. <a class="act" data-act="disk-tricks" data-set="disks=8">Восемь дисков</a> выполняют восемь чтений одновременно, 630 в секунду. Кэш, который <a class="act" data-act="disk-tricks" data-set="hits=90">отвечает на девять чтений из десяти</a>, снижает среднее ожидание до 1,3&nbsp;мс. Но посмотрите на последнее из чисел на рисунке. Чтение, которому нужно идти к пластине, по-прежнему занимает 12,7&nbsp;мс (или 5,7&nbsp;мс на дисках на 15&nbsp;000&nbsp;об/мин с их более быстрым рычагом), что бы вы ещё ни докупили.</p>
-<p>Никакая механика этот разрыв не закроет. Нужен был способ хранить биты без питания в чём-то таком, где двигаться нечему.</p>
+<p>Представьте, что мы убрали рычаг и мотор. К любому адресу можно обратиться по проводам. Но одно свойство диска нужно сохранить. Даже если на ночь выдернуть вилку из розетки, утром файлы окажутся на месте.</p>
 </section>
 <section id="02-cell">
-<h2>Ловушка для электронов</h2>
+<h2>Переключатель с памятью</h2>
 <p>Память без движущихся частей в компьютере уже есть: это оперативная память. Но она забывает всё в тот же миг, когда пропадает питание. Для хранения данных нужен переключатель, который помнит сам, так что начнём с переключателя. Это транзистор со <a href="../../how-cpus-work/ru/index.html#01-switch">страницы о процессоре</a>: канал из кремния между двумя контактами, а над ним, за тонким слоем изолятора,&nbsp;— затвор. Напряжение&nbsp;— это то, что толкает электроны; измеряют его в вольтах (В). Напряжение на затворе решает, пройдёт ли ток через канал. Медленно поднимайте это напряжение:</p>
 <figure class="demo" data-demo="switch" data-ratio="16:9"></figure>
 <p>Ниже 1&nbsp;В ток не идёт. Выше&nbsp;— канал проводит ток, и тем сильнее, чем выше напряжение. Напряжение, при котором транзистор открывается, называют его <strong>пороговым напряжением</strong>, или коротко порогом. На странице о процессоре было неважно, чему равно это число. Здесь в нём всё дело, потому что флеш-память хранит свой бит именно в этом числе.</p>
@@ -537,10 +779,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <figure class="demo" data-demo="cell-wear" data-ratio="16:9"></figure>
 <p>Часть электронов застревает в оксиде и остаётся там. Они сдвигают оба порога вверх, порог стёртой ячейки сильнее, и <span class="role-fail">зазор</span> между ним и напряжением чтения сужается. Для однобитных ячеек 2000-х годов производители обещали 100&nbsp;000&nbsp;циклов. Дальше стёртая ячейка может прочитаться как запрограммированная. (Кривая на рисунке моя собственная: я подобрал её так, чтобы она заканчивалась на этом обещанном числе.)</p>
 <p>Плавающий затвор предложили в 1967&nbsp;году в Bell Labs Давон Канг и Саймон Зи. К концу 1970-х память на его основе уже умели стирать электрически. В 1980&nbsp;году Фудзио Масуока в Toshiba начал перестраивать такую память так, чтобы большие её участки стирались быстро, за один приём, и, по одной из версий, его коллега сказал, что это стирание напоминает ему вспышку фотоаппарата (по-английски flash).</p>
-<p>Итак, у нас есть ячейка, которая помнит один бит без питания, меняет его только при напряжении около 20&nbsp;В и изнашивается. Накопителю таких ячеек нужны триллионы, и к каждой должны подходить провода.</p>
+<p>Теперь понятно, как старая версия файла переживает отключение питания. Заряд остаётся в ловушке. Чтобы изменить бит, нужно около 20 В, и при этом изнашивается оксид. В накопителе триллионы таких переключателей. Как обратиться к одному из них?</p>
 </section>
 <section id="03-array">
-<h2>Миллиарды ячеек, горстка проводов</h2>
+<h2>Как найти один бит среди миллиардов</h2>
 <p>Ячейке нужны по меньшей мере два провода: один к управляющему затвору, а другой&nbsp;— чтобы узнать, проводит ли она ток. Самый простой способ соединить много ячеек&nbsp;— сетка. Вдоль каждого ряда идёт <strong>линия слов</strong>, она соединяет управляющие затворы этого ряда. Вдоль каждого столбца идёт <strong>линия битов</strong>, и у каждой ячейки есть к ней собственный контакт. Выберите любую ячейку:</p>
 <figure class="demo" data-demo="nor-array" data-ratio="16:9"></figure>
 <p>На выбранную линию слов подаётся <span class="role-signal">напряжение чтения</span>, а на остальных напряжение держат таким низким, что их ячейки закрыты, что бы они ни хранили. Тогда пропустить ток на выбранную линию битов может только одна ячейка, и пропускает она его или нет&nbsp;— это и есть бит. Любую ячейку можно прочитать отдельно, и быстро. Цена показана на маленькой картинке рядом с сеткой. Вместе с контактом и зазорами, которые контакту нужны, ячейка занимает десять квадратов площади микросхемы (сторона квадрата равна самой тонкой линии, какую умеет рисовать завод), и сама ячейка&nbsp;— меньшая часть этой площади.</p>
@@ -567,11 +809,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Во что страница обходится приложению, которому нужен один-единственный байт? Запрашивайте ползунком больше байтов:</p>
 <figure class="demo" data-demo="page-wait" data-ratio="5:2"></figure>
 <p>На микросхеме NAND из сравнения первый байт приходит через 25&nbsp;мкс, потому что сначала нужно считать всю страницу, и только потом хоть что-то из неё можно выдать. После этого каждый следующий байт приходит за 0,025&nbsp;мкс, и <a class="act" data-act="page-wait" data-set="bytes=2048">вся страница</a> выходит за 76&nbsp;мкс. Флеш-память работает страницами. И всё же этот один байт приходит примерно в 500&nbsp;раз быстрее, чем с жёсткого диска из раздела&nbsp;1.</p>
-<p>Итак, с чтением всё ясно: подать напряжения на несколько проводов, подождать несколько десятков микросекунд, получить страницу. А вот с записью у флеш-памяти начинаются неудобства.</p>
+<p>Из ряда ячеек мы получили страницу с первой картинки. Чтение занимает десятки микросекунд. Попробуем обратную операцию. Если можно выбрать одну страницу для чтения, получится ли стереть только её?</p>
 </section>
 <section id="04-rules">
-<h2>Четыре неудобных правила</h2>
-<p>Пусть приложение меняет один байт в файле. Жёсткий диск идёт в нужное место и записывает новые байты поверх старых. Попробуем сделать то же на флеш-памяти. Дальше мы работаем с условным накопителем: 16&nbsp;блоков по 8&nbsp;страниц, в каждой странице 4&nbsp;КБ. Вот один из его блоков, заполненный данными трёх файлов: A, B и C. Страницу&nbsp;3 нужно изменить, а ячейка принимает новые данные только после стирания, так что попробуйте стереть страницу&nbsp;3:</p>
+<h2>Почему нельзя стереть одну страницу</h2>
+<p>Вернёмся к блоку из восьми страниц. В нашем накопителе 16 таких блоков, по 4 КБ на страницу. В настоящих микросхемах страниц в блоке куда больше. Здесь один блок делят три файла, A, B и C. Представьте, что на странице 3 изменился один байт. Попробуйте стереть эту страницу и сохранить остальные семь.</p>
 <figure class="demo" data-demo="erase-block" data-ratio="16:9"></figure>
 <p>Все восемь страниц <span class="role-free">пусты</span>. Напряжение стирания идёт не по линии слов. Его подают на кремниевую подложку под ячейками, а все ячейки блока сидят на одной общей подложке. Стереть одну страницу невозможно. Блок по самому своему устройству&nbsp;— наименьшее, что можно стереть, и стёртый блок читается как одни единицы.</p>
 <p>Тогда зачем вообще стирать? Почему бы не запрограммировать новые данные прямо поверх старых? Вот восемь ячеек, в которых буква A хранится как восемь битов. Выберите другую букву и запрограммируйте её поверх:</p>
@@ -595,14 +837,14 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Сто перезаписей в день&nbsp;— не преувеличение, когда каждое мелкое изменение перезаписывает целый блок. Вот весь условный накопитель, с которым обращаются как с диском. Файл A записан один раз, и его больше не трогают. Файл B маленький и меняется постоянно. В заголовке каждого блока указано число его стираний, а блок условного накопителя рассчитан на 100:</p>
 <figure class="demo" data-demo="hot-spot" data-ratio="16:9"></figure>
 <p>После 194&nbsp;записей один из двух блоков файла B стёрт 100&nbsp;раз и <span class="role-fail">выходит из строя</span>. Четырнадцать остальных блоков не стирались ни разу. Накопитель мёртв, хотя почти весь его ресурс не израсходован.</p>
-<p>Вот правила флеш-памяти: читать и программировать страницами, стирать только блоками, не программировать страницу второй раз, пока её не стёрли, и укладываться в ограниченное число стираний на блок. Если обращаться с флеш-памятью как с жёстким диском, она меняла бы данные медленнее диска и изнашивалась бы за считаные дни. Между компьютером и флеш-памятью должно что-то стоять.</p>
+<p>Программа хочет изменить страницу, а микросхеме приходится стирать блок. Если всегда писать на прежнее место, основная работа уходит на соседние страницы, и блок быстро изнашивается. Но где в просьбе «запиши страницу 5» сказано, что её нужно вернуть туда же?</p>
 </section>
 <section id="05-map">
-<h2>Никогда не писать дважды в одно место</h2>
-<p>Компьютер ничего не знает о страницах и блоках. Для него накопитель&nbsp;— это длинный ряд пронумерованных мест по 4&nbsp;КБ, и он говорит: «запиши это в номер&nbsp;5» или «прочитай номер&nbsp;5». Такой номер я буду называть <strong>адресом</strong>. (Официально он называется логическим адресом блока, LBA, и настоящая единица обычно равна 512&nbsp;байтам. Я считаю кусками по 4&nbsp;КБ: это одна страница условного накопителя. «Блок» в этом названии не имеет никакого отношения к блоку флеш-памяти.)</p>
-<p>Выход из тупика, которым кончился прошлый раздел,&nbsp;— перестать привязывать адрес к одной определённой странице. Пройдите по шагам запись в адрес, где уже лежат данные:</p>
+<h2>Адрес остаётся на месте</h2>
+<p>Число 5 на первой схеме — <strong>адрес</strong>. Компьютер может читать и писать по этому адресу. Точное положение ряда ячеек с данными нужно знать только накопителю. В модели на каждую страницу в 4 КБ приходится один адрес. В реальности логический адрес блока (LBA) часто обозначает 512 байт. К стираемому блоку флеш-памяти этот «блок» отношения не имеет.</p>
+<p>Вот знакомая нам белая линия, теперь в виде строки таблицы. Сохраните файл ещё раз по шагам. Следите за строкой 5 и количеством свободных страниц.</p>
 <figure class="demo" data-demo="redirect" data-ratio="16:9"></figure>
-<p>Новая версия программируется в следующую <span class="role-free">свободную</span> страницу. Страницу со старой версией никто не трогает: её только помечают как <span class="role-stale">устаревшую</span>. И ещё меняется одна строка таблицы, так что адрес&nbsp;5 теперь ведёт на новую страницу. Эта таблица&nbsp;— <strong>карта</strong> адресов, а страницы, на которые она указывает, называются <span class="role-valid">актуальными</span>. Ничего не стёрто, ни одна другая страница не скопирована: одна запись компьютера стоила одной запрограммированной страницы.</p>
+<p>Контроллер программирует следующую <span class="role-free">свободную</span> страницу. Прежняя становится <span class="role-stale">устаревшей</span>. Когда меняется строка 5, при чтении становится видна новая версия. Эта таблица — <strong>карта</strong> адресов. Страницы, на которые она указывает, называют <span class="role-valid">актуальными</span>. При сохранении мы записали одну страницу. Стирание отложили.</p>
 <p>С этого момента страница всегда находится в одном из трёх состояний, и их цвета сохранятся до конца статьи: <span class="role-free">свободная</span> (стёрта и готова к программированию), <span class="role-valid">актуальная</span> (нынешняя версия какого-то адреса) и <span class="role-stale">устаревшая</span> (старая версия, которую никто уже не запросит). Блок, который сейчас заполняется,&nbsp;— это <strong>блок записи</strong>, а отметка на его следующей свободной странице&nbsp;— <strong>указатель записи</strong>.</p>
 <p>Чтение тоже должно идти через карту: данные больше не лежат там, где их стоило бы искать по адресу. Выберите адрес, а потом перемешайте всё, перезаписав несколько адресов:</p>
 <figure class="demo" data-demo="lookup" data-ratio="16:9"></figure>
@@ -625,8 +867,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Каждая перезапись занимает <span class="role-free">свободную</span> страницу и оставляет после себя <span class="role-stale">устаревшую</span>. После 32&nbsp;перезаписей, а всего 128&nbsp;записей, свободные страницы кончаются, и накопитель больше не может принять ни одной записи. При этом четверть его флеш-памяти занята одними старыми версиями, которые никто никогда не прочитает. Место есть. Просто оно разбросано по блокам, где лежат и актуальные данные, а стирать флеш-память можно только целыми блоками.</p>
 </section>
 <section id="06-collect">
-<h2>Сборка мусора</h2>
-<p>Условный накопитель застрял: 32&nbsp;устаревшие страницы разбросаны по блокам, где лежат и актуальные данные. Выход&nbsp;— прибирать по одному блоку: перенести куда-нибудь всё, что ещё актуально, а потом стереть блок. Для этого «куда-нибудь» должно существовать, поэтому настоящий накопитель никогда не ждёт, пока свободные страницы кончатся. Он начинает уборку, пока у него ещё есть свободный блок или два. Пройдите одну такую уборку по шагам:</p>
+<h2>Цена свободного места</h2>
+<p>Допустим, остался один пустой блок. Можно принять ещё восемь записей. А куда потом деть нужные страницы, когда придётся что-нибудь стереть? Вот почему контроллер начинает освобождать место заранее. Посмотрите, что он сделает со старым блоком, в котором актуальны всего три страницы.</p>
 <figure class="demo" data-demo="collect-step" data-ratio="16:9"></figure>
 <p>Три <span class="role-valid">актуальные</span> страницы блока прочитаны и заново запрограммированы в блоке записи, их строки в карте теперь указывают на новые копии, а сам блок стёрт. Там, где не было ни одной <span class="role-free">свободной</span> страницы, их стало восемь, а потрачено три, так что накопитель выиграл пять. Ушло на это 2&nbsp;975&nbsp;мкс, и бо́льшая часть&nbsp;— на стирание. Это <strong>сборка мусора</strong>, или коротко сборка, а блок, который она выбирает,&nbsp;— <strong>жертва</strong>.</p>
 <p>Какой блок выбрать? Вот пять заполненных блоков с разным числом актуальных страниц. Выберите один и соберите его:</p>
@@ -653,11 +895,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Не меньше значит и то, в каком порядке идут записи. Сравните перезапись вразброс с записью всего накопителя подряд, от начала до конца, снова и снова:</p>
 <figure class="demo" data-demo="front-to-back" data-ratio="2:1"></figure>
 <p>При записи <a class="act" data-act="front-to-back" data-set="pattern=seq">подряд</a> соседние адреса лежат в одном блоке и заменяются один за другим, так что к моменту сборки все восемь страниц блока уже устарели. Переносить нечего, и усиление записи равно ровно 1. Большая копия&nbsp;— как раз такая запись. Мелкие записи вразброс&nbsp;— противоположная. От того, какая из двух достаётся накопителю, зависит, насколько тяжело ему приходится, и мы ещё вернёмся к этому в разделе&nbsp;15.</p>
-<p>Теперь накопитель может принимать записи бесконечно. Но каждый перенос программирует страницу, а каждая сборка&nbsp;— это стирание, так что по ходу дела он сам изнашивает собственную флеш-память. Причём неравномерно.</p>
+<p>Теперь место можно использовать снова. Каждый раз один из блоков теряет ещё один цикл стирания. Пусть половина накопителя занята фотографиями, которые никто не меняет. Какая половина раньше исчерпает свой запас циклов?</p>
 </section>
 <section id="07-wear">
-<h2>Равномерный износ</h2>
-<p>Карта избавила нас от горячей точки из раздела&nbsp;4&nbsp;— по крайней мере, так казалось. Вот условный накопитель с новой парой файлов, подобранной так, чтобы показать износ: A&nbsp;— 64&nbsp;страницы фотографий, которые записаны один раз и больше не меняются, и B&nbsp;— 16&nbsp;страниц базы данных, которые меняются постоянно. Данные, которые лежат без изменений, называют <strong>холодными</strong>, а те, что всё время меняются,&nbsp;— <strong>горячими</strong>. В заголовке каждого блока стоит его <strong>число стираний</strong> (накопитель ведёт этот счёт для каждого блока), а столбики ниже показывают те же числа рядом с пределом в 100:</p>
+<h2>Какой блок износится первым?</h2>
+<p>Файл A занимает 64 страницы с фотографиями. Файл B — база данных на 16 страниц, которые постоянно меняются. Фотографии называют <strong>холодными</strong> данными, а базу — <strong>горячими</strong>. Следите за <strong>счётчиком стираний</strong> над каждым блоком и за полосами внизу. В нашей модели у каждого блока 100 циклов. Достаточно ли перенаправлять записи, чтобы распределить износ равномерно?</p>
 <figure class="demo" data-demo="wear-uneven" data-ratio="16:9"></figure>
 <p>Записи в B ходят по кругу по восьми блокам, в которых нет фотографий. Эти блоки собираются и стираются снова и снова, а восемь блоков под фотографиями так и стоят на нуле. Первый блок доходит до предела через 5&nbsp;131&nbsp;запись. Это в 26&nbsp;раз лучше, чем 194 из раздела&nbsp;4, и всё равно к моменту, когда накопителю приходит конец, половина его остаётся неизношенной.</p>
 <p>Это исправляют ещё две идеи. Сравните все четыре правила, по которым может работать этот накопитель:</p>
@@ -678,8 +920,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Примерно к 2010&nbsp;году рецепт сложился полностью: карта, сборка мусора, TRIM, выравнивание износа. Одного у SSD ещё не было: дешевизны. В 2008&nbsp;году Intel X25-M стоил 595&nbsp;$ за 80&nbsp;ГБ. В двух наших задачах он читал 250&nbsp;МБ/с, вдвое быстрее жёсткого диска из раздела&nbsp;1, а на мелкое чтение отвечал за 85&nbsp;мкс, примерно в 150&nbsp;раз быстрее. Но терабайт флеш-памяти стоил тогда примерно в восемнадцать раз дороже терабайта на жёстком диске. Чтобы SSD перестал быть роскошью, каждая ячейка должна была хранить больше.</p>
 </section>
 <section id="08-bits">
-<h2>Больше одного бита в ячейке</h2>
-<p>В разделе&nbsp;2 нигде не говорилось, что плавающий затвор обязан быть либо пустым, либо полным. Заряд на нём&nbsp;— это количество, и порог плавно следует за этим количеством. Если накопитель умеет задать ячейке одно из четырёх количеств заряда и различить эти четыре при чтении, ячейка хранит два бита. С восемью количествами&nbsp;— три. Производители свои напряжения не публикуют, поэтому дальше пороги даны по шкале, которой пользуются исследователи, когда измеряют микросхемы: от 0 до 512&nbsp;единиц. Добавляйте биты:</p>
+<h2>Сколько битов помещается в ячейку?</h2>
+<p>Что, если переключатель может хранить больше, чем «включено» и «выключено»? Каждый лишний электрон сдвигает напряжение, при котором ячейка начинает проводить ток. Если удастся установить и различить четыре уровня заряда, получим четыре символа. Этого хватает на два бита. Восемь уровней дают три бита. Производители не раскрывают напряжения, поэтому возьмём исследовательскую шкалу от 0 до 512 единиц. Попробуйте вместить ещё один бит.</p>
 <figure class="demo" data-demo="levels" data-ratio="5:2"></figure>
 <p>Каждое такое количество&nbsp;— это <strong>уровень</strong>. Ячейки, которым задан один уровень, не оказываются все в точности на одном пороге. Они образуют <strong>горб</strong>, и между каждыми двумя соседними горбами стоит <span class="role-signal">напряжение чтения</span>. Каждый добавленный бит удваивает число уровней и вдвое сокращает место, которое достаётся каждому: 256&nbsp;единиц, затем 128, 64 и 32. В отрасли ячейки с одним, двумя, тремя и четырьмя битами называют SLC, MLC, TLC и QLC.</p>
 <p>Почему горбы, а не тонкие линии? Из-за лесенки импульсов из раздела&nbsp;4. Запрограммируйте страницу и посмотрите, где останавливаются её ячейки:</p>
@@ -708,8 +950,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Два бита в ячейке продемонстрировали в 1998&nbsp;году. Трёхбитные ячейки появились в потребительских SSD в 2012&nbsp;году, четырёхбитные&nbsp;— в 2018-м. Каждый шаг удешевлял гигабайт флеш-памяти и сдвигал горбы теснее. При трёх битах в мелкой ячейке они соприкасаются, и при каждом чтении такой страницы сколько-то её битов оказываются неверными.</p>
 </section>
 <section id="09-errors">
-<h2>Чтение сквозь шум</h2>
-<p>Сколько это&nbsp;— «сколько-то»? Страница современной микросхемы вмещает до 16&nbsp;КБ. Возьмите страницу такого размера, 131&nbsp;072&nbsp;бита, и прочитайте её при той доле ошибок до исправления, какая бывает у изношенного блока, 1 на 1&nbsp;000:</p>
+<h2>Как прочесть нечёткий сигнал</h2>
+<p>На странице в 16 КБ помещается 131 072 бита. Пусть в изношенном блоке на тысячу битов приходится одна ошибка чтения. Увидим ли мы хоть одну страницу без ошибок? Прочитайте несколько страниц до того, как контроллер успеет их исправить.</p>
 <figure class="demo" data-demo="every-read" data-ratio="16:9"></figure>
 <p><span class="role-fail">Неверных</span> битов около 131. <a class="act" data-act="every-read" data-call="read">Прочитайте другую страницу</a>&nbsp;— и неверными окажутся другие биты, примерно в том же количестве. Новые 3D-ячейки (раздел&nbsp;10) в измерениях из исследования 2018&nbsp;года показали от 1 до 4 на 10&nbsp;000, а это всё равно от 13 до 52 неверных битов на каждой странице. Микросхема флеш-памяти возвращает не то, что ей дали. Всё, что накопитель отдаёт компьютеру, по дороге исправлено.</p>
 <h3>Биты, которые указывают на ошибки</h3>
@@ -738,8 +980,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Исправление ошибок выиграло место, и плоская флеш-память его потратила. К 2014&nbsp;году ячейки были размером 15 или 16&nbsp;нм, держали всего около сотни электронов и чувствовали влияние соседей почти вдвое сильнее, чем предыдущее поколение. Их расчётное число циклов упало с 10&nbsp;000 до 3&nbsp;000 при двух битах и до 1&nbsp;000 при трёх, а их узоры были на грани того, что вообще удавалось напечатать. На этом плоская флеш-память остановилась.</p>
 </section>
 <section id="10-layers">
-<h2>Стройка вверх</h2>
-<p>Проследите за одной ячейкой, пока её уменьшают. Её плавающий затвор сужается, сужается и промежуток до соседних ячеек. Две вещи вместе с ней не уменьшаются: оксид, который должен оставаться толщиной около 8&nbsp;нм, чтобы годами удерживать заряд, и напряжение от 18 до 20&nbsp;В, без которого сквозь оксид такой толщины не туннелировать. Уменьшите ячейку:</p>
+<h2>Многоэтажная микросхема</h2>
+<p>Уменьшите ячейку. Плавающий затвор сужается, соседи становятся ближе. Чтобы удержать заряд на годы, слой оксида по-прежнему должен быть толщиной около 8 нм. Туннелирование сквозь него всё ещё требует от 18 до 20 В. Что происходит с электрическим полем в сужающемся зазоре?</p>
 <figure class="demo" data-demo="planar-wall" data-ratio="16:9"></figure>
 <p>При <a class="act" data-act="planar-wall" data-set="size=18">18&nbsp;нм</a> линия слов, на которой идёт программирование, и соседняя с ней лежат так близко, что поле между ними достигает примерно 10&nbsp;МВ/см (миллионов вольт на сантиметр), а это близко к тому, что выдерживает изолятор между ними. (Эта цифра для 18&nbsp;нм&nbsp;— опубликованная оценка. Значения для других размеров&nbsp;— мой пересчёт этой оценки: считается, что к промежутку приложено всё напряжение программирования.)</p>
 <p>По пути вниз ячейка растеряла и электроны, и циклы, и расстояние до соседей: это видно по подписям на рисунке. Поколения 15 и 16&nbsp;нм пошли в производство в 2014&nbsp;году, и для каждого производителя этот шаг оказался последним или предпоследним.</p>
@@ -767,8 +1009,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Один кристалл 3D&nbsp;флеш-памяти вмещает теперь около терабита, 125&nbsp;ГБ, на крохотном кусочке кремния. Но взгляните на его скорость. Кристаллы, описанные с 2021 по 2023&nbsp;год, читают страницу за время от 34 до 50&nbsp;мкс, дольше, чем микросхема 2004&nbsp;года, а тот, что поставил рекорд записи, когда его показали в начале 2023&nbsp;года, выдал 194&nbsp;МБ/с. Самый новый накопитель из гонки в начале страницы читает 14&nbsp;800&nbsp;МБ/с, а записывает, как написано на коробке, 13&nbsp;400. Один кристалл медленный.</p>
 </section>
 <section id="11-controller">
-<h2>Компьютер внутри накопителя</h2>
-<p>Вот этот кристалл за работой. Он разделён на четыре <strong>плоскости</strong>: каждая&nbsp;— массив блоков с собственными схемами считывания, так что одновременно можно читать или программировать четыре страницы:</p>
+<h2>Внутри контроллера</h2>
+<p>Может ли медленный кристалл выдать четыре страницы за время чтения одной? Разделим его на четыре <strong>плоскости</strong>. В каждой свой массив блоков и свои схемы считывания. На этой микросхеме все четыре плоскости могут одновременно читать или программировать по странице.</p>
 <figure class="demo" data-demo="one-die" data-ratio="16:9"></figure>
 <p>Плоскость читает страницу примерно за 45&nbsp;мкс, и это внутри диапазона, опубликованного для таких кристаллов. Когда читают все четыре плоскости, кристалл каждые 45&nbsp;мкс отдаёт 64&nbsp;КБ, около 1,4&nbsp;ГБ/с. <a class="act" data-act="one-die" data-set="job=write">При записи</a> по три бита на ячейку кристалл выдаёт 0,19&nbsp;ГБ/с: это был рекорд, когда его показали в начале 2023&nbsp;года.</p>
 <p>На коробке самого нового накопителя из гонки в начале страницы написано: 14,8&nbsp;ГБ/с при чтении и 13,4&nbsp;ГБ/с при записи. Чтобы читать с такой скоростью, понадобилось бы одиннадцать таких кристаллов, а чтобы записывать&nbsp;— семьдесят один. (Производители не сообщают, какие кристаллы стоят в их накопителях. Кристалл на рисунке собран из опубликованных цифр для нескольких кристаллов в предположении, что страница занимает 16&nbsp;КБ, и до конца раздела заменяет их все.)</p>
@@ -797,11 +1039,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Вся эта работа оборачивается нагревом, причём на плате размером с пластинку жевательной резинки. Заставьте накопитель работать на полную:</p>
 <figure class="demo" data-demo="heat" data-ratio="16:9"></figure>
 <p>SATA-накопитель Samsung 2018&nbsp;года потреблял не больше 4,5&nbsp;Вт. В спецификациях PCIe-накопителей Samsung указаны средние значения от 5 до 6&nbsp;Вт и пиковые от 8,5 до 10&nbsp;Вт. Один накопитель новейшего поколения начинает сбрасывать скорость при 81&nbsp;°C и отключается при 90&nbsp;°C. В моей простой модели нагрева накопитель без радиатора, который постоянно потребляет 9&nbsp;Вт, меньше чем за минуту доходит до 81&nbsp;°C, а дальше работает примерно на трёх четвертях своей скорости. <a class="act" data-act="heat" data-set="sink=true">С радиатором</a> он до этой температуры не доходит вовсе.</p>
-<p>Итак, накопитель&nbsp;— это компьютер, который командует толпой медленных кристаллов, и если кристаллов достаточно, то тому, сколько он может перекачивать внутри, почти нет предела. Довольно скоро это стало больше, чем мог пропустить кабель к компьютеру.</p>
+<p>Теперь у контроллера две задачи. Для каждой правки он должен найти свободную страницу. При этом ему нужно загрузить работой сразу много кристаллов. Пусть они одновременно закончили чтение. Успеет ли соединение с компьютером передать все эти байты?</p>
 </section>
 <section id="12-link">
-<h2>Узким местом становится кабель</h2>
-<p>Два SATA SSD Samsung, старшая модель 2018&nbsp;года с двумя битами на ячейку и модель 2020&nbsp;года с четырьмя, читают с одной и той же скоростью 560&nbsp;МБ/с. Это число задают не накопители. <strong>SATA</strong>&nbsp;— это кабель и разъём, которыми жёсткие диски пользуются с 2003&nbsp;года, и после последнего шага вперёд по скорости, в 2009&nbsp;году, он пропускает 600&nbsp;МБ/с. Всё, что связывает накопитель с компьютером, я буду называть <strong>соединением</strong>. Дайте накопителю флеш-память побыстрее:</p>
+<h2>Как загрузить линию связи</h2>
+<p>Возьмём два накопителя Samsung. Один хранит по два бита в ячейке, другой по четыре. Первый вышел в 2018 году, второй в 2020-м. Оба читают со скоростью 560 МБ/с. У обоих интерфейс <strong>SATA</strong>, знакомый по жёстким дискам с 2003 года. Версия 2009 года передаёт 600 МБ/с. Назовём канал связи с компьютером <strong>соединением</strong>. Поставьте в накопитель микросхемы побыстрее.</p>
 <figure class="demo" data-demo="sata-wall" data-ratio="16:9"></figure>
 <p>Сколько бы ни могла отдать флеш-память, до компьютера доходит не больше 600&nbsp;МБ/с. Intel X25-M в 2008&nbsp;году читал со скоростью 250&nbsp;МБ/с. Samsung 860 PRO в 2018&nbsp;году читал 560&nbsp;МБ/с, а это 93&nbsp;% предела, и 870 QVO 2020&nbsp;года читал те же 560&nbsp;МБ/с. В спецификации этого накопителя сказано, что он «приближается к пределу производительности, доступной с интерфейсом SATA». Окажись за этим кабелем флеш-память из предыдущего раздела, четыре пятых её скорости пропадали бы зря.</p>
 <p>Кабель был только половиной беды. Вторая половина&nbsp;— правила, по которым компьютер разговаривает с SATA-накопителем: набор правил под названием AHCI. Их писали для диска с одним рычагом, который всё равно умеет делать только одно дело за раз. Пусть чтения отправляет больше ядер процессора:</p>
@@ -832,7 +1074,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Приложение, которое читает один мелкий кусок, дожидается его и только потом просит следующий, по-прежнему каждый раз ждёт накопитель около 45&nbsp;мкс. А когда накопитель способен отвечать на миллион команд в секунду, становится заметной другая цена: работа, которую операционная система проделывает над каждой из них.</p>
 </section>
 <section id="13-software">
-<h2>Мешает операционная система</h2>
+<h2>От программы до накопителя</h2>
 <p>Приложение, которое читает файл, с накопителем не разговаривает. Оно делает <a href="../../how-operating-systems-work/ru/index.html#03-modes">системный вызов</a>, а всё остальное берёт на себя ядро, центральная часть операционной системы. Ядро проверяет, нет ли данных уже в памяти, в его <a href="../../how-operating-systems-work/ru/index.html#13-crash">страничном кэше</a>. Если нет, оно выясняет, где лежит файл, собирает запрос, передаёт его драйверу и усыпляет приложение до тех пор, пока <a href="../../how-operating-systems-work/ru/index.html#04-interrupts">прерывание</a> не сообщит об ответе.</p>
 <p>Вот этот путь с секундомером, измеренный на Linux в 2019&nbsp;году. Накопитель здесь особенный: он сделан не из флеш-памяти и отвечает за 7&nbsp;мкс (о нём пойдёт речь в разделе&nbsp;16), поэтому программная часть хорошо видна. Пройдите путь по шагам:</p>
 <figure class="demo" data-demo="kernel-path" data-ratio="16:9"></figure>
@@ -862,11 +1104,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Тот же ход мысли помогает расшифровать тест скорости. Обычная программа для таких тестов выводит четыре строки с подписями вроде RND4K Q32T16. Выберите строку:</p>
 <figure class="demo" data-demo="bench-rows" data-ratio="16:9"></figure>
 <p>Строки SEQ читают один большой файл подряд, от начала до конца, а строки RND читают куски по 4&nbsp;КБ вразброс. Q&nbsp;— это число чтений в работе на один поток, а T&nbsp;— число потоков. Значит, <a class="act" data-act="bench-rows" data-set="row=seq">верхняя строка</a> измеряет соединение: 7&nbsp;450&nbsp;МБ/с у 990 PRO. <a class="act" data-act="bench-rows" data-set="row=deep">RND4K Q32T16</a> держит в работе 512&nbsp;мелких чтений и измеряет, сколько кристаллов может работать одновременно: 1,4&nbsp;млн в секунду, 5&nbsp;734&nbsp;МБ/с. <a class="act" data-act="bench-rows" data-set="row=q1">RND4K Q1T1</a> читает по одному куску: 22&nbsp;000 в секунду, то есть 90&nbsp;МБ/с. Строки одного и того же накопителя различаются в восемьдесят раз. Запуск приложения или открытие проекта больше всего похожи на последнюю строку.</p>
-<p>У обычного SSD программная часть составляет теперь около десятой доли мелкого чтения, а остальное&nbsp;— флеш-память, которую никакая операционная система не поторопит. Со скоростью на этом всё. Но накопитель&nbsp;— это ещё и то, чему вы доверяете свои данные, и подвести он может не одним способом.</p>
+<p>В нашем примере с мелким чтением на программы уходит около десятой части времени. Вернёмся к сохранению файла. Что, если во время обновления карты кто-то выдернул вилку из розетки?</p>
 </section>
 <section id="14-failure">
-<h2>Как умирает накопитель</h2>
-<p>У жёсткого диска есть мотор, подшипники и рычаг, и всё это изнашивается. В SSD ничего не движется. Так от чего же умирают SSD? Вот тысяча SSD в работе рядом с тысячей жёстких дисков. Пусть пройдут годы:</p>
+<h2>Что переживёт отключение питания?</h2>
+<p>Прежде чем отключить питание, разделим два случая. Можно потерять последнюю несохранённую правку. А можно лишиться доступа ко всему накопителю. Начнём со второго случая. Понаблюдайте за тысячей SSD и тысячей жёстких дисков в работе. В какой группе с годами выйдет из строя больше устройств?</p>
 <figure class="demo" data-demo="two-deaths" data-ratio="16:9"></figure>
 <p>В одном большом парке накопителей за год выходил из строя примерно один SSD из ста, чуть меньше, чем жёстких дисков того же возраста на той же работе: с них загружались серверы. Если бы такие годовые доли сохранялись, за пять лет из тысячи SSD не стало бы 51, а из тысячи жёстких дисков&nbsp;— 67. От чего умер каждый накопитель, в этих записях не сказано. Но когда обозреватели однажды нарочно записывали небольшие потребительские накопители до смерти, те выдержали от 728&nbsp;ТБ до более чем 2&nbsp;400&nbsp;ТБ, а при 20&nbsp;ГБ в день это век и больше.</p>
 <p>В новости попадали смерти другого рода. <a class="act" data-act="two-deaths" data-set="bug=true,years=4">Включите ошибку</a>: в одной партии накопителей для дата-центров ошибка в прошивке навсегда останавливала каждый накопитель ровно через 32&nbsp;768&nbsp;часов работы, и накопители, включённые одновременно, одновременно и вышли из строя, спустя 3&nbsp;года и 270&nbsp;дней.</p>
@@ -896,11 +1138,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <figure class="demo" data-demo="shred" data-ratio="16:9"></figure>
 <p>Нули легли в другие страницы. Секрет по-прежнему лежит во флеш-памяти, в страницах, помеченных как устаревшие, и тот, кто выпаяет микросхемы, сможет его прочитать. Исследователи, которые именно так и поступили, обнаружили, что программы для перезаписи отдельного файла оставляли восстановимыми до трёх четвертей его содержимого.</p>
 <p>Работает другое: встроенная в накопитель команда, которая <a class="act" data-act="shred" data-call="sanitize">стирает все блоки</a>, включая те, на которые не указывает ни один адрес. Её называют <strong>надёжным стиранием</strong>. (После него стоит проверить результат. В том же исследовании из семи накопителей, у которых стирание удалось проверить, четыре выполнили его надёжно, а один сообщил об успехе, хотя все данные остались на месте.) Или же, если накопитель шифрует всё, что хранит, можно <a class="act" data-act="shred" data-call="key">выбросить ключ</a>: все страницы остаются, и ни одну нельзя прочитать.</p>
-<p>Почти всё это относилось к накопителю в ПК, который большую часть дня простаивает и в паузах наводит порядок. Дата-центр записывает на свои накопители днём и ночью.</p>
+<p>В паузах между сохранениями контроллер освобождает место и разгружает быстрый кэш. Сколько времени займёт следующая запись, если пауз вообще нет?</p>
 </section>
 <section id="15-datacentre">
-<h2>Накопители, которые не отдыхают</h2>
-<p>Все уловки потребительского накопителя держатся на времени простоя. SLC-кэш освобождается, когда накопитель больше ничем не занят, а сборка навёрстывает своё в паузах. Уберите паузы. Вот потребительский накопитель и накопитель для дата-центров; скорость каждого показана как доля от цифры на его собственной коробке:</p>
+<h2>Самый медленный запрос</h2>
+<p>Если долго писать без остановки, накопителю придётся собирать мусор и переносить данные из SLC-кэша прямо во время приёма новых данных. Сравните два SSD, один для дома, другой для дата-центра. Который из них дольше удержится вблизи заявленной скорости?</p>
 <figure class="demo" data-demo="burst-vs-steady" data-ratio="16:9"></figure>
 <p>Потребительский накопитель пишет со скоростью, указанной на коробке, пока не заполнится кэш, а это случается, когда записано 4&nbsp;% его объёма. Дальше он держит 58&nbsp;% этой скорости. Накопитель для дата-центров поступает наоборот. Пока он пуст, он пишет более чем вчетверо быстрее, чем написано на коробке. Потом включается сборка, скорость опускается до цифры на коробке и на ней остаётся. На его коробке указана скорость в установившемся режиме из раздела&nbsp;6, то есть та, которую накопитель держит сколько угодно долго: её измеряют только после того, как накопитель заполнили и писали на него, пока скорость не перестала меняться.</p>
 <p>(Сам спуск нарисован, а не измерен. Настоящие у него только два конца: восемь пустых накопителей вместе принимали 4,7&nbsp;млн записей в секунду, по 587&nbsp;500 на каждый, а спецификация обещает 135&nbsp;000.)</p>
@@ -921,11 +1163,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>У дата-центров есть ещё одна гонка: за объём. Пройдите по годам:</p>
 <figure class="demo" data-demo="giants" data-ratio="16:9"></figure>
 <p>Самый большой SSD у Solidigm в 2023&nbsp;году вмещал 61&nbsp;ТБ, а у Kioxia в 2025&nbsp;году вмещает 246&nbsp;ТБ; в обоих по четыре бита на ячейку. Жёсткие диски Seagate для дата-центров выросли с 24&nbsp;ТБ у показанной здесь модели 2023&nbsp;года до <a class="act" data-act="giants" data-set="year=2026">44&nbsp;ТБ в 2026&nbsp;году</a>. На петабайт теперь нужно пять таких SSD или двадцать три таких жёстких диска.</p>
-<p>И всё же все эти SSD&nbsp;— флеш-память. Чтение занимает около 45&nbsp;мкс, и ничего нельзя перезаписать, не стерев перед этим. Неужели нет памяти побыстрее?</p>
+<p>Даже если поручить организацию записей целому серверу, стирать всё равно придётся блоками. Можно ли сделать ячейку, которая позволяет изменить один бит прямо на месте?</p>
 </section>
 <section id="16-beyond">
-<h2>После флеш-памяти</h2>
-<p>Одна цифра с 2020&nbsp;года почти не сдвинулась. Мелкое чтение, если делать их по одному, занимает около 45&nbsp;мкс, и почти всё это время флеш-память читает страницу. Чтобы сдвинуть эту цифру всерьёз, нужна ячейка другого рода. В 2017&nbsp;году Intel начала продавать такую: её разработали вместе с Micron под названием 3D XPoint, а продавали под маркой Optane. Выберите ячейку и запишите в неё бит:</p>
+<h2>Чем заменить флеш-память?</h2>
+<p>Попробуйте внести ту же правку в память другого типа. В 2017 году Intel начала продавать накопители Optane на базе 3D XPoint, технологии, которую она разработала вместе с Micron. Выберите ячейку. Какие из соседних ячеек придётся изменить вместе с ней?</p>
 <figure class="demo" data-demo="crosspoint" data-ratio="16:9"></figure>
 <p>Ячейка стоит там, где провод строки пересекается с проводом столбца, и этих двух проводов достаточно, чтобы выбрать именно её. Такую память я буду называть памятью с <strong>ячейками на пересечениях</strong>. Здесь нет ни транзистора, ни цепочки, ни страницы. Бит хранится как электрическое сопротивление ячейки, высокое или низкое. (О том, из чего сделана ячейка, спорят. Те, кто разбирал микросхемы, называют это материалом с фазовым переходом, а Intel говорила, что это не так.) А главное, запись меняет одну эту ячейку, прямо на месте. Ничего не стирается заранее и ничего не переносится в другое место, так что правила раздела&nbsp;4 о страницах, блоках и стирании здесь не действуют.</p>
 <p>Что это дало? Устройте ей гонку с флеш-памятью в том единственном, в чём флеш-память перестала улучшаться:</p>
@@ -942,10 +1184,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>А жёсткий диск из раздела&nbsp;1? Его выпускают до сих пор, и причина тому одна. Проследите за ценой терабайта:</p>
 <figure class="demo" data-demo="disks-stay" data-ratio="16:9"></figure>
 <p>В 2003&nbsp;году терабайт флеш-памяти стоил в 255&nbsp;раз дороже терабайта на жёстком диске. В 2008&nbsp;году&nbsp;— в 18&nbsp;раз, в <a class="act" data-act="disks-stay" data-set="year=2018">2018&nbsp;году</a>&nbsp;— в 4,4&nbsp;раза, а в <a class="act" data-act="disks-stay" data-set="year=2023">2023&nbsp;году</a>, на котором этот ряд заканчивается,&nbsp;— в 2,4&nbsp;раза. Флеш-память закрыла большую часть разрыва, но так и не весь. Там, где данные в основном лежат и читаются редко, рычаг над пластиной по-прежнему самое дешёвое для них место.</p>
-<p>Итак, флеш-память остаётся, жёсткий диск остаётся, а ячейки, которая обогнала обоих по скорости, больше нет. Остался вопрос, с которого началась эта страница.</p>
+<p>Накопитель, который быстрее всех справлялся с одиночным чтением, исчез. Флеш-память и жёсткие диски остались. Теперь мы можем объяснить результаты обеих гонок и посчитать, во что обошлось первое сохранение.</p>
 </section>
 <section id="17-today">
-<h2>Куда уходит время сегодня</h2>
+<h2>Цена чтения и записи</h2>
 <p>Почему одно мелкое чтение занимает около 50&nbsp;мкс на накопителе, который за секунду перекачивает гигабайты? Теперь у нас есть все части ответа. Проследите с секундомером за одним чтением через всю машину. Накопитель здесь&nbsp;— участник гонки на PCIe&nbsp;4, новейший из тех, для которых производитель публикует эту цифру:</p>
 <figure class="demo" data-demo="one-read" data-ratio="16:9"></figure>
 <p>Ядро тратит около 3&nbsp;мкс на пути вниз (раздел&nbsp;13). В кольцо кладут элемент и пишут в звонок (раздел&nbsp;12). Контроллер находит страницу в своей карте (раздел&nbsp;5). Затем один кристалл читает одну страницу, и на это уходят почти все 45&nbsp;мкс накопителя (разделы&nbsp;3 и&nbsp;8). Байты проходят по шине меньше чем за 2&nbsp;мкс, контроллер проверяет и исправляет их (раздел&nbsp;9), и ещё 2&nbsp;мкс нужно ядру, чтобы разбудить приложение.</p>
@@ -963,9 +1205,14 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Что каждый шаг значит для человека за рабочим столом? Выберите шаг вперёд:</p>
 <figure class="demo" data-demo="feel" data-ratio="16:9"></figure>
 <p>Уход с жёсткого диска ускорил всё: большую копию в 4,5&nbsp;раза, а мелкие чтения в 140&nbsp;раз. Этот шаг почувствовали все. <a class="act" data-act="feel" data-set="step=s2">Уход с SATA</a> ускорил большие копии в 13&nbsp;раз, помог игре, написанной для быстрых накопителей, а запуск Windows оставил таким же, каким он был. <a class="act" data-act="feel" data-set="step=s3">Самый новый шаг</a> заметен на больших копиях и почти нигде больше.</p>
-<p>А вот и табло, с которого начиналась страница, теперь заполненное целиком:</p>
+<p>Сравните две гонки. Какой шаг дал наибольший выигрыш в каждой задаче?</p>
 <figure class="demo" data-demo="scoreboard" data-ratio="2:1"></figure>
-<p>Со времён жёсткого диска копирование большого файла ускорилось в 118&nbsp;раз, за четыре шага, каждый от двух до шести с небольшим раз. Первый шаг: флеш-память заняла место рычага на том же кабеле, что был у диска. Остальные три: соединения становились шире, и заполняло их всё больше кристаллов, работающих одновременно. Мелкое чтение ускорилось в 279&nbsp;раз, и почти всё это дал один шаг, уход с вращающегося диска: на все остальные пришлось лишь двукратное ускорение. Сегодняшние скорости настоящие, и это скорости толпы. Сама флеш-память не быстра и никогда быстрой не была.</p>
+<p>Чтение 50 ГБ ускорилось в 118 раз за четыре шага. Параллельно работало больше кристаллов, а более широкие соединения успевали передавать результат. К четвёртому накопителю мелкое чтение ускорилось в 279 раз. Из них уже первый SSD дал выигрыш в 140 раз. Именно тогда исчезло ожидание головки и поворота пластины. А на чтение одной страницы время нужно до сих пор.</p>
+<h3>Во что обошлась правка?</h3>
+<p>Вот те самые два блока, с которых мы начали. Снова измените данные по адресу 5. Теперь потребуем от контроллера сразу же освободить блок A, даже если он мог бы подождать. Возьмём времена работы ячеек нашего условного накопителя и выполним операции по очереди. Сколько страниц придётся запрограммировать ради одной правки?</p>
+<figure class="demo" data-demo="write-cost" data-ratio="2:1"></figure>
+<p>Одна новая страница и семь уцелевших соседей дают восемь записей. <a class="act" data-act="write-cost" data-set="edits=1,phase=erase">Завершите стирание</a>. Считаем 300 мкс на правку, семь раз по 25 мкс на чтение и по 300 мкс на запись, ещё 2000 мкс на стирание. Всего 4575 мкс работы внутри микросхемы. Большую её часть контроллер может отложить.</p>
+<p>Теперь <a class="act" data-act="write-cost" data-set="edits=8,phase=copy">измените все восемь страниц до сборки мусора</a>. Сколько осталось золотых полос? <a class="act" data-act="write-cost" data-set="phase=erase">Сотрите A</a>. Вы заплатили за те же восемь записей и одно стирание. Но теперь каждая запись была нужна вам самим. Усиление записи упало с восьми до единицы.</p>
 </section>
 <section id="18-reading">
 <h2>Что почитать дальше</h2>
@@ -987,9 +1234,9 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </ul>
 </section>
 <section id="19-final">
-<h2>Напоследок</h2>
-<p>Скопируйте большой файл на новом компьютере, и через несколько секунд всё готово. Теперь вы можете сказать, что произошло за эти секунды. Толпа кристаллов принимала данные одновременно, по одному биту на ячейку, потому что с тремя вышло бы слишком медленно. Карта, в которой на каждые 4&nbsp;КБ приходится строка, переписывалась в оперативной памяти. Позже, когда никто не смотрел, накопитель свернул эти данные в более плотные ячейки, перенёс страницы из наполовину устаревших блоков, стёр эти блоки и сосчитал каждое стирание.</p>
-<p>Ни одну отдельную ячейку всё это быстрой не делает. Электроны по-прежнему туннелируют сквозь тонкую стену оксида, одна лесенка импульсов за другой, почти так же, как в 1990-е годы. Изменилось всё, что их окружает, и я надеюсь, что разбирать это вам было так же интересно, как мне.</p>
+<h2>Вернёмся к файлу</h2>
+<p>Когда вы сохранили файл, адрес для программы остался прежним. Контроллер нашёл свободную страницу, поместил туда новые биты и поправил карту. Белая линия переместилась. Старые биты могли лежать на месте, пока накопителю снова не понадобился их блок.</p>
+<p>В следующий раз, когда увидите на коробке скорость накопителя, подумайте об условиях испытания. Мог ли контроллер читать десятки страниц одновременно? Успевал ли он освобождать место между записями? Результат зависит и от того, какие данные лежат по соседству с вашими, и от того, какие запросы приходят следом.</p>
 </section>
 </main>
 <script>
@@ -1704,7 +1951,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       if (!d) return;
       try { applyAct(d, a.dataset.set, a.dataset.call); } catch (err) { warn(d.id, err.message); }
       const r = f.getBoundingClientRect();
-      if (r.top < 0 || r.bottom > innerHeight) f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (r.top < 48 || r.bottom > innerHeight) f.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: r.height > innerHeight - 56 ? 'start' : 'center' });
     });
 
     pageSwitches();
@@ -1777,6 +2025,113 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   // Fixed chips in the corner: a button that switches the colour theme, and a link to the same
   // page in each other language (one per <link rel="alternate" hreflang> that build.mjs wrote).
   // A language link keeps the reader's place and carries any theme the reader picked.
+  function installIndex(chips) {
+    const primary = tr('Chapters', 'Главы');
+    const title = document.querySelector('main h1');
+    const heading = title.textContent.split(/(SSDs?)/);
+    title.replaceChildren(heading[0], el('em', { text: heading[1] }), heading[2] || '');
+    const slices = [
+      ['M10 10H37V26H10ZM63 25H90V41H63Z', 'M18 18H30M71 33H83M38 18H50V33H62'],
+      ['M52 25A19 19 0 1 0 14 25A19 19 0 1 0 52 25M35 25A2 2 0 1 0 31 25A2 2 0 1 0 35 25', 'M74 9L42 28L77 17ZM75 11H83V19H75Z'],
+      ['M8 26H92V43H8ZM31 19H69V23H31ZM31 5H69V13H31Z', 'M12 26V34H26V26M74 26V34H88V26M38 21H45M47 21H54M56 21H63'],
+      ['M12 9H88M12 19H88M12 29H88M12 39H88M23 3V45M41 3V45M59 3V45M77 3V45', 'M55 15H63V23H55ZM12 19H55M59 23V45'],
+      ['M14 6H86V43H14ZM14 15H86M14 24H86M14 33H86', 'M18 29H82M93 6V43M90 6H96M90 43H96'],
+      ['M7 6H33V42H7ZM7 18H33M7 30H33M62 6H90V42H62ZM62 18H90M62 30H90', 'M10 24H49V12H85M54 7L59 12L54 17'],
+      ['M9 6H32V42H9ZM9 18H32M9 30H32M67 6H90V42H67ZM67 18H90M67 30H90', 'M16 9L25 15M16 15L25 9M16 33L25 39M16 39L25 33M19 24H50V12H75M61 7L66 12L61 17'],
+      ['M10 6H26V42H10ZM33 6H49V42H33ZM56 6H72V42H56ZM79 6H95V42H79Z', 'M13 34H23M36 35H46M59 14H69M82 36H92M62 6L67 10L62 15'],
+      ['M7 38Q11 38 14 19Q18 2 22 19Q25 38 29 38Q33 38 36 19Q40 2 44 19Q47 38 51 38Q55 38 58 19Q62 2 66 19Q69 38 73 38Q77 38 80 19Q84 2 88 19Q91 38 95 38', 'M29 5V42M51 5V42M73 5V42'],
+      ['M6 26H17V8H29V26H40V8H52V26H64V8H76V26H90', 'M38 33L47 41L66 18'],
+      ['M7 5H93M7 12H93M7 19H93M7 26H93M7 33H93M7 40H93', 'M20 2V44H28V2M46 2V44H54V2M72 2V44H80V2'],
+      ['M32 5H68V41H32ZM9 11H32M9 19H32M9 27H32M9 35H32M68 11H91M68 19H91M68 27H91M68 35H91', 'M40 13H60V33H40ZM50 13V33M40 23H60'],
+      ['M6 9H91M6 19H91M6 29H91M6 39H91', 'M16 7H32V11H16ZM63 17H79V21H63ZM27 27H43V31H27ZM56 37H72V41H56Z'],
+      ['M7 6H35V16H7ZM7 20H35V30H7ZM7 34H35V44H7ZM63 12H92V38H63Z', 'M35 11H49V39H35M35 25H72M57 20L62 25L57 30'],
+      ['M12 11H88V39H12ZM88 20H94V30H88Z', 'M49 4L39 26H53L48 45L65 21H52L58 4Z'],
+      ['M10 5H90V42H10ZM10 17H90M10 29H90M21 5V42', 'M68 11H74M77 11H83M68 23H74M77 23H83M68 35H74M77 35H83'],
+      ['M17 43L50 5M34 43L67 5M51 43L84 5M7 15H94M7 24H94M7 33H94', 'M55 19H64V28H55Z'],
+      ['M10 7H90V15H10ZM10 21H90V29H10ZM10 35H90V43H10Z', 'M14 11H79M14 25H46M14 39H20'],
+      ['M13 9H39L50 15V43L39 37H13ZM50 15L61 9H87V37H61L50 43', 'M21 18H38M21 25H38M62 18H79M62 25H79'],
+      ['M12 7H39V41H12ZM12 18H39M12 29H39M61 7H88V41H61ZM61 18H88M61 29H88', 'M65 23L72 30L84 13']
+    ];
+    function glyph(i) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 100 48');
+      svg.setAttribute('aria-hidden', 'true');
+      for (const d of slices[i]) {
+        const shape = document.createElementNS(svg.namespaceURI, 'path');
+        shape.setAttribute('d', d);
+        svg.appendChild(shape);
+      }
+      return svg;
+    }
+    const sections = Array.from(document.querySelectorAll('main > section[id]'));
+    const outline = el('dialog', { class: 'directory', 'aria-label': primary });
+    const close = el('button', { type: 'button', text: tr('Close', 'Закрыть') });
+    const entries = el('nav', { 'aria-label': primary });
+    outline.append(el('header', {}, [el('strong', { text: primary }), close]), entries);
+    document.body.appendChild(outline);
+    close.addEventListener('click', () => outline.close());
+    outline.addEventListener('click', e => {
+      if (e.target.closest('a') || e.target === outline) outline.close();
+    });
+    const show = el('button', { type: 'button', class: 'open-index', 'aria-haspopup': 'dialog' }, [glyph(10), el('span', { text: primary })]);
+    const progress = el('div', { class: 'depth' });
+    const current = el('span', { class: 'current-chapter' });
+    chips.prepend(show, current, progress);
+    const names = sections.map((section, i) => {
+      const name = i ? section.querySelector('h2').textContent : tr('Where did the old version go?', 'Куда делась старая версия?');
+      const number = section.id.slice(0, 2);
+      const row = el('a', { href: '#' + section.id }, [el('span', { text: number }), glyph(i), el('span', { text: name })]);
+      entries.appendChild(row);
+      progress.appendChild(el('a', { href: '#' + section.id, 'aria-label': name, title: name }));
+      if (i) {
+        const ribbon = el('div', { class: 'slice' }, [
+          glyph(i), el('span', { text: tr('Chapter ', 'Глава ') + number })
+        ]);
+        section.prepend(ribbon);
+      } else {
+        const count = section.parentElement.querySelectorAll('figure[data-demo]').length;
+        title.before(el('div', { class: 'edition' }, [glyph(10), el('span', { text: 'NAND  /  ' + num(count) + tr(' experiments', ' экспериментов') })]));
+      }
+      return number + '  /  ' + name;
+    });
+    let selected = -1;
+    function syncIndex() {
+      const p = placeNow();
+      const last = scrollY + innerHeight >= ROOT.scrollHeight - 1;
+      const i = last ? sections.length - 1 : Math.max(0, sections.findIndex(s => p && p.id === s.id));
+      if (i !== selected) {
+        selected = i;
+        current.textContent = names[i];
+        [...entries.children].forEach((a, j) => {
+          if (j === i) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+          progress.children[j].className = j === i ? 'here' : j < i ? 'past' : '';
+        });
+      }
+      progress.children[i].style.setProperty('--read', (last ? 100 : (p?.part || 0) * 100) + '%');
+    }
+    addEventListener('scroll', syncIndex, { passive: true });
+    addEventListener('resize', syncIndex);
+    syncIndex();
+    show.addEventListener('click', () => {
+      outline.showModal();
+      entries.children[selected].scrollIntoView({ block: 'nearest' });
+      entries.children[selected].focus({ preventScroll: true });
+    });
+    for (const a of document.querySelectorAll('a[data-act]')) {
+      a.setAttribute('role', 'button');
+      a.tabIndex = 0;
+      a.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          a.click();
+        }
+      });
+    }
+    for (const f of document.querySelectorAll('figure[data-demo]')) f.id = 'lab-' + f.dataset.demo;
+  }
+
+
   function pageSwitches() {
     const system = matchMedia('(prefers-color-scheme: dark)');
     const isDark = () => (themeChoice() || (system.matches ? 'dark' : 'light')) === 'dark';
@@ -1798,7 +2153,14 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
     const hashNow = () => {
       const p = placeNow(), parts = [];
-      if (p) parts.push('at=' + p.id + ':' + p.part.toFixed(3));
+      const target = document.elementFromPoint(innerWidth / 2, innerHeight * PROBE)?.closest('figure[data-demo]');
+      if (target && target.id) {
+        const r = target.getBoundingClientRect();
+        parts.push('at=' + target.id + ':' + ((innerHeight * PROBE - r.top) / r.height).toFixed(3));
+        const demo = demos.get(target.dataset.demo);
+        const settings = Array.from(demo.controls.values()).filter(c => c.kind !== 'button');
+        if (settings.length) parts.push('inputs=' + encodeURIComponent(JSON.stringify(settings.map(c => c.value))));
+      } else if (p && scrollY > 48) parts.push('at=' + p.id + ':' + p.part.toFixed(3));
       if (themeChoice()) parts.push('t=' + themeChoice());
       return parts.length ? '#' + parts.join(',') : '';
     };
@@ -1812,11 +2174,32 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       chips.appendChild(a);
     }
     document.body.appendChild(chips);
+    installIndex(chips);
 
     // Where to start: the place a language link handed over, else an ordinary #anchor (the browser
     // has gone there already), else the place kept from the last visit.
     const m = /^#at=([a-z0-9-]+):([0-9.]+)/.exec(location.hash);
-    if (m) goToPlace(m[1], +m[2]);
+    if (m) {
+      const demo = demos.get(m[1].replace(/^lab-/, ''));
+      const encoded = /,inputs=([^,]+)/.exec(location.hash);
+      if (demo && encoded) {
+        try {
+          const values = JSON.parse(decodeURIComponent(encoded[1]));
+          const settings = Array.from(demo.controls.values()).filter(c => c.kind !== 'button');
+          if (Array.isArray(values)) settings.forEach((c, i) => {
+            const value = values[i];
+            if (c.kind === 'select') {
+              if (c.options.includes(value)) c.set(value);
+            } else if (c.kind === 'toggle') {
+              if (typeof value === 'boolean') c.set(value);
+            } else if (Number.isFinite(value) && value >= c.min && value <= c.max) c.set(value);
+          });
+        } catch (_) { /* A malformed fragment still opens the requested figure. */ }
+      }
+      goToPlace(m[1], +m[2]);
+    } else if (/^#(?:lab-|[0-9]{2}-)/.test(location.hash)) {
+      requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'start' }));
+    }
     else if (!location.hash || /^#t=/.test(location.hash)) resumePlace();
     rememberPlace();
   }
@@ -1863,7 +2246,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   // Documented in API.md ("Shading"). The page's demos/_kit.js adds its scene items to this object.
 
   const TAU = Math.PI * 2;
-  const KIT = { STYLE: { line: 2, thin: 1.5, hair: 1, radius: 8, barRadius: 4, bar: 8, dim: 0.3 } };
+  const KIT = { STYLE: { line: 2, thin: 1.5, hair: 1, radius: 4, barRadius: 2, bar: 8, dim: 0.3 } };
   const stateBegin = (g, s) => {
     g.save();
     if (s.dim) g.globalAlpha *= KIT.STYLE.dim;
@@ -1879,8 +2262,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     if (!s.ghost) {
       const a = s.fail ? Math.min(s.alpha == null ? 0.25 : s.alpha, 0.3) : s.alpha == null ? 0.22 : s.alpha;
       const gr = g.createLinearGradient(0, geo.y, 0, geo.y + Math.max(1, geo.h));
-      gr.addColorStop(0, d.color(role, a * 0.55));
-      gr.addColorStop(1, d.color(role, Math.min(1, a * 1.55)));
+      const band = Math.min(.18, 2.5 / Math.max(1, geo.h));
+      gr.addColorStop(0, d.color(role, Math.min(1, a * 1.3)));
+      gr.addColorStop(band, d.color(role, a * .64));
+      gr.addColorStop(1 - band, d.color(role, Math.min(1, a * 1.12)));
+      gr.addColorStop(1, d.color(role, Math.min(1, a * 1.75)));
       g.fillStyle = gr;
       g.fill();
     }
@@ -2280,7 +2666,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
  *
  * STYLE
  * - Strokes: bodies 2px (ST.line), parts and pages 1.5px (ST.thin), grid and leaders 1px (ST.hair).
- * - Corners: bodies 8px (ST.radius), small parts 4px, pages and cells 3px (ST.pageRadius).
+ * - Corners: bodies 4px (ST.radius), small parts 4px, pages and cells 1.5px (ST.pageRadius).
  * - Text: labels 13px (ST.label) in 'ink-2'; small labels 12px (ST.small), never smaller; values
  *   14px weight 600 in 'ink'; a value in a role uses kit.roleText. Muted ('muted') only for axis
  *   numbers and footers.
@@ -2310,7 +2696,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   const E = Explainer;
   const kit = E.kit;
   const ST = kit.STYLE;
-  Object.assign(ST, { label: 13, small: 12, value: 14, gap: 8, pageRadius: 3, chip: 20, leader: 1 });
+  Object.assign(ST, { label: 13, small: 12, value: 14, gap: 8, pageRadius: 1.5, chip: 20, leader: 1 });
   const tr = (a, b) => E.tr(a, b);
   const num = (n, k) => E.num(n, k);
   const NB = ' ';
@@ -2547,9 +2933,46 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     g.beginPath();
     kit.rrect(g, geo.x, geo.y, geo.w, geo.h, geo.r == null ? ST.radius : geo.r);
     kit.paint(g, d, { y: geo.y, h: geo.h }, s);
+    if (geo.w >= 26 && geo.h >= 16 && !(s && (s.ghost || s.line === 0 || s.dim))) {
+      g.save();
+      const x = geo.x, y = geo.y, w = geo.w, h = geo.h;
+      const inset = 1 + rr(geo);
+      g.fillStyle = d.color('hi', d.dark ? .12 : .54);
+      g.fillRect(x + inset, y + 1, w - 2 * inset, 1);
+      g.fillStyle = d.color((s && s.role) || 'ink-2', .22);
+      g.fillRect(x + inset, y + h - 2.5, w - 2 * inset, 1.5);
+      g.restore();
+    }
   };
   const rawBall = kit.ball;
-  kit.ball = function (g, d, geo, s) { if (!(geo.r < 0)) rawBall(g, d, geo, s); };
+  kit.ball = function (g, d, geo, s) {
+    if (geo.r < 0) return;
+    rawBall(g, d, geo, s);
+    if (s && s.role === 'charge' && !s.ghost && geo.r >= 3.2) {
+      g.save();
+      if (s.dim) g.globalAlpha *= ST.dim;
+      g.fillStyle = d.color(d.dark ? 'shade' : 'hi');
+      g.fillRect(geo.x - geo.r * .62, geo.y - .7, geo.r * 1.24, 1.4);
+      g.restore();
+    }
+  };
+
+  kit.hatch = function (g, d, r, role, alpha, spacing) {
+    if (!r || r.w < 7 || r.h < 6) return;
+    g.save();
+    g.beginPath();
+    g.rect(r.x + 1, r.y + 1, r.w - 2, r.h - 2);
+    g.clip();
+    g.strokeStyle = d.color(role, alpha);
+    g.lineWidth = 1;
+    g.beginPath();
+    for (let x = r.x - r.h; x < r.x + r.w; x += spacing || 6) {
+      g.moveTo(x, r.y + r.h);
+      g.lineTo(x + r.h, r.y);
+    }
+    g.stroke();
+    g.restore();
+  };
 
   // A body that hides what lies under it: the page background, then the translucent body.
   kit.opaque = function (g, d, geo, s) {
@@ -2857,6 +3280,21 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       g.beginPath(); kit.rrect(g, geo.x, geo.y, geo.w, geo.h, geo.r); g.stroke();
       g.restore();
     }
+    if (!st.ghost && !st.dashed) {
+      g.save();
+      if (st.dim) g.globalAlpha *= ST.dim;
+      if (state === 'stale') kit.hatch(g, d, r, 'stale', .5, 5);
+      if (state === 'valid') {
+        const h = Math.min(2.5, r.h * .18);
+        g.fillStyle = d.color(role, .88);
+        g.fillRect(r.x + 1, r.y + r.h - h - 1, Math.max(0, r.w - 2), h);
+      }
+      if (state === 'free' && !st.label && r.w > 10) {
+        g.fillStyle = d.color('free', .57);
+        g.fillRect(r.x + r.w * .34, r.y + r.h * .5 - .5, r.w * .32, 1);
+      }
+      g.restore();
+    }
     if (st.parts > 1) {
       g.save();
       if (st.dim) g.globalAlpha *= ST.dim;
@@ -2928,6 +3366,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       }
       const alpha = wear > 0 ? 0.04 + 0.5 * wear : 0.05;
       kit.box(g, d, { x: B.x, y: B.y, w: B.w, h: B.h, r: Math.min(5, B.w / 4) }, { role: wear > 0 ? 'fail' : 'ink-2', alpha, line: markRole ? ST.line : ST.thin, stroke: markRole || 'axis', dim: bs.dim, ghost: bs.ghost });
+      if (showHead && !bs.ghost && B.head.h > 0) {
+        g.fillStyle = d.color(markRole || 'ink-2', bs.dim ? .05 : .12);
+        g.fillRect(B.x + 1, B.head.y, B.w - 2, B.head.h);
+      }
       if (showHead && bs.text !== '') {
         kit.label(g, d, bs.text, B.x + B.w / 2, B.head.y + B.head.h / 2 + 1.5, { size: ST.small, weight: 500, align: 'center', baseline: 'middle', color: bs.mark === 'write' ? 'signal' : markRole ? 'ink' : wear > 0.5 ? 'ink' : 'muted', dim: bs.dim });
       }
@@ -3120,8 +3562,16 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     const hiRole = (k) => (s.hi === k ? { stroke: 'ink', line: ST.line } : null);
 
     paintRect(L.body, Math.min(6 * u, 8), look(0.1, hiRole('body')));
+    kit.hatch(g, d, L.body, 'ink-2', s.dim ? .05 : .21, 7);
     paintRect(L.source, 4 * u, look(0.3, hiRole('source')));
     paintRect(L.drain, 4 * u, look(0.3, hiRole('drain')));
+    g.save();
+    if (s.dim) g.globalAlpha *= ST.dim;
+    for (const contact of [L.source, L.drain]) {
+      g.fillStyle = d.color('ink-2', .6);
+      g.fillRect(contact.x + contact.w * .12, contact.y + contact.h - 3, contact.w * .76, 2);
+    }
+    g.restore();
     if (s.conduct > 0) {
       const c = L.channel, a = clamp(s.conduct, 0, 1);
       kit.ribbon(g, d, { x: L.source.x + L.source.w - 2 * u, y: c.y, w: L.drain.x - L.source.x - L.source.w + 4 * u, h: c.h }, { role: s.streamRole || 'valid', alpha: 0.12 + 0.2 * a, edgeAlpha: 0.25 + 0.4 * a, dim: s.dim });
@@ -3164,6 +3614,15 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     }
     const gateRole = s.gateRole || null;
     paintRect(L.cg, 3 * u, gateRole ? { role: gateRole, alpha: 0.34, line: ST.thin, dim: s.dim } : look(0.34, hiRole('cg')));
+    g.save();
+    if (s.dim) g.globalAlpha *= ST.dim;
+    g.fillStyle = d.color(gateRole || 'signal', .47);
+    for (let x = L.cg.x + 4; x < L.cg.x + L.cg.w - 4; x += 5) {
+      g.fillRect(x, L.cg.y + 1.5, 1.5, Math.min(4, L.cg.h * .23));
+    }
+    g.fillStyle = d.color('charge', .25);
+    g.fillRect(L.oxide.x, L.oxide.y + L.oxide.h - 2, L.oxide.w, 1.5);
+    g.restore();
     if (s.hi && L[s.hi] && ['oxide', 'ins', 'channel'].includes(s.hi)) kit.ring(g, d, L[s.hi], { role: 'ink', gap: 6, width: ST.thin });
 
     const n = Math.min(s.electrons || 0, L.cap);
@@ -3266,6 +3725,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       const h = (r.h - 2 * k) * lv;
       kit.box(g, d, { x: r.x + k, y: r.y + r.h - k - h, w: r.w - 2 * k, h, r: Math.min(rad - 1, h / 2) }, { role: o.role || 'charge', alpha: 0.5, line: 0, dim: o.dim, fail: o.fail });
     }
+    if (r.w > 14 && r.h > 12 && !o.ghost) {
+      g.fillStyle = d.color('ink-2', o.dim ? .15 : .45);
+      g.fillRect(r.x + r.w * .22, r.y + 1, r.w * .56, 1.5);
+    }
     if (o.bit != null && o.bit !== '') {
       const size = r.w >= 30 ? ST.label : ST.small;
       if (kit.measure(g, d, o.bit, size, 600) <= r.w - 2 && size <= r.h) kit.label(g, d, o.bit, r.x + r.w / 2, r.y + r.h / 2 + 0.5, { size, weight: 600, align: 'center', baseline: 'middle', color: o.fail ? 'fail' : 'ink', dim: o.dim });
@@ -3315,6 +3778,15 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       g.lineTo(X(b), base); g.closePath();
       return true;
     };
+    g.save();
+    if (s.dim) g.globalAlpha *= ST.dim;
+    for (let i = 0; i < L.n; i++) {
+      const x = X(L.centres[i]);
+      if (!Number.isFinite(x) || x < 0 || x > d.w) continue;
+      g.fillStyle = d.color(s.role || 'charge', s.hi === i ? .28 : .11);
+      g.fillRect(x - 1, top, 2, base - top);
+    }
+    g.restore();
     for (const gh of s.ghosts || []) {
       const i = gh.i, c = gh.c, w = gh.w || L.widths[i];
       const save = [L.centres[i], L.widths[i]];
@@ -3339,7 +3811,14 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       const x = X(rv), knob = s.movable === j || s.movable === 'all';
       const faint = s.faint && s.faint.includes(j);
       kit.line(g, d, [[x, top - 2], [x, base]], { role: 'signal', width: knob ? ST.line : ST.thin, alpha: faint ? 0.3 : 1, dim: s.dim, cap: 'butt' });
-      if (knob) kit.ball(g, d, { x, y: top - 2, r: 4.5 }, { role: 'signal', dim: s.dim });
+      if (knob) {
+        g.beginPath();
+        g.moveTo(x - 6, top - 6);
+        g.lineTo(x + 6, top - 6);
+        g.lineTo(x, top + 4);
+        g.closePath();
+        kit.paint(g, d, { y: top - 6, h: 10 }, { role: 'signal', alpha: .82, dim: s.dim });
+      }
     });
     g.save(); if (s.dim) g.globalAlpha *= ST.dim;
     g.strokeStyle = d.color('axis'); g.lineWidth = ST.thin;
@@ -3538,6 +4017,28 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     const part = (r, alpha, role, extra) => { if (!(r.w >= 1 && r.h >= 1)) return; g.beginPath(); kit.rrect(g, r.x, r.y, r.w, r.h, r.r == null ? Math.min(4, r.w / 5) : r.r); kit.paint(g, d, { y: top, h: H }, Object.assign({ role: role || 'ink-2', alpha: role ? 0.38 : alpha, line: ST.thin, dim: s.dim }, extra || {})); };
     if (s.shadow !== false && !s.dim) kit.shadowBox(g, d, B, { alpha: 0.16 });
     kit.opaque(g, d, B, { role: 'ink-2', alpha: 0.1, line: ST.line, stroke: s.hi ? 'ink' : undefined, dim: s.dim, fail: s.fail });
+    g.save();
+    if (s.dim) g.globalAlpha *= ST.dim;
+    g.beginPath();
+    kit.rrect(g, B.x, B.y, B.w, B.h, B.r);
+    g.clip();
+    g.fillStyle = d.color('free', .16);
+    g.fillRect(B.x, B.y, B.w, B.h);
+    if (L.view !== 'side' && B.w > 100) {
+      g.strokeStyle = d.color('free', .5);
+      g.lineWidth = 1;
+      for (let j = 0; j < 11; j++) {
+        const y = B.y + B.h * (.08 + j * .084);
+        g.beginPath();
+        g.moveTo(B.x + B.w * .07, y);
+        g.lineTo(B.x + B.w * .32, y);
+        g.lineTo(B.x + B.w * .39, y + B.h * .13);
+        g.lineTo(B.x + B.w * .84, y + B.h * .13);
+        g.lineTo(B.x + B.w * .94, y);
+        g.stroke();
+      }
+    }
+    g.restore();
     if (s.heat > 0) kit.box(g, d, B, { role: 'fail', alpha: 0.42 * clamp(s.heat, 0, 1), line: 0, dim: s.dim });
     if (L.view === 'side') {
       if (s.heatsink) for (const f of L.fins) part(f, 0.22, null, { line: ST.hair });
@@ -3545,10 +4046,33 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     } else {
       const C = L.connector;
       g.save(); if (s.dim) g.globalAlpha *= ST.dim;
-      g.strokeStyle = d.color(act.connector || 'muted'); g.lineWidth = ST.thin; g.lineCap = 'butt';
+      g.strokeStyle = d.color(act.connector || 'yellow'); g.lineWidth = B.w >= 240 ? 2.5 : ST.thin; g.lineCap = 'butt';
       g.beginPath();
       for (const f of L.fingers) { g.moveTo(f.x0, f.y0); g.lineTo(f.x1, f.y1); }
       g.stroke(); g.restore();
+      const dieFinish = (r, mode) => {
+        if (!r || r.w < 8 || r.h < 9) return;
+        g.save();
+        if (s.dim) g.globalAlpha *= ST.dim;
+        g.fillStyle = d.color('ink', .56);
+        g.fillRect(r.x + 1, r.y + 1, r.w - 2, r.h - 2);
+        g.fillStyle = d.color('bg', .68);
+        g.fillRect(r.x + 3, r.y + 3, 2.5, 2.5);
+        if (mode === 'control' && r.w >= 24) {
+          g.fillStyle = d.color('signal', .56);
+          for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) {
+            g.fillRect(r.x + r.w * (.17 + j * .17), r.y + r.h * (.17 + k * .17), r.w * .13, r.h * .13);
+          }
+        } else if (r.w > 16) {
+          g.fillStyle = d.color('bg', .47);
+          for (let i = 0; i < (mode === 'ram' ? 2 : 4); i++)
+            g.fillRect(r.x + .19 * r.w, r.y + (.3 + i * .11) * r.h, r.w * .62, r.h * .055);
+        }
+        g.restore();
+      };
+      dieFinish(L.controller, 'control');
+      dieFinish(L.ram, 'ram');
+      for (const f of L.flash) if (!(f.dies || []).length) dieFinish(f, 'flash');
       part(L.controller, 0.45, act.controller);
       if (L.ram) part(L.ram, 0.3, act.ram);
       L.flash.forEach((f, i) => {
@@ -3713,6 +4237,25 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     if (!L.case) { g.save(); g.fillStyle = d.color('bg'); if (s.dim) g.globalAlpha *= ST.dim; g.fill(); g.restore(); }
     kit.paint(g, d, { y: top, h: H }, { role: 'ink-2', alpha: 0.16, line: ST.line, dim: s.dim });
     g.save(); if (s.dim) g.globalAlpha *= ST.dim;
+    if (R > 20) {
+      const radial = g.createConicGradient(0, cx, cy);
+      for (const [k, opacity] of [[0,.1],[.09,.8],[.14,.12],[.38,.07],[.54,.72],[.64,.12],[.87,.44],[1,.1]])
+        radial.addColorStop(k, d.color('hi', opacity * (d.dark ? .33 : 1)));
+      g.fillStyle = radial;
+      g.beginPath();
+      g.arc(cx, cy, R - 1, 0, TAU);
+      g.fill();
+      g.strokeStyle = d.color('ink-2', .23);
+      g.lineWidth = 1;
+      g.beginPath();
+      for (let k = 0; k < 120; k++) {
+        const a = ang + k * TAU / 120;
+        const r = R - (k % 10 === 0 ? 5 : 2.5);
+        g.moveTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+        g.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
+      }
+      g.stroke();
+    }
     g.strokeStyle = d.color('axis'); g.lineWidth = ST.hair;
     g.beginPath();
     for (let k = 0; k < L.tracks; k++) { const r = L.trackR(L.tracks > 1 ? k / (L.tracks - 1) : 0.5); g.moveTo(cx + r, cy); g.arc(cx, cy, Math.max(0, r), 0, TAU); }
@@ -3904,7 +4447,15 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
           let u = (j / n + ((f.t || 0) * (f.speed || 60)) / P.len + k * 0.37) % 1;
           if (f.dir === -1) u = 1 - u;
           const q = P.at(u, laneOff(k));
-          kit.ball(g, d, { x: q.x, y: q.y, r }, { role: f.role || 'valid', dim: s.dim || f.dim });
+          g.save();
+          if (s.dim || f.dim) g.globalAlpha *= ST.dim;
+          g.translate(q.x, q.y);
+          g.rotate(q.a + (f.dir === -1 ? Math.PI : 0));
+          g.fillStyle = d.color(f.role || 'valid');
+          g.fillRect(-r * 1.6, -r * .66, r * 2.8, r * 1.32);
+          g.fillStyle = d.color('bg');
+          g.fillRect(-r * .9, -r * .55, .9, r * 1.1);
+          g.restore();
         }
       }
     }
@@ -4029,6 +4580,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       kit.box(g, d, r, { role: role || 'ink-2', alpha: role ? 0.16 : 0.05, line: ST.hair + 0.5, stroke: role ? undefined : 'axis', dim: s.dim || p.dim });
       const f = role && p.progress != null ? clamp(p.progress, 0, 1) : role ? 1 : 0;
       if (f > 0 && role && r.h > 4 && r.w > 4) { const h = (r.h - 4) * f; kit.box(g, d, { x: r.x + 2, y: r.y + r.h - 2 - h, w: r.w - 4, h, r: Math.min(2, h / 2) }, { role, alpha: 0.45, line: 0, dim: s.dim || p.dim }); }
+      if (r.h > 16 && r.w > 10) {
+        g.fillStyle = d.color(role || 'ink-2', s.dim || p.dim ? .09 : .31);
+        for (let y = r.y + 5; y < r.y + r.h - 2; y += 4) g.fillRect(r.x + 2, y, r.w - 4, 1);
+      }
       if (p.hi) kit.ring(g, d, r, { role: p.hi === true ? 'ink' : p.hi, inside: true });
     });
     return L;
@@ -4334,6 +4889,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     xAxis.X = kit.scale(ax, plot.x, plot.x + plot.w);
     plot.h = geo.y + geo.h - (axisX(g, d, Object.assign({ y: 0 }, xAxis), false) > 20 ? 36 : 22) - top;
     const X = kit.scale(ax, plot.x, plot.x + plot.w), Y = kit.scale(ay, plot.y + plot.h, plot.y);
+    g.fillStyle = d.color('wash', .44);
+    g.fillRect(plot.x, plot.y, plot.w, plot.h);
+    g.fillStyle = d.color('axis', .7);
+    for (const value of xt) g.fillRect(X(value), plot.y + plot.h - 4, 1, 4);
     g.save(); g.strokeStyle = d.color('grid'); g.lineWidth = ST.hair; g.beginPath();
     for (const v of yt) { const y = Math.round(Y(v)) + 0.5; if (y < plot.y - 1 || y > plot.y + plot.h + 1) continue; g.moveTo(plot.x, y); g.lineTo(plot.x + plot.w, y); }
     if (s.vgrid) for (const v of xt) { const x = Math.round(X(v)) + 0.5; g.moveTo(x, plot.y); g.lineTo(x, plot.y + plot.h); }
@@ -4433,6 +4992,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       rows.forEach((r, i) => {
         const p = pos[i], x = x0 + p.x, cy = geo.y + p.line * rowH + rowH / 2;
         if (draw) {
+          if (vw[i] > 0) {
+            g.fillStyle = d.color(r.role || 'ink-2', r.dim ? .025 : .085);
+            g.fillRect(x + lw[i] + (r.label ? 3 : -3), cy - vsize * .66, vw[i] + 6, vsize * 1.32);
+          }
           if (r.label) kit.label(g, d, r.label, x, cy, { size, baseline: 'middle', color: 'ink-2', dim: r.dim });
           kit.label(g, d, r.value == null ? '' : r.value, x + lw[i] + (r.label ? 6 : 0), cy, { size: vsize, weight: 600, baseline: 'middle', color: 'ink', css: valColor(r), dim: r.dim });
         }
@@ -4458,6 +5021,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       const per = base + (lines[i].length - 1) * lineH;
       const ly = y + (stack ? size / 2 + 3 : rowH / 2), vy = stack ? ly + lines[i].length * lineH : ly, vx = stack ? x0 : x0 + LW + gap;
       if (draw) {
+        if (!r.hi && !stack && vw[i]) {
+          g.fillStyle = d.color(r.role || 'ink-2', r.dim ? .025 : .085);
+          g.fillRect(vx - 3, vy - vsize * .65, vw[i] + 6, vsize * 1.3);
+        }
         if (r.hi) kit.box(g, d, { x: x0 - 4, y: y + 1, w: w + 8, h: per - 2, r: 4 }, { role: r.hi === true ? 'ink-2' : r.hi, alpha: 0.12, line: 0 });
         if (r.label) lines[i].forEach((t, k) => kit.label(g, d, t, x0, ly + k * lineH, { size, baseline: 'middle', color: 'ink-2', dim: r.dim, max: stack ? w : LW + 1 }));
         kit.label(g, d, r.value == null ? '' : r.value, vx, vy, { size: vsize, weight: 600, baseline: 'middle', color: 'ink', css: valColor(r), dim: r.dim, max: stack ? w : VW + 1 });
@@ -4502,6 +5069,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
         const xa = Math.min(xv, lim);
         if (xa > x) kit.box(g, d, { x, y, w: Math.max(bh, xa - x), h: bh, r: bh / 2 }, { role, alpha: 0.55, line: ST.thin, dim: s.dim, fail: s.fail });
         if (xv > lim) kit.box(g, d, { x: lim, y, w: Math.max(bh, xv - lim), h: bh, r: bh / 2 }, { fail: true, alpha: 0.55, line: ST.thin, dim: s.dim });
+      }
+      if (w >= 66) {
+        g.fillStyle = d.color('bg', s.dim ? .35 : .82);
+        for (let j = 1; j < 16; j++) g.fillRect(x + w * j / 16, y, 1, bh);
       }
       if (s.limit != null) kit.line(g, d, [[lim, y - 4], [lim, y + bh + 4]], { role: 'fail', width: ST.line, cap: 'butt', dim: s.dim });
     }
@@ -4575,6 +5146,209 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   kit.scoreboard.measure = (g, d, geo, s) => { const L = scoreRun(g, d, geo, s, false); return { h: L.h, min: L.min, max: L.max, stacked: L.stacked }; };
 })();
 
+(function () {
+  const { kit, num, tr } = Explainer;
+
+  function legend(g, d, text, x, y, max, size, tone, weight) {
+    kit.label(g, d, text, x, y, { align: 'center', baseline: 'middle', size, max, color: tone || 'plate-paper', weight: weight || 500 });
+  }
+
+  function landscape(g, d) {
+    const { w, h } = d;
+    const glow = g.createRadialGradient(w / 2, h * .35, 0, w / 2, h * .35, w * .75);
+    glow.addColorStop(0, d.color('plate-sky'));
+    glow.addColorStop(1, d.color('plate-night'));
+    g.fillStyle = glow;
+    g.fillRect(0, 0, w, h);
+    g.save();
+    g.strokeStyle = d.color('plate-type', .11);
+    g.lineWidth = .75;
+    g.beginPath();
+    for (let j = -38; j < 42; j++) {
+      const x = w * .5 + j * 23;
+      g.moveTo(x, h - 64);
+      g.lineTo(x + 390, h - 271);
+      g.moveTo(x, h - 64);
+      g.lineTo(x - 390, h - 271);
+    }
+    g.stroke();
+    g.fillStyle = d.color('plate-night', .7);
+    g.fillRect(0, h - 62, w, 62);
+    g.fillStyle = d.color('plate-type', .32);
+    g.fillRect(0, h - 63, w, 1);
+    for (const x of [0, w]) {
+      for (let y = 0; y < h - 75; y += 9) {
+        const long = y % 45 === 0;
+        g.fillRect(x, y, (x ? -1 : 1) * (long ? 8 : 4), 1);
+      }
+    }
+    g.restore();
+  }
+
+  function plate(g, d, geometry, state) {
+    const { x, y, w, h, dx, dy } = geometry;
+    const { role, id, focus, copied, revised, free, stale } = state;
+    const rim = d.color(role, focus ? 1 : .67);
+    const ink = focus ? 'plate-night' : 'plate-paper';
+    const face = (pts, fill, border) => {
+      g.beginPath();
+      for (const [a, b] of pts) g.lineTo(a, b);
+      g.closePath();
+      g.fillStyle = fill;
+      g.fill();
+      if (border) {
+        g.strokeStyle = border;
+        g.stroke();
+      }
+    };
+    g.save();
+    g.translate(x, y);
+    g.lineWidth = focus ? 1.35 : .8;
+    g.lineJoin = 'round';
+    const deck = g.createLinearGradient(0, -dy, 0, 0);
+    deck.addColorStop(0, d.mix(role, 'plate-night', free ? .72 : .45));
+    deck.addColorStop(1, d.mix(role, 'plate-sky', focus ? .1 : .42));
+    face([[0,0],[dx,-dy],[w+dx,-dy],[w,0]], deck, rim);
+    g.save();
+    g.transform(1, 0, -dx / dy, 1, 0, 0);
+    const nx = Math.floor(w / 7), ny = Math.floor(dy / 4);
+    for (let i = 1; i < nx; i++) {
+      for (let j = 1; j < ny; j++) {
+        const x0 = i * w / nx, y0 = -j * dy / ny;
+        g.fillStyle = d.color((i + j) % 4 ? 'plate-night' : 'plate-paper', free ? .3 : .56);
+        g.fillRect(x0 - 1.7, y0 - .95, 3.4, 1.9);
+      }
+    }
+    g.fillStyle = d.color('plate-paper', .36);
+    g.fillRect(0, -dy * .63, w, 1);
+    g.fillRect(0, -dy * .36, w, 1);
+    g.restore();
+    face([[w,0],[w+dx,-dy],[w+dx,h-dy],[w,h]], d.mix(role, 'plate-night', focus ? .36 : .76), rim);
+    for (const t of [.28, .62]) {
+      g.beginPath();
+      g.moveTo(w, h * t);
+      g.lineTo(w + dx, h * t - dy);
+      g.strokeStyle = d.color(role, .45);
+      g.stroke();
+    }
+    for (let i = 1; i < 10; i++) {
+      const u = i / 10;
+      g.fillStyle = d.color(role, i % 3 === 0 ? .26 : .8);
+      g.fillRect(w + dx * u, h * .25 - dy * u, 1.5, h * .54);
+    }
+    const metal = g.createLinearGradient(0, 0, 0, h);
+    metal.addColorStop(0, d.mix(role, 'plate-paper', focus ? .34 : .02));
+    metal.addColorStop(.1, d.mix(role, 'plate-night', focus ? .05 : free ? .88 : .55));
+    metal.addColorStop(.9, d.mix(role, 'plate-night', focus ? .12 : free ? .95 : .82));
+    metal.addColorStop(1, d.mix(role, 'plate-night', .67));
+    g.fillStyle = metal;
+    g.fillRect(0, 0, w, h);
+    g.strokeStyle = rim;
+    g.strokeRect(0, 0, w, h);
+    if (free) {
+      g.fillStyle = d.color(role, .7);
+      for (let i = 8; i < w - 7; i += 8) g.fillRect(i, h / 2, 3, 1);
+    } else {
+      const name = num(id) + (revised ? '  v2' : stale || focus ? '  v1' : '');
+      const tagW = revised || stale || focus ? 51 : 23;
+      legend(g, d, name, tagW / 2, h / 2 + .5, tagW - 5, Math.min(15, Math.max(12, h * .68)), ink, focus ? 750 : 550);
+      if (stale) {
+        g.fillStyle = d.color(ink, .9);
+        g.fillRect(5, h / 2, tagW - 10, 1.2);
+      }
+      const symbol = copied ? 'plate-gold' : ink;
+      g.fillStyle = d.color(symbol, .78);
+      for (let j = 0; tagW + j * 3.4 < w - 6; j++) {
+        const bit = (j * 41 + id * 11 + (revised ? 7 : 0) + j * j) % 17;
+        g.fillRect(tagW + j * 3.4, h * (bit > 9 ? .22 : .47), bit % 3 === 0 ? 2.6 : 1.2, h * (bit > 9 ? .56 : .31));
+      }
+    }
+    g.restore();
+  }
+
+  kit.cutaway = function (g, d, o) {
+    const { phase, bill, n, chosen } = o;
+    const { w, h } = d;
+    const small = w < 530, mid = w / 2;
+    const dx = w * .087, dy = Math.min(w * .089, h * .13);
+    const width = w * .293;
+    const top = (small ? 51 : 56) + dy;
+    const pitch = (h - top - 84) / 8;
+    const thickness = pitch * .76;
+    const route = phase === 2 ? 1 : 0;
+    const yAt = i => top + i * pitch;
+    const xAt = side => w * (side ? .566 : .054);
+    const ids = Array.from({ length: 8 }, (_, j) => (j + chosen) % 8);
+    const placed = bill ? (phase ? 8 : n) : (phase ? 1 : 0);
+    landscape(g, d);
+    const size = small ? 13 : 16;
+    for (const side of [0, 1]) {
+      const x = xAt(side);
+      const centre = x + (width + dx) / 2;
+      legend(g, d, side ? tr('Block B', 'Блок B') : tr('Block A', 'Блок A'), centre, 24, width, size, 'plate-type', 580);
+      for (let j = 7; j >= 0; j--) {
+        const id = side ? ids[j] : j;
+        const edited = ids.indexOf(id) < n;
+        const free = side ? j >= placed : bill && phase === 2;
+        const stale = !side && !free && (bill ? edited || phase > 0 : edited && phase === 2);
+        const revised = side && edited;
+        const copied = side && !free && !edited;
+        const focus = !free && (bill ? (side ? edited : !stale) : edited);
+        const role = free ? 'plate-empty' : stale ? 'plate-old' : copied ? 'plate-gold' : 'plate-live';
+        const offset = (!bill && !free && edited) ? (small ? 4 : 10) : 0;
+        const frame = { x: x - offset, y: yAt(j), w: width + 2 * offset, h: thickness, dx, dy };
+        plate(g, d, frame, { role, id, focus, copied, revised, free, stale });
+      }
+    }
+
+    if (!bill) {
+      legend(g, d, tr('Address ', 'Адрес ') + num(chosen), mid, 24, w * .26, size, 'plate-paper', 710);
+      const y = yAt(route ? 0 : chosen) + thickness / 2;
+      const x = route ? xAt(1) - (small ? 4 : 10) : xAt(0) + width + (small ? 4 : 10);
+      g.save();
+      g.strokeStyle = d.color('plate-paper');
+      g.lineWidth = 2;
+      g.beginPath();
+      g.moveTo(mid, 39);
+      g.lineTo(mid, y);
+      g.lineTo(x, y);
+      g.stroke();
+      g.fillStyle = d.color('plate-paper');
+      g.fillRect(x - 4, y - 4, 8, 8);
+      g.fillStyle = d.color('plate-night');
+      g.fillRect(x - 2, y - 2, 4, 4);
+      g.restore();
+      const old = phase === 2 ? tr('Old version', 'Старая версия') : tr('Current version', 'Текущая версия');
+      const next = phase === 2 ? tr('Current version', 'Текущая версия') : phase === 1 ? tr('New version', 'Новая версия') : tr('Free pages', 'Свободные страницы');
+      for (const [side, title, subtitle, role] of [
+        [0, old, 'v1', route ? 'plate-old' : 'plate-live'],
+        [1, next, phase ? 'v2' : '8 / 8', phase ? 'plate-live' : 'plate-empty']
+      ]) {
+        const x = (side ? .75 : .25) * w;
+        legend(g, d, title, x, h - 42, w * .46, size, 'plate-type');
+        legend(g, d, subtitle, x, h - 19, w * .42, 19, role, 700);
+      }
+    } else {
+      const saved = phase ? 8 - n : 0;
+      const copied = saved * (25 + 300);
+      const erase = phase === 2 ? 2000 : 0;
+      const total = 300 * n + copied + erase;
+      legend(g, d, tr('Cell time', 'Время'), mid, 14, w * .28, 12, 'plate-type');
+      legend(g, d, num(total) + tr(' µs', ' мкс'), mid, 34, w * .29, size + 1, 'plate-paper', 700);
+      for (const [j, name, value, role] of [
+        [0, tr('New pages', 'Новые'), n, 'plate-live'],
+        [1, tr('Copies', 'Копии'), saved, 'plate-gold'],
+        [2, tr('Erases', 'Стирания'), phase === 2 ? 1 : 0, 'plate-empty'],
+        [3, tr('Programs', 'Записи'), placed, 'plate-paper']
+      ]) {
+        const x = (j + .5) * w / 4;
+        legend(g, d, name, x, h - 43, w / 4 - 4, small ? 12 : 14, 'plate-type');
+        legend(g, d, num(value), x, h - 19, w / 4 - 4, 20, role, 670);
+      }
+    }
+  };
+})();
+
 </script>
 <script>
 (function () {
@@ -4600,7 +5374,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     const job = d.select({
       id: 'job', label: tr('Job', 'Задача'), value: 'copy',
       options: [
-        { value: 'copy', label: tr('Copy one 50 GB file', 'Скопировать файл 50 ГБ') },
+        { value: 'copy', label: tr('Read one 50 GB file', 'Прочитать файл 50 ГБ') },
         { value: 'reads', label: tr('Read 1,000 small pieces', '1\u00a0000 мелких чтений, по одному') },
       ],
     });
@@ -4843,6 +5617,33 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
         : t < T_OUT
           ? tr('Slowed down 250 times: 1 ms of drive time lasts a quarter of a second here.', 'Замедлено в 250 раз: 1 мс работы накопителя длится здесь четверть секунды.')
           : tr('To read, the disk moved an arm and a platter. In the SSD only electrons moved.', 'Чтобы прочитать, диск двигал рычаг и пластину. В SSD двигались только электроны.'));
+    });
+  });
+})();
+
+(function () {
+  const { tr, kit, num } = Explainer;
+  Explainer.demo('revision', (d) => {
+    d.phoneRatio('1:1');
+    const moment = d.select({
+      id: 'phase', label: tr('Save', 'Сохранение'), value: 'mapped',
+      options: [
+        { value: 'before', label: tr('Before', 'До') },
+        { value: 'write', label: tr('Write', 'Запись') },
+        { value: 'mapped', label: tr('Redirect', 'Карта') }
+      ]
+    });
+    const choose = d.slider({ id: 'address', label: tr('Address', 'Адрес'), min: 0, max: 7, step: 1, value: 5, role: 'valid' });
+    d.draw(g => {
+      const phase = ['before','write','mapped'].indexOf(moment.value);
+      const chosen = choose.value;
+      kit.cutaway(g, d, { phase, chosen, n: 1, bill: false });
+      const id = num(chosen);
+      d.note([
+        tr('Read address ' + id + ' and the white line leads to v1 in block A.', 'Читаем адрес ' + id + '. Белая линия ведёт к версии v1 в блоке A.'),
+        tr('The drive writes v2 into block B. Address ' + id + ' still leads to v1.', 'Накопитель пишет версию v2 в блок B. Адрес ' + id + ' пока указывает на v1.'),
+        tr('Address ' + id + ' now leads to v2. The old bits are still in block A.', 'Теперь адрес ' + id + ' ведёт к v2. Старые биты остались в блоке A.')
+      ][phase]);
     });
   });
 })();
@@ -12667,7 +13468,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   // with three skins (insulator, charge-trap layer, oxide) round the channel.
   const PLATE = 0.72; // share of a layer's height that is plate
   const LOOK = {
-    plate: { role: 'ink-2', alpha: 0.32, line: ST.thin },
+    plate: { role: 'ink-2', alpha: 0.4, line: ST.thin },
     ins: { role: 'ink-2', alpha: 0.07, line: ST.hair, stroke: 'axis' },
     wafer: { role: 'ink-2', alpha: 0.1, line: ST.thin },
     channel: { role: 'ink-2', alpha: 0.2, line: ST.hair },
@@ -12684,6 +13485,13 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     let any = false;
     for (const r of rects) if (r.w > 0.3 && r.h > 0.3) { g.roundRect(r.x, r.y, r.w, r.h, Math.min(2, r.w / 3, r.h / 3)); any = true; }
     if (any) kit.paint(g, d, span, Object.assign({}, look, extra));
+    if (look === LOOK.plate) for (const r of rects) {
+      if (r.w < 8 || r.h < 4) continue;
+      g.fillStyle = d.color('hi', d.dark ? .13 : .56);
+      g.fillRect(r.x + 1, r.y + 1, r.w - 2, 1);
+      g.fillStyle = d.color('ink-2', .56);
+      g.fillRect(r.x + 1, r.y + r.h - 2, r.w - 2, 1);
+    }
   }
   const wafer = (g, d, r, s) => kit.box(g, d, Object.assign({ r: 4 }, r), Object.assign({}, LOOK.wafer, s));
 
@@ -20099,6 +20907,33 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       d.note(L === 0
         ? tr('The hard disk is where the race started.', 'С жёсткого диска гонка началась.')
         : tr('Since the hard disk the copy got 118 times faster in four steps; the small read 279 times, almost all of it in the first.', 'С жёсткого диска копирование ускорилось в 118 раз за четыре шага, мелкое чтение — в 279 раз, почти всё за первый.'));
+    });
+  });
+})();
+
+(function () {
+  const { tr, kit, num } = Explainer;
+  Explainer.demo('write-cost', (d) => {
+    d.phoneRatio('1:1');
+    const edits = d.slider({ id: 'edits', label: tr('Pages changed', 'Сколько страниц изменилось'), min: 1, max: 8, step: 1, value: 1, role: 'valid' });
+    const action = d.select({
+      id: 'phase', label: tr('After', 'Этап'), value: 'copy',
+      options: [
+        { value: 'write', label: tr('Writes', 'Запись') },
+        { value: 'copy', label: tr('Copies', 'Копирование') },
+        { value: 'erase', label: tr('Erase', 'Стирание') }
+      ]
+    });
+    d.draw(g => {
+      const n = edits.value;
+      const phase = ['write','copy','erase'].indexOf(action.value);
+      kit.cutaway(g, d, { phase, chosen: 5, n, bill: true });
+      const ratio = num(8 / n, n === 3 || n > 4 && n < 8 ? 2 : 0);
+      d.note([
+        tr('The host has changed ' + num(n) + ' of the eight pages. Only their old versions can be discarded.', 'Компьютер изменил ' + num(n) + ' из восьми страниц. Отбросить можно лишь их старые версии.'),
+        n < 8 ? tr('The gold copies rescue the remaining pages. Each costs one read and one program.', 'Золотым отмечены копии остальных страниц. На каждую уходят одно чтение и одна запись.') : tr('Every original is stale. There is nothing to copy.', 'Все исходные страницы устарели. Копировать нечего.'),
+        tr('Block A is free. Write amplification is ', 'Блок A свободен. Усиление записи ') + '8 ÷ ' + num(n) + ([3,6,7].includes(n) ? ' ≈ ' : ' = ') + ratio + '×.'
+      ][phase]);
     });
   });
 })();
