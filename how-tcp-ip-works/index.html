@@ -604,12 +604,13 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 <section id="00-intro">
 <p>A laptop in London sends this photo to New York. <a class="act" data-act="hero-journey" data-call="gap">Pause when piece 13 arrives</a>. Why does the server keep asking for the same byte?</p>
 <figure class="demo" data-demo="hero-journey" data-ratio="16:9"></figure>
-<p>Count the squares before the red cross. Nine pieces arrived in order, each with 1,460 bytes of the file. We count bytes from zero, so the first missing byte is 9 × 1,460 = 13,140. The server keeps pieces 11, 12 and 13. For each one it sends the same <span class="role-ack">reply</span> asking for byte 13,140.</p>
+<p>Count the squares before the red cross. Nine pieces arrived in order. Each holds 1,460 bytes and the first starts at byte zero, so byte 13,140 is missing. The reply after piece 9 already said “I have everything up to byte 13,139.”</p>
+<p>Now count what the server actually has. Pieces 11, 12 and 13 bring its total to 12 × 1,460 = 17,520 bytes. Yet every <span class="role-ack">reply</span> still asks for byte 13,140. How many bytes could a program in New York read from the beginning without hitting a gap?</p>
 <p><a class="act" data-act="hero-journey" data-set="pause=false">Resume</a> and follow the green arrows. The laptop only learns about the gap when those replies come back. After three repeats it sends piece 10 again. Watch the number under the server jump first. The one under the laptop catches up a trip across the Atlantic later.</p>
 <p>The routes are sketches and the trip is slowed down. <a class="act" data-act="hero-journey" data-call="drop">Drop a piece</a> in transit. The machine that discards it can do so silently. Even if replies stop, the laptop has a timer to tell it when to try again. These rules are part of <strong>TCP</strong>. Try a different loss rate and <a class="act" data-act="hero-journey" data-call="send">send the photo again</a>. At the end you’ll take over the repairs.</p>
 <p>At 22:30 on 29 October 1969 a computer at UCLA in Los Angeles began sending the word “login” to another at SRI in Menlo Park. It was the first message between computers on the ARPANET, a forerunner of the internet. Try typing it one letter at a time.</p>
 <figure class="demo" data-demo="lo-1969" data-ratio="3:1"></figure>
-<p>Only “lo” arrived before the receiving system crashed. We’ll start with those two letters. If you’re new to bits and bytes, <a href="../how-cpus-work/index.html">How a CPU works</a> covers them. We’ll build the rest here.</p>
+<p>Only “lo” arrived before the receiving system crashed. We’ll start with those two letters. If you’re new to bits and bytes, <a href="../how-cpus-work/index.html">How a CPU works</a> covers them. We’ll build the rest here. The wire has to carry a letter before it can carry a photograph. If you already know how a packet crosses the network, <a href="#13-seq">join the laptop at its first missing reply</a>.</p>
 </section>
 <section id="01-wire">
 <h2>A bit on a wire</h2>
@@ -617,7 +618,8 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 
 <p>Two voltages are enough. Call one of them high and the other low, and agree that high means 1 and low means 0. The letter l is the byte 0x6C, which is the bits 01101100. To send it, the sender holds the wire at the right level for each bit in turn, for the same length of time each. Press and hold the key in the figure to raise the wire, or let <a class="act" data-act="wire-key" data-call="auto">the page send it for you</a>:</p>
 <figure class="demo" data-demo="wire-key" data-ratio="16:9"></figure>
-<p>Imagine the receiver taking eight voltage readings, one halfway through each bit. Those readings give it one byte. The interval allotted to each bit is the <strong>bit time</strong>. The number of bits sent per second is the <strong>bit rate</strong>. Shorten the interval with the slider. If you release the key just after the receiver takes a reading, which value does it record?</p>
+<p>Imagine the receiver taking eight voltage readings, one halfway through each bit. Release the key just after a reading. The trace falls immediately, but that reading stays at 1. A pulse entirely between two readings leaves no 1 at all.</p>
+<p>The interval allotted to each bit is the <strong>bit time</strong>. At 0.8 seconds per bit, eight bits take 6.4 seconds on our slowed clock. Halve that interval and you can send twice as many bits each second. That count per second is the <strong>bit rate</strong>.</p>
 
 <h3>Two clocks</h3>
 
@@ -634,15 +636,16 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 
 <h3>A bit has a length</h3>
 
-<p>So far the level changed everywhere on the wire at once. It does not. A change travels along an ordinary network cable at about 64% of the speed of light, roughly 192,000 km every second. Pick a cable length and a bit rate, and look at what is on the cable at one instant:</p>
+<p>A voltage change takes time to reach the other end. Along ordinary network cable it travels at about 64% of the speed of light, roughly 192,000 km/s. The sender keeps changing the voltage while earlier bits are still on the cable. To find the length of one bit, ask how far the first change travels before the sender can make the next one.</p>
 <figure class="demo" data-demo="wire-delay" data-ratio="3:1"></figure>
-<p>At 10 Mbit/s (a megabit is a million bits) one bit is 19.2 m long, so a 100 m cable holds about five bits at once, the first of them arriving as the sixth leaves. At <a class="act" data-act="wire-delay" data-set="rate=1000">1 Gbit/s</a>, a thousand million bits a second, a bit sent this way would be 19 cm long and the same cable would hold 521. Crossing the 100 m takes 0.52 microseconds whatever the rate. That time is the <strong>propagation delay</strong>. Across a room nobody notices it. Across an ocean it is most of what you wait for, as section 4 measures.</p>
+<p>At <a class="act" data-act="wire-delay" data-set="length=100,rate=10">10 Mbit/s</a>, ten million bits per second, each bit lasts a tenth of a microsecond. In that time the signal travels 19.2 m. A 100 m cable holds about five bits at once. The first reaches the far end while the sender is putting the sixth on the wire.</p>
+<p>At <a class="act" data-act="wire-delay" data-set="length=100,rate=1000">1 Gbit/s</a> each bit lasts a hundredth as long, so in this drawing it occupies 19 cm. The cable now holds about 521 bits. The leading edge still takes 0.52 microseconds to cross the room. This travel time is the <strong>propagation delay</strong>. Keep the two clocks separate when we cross an ocean in section 4.</p>
 
 <h3>Noise</h3>
 
 <p>Copper does one more thing to a signal: it weakens it. The kind of cable that runs through office walls is allowed to lose nine tenths of the level over 100 m, at the frequencies a fast link uses. The wire also picks up a little of every electrical thing near it. The far end has to read bits from a small, noisy copy. Lengthen the cable, or raise the noise:</p>
 <figure class="demo" data-demo="wire-noise" data-ratio="16:9"></figure>
-<p>With the noise level chosen for this example, the receiver misreads about 3 bits in 10,000 at 100 m. <a class="act" data-act="wire-noise" data-set="length=130">At 130 m</a> that rises to 4 in 100 and <a class="act" data-act="wire-noise" data-set="length=160">at 160 m</a> to nearly 1 in 5. These are illustrative error rates. The red marks in the last row are possible because the simulation knows what was sent. The receiver sees only the voltage that arrived. If noise pushes a low voltage above the threshold, it records a 1 and has no way to recognise the <span class="role-fail">wrong bit</span>.</p>
+<p>With the noise level chosen for this example, the receiver misreads about 3 bits in 10,000 at 100 m. <a class="act" data-act="wire-noise" data-set="length=130,noise=3">At 130 m</a> that rises to 4 in 100 and <a class="act" data-act="wire-noise" data-set="length=160,noise=3">at 160 m</a> to nearly 1 in 5. These are illustrative error rates. The red marks in the last row are possible because the simulation knows what was sent. The receiver sees only the voltage that arrived. If noise pushes a low voltage above the threshold, it records a 1 and has no way to recognise the <span class="role-fail">wrong bit</span>.</p>
 
 <p>That leaves the receiver with two problems that this wire cannot solve. It gets an endless row of bits with no mark where "lo" begins or ends. And it cannot tell that noise has changed one of them.</p>
 </section>
@@ -656,7 +659,7 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 
 <p>The preamble is one of several things wrapped round the data. Step through all of them:</p>
 <figure class="demo" data-demo="frame-anatomy" data-ratio="4:1"></figure>
-<p>The complete unit is a <strong>frame</strong>. We’ll draw its <span class="role-data">data</span> in blue and the <span class="role-label">fixed-size fields</span> around them in orange. Our simplified example sends 14 bytes to deliver the two letters of “lo”. The pause before the next transmission tells this receiver where the frame ends.</p>
+<p>The complete unit is a <strong>frame</strong>. Find the two <span class="role-data">blue bytes</span> for “lo” and count the <span class="role-label">other fields</span> around them. Seven bytes of preamble, one start byte, two of data and four for a check make fourteen bytes on the wire. The pause that follows takes time too. Its silence tells this receiver where to stop.</p>
 <p>We’ve borrowed the field sizes from early 10 Mbit/s Ethernet. In the next section we’ll add three fields and enforce Ethernet’s minimum frame size. The diagrams write data bytes with the most significant bit first, although Ethernet sends that bit last. The preamble and start mark appear in transmission order.</p>
 
 <h3>Was it damaged?</h3>
@@ -668,9 +671,9 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 <p>One flipped bit makes the count odd, and the receiver throws the byte away. Flip <a class="act" data-act="frame-parity" data-set="damage=two">two bits</a> and the count is even again: the receiver accepts the letter <span class="role-fail">x</span> and has no idea anything happened. The extra bit is a <strong>parity bit</strong>. It catches every single flip and misses every pair.</p>
 
 <p>We can use several check bits to catch more errors. The sender and receiver agree on a divisor, here 1101. Long division works much as it does on paper, except that each subtraction is an XOR. At each position equal bits give 0 and different bits give 1. There’s no need to borrow from the next column.</p>
-<p>A four-bit divisor leaves at most three bits of remainder. The sender appends three zeros to the byte for l to reserve that space. Step through the division of all eleven bits.</p>
+<p>A four-bit divisor leaves at most three bits of remainder. The sender appends three zeros to the byte for <code>l</code> to reserve that space. Skip the leading zero. The first four bits starting at a 1 are 1101, so the first XOR turns them into 0000. Move the divisor to the next 1. Stop when fewer than four places remain.</p>
 <figure class="demo" data-demo="frame-crc" data-ratio="16:9"></figure>
-<p>The sender replaces the three zeros with the remainder, 011. Why should the receiver now get 000? Changing the last three bits this way has the same effect on the remainder as computing 011 XOR 011. Every bit cancels.</p>
+<p><a class="act" data-act="frame-crc" data-set="step=4">After four XORs</a>, the remainder is 011. To send the frame, replace the three reserved zeros with 011. The receiver will make exactly the same four choices of where to put the divisor. Each choice depends on a bit to the left of those last three. Only the final three columns change, so the receiver gets 011 XOR 011 = 000.</p>
 <p>The receiver divides all eleven bits by 1101. In the final step one bit changes in transit. The remainder becomes <span class="role-fail">001</span>, so the receiver discards the frame. This is a <strong>cyclic redundancy check</strong>, or <strong>CRC</strong>.</p>
 
 <p>Three check bits against one may not look like much of a gain. The difference shows with the kind of damage real wires suffer. A burst of noise lasts longer than one bit time, so the bits it hits are neighbours. Damage a hundred frames at a time, each in a new place:</p>
@@ -694,7 +697,7 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 <p>One cable carries one signal. Before sending, a machine listens, and waits if the cable is busy. That is not enough. Below, A sits at one end of a 2,500 m cable and E at the other, and A starts sending at time zero. Choose when E starts:</p>
 <figure class="demo" data-demo="ether-collide" data-ratio="16:9"></figure>
 <p>It takes 10.83 microseconds for A’s signal to reach E. Until then E hears silence. If E starts sending in that interval, the two signals overlap. This <strong>collision</strong> <span class="role-fail">damages both frames</span>.</p>
-<p>E notices as soon as A’s signal arrives. A has to wait for E’s signal to travel the full length of the cable in the opposite direction. With the current settings A detects the collision 19.8 µs after starting. If E starts just before hearing A, the delay is nearly 21.66 µs, the time for a signal to travel to E and back.</p>
+<p>E notices as soon as A’s signal arrives. When does A find out? <a class="act" data-act="ether-collide" data-set="delay=9">Start E at 9 µs</a>. Read down the left line to the point where E’s signal reaches A. The time there is 9 + 10.83 = 19.83 µs. If E starts just before hearing A, that delay approaches 21.66 µs, a full round trip.</p>
 
 <p>Make E start <a class="act" data-act="ether-collide" data-set="delay=12">after 12 µs</a> and it hears A in time and waits. A machine that hears a collision sends a short jamming signal so that everyone else hears it too, and stops.</p>
 
@@ -703,16 +706,18 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 <figure class="demo" data-demo="ether-backoff" data-ratio="16:9"></figure>
 <p>No machine knows how many others are waiting, and nobody is in charge. The collisions themselves measure the crowd: each one doubles the range, and soon the range is wide enough for one machine to pick a slot that nobody else picked. With <a class="act" data-act="ether-backoff" data-set="n=8">eight machines</a> there are more collisions, and the ranges grow wider before a frame gets through. Frames still get through.</p>
 
-<p>How much of the cable's time do collisions waste? Metcalfe and David Boggs worked it out in 1976 for their first Ethernet. Choose the number of machines, all sending without pause, and the size of their frames:</p>
+<p>How much time do collisions waste? For this plot we go back to Metcalfe and David Boggs’s 1976 model of their experimental Ethernet. It ran at 3 Mbit/s and the slot lasted 16 µs, just 48 bit times. Choose how many machines send without pause and how long each frame holds this earlier cable.</p>
 <figure class="demo" data-demo="ether-load" data-ratio="16:9"></figure>
-<p>With frames of 4,096 bits, ten machines leave the cable carrying good frames 98.2% of the time, and <a class="act" data-act="ether-load" data-set="stations=256">256 machines</a> 98.0%. A long frame holds the cable for a long time once it has it, and a collision costs only a slot. The cable does badly, near 37%, only with <a class="act" data-act="ether-load" data-set="size=48">frames as short as a slot</a>. The curves are a model. In a measurement of 1988, 24 machines sending the largest frames without pause filled about 97% of a 10 Mbit/s cable.</p>
+<p>With frames of 4,096 bits, ten machines leave the cable carrying good frames 98.2% of the time, and <a class="act" data-act="ether-load" data-set="stations=256,size=4096">256 machines</a> 98.0%. A long frame holds the cable for a long time once it has it, and a collision costs only a slot. The cable does badly, near 37%, only with <a class="act" data-act="ether-load" data-set="stations=256,size=48">frames as short as a slot</a>. The curves are a model. In a measurement of 1988, 24 machines sending the largest frames without pause filled about 97% of a 10 Mbit/s cable.</p>
 
 <h3>Why a frame has a minimum length</h3>
 
 <p>The scheme has a condition. A machine notices a collision only while it is still sending. If its frame is over before the collision gets back, it believes the frame was delivered. Shorten the frame, or lengthen the cable:</p>
 <figure class="demo" data-demo="ether-minframe" data-ratio="16:9"></figure>
-<p>At 10 Mbit/s each byte takes 0.8 µs to send. A sender finishes <a class="act" data-act="ether-minframe" data-set="frame=16">a 16-byte frame</a> in 12.8 µs. On the 2,500 m cable in the drawing, evidence of a collision can take 21.7 µs to reach it. To detect even the latest possible collision, the sender must keep transmitting for at least that long.</p>
-<p>A real 2,500 m network joined sections of cable up to 500 m long with repeaters. Each repeater restored the signal and added a little delay. Ethernet allowed 51.2 µs for the longest round trip. Divide that by 0.8 µs per byte and you get the minimum frame size of 64 bytes, from the first address through the check field. The sender adds padding if necessary.</p>
+<p>At 10 Mbit/s each byte takes 0.8 µs to send. A sender finishes <a class="act" data-act="ether-minframe" data-set="frame=16,cable=2500">a 16-byte frame</a> in 12.8 µs. On the 2,500 m cable in the drawing, evidence of a collision can take 21.7 µs to reach it. To detect even the latest possible collision, the sender must keep transmitting for at least that long.</p>
+<p>A 2,500 m network used sections of cable no longer than 500 m. A repeater between sections restored the signal and added a little delay. Ethernet allowed 51.2 µs for the longest round trip. At 0.8 µs per byte, the sender had to keep transmitting for at least 51.2 ÷ 0.8 = 64 bytes to hear a late collision.</p>
+
+<p>Where do 64 bytes come from if all we want to send is two letters? The two addresses take six bytes each. Add two bytes for the type, two for the letters and four for the check. That’s 20 bytes. The sender fills the remaining 44 with padding. The count starts at the first address and ends with the check field. The preamble and start mark come before it.</p>
 <p>That also explains the 51.2 µs slot. After a full slot of uninterrupted transmission, the sender knows that every other machine has heard it and any initial collision would already have reached it.</p>
 
 <h3>A box in the middle</h3>
@@ -720,8 +725,8 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 <p>On a shared cable, only one machine can send at a time. One bad connection can also cut off the whole building. Starting in 1990, offices began giving each machine its own cable to a central box. Early boxes repeated every signal. Later ones could read frames. Send a frame from A to D and watch which machine appears in the table first.</p>
 <figure class="demo" data-demo="ether-switch" data-ratio="16:9"></figure>
 <p>The box is a <strong>switch</strong>. Each connection to it is a <strong>link</strong>. The switch learns where a machine is by looking at where frames <em>from</em> that machine arrive.</p>
-<p>The first frame came from A on link 1, so the switch records A next to 1. It still has no entry for D. To reach D, it sends a copy down every other link.</p>
-<p>Now <a class="act" data-act="ether-switch" data-set="from=D,to=A" data-call="send">let D answer</a>. The switch learns D’s link from the reply. It already knows where A is, so it sends that reply down link 1 alone. From now on B and C won’t see traffic between A and D.</p>
+<p><a class="act" data-act="ether-switch" data-call="first">Replay the first frame</a>. It came from A on link 1. The switch can record A next to 1 because that is where it heard A. Seeing D’s address as the destination tells it nothing about D’s location. It sends a copy down every other link.</p>
+<p>Now <a class="act" data-act="ether-switch" data-call="answer">let D answer</a>. The switch learns D’s link from the reply. It already knows where A is, so it sends that reply down link 1 alone. From now on B and C won’t see traffic between A and D.</p>
 <p>What if you move a machine? The switch updates the entry when a frame arrives from the new link. If it hears nothing from that machine for a while, typically 300 seconds, it deletes the entry.</p>
 
 <p>With one machine per link, and separate wires for each direction, there is nothing left to collide with. When two frames want the same link at the same moment, the switch makes one of them wait its turn. Wired Ethernet built this way has no collisions, and the listening and waiting of this section is rarely used. I taught it because radio brings the problem straight back.</p>
@@ -734,24 +739,25 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 
 <h3>Glass</h3>
 
-<p>The first is a thread of very pure glass, a <strong>fibre</strong>, with a core down the middle and a layer of slightly different glass, the cladding, around it. A bit is a flash of <span class="role-signal">light</span> sent into the core. What keeps the light in is a property of the boundary between the two glasses. Tilt the ray and watch what happens at the wall:</p>
+<p>An optical fibre is a thread of very pure glass. A core runs down its middle. A layer of slightly different glass, the cladding, surrounds it. How can a flash of light stay in the core for kilometres? Tilt the ray and follow it to the boundary between the two glasses.</p>
 <figure class="demo" data-demo="fibre-bounce" data-ratio="5:2"></figure>
 <p>A ray that meets the wall at a shallow angle, here less than about 4.8° from the fibre's axis, is reflected back completely. None of it leaks, at any bounce, however many bounces there are. This is <strong>total internal reflection</strong>. Make the ray <a class="act" data-act="fibre-bounce" data-set="angle=8">steeper than the limit</a> and part of it escapes into the cladding at every bounce, until nothing is left. (In the thin fibre of long-distance links the core is a few wavelengths of light across, and the zigzag is only a way of picturing it.)</p>
 
 <p>Glass still loses a little of the light. Compare it with copper: the plot shows the share of a signal's power that is left after a given distance. Choose a distance:</p>
 <figure class="demo" data-demo="fibre-loss" data-ratio="16:9"></figure>
-<p>After 100 m of copper the voltage in section 1 had fallen to one tenth of its original value. Power scales with voltage squared, so only one hundredth of the power remained. After 100 m of glass, 99.5% of the light power remains. Even <a class="act" data-act="fibre-loss" data-set="distance=80km">after 80 km</a> the fibre still carries 2.5%.</p>
+<p>After 100 m of copper the voltage in section 1 had fallen to one tenth of its original value. Power scales with voltage squared, so only one hundredth of the power remained. After 100 m of glass, 99.5% of the light power remains. Even <a class="act" data-act="fibre-loss" data-set="distance=80km,amps=false">after 80 km</a> the fibre still carries 2.5%.</p>
 <p>Turn on <a class="act" data-act="fibre-loss" data-set="distance=5570km,amps=true">an amplifier every 80 km</a>. Each <strong>amplifier</strong> uses a short length of special fibre to boost the light without decoding the bits. A real transatlantic cable takes a longer route than the shortest line on the map and has roughly 80 to 100 amplifiers along the way.</p>
 
 <p>Glass this clear is recent. In 1966 glass lost in twenty metres as much light as the plot's glass loses in a hundred kilometres. The first fibre cable crossed the Atlantic in 1988, and the first with amplifiers in 1996.</p>
 
 <p>Light in glass is slower than light in empty space: 204,190 km a second, or 4.9 microseconds for each kilometre. That puts a floor under the delay between two cities which no cable of solid glass can beat. Choose a pair:</p>
 <figure class="demo" data-demo="cable-map" data-ratio="16:9"></figure>
-<p>Even on the shortest possible fibre route, light takes 54.6 ms to get from New York to London and back. A public monitoring service measured round trips between its servers in those cities for two weeks ending on 10 December 2026. Its fastest result was 69.6 ms, or 1.28 times that minimum. The cable bends around obstacles, the servers connect to the coast over land, and packets sometimes wait inside routers. We’ll use 70 ms for the round trip.</p>
+<p><a class="act" data-act="cable-map" data-set="pair=nyc-lon">From London to New York</a>, divide 5,570 km by 204,190 km/s. That gives 27.3 ms for the first light to arrive. Even an immediate reply needs another 27.3 ms. This 54.6 ms minimum remains the same however many bits the fibre carries each second.</p>
+<p>A public monitoring service measured the round trip between its servers in those cities for two weeks ending on 10 December 2026. Its fastest result was 69.6 ms, about 1.28 times the minimum. The route bends around obstacles and includes land links to the coast. Packets can also wait in routers. We’ll use 70 ms for the round trip.</p>
 
 <h3>Air</h3>
 
-<p>The second is radio: Wi-Fi, in every laptop and phone. It needs no cable, and it brings back the shared cable of 1973, since every radio in range hears every other. A laptop's frames go to an <strong>access point</strong>, a box that has a radio on one side and a cable on the other. Listening before sending still works. Hearing a collision does not, because a radio that is sending hears only itself. And there is a worse problem. Drag laptop B away from laptop A:</p>
+<p>For the first few metres the laptop uses radio. Wi-Fi stations share air time much as the machines in section 3 shared a cable. A laptop sends frames to an access point, a box with a radio on one side and a cable on the other. A transmitting laptop hears mostly its own signal. Even before sending, can it hear every machine that might interfere? Drag B away from A while keeping both within reach of the access point.</p>
 <figure class="demo" data-demo="wifi-hidden" data-ratio="16:9"></figure>
 <p>While B is within A's range it waits whenever A is sending, and in this figure every frame arrives. <a class="act" data-act="wifi-hidden" data-set="position=100">Move it to the far side</a> and the two laptops can no longer hear each other, though the access point still hears both. Each finds the air quiet and sends. The frames <span class="role-fail">collide at the access point</span>, where neither laptop can hear it, and each carries on as if all were well.</p>
 
@@ -760,7 +766,7 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 <figure class="demo" data-demo="wifi-ack" data-ratio="16:9"></figure>
 <p>With <a class="act" data-act="wifi-ack" data-set="n=1">one laptop alone</a> nothing collides, and still only 56% of the air time carries data. The rest is waiting and acknowledging. With more laptops some frames collide: two laptops drawing from 0 to 15 pick the same slot one time in sixteen. Each collision is a frame sent again.</p>
 
-<p>An <strong>acknowledgement</strong> is a message that says "I got it", and this is the first one we have built. On the shared cable a sender sent a frame again after a collision it heard for itself. Here, for the first time, a sender resends because of what a receiver did not say. Both ideas come back, much enlarged, in the second half. But notice their reach here: one radio link, between a laptop and its access point.</p>
+<p>The access point’s reply is an <strong>acknowledgement</strong>. A frame can reach the access point intact, earn that reply and then disappear on the next cable. The laptop has evidence for the first few metres only. The green replies on the opening map came all the way from New York.</p>
 
 <p>We now have several kinds of link, and the world has many more, each with its own kind of frame, its own reach and its own owner. A switch finds a machine by sending a frame for an unknown address to everybody. That works in a building. It cannot work for a planet.</p>
 </section>
@@ -775,14 +781,14 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 
 <h3>An address that says where</h3>
 
-<p>The new address, in the form fixed in 1981 and still in use, is 32 bits long, written as four bytes in decimal: 192.0.2.1. It is an <strong>IP address</strong>. IP stands for internet protocol, the name this half of the plan took when the plan was later split in two. A MAC address is as a rule fixed in a card by its maker and says nothing about where the card is. An IP address is built the other way: its leading bits name a network, and the rest name one machine on that network. Drag the divider between the two parts:</p>
+<p>The new address, in the version fixed in 1981, is 32 bits long. Write each byte as a decimal number and you get an address like 192.0.2.1. We call it an <strong>IP address</strong>, for Internet Protocol. The card’s MAC address gives a distant router no clue where to send a packet. An IP address can, if the router knows how many leading bits name the network. Drag the divider.</p>
 <figure class="demo" data-demo="ip-address" data-ratio="2:1"></figure>
-<p>The bits to the left of the divider form the <strong>prefix</strong>. In 192.0.2.0/24, the slash tells you to keep the first 24 bits fixed. The remaining eight bits can take 256 values, from 192.0.2.0 to 192.0.2.255. Without the /24 you couldn’t tell where to put the divider. The mask beside it shows the same boundary using ones for the fixed bits and zeros for the rest.</p>
-<p>Shorten the prefix and more addresses match. <a class="act" data-act="ip-address" data-set="prefix=16">A /16</a> covers 65,536 addresses, <a class="act" data-act="ip-address" data-set="prefix=8">a /8</a> over 16 million and a /0 all 4,294,967,296. If all those destinations use the same next hop, one routing table entry can serve them all.</p>
+<p>The bits to the left of the divider form the <strong>prefix</strong>. In 192.0.2.0/24, the slash tells you to keep the first 24 bits fixed. The remaining eight bits can take 256 values, from 192.0.2.0 to 192.0.2.255. Without the /24 you couldn’t tell where to put the divider. The mask beside it shows the same boundary using ones for the fixed bits and zeros for the rest. Try <a class="act" data-act="ip-address" data-set="address=server,prefix=25">one more fixed bit</a>. The first bit of the last byte must now be zero. Its largest possible value is 01111111, or 127. Where would 192.0.2.200 go? Keep this division in mind for the next router.</p>
+<p>Shorten the prefix and more addresses match. <a class="act" data-act="ip-address" data-set="prefix=16,address=server">A /16</a> covers 65,536 addresses, <a class="act" data-act="ip-address" data-set="prefix=8,address=server">a /8</a> over 16 million and a /0 all 4,294,967,296. If all those destinations use the same next hop, one routing table entry can serve them all.</p>
 
 <p>Here are the 20 bytes in front of one packet of the photo, as the laptop would send it. Click a field to see what it holds:</p>
 <figure class="demo" data-demo="ip-header" data-ratio="2:1"></figure>
-<p>A protocol specifies which messages machines can exchange and what each machine should do on receiving one. The IPv4 specification of September 1981 defines this header. Routers can use the destination address to choose the next hop whatever kind of link lies ahead. Here the <a class="act" data-act="ip-header" data-set="field=len">total length</a> is 1,500 bytes, the most one ordinary Ethernet frame can carry. Each of our 44 pieces fits in one packet.</p>
+<p>A protocol specifies which messages machines can exchange and what each machine should do on receiving one. The IPv4 specification of September 1981 defines this header. Routers can use the destination address to choose the next hop whatever kind of link lies ahead. Here the <a class="act" data-act="ip-header" data-set="field=len">total length</a> is 1,500 bytes, the most one ordinary Ethernet frame can carry. Each of our 44 pieces fits in one packet. The 1,500 bytes include this 20-byte header. Subtract the 1,460 photo bytes too. We still have 20 bytes to account for in section 13.</p>
 <p>Which bytes does the <a class="act" data-act="ip-header" data-set="field=sum">checksum</a> protect? Only the 20 bytes of this header. It uses a sum that is cheaper to compute than the frame’s CRC. Each router updates it after lowering the hop limit. IPv4 leaves the data unchecked and provides no field to request or return an acknowledgement.</p>
 
 <h3>Why packets</h3>
@@ -799,17 +805,18 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 <h2>Which way next</h2>
 <p>The packet says <code>192.0.2.1</code>. Four links leave this router. Rather than list billions of individual destinations, the router groups them by prefix. Choose a destination and count how many rows match before the router picks a winner.</p>
 <figure class="demo" data-demo="fwd-table" data-ratio="16:9"></figure>
-<p>The router lines up the leading bits of the destination with every row. More than one row can match: 192.0.2.1 agrees with the /0, the /8 and the /24. The longest match wins, so the packet leaves by link 3. For <a class="act" data-act="fwd-table" data-set="dest=192.0.2.200">192.0.2.200</a> a fourth, longer row also matches, and that one wins. A general row can stand for millions of addresses, and an exception to it costs one more row. <a class="act" data-act="fwd-table" data-set="dest=8.8.8.8">8.8.8.8</a> matches only the row of length zero, which matches everything and catches what no other row does. The table is a <strong>forwarding table</strong> and the rule is <strong>longest-prefix match</strong>.</p>
+<p>For 192.0.2.1, three rows match. The /0 row requires no bits, the /8 fixes 192 and the /24 fixes 192.0.2. The longest matching prefix wins. The /24 sends this packet down link 3.</p>
+<p>Try <a class="act" data-act="fwd-table" data-set="dest=192.0.2.200">192.0.2.200</a>. The last byte is 11001000. Its first bit is 1, so this address falls in the upper half, 192.0.2.128/25. Four rows now match and the /25 wins. Only the /0 row matches <a class="act" data-act="fwd-table" data-set="dest=8.8.8.8">8.8.8.8</a>. This is how a <strong>forwarding table</strong> can make an exception to a general rule in a single row. The rule is called <strong>longest-prefix match</strong>.</p>
 
 <p>The row names a link and says nothing about the rest of the way. Open any router's table below, then send a packet:</p>
 <figure class="demo" data-demo="fwd-hops" data-ratio="16:9"></figure>
-<p>No router holds the whole path. Each knows only the <strong>next hop</strong> for a prefix: the neighbouring router to hand the packet to, at the far end of one of its links. Every router on the way decides afresh, for every packet, knowing nothing of what the others decided. The path a packet takes exists nowhere except as the sum of those decisions. Send a packet to <a class="act" data-act="fwd-hops" data-set="dest=other">the other server</a> and the two paths share their first routers, then part.</p>
+<p>No router holds the whole path. Each knows only the <strong>next hop</strong> for a prefix: the neighbouring router to hand the packet to, at the far end of one of its links. Every router on the way decides afresh, for every packet, knowing nothing of what the others decided. The path a packet takes exists nowhere except as the sum of those decisions. Send a packet to <a class="act" data-act="fwd-hops" data-set="dest=other,router=R1" data-call="send">the other server</a> and the two paths share their first routers, then part.</p>
 
 <h3>When tables disagree</h3>
 
 <p>Separate decisions can contradict each other. Give R2 a wrong row and send a packet:</p>
 <figure class="demo" data-demo="fwd-loop" data-ratio="5:2"></figure>
-<p>R1 sends the packet to R2, whose table sends it straight back to R1. Neither table records where the packet has already been. How can the loop end?</p>
+<p><a class="act" data-act="fwd-loop" data-set="mistake=true" data-call="send">Watch R1 send the packet to R2</a>. R2’s table sends it straight back to R1. Neither table records where the packet has been. With each pass, which number on the packet is smaller?</p>
 <p>Each time a router handles the packet it subtracts one from the <strong>hop limit</strong>. When the counter reaches zero, that router <span class="role-fail">discards the packet</span> and sends an error message to the source. The laptop started the counter at 64. Even if the packet visits just two routers over and over, it uses up all 64 hops. With the tables corrected it arrives with 61 left. In section 8 we’ll count the routers on a real path.</p>
 
 <p>The header of section 5 is that of version 4 of IP, IPv4, the only version we need until section 11. IPv4 calls this field "time to live".</p>
@@ -825,7 +832,7 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 <p>The outgoing link can transmit eight packets a second. Even when fewer than eight arrive in an average second, several may arrive together. While one goes out, the others wait in a <strong>queue</strong>.</p>
 <p>Raise the arrival rate to <a class="act" data-act="fwd-queue" data-set="a=5,b=5">ten per second</a>. Two extra packets accumulate each second, so the ten places in the queue fill in about five seconds. A packet in last place waits for ten transmission times, or 10 ÷ 8 = 1.25 seconds. Once the queue is full, the router discards about two arrivals per second. Discarding the newest arrival is called <strong>tail drop</strong>.</p>
 
-<p>The router knows why it <em>dropped</em> a packet. The sender usually knows only that a packet was <em>lost</em>. In 1988 Van Jacobson observed that on most paths damage affected far less than 1% of packets. Full queues accounted for most of the loss. That gives the sender a useful clue. If packets start disappearing, would sending them faster help?</p>
+<p>The router knows why it discarded the packet. What can the sender infer from silence? In 1988 Van Jacobson observed that on most paths damage affected far less than 1% of packets. Full queues accounted for most of the loss. If our two sources each send one extra packet a second to make up for their losses, the input rises from ten to twelve. The output stays at eight. How many packets now have to go?</p>
 
 <p>Two things are still missing. One is how the laptop finds its first router, which is next. The other is who fills in the tables across tens of thousands of networks with different owners, and that is section 9.</p>
 </section>
@@ -836,15 +843,17 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 <p>The first question the laptop asks is whether the destination is on its own network. It knows its own address, 192.168.1.37, and its mask. Choose a destination: the phone beside it on the same Wi-Fi, the server, or an address that only looks near:</p>
 <figure class="demo" data-demo="hop-mask" data-ratio="16:9"></figure>
 <p>To compare networks, the laptop applies a bitwise AND to each address and the mask. Where the mask has a 1, the address bit survives. Where it has a 0, the result is 0. Both the laptop and phone give 192.168.1.0, so the laptop can send directly to the phone.</p>
-<p>The server gives 192.0.2.0. Even <a class="act" data-act="hop-mask" data-set="dest=near">192.168.2.52</a> gives a different result, 192.168.2.0. The laptop sends both packets to the home router at 192.168.1.1. In the laptop’s settings, the <strong>subnet mask</strong> identifies the shared prefix of its local network, and the <strong>default gateway</strong> is the router it uses for other destinations in this example.</p>
+<p>The server gives 192.0.2.0. Even <a class="act" data-act="hop-mask" data-set="dest=near,wide=false">192.168.2.52</a> gives a different result, 192.168.2.0. The laptop sends both packets to 192.168.1.1. This router is the <strong>default gateway</strong>. The <strong>subnet mask</strong> told the laptop that the first three bytes had to agree.</p>
+<p>Imagine a <a class="act" data-act="hop-mask" data-set="dest=near,wide=true">larger local network</a> with that same device on our link. A /16 mask erases the third byte too. Both ANDs give 192.168.0.0. The next frame can go straight to the device. Return to the home network’s <a class="act" data-act="hop-mask" data-set="dest=server,wide=false">/24 and the New York server</a>.</p>
 
 <p>For a local delivery the laptop needs the phone’s MAC address. For a remote delivery it needs the router’s MAC address, even though the IP packet still names the distant server. How can the laptop find the right MAC address if it only knows the local IP address? Follow its question and the reply.</p>
 <figure class="demo" data-demo="hop-arp" data-ratio="16:9"></figure>
-<p>The question travels in a frame addressed to ff:ff:ff:ff:ff:ff, the address every card keeps: a <strong>broadcast</strong>. The owner of the IP address answers the asker alone, and the laptop remembers the answer for a while: on Linux and Windows, 15 to 45 seconds before it checks again. This is <strong>ARP</strong>, the address resolution protocol. Nothing in it tests whether the answer is true, so any machine on the Wi-Fi can claim to be the router.</p>
+<p>The question “Who has 192.168.1.1?” travels in a frame for ff:ff:ff:ff:ff:ff. Every card keeps that frame. This is a <strong>broadcast</strong>. The router replies just to the laptop. The laptop stores the pair of addresses for reuse. A typical Linux or Windows entry can go stale after 15 to 45 seconds, at which point its reachability may need checking.</p>
+<p>This is <strong>ARP</strong>, the Address Resolution Protocol. A reply supplies an address to use on the local link. ARP itself does nothing to establish the identity of the machine that answered.</p>
 
 <p>Now a question for you. The laptop sends a packet to the server in New York. The packet says "to 192.0.2.1". Which MAC address goes on the frame around it? Choose, then check:</p>
 <figure class="demo" data-demo="hop-wrap" data-ratio="16:9"></figure>
-<p>The home router's. The IP address says who the packet is for, and the MAC address says who carries it next.</p>
+<p>The home router’s. For this exercise the drawing shows the local destination as it appears to the network behind the access point. Over the air, the laptop transmits to the access point even for a local phone. In our home those two jobs, radio reception and routing, share one box.</p>
 
 <h3>Where the laptop's address came from</h3>
 
@@ -861,7 +870,7 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 <h2>Is anyone there?</h2>
 <p>Suppose the photo never arrives. We’d like to ask two questions. Can the server send something back? If a router threw a packet away, can it tell us why? Both questions involve <strong>ICMP</strong>, the Internet Control Message Protocol. Its short messages travel in ordinary IP packets.</p>
 
-<p>The first is the whole of the ping program, written in 1983 and named after sonar. It sends an echo request, and the far end must return it. Choose whom to ping, and how often a probe goes unanswered:</p>
+<p>The <strong>ping</strong> program, written in 1983 and named after sonar, asks the first question. It sends an echo request and listens for the corresponding reply. Choose a destination and a share of probes that go unanswered.</p>
 <figure class="demo" data-demo="ping-echo" data-ratio="16:9"></figure>
 <p>The <strong>round-trip time</strong>, or <strong>RTT</strong>, is the interval between sending a request and receiving its reply. We’re using the 70 ms from section 4, measured between servers in the two cities. A home connection adds its own delay.</p>
 <p>Watch a request go missing. Then watch a reply go missing. The diagram shows two different losses, but the laptop records exactly the same thing each time. Its timer ran out before any reply arrived. That tells you neither where a loss occurred nor which direction the missing packet was travelling.</p>
@@ -872,7 +881,7 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 <figure class="demo" data-demo="trace-ttl" data-ratio="2:1"></figure>
 <p>A packet sent with a hop limit of 1 dies at the first router, and the router reports the death in a message that carries its own address. A hop limit of 2 dies at the second router, and so on, until a probe reaches the server. This is <strong>traceroute</strong>, written by Van Jacobson in December 1988. (His program sends a different kind of probe. The echo requests drawn here are what the version on Windows sends.)</p>
 
-<p>Read the result with care. The stars at hop 4 mean that no report came back, not that the probe was lost: many routers send such reports rarely or never. A hop's time can exceed a later hop's. And the list shows only the way out, never the way back.</p>
+<p>Look at <a class="act" data-act="trace-ttl" data-set="step=5">the star at hop 4</a>. The laptop got no report. Yet the next probe reached the server. A router can forward packets even when it sends few reports or none at all. Each row times a separate trip out and back, so subtracting two rows won’t give the delay of the link between them. The return route can differ too.</p>
 
 <p>Here is a real one, from the program's manual page: a route from Lawrence Berkeley Laboratory in California to MIT in the late 1980s. Move along the hops:</p>
 <figure class="demo" data-demo="trace-real" data-ratio="16:9"></figure>
@@ -880,9 +889,11 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 
 <h3>Too big for the next link</h3>
 
-<p>What if a router receives a packet too large for its next link? Each link limits the size of the packet it can carry in a single frame. That limit is the <strong>MTU</strong>, or maximum transmission unit. For ordinary Ethernet it’s 1,500 bytes, the packet size we used in section 5. IPv4 originally let the router split an oversized packet into fragments. Send a 4,000-byte packet, vary the MTU and <a class="act" data-act="mtu-fragment" data-set="drop=true">drop one fragment</a>. What can the destination recover?</p>
+<p>What if a router receives a packet too large for its next link? Each link limits the size of the packet it can carry in a single frame. That limit is the <strong>MTU</strong>, or maximum transmission unit. For ordinary Ethernet it’s 1,500 bytes, the packet size we used in section 5. IPv4 originally let the router split an oversized packet into fragments. Send a 4,000-byte packet, vary the MTU and <a class="act" data-act="mtu-fragment" data-set="mtu=1500,drop=true">drop one fragment</a>. What can the destination recover?</p>
 <figure class="demo" data-demo="mtu-fragment" data-ratio="16:9"></figure>
-<p>The packet becomes three <strong>fragments</strong> of 1,500, 1,500 and 1,040 bytes. Each carries a copy of the header and its own place in the whole, and only the destination puts them together. Lose one and the others wait, then are thrown away: the whole packet is gone. With three fragments and a 5% chance of losing each, 14.3% of packets are lost.</p>
+<p>At <a class="act" data-act="mtu-fragment" data-set="mtu=1500,drop=false">an MTU of 1,500</a>, the original packet has 3,980 bytes of data behind its 20-byte IP header. The first two <strong>fragments</strong> take 1,480 data bytes each. That leaves 1,020 for the third. Put a header on each piece and the three lengths are 1,500, 1,500 and 1,040. The two extra headers account for the extra 40 bytes.</p>
+<p>The second fragment’s offset is 185. IPv4 counts in groups of eight data bytes, so this fragment starts at byte 185 × 8 = 1,480. Try <a class="act" data-act="mtu-fragment" data-set="mtu=1400,drop=false">an MTU of 1,400</a>. The first fragment leaves four bytes unused so that the next one can start on a group boundary.</p>
+<p>Only the destination reassembles the packet. It eventually discards an incomplete set. If each fragment has an independent 95% chance of arriving, all three arrive with probability 0.95 × 0.95 × 0.95 ≈ 85.7%. Losing the entire packet therefore has a 14.3% chance.</p>
 
 <p>An IPv4 sender can set the “do not fragment” flag in the header. If the next link is too narrow for that packet, the router drops it and sends an ICMP report giving the size that would have fitted. When the sender receives the report, it can reduce its packet size. On our route the smallest MTU is 1,500 bytes, so we’ll keep the photo’s packets within that limit.</p>
 
@@ -903,20 +914,21 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 <figure class="demo" data-demo="bgp-announce" data-ratio="16:9"></figure>
 <p>Each network that takes up the news puts its own name in front and passes it on. The message is an <strong>announcement</strong>, and the list of names is the <strong>AS path</strong>, after the formal name. The path has two uses. A network that finds its own name in one throws the announcement away, so news cannot travel in circles. And of two paths that are otherwise equal, a network keeps the shorter.</p>
 
-<p>After six steps every network knows a way to H, and none has seen a map. In A's routers the whole story is one row: 192.0.2.0/24, by the link to P1. The protocol is <strong>BGP</strong>, the border gateway protocol.</p>
+<p><a class="act" data-act="bgp-announce" data-set="step=5">At the last step</a> read the list beside A from left to right. The announcement travelled from H towards A. The photo will go the other way, from A to P1 and on towards H. A’s forwarding table needs only 192.0.2.0/24 and the link to P1. Nobody needed H’s internal map. The protocol is <strong>BGP</strong>, the Border Gateway Protocol.</p>
 
 <p>Look back at who was told at each step. A network passes on a customer's routes to everyone, since every packet that arrives for a customer is paid for. Routes it learned from a peer or from its own provider it tells only to its customers. Otherwise it would find itself carrying traffic between two networks that pay it nothing.</p>
 
 <p>The same reasoning decides which route a network uses when it hears several. Network X below has three offers for one prefix. Pick the one you think it uses, then check:</p>
 <figure class="demo" data-demo="bgp-choose" data-ratio="16:9"></figure>
 <p>X chooses the longest route. Why? Its customer pays X for transit. The peer exchanges traffic with X for free, while the provider charges X. Under this common policy X first ranks the offers by business relationship. Only if two offers have equal priority does X compare path lengths.</p>
-<p><a class="act" data-act="bgp-choose" data-set="withdraw=true">Have the customer withdraw its route</a>. X now chooses the peer. Even the length used here counts networks along the path. BGP has no way to tell from that count which route covers fewer kilometres or takes fewer milliseconds.</p>
+<p><a class="act" data-act="bgp-choose" data-set="withdraw=true,guess=peer" data-call="check">Have the customer withdraw its route</a>. X now chooses the peer. Even the length used here counts networks along the path. BGP has no way to tell from that count which route covers fewer kilometres or takes fewer milliseconds.</p>
 
 <h3>A protocol that believes what it hears</h3>
 
 <p>Nothing in an announcement proves that the announcer holds the prefix. On 24 February 2008 the addresses of YouTube were announced by Pakistan Telecom. Move through that evening:</p>
 <figure class="demo" data-demo="bgp-hijack" data-ratio="16:9"></figure>
 <p>Until 18:47 UTC routers had one row for these addresses, 208.65.152.0/22, announced by YouTube. Then Pakistan Telecom announced 208.65.153.0/24, a piece of the same block, and its provider passed the news on. A /24 is a longer match than a /22. Wherever the new route was accepted it won, whatever its path, and packets for YouTube <span class="role-fail">went to Pakistan</span>.</p>
+<p>Why didn’t the business rule from the previous picture settle it? There X was comparing offers for <em>one prefix</em>. Here the two prefixes are different. Both can have rows in the forwarding table. Only when a packet arrives does the router choose the longest matching row, just as in section 6.</p>
 
 <p>At 20:07 YouTube announced the same /24 itself, and <a class="act" data-act="bgp-hijack" data-set="time=100">some networks came back</a>. At 20:18 it announced <a class="act" data-act="bgp-hijack" data-set="time=110">two /25s</a>, longer still. The false route was withdrawn at 21:01.</p>
 
@@ -935,15 +947,15 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 <p>The fix is eight more bytes in front of the data: a number for the program that sent it, a number for the program it is for, a length and a checksum. Choose which number to send to:</p>
 <figure class="demo" data-demo="udp-ports" data-ratio="16:9"></figure>
 <p>Each number is a <strong>port</strong>. A 16-bit field gives 65,536 possible values, from 0 to 65,535. Well-known ports tell a client where to send its first request. Examples include 53 for name lookups, 123 for time and 443 for secure web traffic.</p>
-<p>Why does the laptop need a port too? Its operating system picked 50123 from a range of high numbers for this conversation. When a reply comes back to 50123, the system knows which program should get it. Try <a class="act" data-act="udp-ports" data-set="port=9999">a port with no listener</a>. Our server discards the data and returns an ICMP error.</p>
+<p>Why does the laptop need a port too? Its operating system picked 50123 from a range of high numbers for this conversation. When a reply comes back to 50123, the system knows which program should get it. Try <a class="act" data-act="udp-ports" data-set="port=9999" data-call="send">a port with no listener</a>. Our server discards the data and returns an ICMP error.</p>
 
-<p>These eight bytes are <strong>UDP</strong>, the user datagram protocol, three pages written in 1980. One message sent this way is a <strong>datagram</strong>. The handle a program holds on a port is a <strong>socket</strong>. (The sockets on the back of a switch are called ports too. On this page a port is always this number.)</p>
+<p>These eight bytes make up the <strong>UDP</strong> header. The User Datagram Protocol was specified in three pages in 1980. One message sent this way is a <strong>datagram</strong>. A program uses a <strong>socket</strong> to send and receive it. The operating system first reads the protocol field in IP. Only then does it look up the destination port. UDP port 443 and TCP port 443 can therefore have different listeners on the same machine.</p>
 
 <h3>Layers</h3>
 
 <p>We can now wrap "lo" the way a real machine does. Step through the layers:</p>
 <figure class="demo" data-demo="udp-nesting" data-ratio="12:5"></figure>
-<p>Follow “lo” down the four layers. The application supplies two bytes. The transport layer treats them as <span class="role-data">data</span> and adds <span class="role-label">its own header</span>, producing a 10-byte UDP datagram. The internet layer adds the IP header, bringing the packet to 30 bytes. The link layer puts the packet in an Ethernet frame and pads the frame to the 64-byte minimum.</p>
+<p>Follow “lo” down the four layers. The application supplies two bytes. The transport layer treats them as <span class="role-data">data</span> and adds <span class="role-label">its own header</span>, producing a 10-byte UDP datagram. The internet layer adds the IP header, bringing the packet to 30 bytes. The link layer puts the packet in an Ethernet frame and pads the frame to the 64-byte minimum. The 30-byte packet needs 16 bytes of padding because the minimum data field in this frame is 64 − 14 − 4 = 46 bytes. How can the server tell where “lo” ends? The IP length says 30 and the UDP length says 10. Neither count includes the padding.</p>
 <p>Allow time for the preamble, the start mark and the required gap before the next frame. Sending those two useful bytes occupies as much time as sending 84 bytes back to back. That’s only 2.4% useful data. A full packet carries 1,472 useful bytes in 1,538 byte-times, or 95.7%.</p>
 
 <h3>What UDP adds</h3>
@@ -951,12 +963,12 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 <p>UDP adds port numbers and a checksum. What happens if a packet goes missing on the way? Adjust the sliders and send twenty datagrams. Compare the numbers at the two ends.</p>
 <figure class="demo" data-demo="udp-unreliable" data-ratio="16:9"></figure>
 <p>If a number is still missing at the end, that datagram never arrived. A router with a full queue may have dropped the packet. If the numbers arrive out of order, a later packet may have taken a faster route. This can happen even between the same two routers if they have two links.</p>
-<p>A repeated number can mean the original frame got through but its acknowledgement got lost. The sender on that link tried again, so the receiver got two copies. UDP leaves it to the application to handle all three problems.</p>
+<p>A repeated number means two copies reached the program. The number itself is part of our test message. UDP has no sequence field. Try <a class="act" data-act="udp-unreliable" data-set="loss=0,reorder=30,dup=0">two paths with zero loss and no copies</a>. The arrival row can be scrambled while the sorted row has no gaps. UDP leaves the program to decide what to do about that.</p>
 <p>The sliders make these problems easy to see. On real networks, losses often come in bursts. In one round of a large study in the 1990s, 2.7% of packets went missing overall. Yet half the transfers got every packet through.</p>
 
-<p>Now the photo. It is 64,240 bytes, and the laptop cuts it into 44 pieces and sends each as one datagram. <a class="act" data-act="udp-photo" data-call="send">Send it</a>:</p>
+<p>Now the photo. It is 64,240 bytes, and the laptop cuts it into 44 pieces and sends each as one datagram. <a class="act" data-act="udp-photo" data-call="sample">Send it</a>:</p>
 <figure class="demo" data-demo="udp-photo" data-ratio="5:2"></figure>
-<p>With one datagram in ten dropped, about four tiles are missing at the end. The laptop has sent 44 and the server has received fewer, and neither shows any warning, because UDP gives neither any way to know. Notice that the tiles which did arrive are in the right places. That is the program's doing, not UDP's: it wrote a tile number into each piece. Switch <a class="act" data-act="udp-photo" data-set="numbered=false">the numbers off</a> and nearly every tile after the first loss lands in the wrong place.</p>
+<p>At 10% loss we expect about four missing tiles on average. UDP sends no warning. With tile numbers the receiving program can see exactly which positions are empty if it knows to expect 44. Switch <a class="act" data-act="udp-photo" data-set="numbered=false">the numbers off</a> after the last arrival. We kept the same packets. Now a single loss shifts each later tile one place to the left until some other event changes the count. Even an intact tile can land in the wrong place.</p>
 
 <p>Holes are not always a fault. In a voice call the sound is cut into slices, typically of 20 ms, each sent the moment it is spoken. Compare two ways of listening on the same lossy path:</p>
 <figure class="demo" data-demo="udp-late" data-ratio="16:9"></figure>
@@ -977,14 +989,15 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 <p>Two laptops in different homes can both use 192.168.1.37. In 1996 several ranges were set aside for these <strong>private addresses</strong>. They only need to be unique within the network using them. Routers on the public internet have no route back to those laptops using that address.</p>
 <p>In our example the provider gives each home one public address. Follow a packet through the home router. Which fields have to change so that a reply will reach the right laptop?</p>
 <figure class="demo" data-demo="nat-table" data-ratio="16:9"></figure>
-<p>On the way out the router replaces the packet's <span class="role-label">source address and port</span> with its own public address and a port that it picks, and writes down a row. When the reply arrives, it finds the row by the port and puts the original address and port back. This is <strong>NAT</strong>, network address translation, and it is the change that section 5 put off. The server never sees 192.168.1.37. When the phone joins in, the server sees two ports of one address.</p>
+<p>Follow the port numbers <a class="act" data-act="nat-table" data-set="step=5">when both devices have sent</a>. The laptop and the phone each picked 50123. The router replaced both private source addresses with 198.51.100.7, but gave the laptop port 40001 and the phone 40002. That is <strong>NAT</strong>, network address translation, with port translation.</p>
+<p>Now read the second row backwards. A reply <em>to</em> 198.51.100.7 port 40002 matches the phone’s row. The router changes its destination back to 192.168.1.52 port 50123. For that reply the server’s port 443 is the source. This is the change we left out of section 5.</p>
 
-<p>Notice what the router is reading. Ports belong to the layer above IP, the one that routers were supposed to carry without looking inside. From here on, a router in the middle reads ports, and anything that is to pass through it must have them where it expects.</p>
+<p>The home router must read two layers to do this. The address is in IP and the port is in the UDP header inside the packet. Ordinary forwarding routers farther along still choose their links using the IP destination.</p>
 
 <p>The table has a second consequence. Below, the row for the laptop's conversation is in place. <a class="act" data-act="nat-inbound" data-call="stranger">Let a stranger send a packet in</a>, then let time pass:</p>
 <figure class="demo" data-demo="nat-inbound" data-ratio="16:9"></figure>
 <p>When an incoming packet matches no entry, the router has no internal destination for it. It <span class="role-fail">drops the packet</span>. That explains why a machine behind this NAT can initiate a conversation, while a new one from outside needs a mapping already in place. This behaviour follows from the translation table. It says nothing about whether a packet that does match is safe.</p>
-<p>Mappings expire too. Here the router removes the entry <a class="act" data-act="nat-inbound" data-set="idle=150">after two minutes of inactivity</a>, the minimum in the standard for this kind of UDP traffic. Even a genuine reply arriving later gets discarded. That’s why some programs send small periodic messages during otherwise idle conversations.</p>
+<p>The same reply can succeed or fail solely because of its arrival time. <a class="act" data-act="nat-inbound" data-set="idle=30" data-call="reply">Reply after 30 seconds</a>, then <a class="act" data-act="nat-inbound" data-set="idle=150" data-call="reply">after 150 seconds</a>. The router in this example forgets an idle UDP mapping at 120 seconds, the usual minimum in the standard. Some programs send small periodic messages to keep a mapping alive.</p>
 
 <p>Providers that ran short went one step further and put many homes behind one public address, with a second translator of their own. Choose how many homes share:</p>
 <figure class="demo" data-demo="nat-cgnat" data-ratio="16:9"></figure>
@@ -1002,7 +1015,7 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 </section>
 <section id="12-dns">
 <h2>Names</h2>
-<p>People remember example.com. Packets need 192.0.2.1. In the early 1980s the link between names and addresses was a single file, HOSTS.TXT, kept on one computer at SRI, with a line for every machine on the network. Every machine fetched a fresh copy of it. Move through the dates:</p>
+<p>We have been using 192.0.2.1 as a stand-in for a server. Let’s give it the name example.com in our little network. The answers here belong to the example. In the early 1980s a single file, HOSTS.TXT, kept on one computer at SRI, held a line for every machine on the network. Every machine fetched a fresh copy. Watch what happens to the copying work as the network grows.</p>
 <figure class="demo" data-demo="dns-hosts" data-ratio="16:9"></figure>
 <p>There were 213 machines in August 1981 and 2,308 in February 1986. Each new machine made the file longer and was one more machine fetching it, so the work of copying grew with the square of their number: 117 times the 1981 level by 2,308 machines. In November 1983 Paul Mockapetris proposed a replacement. Its revision of November 1987 is still in use, and it is called the <strong>DNS</strong>, the domain name system.</p>
 
@@ -1023,8 +1036,8 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 
 <p>The resolver keeps what it was told, in a <strong>cache</strong>, until each TTL runs out. Move the clock forward and <a class="act" data-act="dns-cache" data-call="ask">look the name up again</a>:</p>
 <figure class="demo" data-demo="dns-cache" data-ratio="16:9"></figure>
-<p>Within the first hour the resolver still has the address, so it needs no further queries. <a class="act" data-act="dns-cache" data-set="hours=5">After an hour</a> that entry expires. A separate entry names the servers for example.com and lasts two days. As long as that entry survives, the resolver needs just one query, taking 12 ms. <a class="act" data-act="dns-cache" data-set="hours=50">After two days</a> it has to start at the root again.</p>
-<p>A popular name is usually in memory because many people use the same resolver. But suppose the owner changes the address. The resolver gets no automatic update, so it can keep returning the old address until its cached copy expires.</p>
+<p>Each position of the clock tries one more lookup after the original one. For the first hour the address is still in memory and the resolver asks nobody. <a class="act" data-act="dns-cache" data-set="hours=1,moved=false" data-call="ask">At one hour</a> that entry expires. The records leading to the name server last two days. One question to that server now costs 12 ms. <a class="act" data-act="dns-cache" data-set="hours=48,moved=false" data-call="ask">At 48 hours</a> both referrals have gone too. The resolver must start at the root.</p>
+<p>Now let the owner <a class="act" data-act="dns-cache" data-set="hours=0.5,moved=true" data-call="ask">change the address after 30 minutes</a>. The name server already says 192.0.2.9, but the laptop still gets 192.0.2.1. Where did that answer come from? Watch which machine sends it. Try again <a class="act" data-act="dns-cache" data-set="hours=1,moved=true" data-call="ask">as the original hour ends</a>. No update travelled to the resolver in the meantime. It learns the new address only by asking.</p>
 
 <p>The lookup travels by UDP, and we have seen what UDP does when a datagram is dropped. Lose the question, or the answer:</p>
 <figure class="demo" data-demo="dns-retry" data-ratio="2:1"></figure>
@@ -1045,7 +1058,8 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 
 <p>Behind the socket, in the operating system at each end, runs <strong>TCP</strong>, the Transmission Control Protocol. It gives the reading program a continuous stream of bytes in order, with no duplicates. If it cannot repair the stream the connection can fail. Let’s start with the simplest rule.</p>
 
-<p>Start with a sender that waits for a reply after every piece of the photo. The laptop keeps a copy until the server acknowledges receipt. TCP calls this acknowledgement an <strong>ACK</strong>. If the ACK arrives in time, the laptop sends the next piece. If the timer expires first, the laptop sends its saved copy.</p>
+<p>When the laptop’s program calls <code>send</code>, the operating system accepts bytes into a local buffer. That call can succeed while the network cable is still carrying the first bit. Which event tells the laptop it can safely discard its copy?</p>
+<p>In our first design the laptop sends one piece and waits for the server to acknowledge it. Call that reply an <strong>ACK</strong>. Only then can the laptop forget the piece and send the next one. If the timer expires first, it sends its saved copy.</p>
 <p>TCP gives each piece a header. Together they form a <strong>segment</strong>, which travels inside an IP packet just as a UDP datagram did. From the packet’s 1,500 bytes, subtract 20 for IP and 20 for TCP. That leaves 1,460 bytes of photo per segment, or 44 segments for our file. Drop one in transit and watch which copy the laptop sends next.</p>
 <figure class="demo" data-demo="saw-basic" data-ratio="16:9"></figure>
 <p>The server did nothing about the loss, and did not need to. The laptop's timer, the bracket beside its line, ran to its end with no <span class="role-ack">ACK</span>, and the laptop sent <span class="role-data">the segment</span> again from its copy. Keep a copy, start a timer, resend if the timer ends: that is the core of everything that follows. The timer here is 200 ms because I chose it; how a sender chooses is the next section.</p>
@@ -1054,17 +1068,18 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 <figure class="demo" data-demo="saw-dup" data-ratio="16:9"></figure>
 <p>This time the segment arrived, but the laptop cannot know that. From its end a lost segment and a lost ACK look the same: silence. So it sends the segment again, and the server, which has no way to tell a repeat from new data, puts <span class="role-fail">the same tile down twice</span>.</p>
 
-<p>Switch on <a class="act" data-act="saw-dup" data-set="numbers=true">a number on every segment</a> and try again. The server sees a number it already has, throws the copy away and sends the ACK once more, in case the first ACK was what got lost. That number is a <strong>sequence number</strong>. It is the tile number that the photo program of section 10 wrote for itself, and TCP takes the job over. It deals with repeats, and once several segments are on the way at once it will deal with those that arrive in the wrong order, since each one says where it belongs.</p>
+<p>Switch on <a class="act" data-act="saw-dup" data-set="numbers=true" data-call="drop">a number on every segment</a> and lose another ACK. Now the server recognises the repeat and discards the data. It still sends a fresh ACK. If it ignored the whole segment, what would stop the laptop sending it a third time? We’ve handed the job of numbering tiles from section 10 to the transport layer. We’ll soon see what TCP actually counts.</p>
 
 <h3>More than one at a time</h3>
 
 <p>The scheme is correct, and very slow. Choose a round-trip time and a link:</p>
 <figure class="demo" data-demo="saw-slow" data-ratio="16:9"></figure>
-<p>One segment of 1,460 bytes every 70 ms is 167 kbit/s, and the photo takes 3.08 seconds. Change the link from <a class="act" data-act="saw-slow" data-set="line=100">100 Mbit/s</a> to <a class="act" data-act="saw-slow" data-set="line=10000">10 Gbit/s</a> and nothing moves: the rate depends on the round trip alone. Nearly all the time, the link is empty and the laptop is waiting for an ACK.</p>
+<p>One segment of 1,460 bytes every 70 ms is 167 kbit/s, and the photo takes 3.08 seconds. Change the link from <a class="act" data-act="saw-slow" data-set="line=100,rtt=70">100 Mbit/s</a> to <a class="act" data-act="saw-slow" data-set="line=10000,rtt=70">10 Gbit/s</a> and nothing moves: the rate depends on the round trip alone. Nearly all the time, the link is empty and the laptop is waiting for an ACK.</p>
 
 <p>So do not wait. Let the laptop have several segments on the way at once, each still unacknowledged. Choose how many:</p>
 <figure class="demo" data-demo="win-pipeline" data-ratio="16:9"></figure>
-<p>With four segments in flight, the laptop reaches 667 kbit/s and delivers the photo in 0.77 s. With <a class="act" data-act="win-pipeline" data-set="window=16">sixteen</a> it reaches 2.67 Mbit/s and finishes in 0.21 s. The limit on how much unacknowledged data the sender can have in flight is its <strong>window</strong>. The <span class="role-window">green bracket</span> shows that limit in whole segments. TCP measures it in bytes.</p>
+<p>With <a class="act" data-act="win-pipeline" data-set="window=4">four places</a> in the <span class="role-window">green bracket</span>, the laptop can send 4 × 1,460 bytes every 70 ms, or 667 kbit/s. The 44 pieces fill eleven batches exactly. The last ACK returns after 11 × 70 = 770 ms if we ignore the brief time needed to put each batch on the wire.</p>
+<p>Try <a class="act" data-act="win-pipeline" data-set="window=16">sixteen places</a>. The batches now hold 16, 16 and 12 pieces. A long stream could reach 2.67 Mbit/s. The photo averages only 64,240 × 8 ÷ 0.21 ≈ 2.45 Mbit/s because four places go unused on the last round trip. The bracket marks the <strong>window</strong>, the limit on unacknowledged data. TCP measures it in bytes.</p>
 <p>Follow the left edge of the bracket. When an ACK confirms the oldest segment, the bracket slides one place to the right. The laptop can now send one more segment. Returning ACKs set the pace. Sections 16 and 17 explain the two limits that determine how wide the window can be.</p>
 
 <h3>Numbering bytes</h3>
@@ -1072,13 +1087,16 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 <p>So far I have numbered the segments 1, 2, 3. TCP numbers bytes. Change the size of the segments and watch the numbers:</p>
 <figure class="demo" data-demo="seq-bytes" data-ratio="2:1"></figure>
 <p>A segment’s sequence number tells you where its first byte belongs in the stream. The ACK now names the first byte the receiver still needs. ACK 3000 means “I have every byte through 2999.” The receiver might already have byte 4000 too. It can’t advance the ACK past a gap.</p>
-<p>Choose <a class="act" data-act="seq-bytes" data-set="size=1460">1,460-byte segments</a>. The first starts at byte 0, the second at 1460 and the third at 2920. Change the segment size and those starting points move. Each byte keeps its position in the stream, and the programs at either end see the same bytes regardless of where TCP divided them.</p>
+<p>Choose <a class="act" data-act="seq-bytes" data-call="third">1,460-byte segments</a>. The first starts at byte 0, the second at 1460 and the third at 2920. Change the segment size and those starting points move. Each byte keeps its position in the stream, and the programs at either end see the same bytes regardless of where TCP divided them.</p>
+<p>Can the program tell where the other program paused between writes? The laptop makes three writes, <code>SEND</code>, <code>PHOTO</code> and <code>NOW</code>. All twelve bytes are ready when TCP divides them. The server starts reading after they all arrive. Trace the P at byte 4 through the rows.</p>
+<figure class="demo" data-demo="seq-stream" data-ratio="16:9"></figure>
+<p>With six bytes per segment, the first segment carries SENDPH. Reading three bytes at a time gives SEN, DPH, OTO and NOW. A single read crosses the boundary between two writes. Now <a class="act" data-act="seq-stream" data-set="size=2,limit=12,byte=4">read all twelve bytes at once</a>. The six segments leave no marks in the result. A read can also return fewer bytes than requested if only part of the stream is ready. A program that needs the words separately must agree on a rule such as putting a length before each word.</p>
 
 <p>Select a field in the TCP header for the second segment of our photo. Which two fields let the laptop send part of the photo and confirm receipt of data from the server in the same segment?</p>
 <figure class="demo" data-demo="seq-header" data-ratio="16:9"></figure>
 <p>The basic TCP header takes 20 bytes. The two port numbers identify the sending and receiving programs, just as in UDP.</p>
 <p>Each segment has room for two 32-bit numbers. The sequence number tells the server where these bytes belong in the photo. The <a class="act" data-act="seq-header" data-set="field=ack">ACK number</a> tells the server which byte the laptop expects to receive next in the other direction.</p>
-<p>Select the <a class="act" data-act="seq-header" data-set="field=sum">checksum</a>. It covers the TCP header and the data all the way from the laptop to the server. Why check again if each frame already has a CRC? A router could damage a byte after checking the incoming frame and before calculating the CRC for the outgoing one. The TCP checksum can catch that change.</p>
+<p>Select the <a class="act" data-act="seq-header" data-set="field=sum">checksum</a>. It covers the TCP header and the data all the way from the laptop to the server. Why check again if each frame already has a CRC? A router could damage a byte after checking the incoming frame and before calculating the CRC for the outgoing one. The TCP checksum can catch that change. The sum also includes selected IP fields, among them the two addresses. When the home router translates an address or port, it must adjust this sum too.</p>
 <p>Over the next three sections we’ll use the one-bit flags and the window field. We’ll also see how the two ends agree to use extra fields, called options, after the first 20 bytes.</p>
 
 <p>For the next examples we’ll count from zero and use 1,000 bytes per segment. The 1,460 bytes in our photo come from a particular packet size and two short headers. A longer header leaves less space. Section 15 explains how the two ends choose their actual starting numbers.</p>
@@ -1091,7 +1109,7 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 
 <p>Put these rules together and send the photo twice over the same lossy path, once as bare datagrams and once with numbers, ACKs and resending:</p>
 <figure class="demo" data-demo="seq-photo" data-ratio="2:1"></figure>
-<p>The datagrams are finished in 0.12 seconds, and the photo has holes. The numbered version needs about a second and a half here, and it ends whole every time, <a class="act" data-act="seq-photo" data-set="loss=20">even with one segment in five dropped</a>. A loss no longer costs data. It costs time, and most of that time is spent waiting for a timer to end.</p>
+<p>In the first run the datagrams finish in 0.12 seconds, with four tiles missing. The lower row loses the same four initial transmissions. Its eight-place window and 200 ms timer eventually deliver all 44 tiles in about a second and a half. Try <a class="act" data-act="seq-photo" data-set="loss=20">20% loss</a>. Even a replacement can disappear here. The lower row keeps trying for as long as it takes. A real connection can eventually give up.</p>
 
 <p>The longer we wait for a missing piece, the longer the picture stays unfinished. How soon can the laptop safely try again?</p>
 </section>
@@ -1101,13 +1119,14 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 
 <p>Try to pick one value that works. Set the timer, then change the route:</p>
 <figure class="demo" data-demo="rto-fixed" data-ratio="16:9"></figure>
-<p>At 60 ms the timer is shorter than the round trip, so every ACK arrives after its timer has ended and every segment is sent at least twice. Those are <span class="role-fail">needless copies</span>: load put on the network for nothing. <a class="act" data-act="rto-fixed" data-set="timer=150">At 150 ms</a> all is well, until <a class="act" data-act="rto-fixed" data-set="timer=150,route=true">the route changes</a> to one of 250 ms and everything is sent twice again. <a class="act" data-act="rto-fixed" data-set="timer=1000">At a full second</a> nothing is wasted on either route, and every real loss leaves the connection idle for most of a second. No fixed number is right.</p>
+<p>At 60 ms the timer is shorter than the round trip, so every ACK arrives after its timer has ended and every segment is sent at least twice. Those are <span class="role-fail">needless copies</span>: load put on the network for nothing. <a class="act" data-act="rto-fixed" data-set="timer=150,route=false">At 150 ms</a> all is well, until <a class="act" data-act="rto-fixed" data-set="timer=150,route=true">the route changes</a> to one of 250 ms and everything is sent twice again. <a class="act" data-act="rto-fixed" data-set="timer=1000">At a full second</a> nothing is wasted on either route, and every real loss leaves the connection idle for most of a second. No fixed number is right.</p>
 
 <h3>Measure it</h3>
 
 <p>The sender notes when a segment leaves and when its ACK returns. The difference gives one measurement of the round-trip time. TCP smooths out the fluctuations by moving its estimate one eighth of the way towards each new measurement. If the estimate is 70 ms and the next trip takes 110 ms, the estimate rises by 40 ÷ 8 = 5 ms. Try changing the route, then delay a single ACK.</p>
 <figure class="demo" data-demo="rto-smooth" data-ratio="16:9"></figure>
-<p>After <a class="act" data-act="rto-smooth" data-call="route">a change of route</a> the average closes nine tenths of the gap in 18 ACKs. <a class="act" data-act="rto-smooth" data-call="spike">A single ACK of 300 ms</a> moves it by 29 ms, and it sinks back. Set the step to <a class="act" data-act="rto-smooth" data-set="gain=2">one half</a> and the average chases every dot; at <a class="act" data-act="rto-smooth" data-set="gain=32">one thirty-second</a> it needs over seventy ACKs to close the same nine tenths. One eighth is the value in the standard. The average is called the <strong>smoothed RTT</strong>.</p>
+<p>After <a class="act" data-act="rto-smooth" data-set="gain=8" data-call="route">a change of route</a> each measurement leaves seven eighths of the old error if the new time stays constant. After 18 measurements, (7/8)¹⁸ ≈ 0.09. The estimate has covered about 91% of the distance. The dots wobble a little because each trip also includes a small random delay.</p>
+<p>Now start from 70 ms and <a class="act" data-act="rto-smooth" data-call="sample">delay one ACK to 300 ms</a>. The estimate moves by 230 ÷ 8 = 28.75 ms. Watch it fall back. At <a class="act" data-act="rto-smooth" data-set="gain=2">one half</a> the average chases each dot. At <a class="act" data-act="rto-smooth" data-set="gain=32">one thirty-second</a> a lasting change takes over seventy measurements to close the same nine tenths. TCP uses one eighth for this <strong>smoothed RTT</strong>.</p>
 
 <p>Two paths can average 70 ms even if one almost always takes 70 ms and the other alternates between 40 and 100 ms. Should the sender allow the same margin on both? The 1981 TCP standard suggested multiplying the average by a fixed factor of up to two.</p>
 <p>In 1988 Van Jacobson proposed tracking how far each measurement falls from the smoothed RTT, whether above or below it. A running average of those distances estimates the variation. The sender sets the timer to the smoothed RTT plus four times that variation. Give both rules the same measurements and vary the time packets spend in queues.</p>
@@ -1122,7 +1141,8 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 
 <p>Suppose the timer ends (engineers say it fires), the segment is resent, and still no ACK comes. Either the path is dead or it is far slower than the sender believed, and in neither case will sending faster help. So each time the timer fires, the sender doubles it. Here is a path that has gone dead for good. Step through the resends:</p>
 <figure class="demo" data-demo="rto-backoff" data-ratio="16:9"></figure>
-<p>Starting from the shortest timer Linux ever uses, the waits run 0.2, 0.4, 0.8 seconds and on up to a ceiling of 120 s. Linux resends fifteen times and gives up at least 924.6 seconds after the path died, about a quarter of an hour. That is fifteen packets. Switch <a class="act" data-act="rto-backoff" data-set="double=false">the doubling off</a> and the same quarter of an hour costs 4,623. The rule is <strong>exponential backoff</strong>, and it is the idea Ethernet used after a collision: when in doubt, slow down by doubling.</p>
+<p>In this example the waits are 0.2, 0.4, 0.8 seconds and so on, up to 120 s. The third resend happens at 0.2 + 0.4 + 0.8 = 1.4 seconds. <a class="act" data-act="rto-backoff" data-set="n=16,double=true">At the far end</a> there are fifteen resends and one final wait. Those sixteen waits total 924.6 seconds. This is a lower-bound example from Linux’s default retry policy. A connection can wait longer.</p>
+<p>Keep the same quarter of an hour and turn <a class="act" data-act="rto-backoff" data-set="n=16,double=false">doubling off</a>. Now 924.6 ÷ 0.2 gives 4,623 retry intervals. Doubling the wait is called <strong>exponential backoff</strong>. On the Ethernet cable in section 3 the machines doubled their range of random waits. Here the laptop doubles the wait itself.</p>
 
 <p>Resending creates a puzzle for the measuring. The laptop sends a segment at time 0. Its timer ends at 200 ms and it sends the segment again. An ACK arrives at 260 ms. How long was the round trip? Choose an answer and check it, then look at <a class="act" data-act="rto-karn" data-set="world=lost">the other history</a>:</p>
 <figure class="demo" data-demo="rto-karn" data-ratio="16:9"></figure>
@@ -1131,7 +1151,7 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 
 <p>One practical matter remains. On a steady path the variation shrinks, and the formula brings the timer down towards the round trip itself: after samples of 70, 90, 70, 70 and 70 ms it stands at 129 ms and is still falling. Real systems do not trust a margin that thin, and keep the timer above a floor. On a short, steady path it is the floor that sets the timer; the formula takes over where round trips are long or uneven. Choose a round trip and whose floor to use:</p>
 <figure class="demo" data-demo="rto-floor" data-ratio="2:1"></figure>
-<p>Linux never lets the timer fall below the smoothed RTT plus 200 ms. On the 70 ms path that is 270 ms, so a single timeout costs 3.9 round trips in which nothing useful happens. <a class="act" data-act="rto-floor" data-set="rule=rfc">The standard's own floor</a> is one second, which is 14.3 round trips. On <a class="act" data-act="rto-floor" data-set="rtt=10,rule=linux">a 10 ms path</a> Linux's 210 ms is 21 round trips. A timeout is the slowest way to find out about a loss. Section 18 looks for a faster one.</p>
+<p>In this Linux example the timer includes a margin of at least 200 ms above the smoothed RTT. At <a class="act" data-act="rto-floor" data-set="rtt=70,rule=linux">70 ms</a> that puts the floor at 270 ms, or 3.9 round trips. <a class="act" data-act="rto-floor" data-set="rule=rfc,rtt=70">The standard recommends one second</a> for the whole timer, or 14.3 round trips here. On <a class="act" data-act="rto-floor" data-set="rtt=10,rule=linux">a 10 ms path</a> even the shorter 210 ms timeout costs 21 round trips. Section 18 looks for a faster way to detect a missing segment.</p>
 
 <p>Our timer now adapts to a changing path. But we’ve skipped the first exchange of every connection. How did these two machines agree on which byte comes first?</p>
 </section>
@@ -1142,8 +1162,10 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 <p>The laptop sends a segment with no data, sequence number 100 and the <strong>SYN</strong> flag set. SYN stands for “synchronise”. It occupies one position in the sequence, so the server replies with ACK 101. That’s where the laptop’s first data byte belongs.</p>
 <p>Data also flows the other way. The server needs its own numbering, so it includes its own SYN and number 300 in the same reply. The laptop answers with ACK 301. Each side has now announced a starting number and had it acknowledged. That takes only three messages because the middle one does both jobs. We call this the three-way handshake and each side’s starting number its <strong>initial sequence number</strong>.</p>
 
-<p>Each SYN can carry <strong>options</strong> after the fixed header. One tells the other end how many data bytes will fit in a segment. Here that’s 1,500 bytes minus the two 20-byte headers, leaving 1,460.</p>
-<p>Another option puts a timestamp on each transmission. The receiver echoes it in the reply, which lets the sender tell which copy the ACK refers to. That resolves the ambiguity in section 14. Timestamps with padding take another 12 bytes per segment in this example. We left them out when dividing the photo into 44 segments.</p>
+<p>Each SYN can carry options after the fixed header. The maximum segment size, or <strong>MSS</strong>, tells the other end how many data bytes this end can accept with the two basic headers. Here both sides advertise 1,500 − 20 − 20 = 1,460 bytes. What if a segment needs a longer header?</p>
+<p>A timestamp option marks each transmission. The receiver echoes the mark in its ACK so the sender can tell which copy arrived. That resolves the timing puzzle from section 14. In our example the timestamp and padding occupy 12 bytes. Send the same photograph. How many pieces will it take?</p>
+<figure class="demo" data-demo="hs-fit" data-ratio="16:9"></figure>
+<p>The MSS in the SYN stays at 1,460. Each packet on this path has room for only 1,448 bytes of photo once the timestamp goes in. After 44 packets, 44 × 12 = 528 bytes still need a ride. <a class="act" data-act="hs-fit" data-set="mtu=1500,stamp=false">Leave out the timestamps</a> to get back the 44 pieces we’ll use for the rest of the trip.</p>
 
 <p>What the two sides now share is a <strong>connection</strong>. It is nothing physical. It is a small record in the memory of each machine, named by four values: the two IP addresses and the two ports. For the laptop they are 192.168.1.37 port 50123 and 192.0.2.1 port 443. The server, on the far side of the home router, knows the same connection by 198.51.100.7 port 40001 in place of the first pair. The side that sent the first SYN is called the client, which on this page is always the laptop.</p>
 
@@ -1151,29 +1173,30 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 <figure class="demo" data-demo="hs-two" data-ratio="16:9"></figure>
 <p>With two messages the server counts a connection as open the moment a SYN arrives. It sets memory aside and may begin sending, for <span class="role-fail">a connection nobody asked for</span>. With <a class="act" data-act="hs-two" data-set="messages=three">three</a> the server only half opens, and its reply puts a question to the laptop. The laptop sees an acknowledgement of a number it never sent and answers with a segment whose <strong>RST</strong> flag is set, a reset, which means "there is no such connection". The server goes back to listening. The one who receives a SYN cannot tell an old one from a new one, so it has to ask.</p>
 
-<h3>Numbers nobody can guess</h3>
+<h3>Starting fresh</h3>
 
-<p>The third message has to acknowledge the server's number plus one. A machine that cannot see the server's reply would have to guess that number. Could it? Below, you are an attacker who wants to open a connection that appears to come from a machine the server trusts. (Servers of the time let certain machines in by their address alone, with no password.) You have opened five honest connections first and noted the numbers the server gave you. Pick the next one and check:</p>
+<p>The same two programs have used these addresses and ports before. A segment from the first conversation arrives late. Its first byte is numbered 301. Compare the two rows using only the sequence numbers. In which conversation could it be the start of the server’s reply?</p>
 <figure class="demo" data-demo="hs-isn" data-ratio="2:1"></figure>
-<p>Many systems then stepped the number by one constant every second and by another for each new connection, so the next one is plain to see, and the server opens a connection with a machine that never said a word. This was done in earnest on 25 December 1994: twenty probes showed each number 128,000 above the last, and the attacker acknowledged a reply he never saw. Switch to <a class="act" data-act="hs-isn" data-set="rule=new">today's rule</a>. The number is now a clock plus a value scrambled, with a secret key, from the two addresses and two ports. A sequence number has 32 bits, so an outsider's guess is right one time in 4,294,967,296.</p>
+<p>If both SYNs use 300, the old bytes fit either start. <a class="act" data-act="hs-isn" data-set="rule=new">Change the second SYN to 800</a>. Now the laptop expects 801. The old segment lies behind that point. Later we’ll see how waiting after a close also helps keep conversations apart.</p>
+<p>There is a second reason to choose carefully. Predictable starting numbers contributed to a break-in in December 1994. Modern TCP mixes a clock with a secret function of the addresses and ports to choose a 32-bit starting number. Completing a handshake still tells you little about who is using the program. That is a separate question for protocols such as TLS.</p>
 
 <h3>What a connection costs</h3>
 
 <p>The handshake is not free. Choose a round-trip time, then lose the first SYN:</p>
 <figure class="demo" data-demo="hs-cost" data-ratio="16:9"></figure>
-<p>One whole round trip passes before the first byte of data can leave, 70 ms on our path. <a class="act" data-act="hs-cost" data-set="lost=true">Lose the SYN</a> and it is far worse. No round trip has been measured yet, so the timer stands at the one second it starts from. The first byte leaves after 1,070 ms, about as long as fifteen round trips. If every SYN is lost, Linux goes on trying for about two minutes before it reports failure.</p>
+<p>One whole round trip passes before the first byte of data can leave, 70 ms on our path. <a class="act" data-act="hs-cost" data-set="lost=true,rtt=70">Lose the SYN</a> and it is far worse. No round trip has been measured yet, so the timer stands at the one second it starts from. The first byte leaves after 1,070 ms, about as long as fifteen round trips. If every SYN is lost, Linux goes on trying for about two minutes before it reports failure.</p>
 
-<p>The server has a cost too. It must remember each half-open connection while it waits for the third message, and that memory can be attacked. Send it forged SYNs, then <a class="act" data-act="hs-flood" data-call="connect">let the laptop try to connect</a>:</p>
+<p>The other cost is memory. While the server waits for the third message, each unfinished handshake needs a place in a table. Watch the free count fall to zero. Then <a class="act" data-act="hs-flood" data-call="connect">try to connect the laptop</a>.</p>
 <figure class="demo" data-demo="hs-flood" data-ratio="16:9"></figure>
-<p>Each SYN with a made-up source address takes a place in the server's table. The reply goes to an address where nobody answers, and the place is held for 63 seconds while the server resends it. (The figure runs eight times faster than that.) A table of sixteen places stays full on one forged SYN every four seconds, and then the laptop's honest SYN <span class="role-fail">finds no room</span>. This is a <strong>SYN flood</strong>. In September 1996 one such flood shut down the mail service of an internet provider in New York.</p>
+<p>The laptop’s SYN can reach a healthy server and still find <span class="role-fail">no room</span>. Each unfinished handshake in this model occupies one of sixteen places for up to 63 seconds. The display runs eight times faster. A deliberate overload of this kind is called a <strong>SYN flood</strong>. One disrupted a New York provider’s mail service in September 1996.</p>
 
-<p>The cure was proposed ten days later, and it is called <a class="act" data-act="hs-flood" data-set="cookies=true">SYN cookies</a>. The server stores nothing when a SYN arrives. It works its own starting number out from a secret, the addresses and ports, and a slow clock, sends it and forgets it. When a third message comes back, the server subtracts one from the number being acknowledged, repeats the calculation and compares. Only a machine that really received the reply can pass, and only then is memory set aside. Linux turns to cookies only once its table is full, because a server that keeps no record of a SYN also forgets most of the options in it.</p>
+<p>Try again with <a class="act" data-act="hs-flood" data-set="cookies=true" data-call="connect">SYN cookies</a>, proposed ten days later. The server encodes enough information in its starting number to check the returning ACK without saving a row. Watch which table changes when the third message arrives. The server allocates memory for a complete connection only after that check. The scheme leaves little space for options. Linux normally falls back on it when the pending table fills.</p>
 
 <h3>Ending</h3>
 
 <p>A connection is two streams of bytes, one in each direction, and each is closed by itself. Step through the ending:</p>
 <figure class="demo" data-demo="hs-close" data-ratio="16:9"></figure>
-<p>A segment with the <strong>FIN</strong> flag set says "I have nothing more to send". It is acknowledged like data and uses up one number, as a SYN does. The other direction stays open until that side sends a FIN of its own, so the server can go on sending for as long as it likes.</p>
+<p>A segment with the <strong>FIN</strong> flag set says "I have nothing more to send". It is acknowledged like data and uses up one number, as a SYN does. The other direction stays open until that side sends a FIN of its own, so the server can go on sending for as long as it likes. Follow our laptop’s numbers. Its first photo byte was 101. After 64,240 data bytes the FIN takes 64,341. What number should the server acknowledge? The extra one gives 64,342.</p>
 
 <p>Why does the laptop keep a record of the connection after sending the last ACK? If that ACK gets lost, the server will repeat its FIN and the laptop must be able to answer again. Waiting also gives old segments time to expire before the same two addresses and ports are used together again. The standard allows a segment to survive for two minutes and specifies a wait of twice that interval. Linux uses a fixed 60 seconds.</p>
 
@@ -1193,15 +1216,17 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 <figure class="demo" data-demo="flow-overrun" data-ratio="2:1"></figure>
 <p>The laptop sends six segments a second and the program reads two. The buffer fills, and from then on every segment that finds no room is <span class="role-fail">thrown away</span>, having crossed an ocean intact. More than half of what the laptop sends is wasted, and the share climbs towards two thirds. Each of those segments will be sent again when its timer ends, and may be thrown away again.</p>
 
-<p>The repair is for the receiver to say how much room it has. Every ACK carries a second number, the free room in the buffer, and the sender never has more than that in flight. Change how fast the program reads:</p>
+<p>The receiver can tell the laptop how much space it has left. Suppose the server sends ACK 1000 and advertises 3,000 bytes of room. Add those numbers. The laptop may send through byte 3,999. If bytes 1000 to 2999 are already on their way, how many <em>new</em> bytes will fit?</p>
 <figure class="demo" data-demo="flow-window" data-ratio="2:1"></figure>
-<p>Nothing is thrown away now, at any setting, and a slow program brings the laptop down to exactly its own pace. <a class="act" data-act="flow-window" data-set="read=0">Stop the program</a> and the next ACKs report room for 3,000 bytes, then 2,000, 1,000 and 0, at which point the laptop stops. The number in the ACK is the <strong>receive window</strong>, and the mechanism is <strong>flow control</strong>. It is the first of the two answers to the question of section 13, how large the window should be: never larger than the receiver has room for.</p>
+<p>Only 1,000. Now suppose another segment arrives and the program has read nothing. ACK 2000 with 2,000 bytes free gives exactly the same right edge, 4000. An ACK can advance without giving the sender a single new place.</p>
+<p><a class="act" data-act="flow-window" data-set="read=0">Stop the program</a>. The advertised room eventually reaches zero and the laptop stops. Let the program read again and the right edge advances. That room is the <strong>receive window</strong>. Keeping the sender within it is <strong>flow control</strong>.</p>
 
 <h3>A closed window</h3>
 
 <p>An ACK that says "room 0" closes the <span class="role-window">window</span> completely. It opens again when the program reads, through a fresh ACK announcing the new room. Suppose that one ACK is lost. <a class="act" data-act="flow-zero" data-call="go">Run it</a>:</p>
 <figure class="demo" data-demo="flow-zero" data-ratio="16:9"></figure>
-<p>Nothing protects an ACK. It carries no data, nobody acknowledges it and no timer watches over it. So the laptop waits for room, the server waits for data, and neither will ever move. Switch on <a class="act" data-act="flow-zero" data-set="probe=true">probing</a> and run it again. A sender that has been facing a closed window for a while sends a tiny segment, a <strong>window probe</strong>, and repeats it at growing intervals. Every probe is answered with the current window, so a lost announcement costs a short stall and not the connection.</p>
+<p>A pure ACK carries a checksum, but no data that would make the other end acknowledge it in turn. Here the server has announced new space just once and the laptop missed it. The laptop waits for room. The server waits for data.</p>
+<p>Enable <a class="act" data-act="flow-zero" data-set="probe=true" data-call="go">probing</a>. A sender facing a closed window eventually transmits a tiny segment, a window probe. The receiver replies with the current window. If that reply also disappears, the sender probes again at growing intervals.</p>
 
 <h3>Sixteen bits</h3>
 
@@ -1209,7 +1234,7 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 <figure class="demo" data-demo="flow-64k" data-ratio="2:1"></figure>
 <p>No more than one window of data can cross per round trip, so on the 70 ms path a connection is held to 7.49 Mbit/s whatever the link, three quarters of one percent of a 1 Gbit/s link. Filling that link would take 8.75 MB in flight.</p>
 
-<p>The repair dates from 1992 and is called <strong>window scaling</strong>. In an option of its SYN each side names a number of bits, and for the rest of the connection its window field is read shifted left by that many. <a class="act" data-act="flow-64k" data-set="shift=8">A shift of 8</a> makes the largest window 16,776,960 bytes, which is enough here. The largest shift allowed is 14, a window of about a gigabyte.</p>
+<p>The repair dates from 1992 and is called <strong>window scaling</strong>. In an option of its SYN each side names a number of bits, and for the rest of the connection its window field is read shifted left by that many. <a class="act" data-act="flow-64k" data-set="shift=8,rtt=70,line=1000">A shift of 8</a> makes the largest window 16,776,960 bytes, which is enough here. The largest shift allowed is 14, a window of about a gigabyte.</p>
 
 <h3>Small segments</h3>
 
@@ -1218,14 +1243,14 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 <p>Suppose the server tells the laptop every time the program frees a single byte. The laptop immediately fills that space with one more byte. Each packet then carries one byte of data and 40 bytes of headers. Only 2.4% of the traffic is useful data.</p>
 <p>Instead the receiver can keep advertising a zero window while space accumulates. It opens the window when it can accept a full segment or half its buffer, whichever is smaller. Here a single packet can then deliver the waiting bytes with 96.2% of the packet devoted to data.</p>
 
-<p>The sender can also combine small writes. In this example each keystroke produces one byte. Sending it immediately takes a 41-byte packet. In 1984 John Nagle proposed letting ACKs decide when to send. While earlier bytes remain unacknowledged, the sender collects new bytes until it has a full segment or an ACK clears the outstanding data. Then it sends what it has. Try <a class="act" data-act="flow-nagle" data-set="scenario=typing">typing ten letters</a> before returning to the original request.</p>
+<p>The sender can also combine small writes. In this example each keystroke produces one byte. Sending it immediately takes a 41-byte packet. In 1984 John Nagle proposed letting ACKs decide when to send. While earlier bytes remain unacknowledged, the sender collects new bytes until it has a full segment or an ACK clears the outstanding data. Then it sends what it has. Try <a class="act" data-act="flow-nagle" data-set="scenario=typing,nagle=true,delack=200">typing ten letters</a> before returning to the original request.</p>
 <figure class="demo" data-demo="flow-nagle" data-ratio="16:9"></figure>
 <p>For the typist the rule works well. Ten letters make ten packets without it, and with it eight, six or three, depending on how long each ACK takes to come back. The longer the wait for an ACK, the more letters share a packet, with nothing to configure.</p>
 
 <p>The third control changes how long the receiver waits before acknowledging data. Why wait at all? If the receiver is about to send data back, its next TCP segment already has an ACK field. It can acknowledge the incoming bytes without sending a separate packet.</p>
 <p>This is a <strong>delayed ACK</strong>. The examples use a delay of at least 40 ms for Linux and a default of 200 ms for Windows. The standard limits the wait to half a second and asks receivers to acknowledge at least every second full segment. With a steady stream, one ACK can therefore confirm two segments. We drew an ACK for each in sections 13 and 14 to keep the examples simple.</p>
 
-<p>The request shows the trap. A program writes a request in two small parts. The first leaves at once. The second is held until the first is acknowledged. The server delays that ACK, waiting for a reply to carry it, and it cannot write the reply until it has the second part. With a 200 ms delay the answer arrives after 340 ms; with <a class="act" data-act="flow-nagle" data-set="scenario=request,nagle=false">Nagle's rule off</a> it takes 70. Programs that write in small parts and care about delay switch the rule off.</p>
+<p>Return to <a class="act" data-act="flow-nagle" data-set="scenario=request,nagle=true,delack=200">a request written in two parts</a>. The first part reaches the server after 35 ms. The server can’t reply until it gets part two, so it waits 200 ms and sends a separate ACK. That ACK reaches the laptop at 270 ms and releases part two. One more round trip gives 340 ms for the complete answer. Turn <a class="act" data-act="flow-nagle" data-set="scenario=request,nagle=false,delack=200">Nagle’s rule off</a>. Both parts can leave together and the answer takes 70 ms.</p>
 
 <p>A receiver with room to spare can still be hard to reach. What if every sender honours the window, and together they overwhelm a router in the middle?</p>
 </section>
@@ -1253,15 +1278,17 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 
 <h3>Starting, and finding the limit</h3>
 
-<p>A server may have room for a hundred segments when the network can carry only ten. The sender needs a second limit, its estimate of how much traffic the path can handle. This is the <strong>congestion window</strong>. The sender obeys whichever limit is smaller. As the two limits change, so does the sliding window from section 13.</p>
-<p>How should a new connection estimate the limit? In this example it starts small and adds one segment of capacity for every segment acknowledged. Four acknowledgements for four segments turn a window of four into eight in one round trip. Linux and this diagram give the same credit for two ACKs covering two segments each. With the standard’s rule of one increase per ACK, those two ACKs would take the window from four to six. Choose the initial window and <a class="act" data-act="cong-slowstart" data-call="send">send the photo</a>.</p>
+<p>A server may have room for a hundred segments when the network can carry only ten. The sender keeps its own estimate of how much can travel on the path at once. That estimate is its <strong>congestion window</strong>. Suppose the server offers six places, the path limit is four, and three segments are still awaiting ACKs. How many new ones can the laptop send?</p>
+<figure class="demo" data-demo="cong-room" data-ratio="16:9"></figure>
+<p>The tighter limit is four. Three places are already taken, leaving just one. Give the laptop <a class="act" data-act="cong-room" data-set="room=6,path=8,flight=3">more room on the path</a>. Now the server sets the limit and there’s room for three. <a class="act" data-act="cong-room" data-set="room=6,path=2,flight=3">Cut the path limit to two</a>. The laptop can’t take back a segment. It has to wait. Each limit applies to all the outstanding data, including what the laptop has already sent.</p>
+<p>How should a new connection estimate the limit? In this example it starts small and adds one segment of capacity for every segment acknowledged. Four acknowledgements for four segments turn a window of four into eight in one round trip. Linux and this diagram give the same credit for two ACKs covering two segments each. With the standard’s rule of one increase per ACK, those two ACKs would take the window from four to six. Choose the initial window and <a class="act" data-act="cong-slowstart" data-set="iw=10" data-call="send">send the photo</a>.</p>
 <figure class="demo" data-demo="cong-slowstart" data-ratio="16:9"></figure>
 <p>From a first window of ten segments the photo leaves in rounds of 10, 20 and 14, and the last ACK is back 280 ms after the SYN. From <a class="act" data-act="cong-slowstart" data-set="iw=1">a first window of one</a> the rounds are 1, 2, 4, 8, 16 and 13, and it takes 490 ms. This is <strong>slow start</strong>, slow only by comparison with what came before, which was to send a whole receive window at once. The first window was one segment in 1988 and has been ten in practice since about 2013. For anything small it decides most of the waiting.</p>
 
 <p>Doubling the window eventually puts more data in flight than the slowest link and its queue can hold. The router drops the excess. So far our sender can detect that loss only by waiting for the timer to expire. By then it has stopped receiving the ACKs it uses to pace new transmissions.</p>
 <p>The sender restarts with a window of one segment. It now has a clue about where the last attempt ran into trouble. Set the path capacity and compare what happens when the sender uses that clue or ignores it.</p>
 <figure class="demo" data-demo="cong-avoid" data-ratio="16:9"></figure>
-<p>With <a class="act" data-act="cong-avoid" data-set="careful=false">the rule off</a> every climb ends the same way: 1, 2, 4, 8, 16, 32, 64, with 24 segments more than the path holds, all <span class="role-fail">dropped</span>. With it on, the sender remembers half the window it had reached when the loss happened. Half, because the last doubling is the one that went too far, and the window before it had fitted.</p>
+<p>With <a class="act" data-act="cong-avoid" data-set="capacity=40,careful=false">the rule off</a> every climb ends the same way: 1, 2, 4, 8, 16, 32, 64, with 24 segments more than the path holds, all <span class="role-fail">dropped</span>. With it on, the sender remembers half the window it had reached when the loss happened. Half, because the last doubling is the one that went too far, and the window before it had fitted.</p>
 
 <p>It doubles only as far as that mark, and beyond it adds one segment per round trip. That gentle climb is <strong>congestion avoidance</strong>, and it crosses the limit by a single segment. Over a whole cycle, the wait for the timer included, the careful sender delivers 57% of what the path could carry, and the careless one 23%.</p>
 
@@ -1275,19 +1302,19 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 <figure class="demo" data-demo="cong-aimd" data-ratio="4:3"></figure>
 <p>When both senders add the same amount, the point moves at 45° and the difference between them stays as it was. When both halve, the point moves halfway to the corner where both are zero, and the difference is halved too. So under "add, then halve" every overload halves the unfairness and nothing ever widens it: from any start the point walks to equal shares. <a class="act" data-act="cong-aimd" data-set="rule=aiad">Adding and subtracting</a> never gets fairer. <a class="act" data-act="cong-aimd" data-set="rule=mimd">Multiplying both ways</a> keeps whatever ratio it started with. <a class="act" data-act="cong-aimd" data-set="rule=miad">Multiplying up and subtracting down</a> hands everything to one sender.</p>
 
-<p>This is Chiu and Jain's result of 1989, and the winning rule is <strong>additive increase, multiplicative decrease</strong>. Each sender needs only one bit of news, overloaded or not.</p>
+<p>This is Chiu and Jain's result of 1989, and the winning rule is <strong>additive increase, multiplicative decrease</strong>. Each sender needs only one bit of news, overloaded or not. Here both senders see the same signal in the same round. At rates of 20 and 60, adding 10 to each leaves a difference of 40. Halving 30 and 70 gives 15 and 35, just 20 apart. Keep an eye on that difference when you change rules.</p>
 
-<p>The saw-tooth that this rule draws has a consequence that can be worked out on paper. If one segment in so many is lost, the window is halved that often, and it can only average so much. Choose a loss rate and a round-trip time:</p>
+<p>Let the sawtooth peak at W segments. Getting back from W/2 to W takes about W/2 round trips. The average window on the climb is halfway between the two, or 3W/4. Multiply the two and you get about 3W²/8 segments between losses. If the interval between losses grows tenfold, how much faster will the stream run?</p>
 <figure class="demo" data-demo="cong-mathis" data-ratio="16:9"></figure>
-<p>With one segment in a thousand lost on the 70 ms path, the window averages 38.6 segments and the connection 6.44 Mbit/s, however fast the link. At <a class="act" data-act="cong-mathis" data-set="loss=0.01">one in ten thousand</a> it is 20.4 Mbit/s, and at <a class="act" data-act="cong-mathis" data-set="loss=1">one in a hundred</a>, 2.04. The rate also goes as one over the round-trip time: halve the round trip and the rate doubles. The relation was published by Mathis and three colleagues in 1997, and it assumes that every loss is repaired without waiting for a timer.</p>
+<p>The window grows by a factor of √10, about 3.16. With one segment in a thousand lost on the 70 ms path, the window averages 38.6 segments and the connection 6.44 Mbit/s, however fast the link. At <a class="act" data-act="cong-mathis" data-set="loss=0.01,rtt=70">one in ten thousand</a> it is 20.4 Mbit/s, and at <a class="act" data-act="cong-mathis" data-set="loss=1,rtt=70">one in a hundred</a>, 2.04. The rate also goes as one over the round-trip time: halve the round trip and the rate doubles. The relation was published by Mathis and three colleagues in 1997, and it assumes that every loss is repaired without waiting for a timer.</p>
 
 <p>Now many connections at once, each following the rule by itself, none aware of the others. Add connections, <a class="act" data-act="cong-share" data-call="shuffle">throw their windows apart</a>, and lengthen the round trip of one of them:</p>
 <figure class="demo" data-demo="cong-share" data-ratio="16:9"></figure>
-<p>The windows braid back together into nearly equal shares of a link that none of them measured. The shares are equal only for equal round trips, though. A connection with <a class="act" data-act="cong-share" data-set="rtt=280">a longer round trip</a> gets its "add one" less often, and settles for less: about 4% of the link here, while the other three take about 30% each.</p>
+<p>The windows braid back together into nearly equal shares of a link that none of them measured. The shares are equal only for equal round trips, though. A connection with <a class="act" data-act="cong-share" data-set="n=4,rtt=280">a longer round trip</a> gets its "add one" less often, and settles for less: about 4% of the link here, while the other three take about 30% each.</p>
 
 <h3>The slow alarm</h3>
 
-<p>One weakness is left, and it is a bad one. As built so far, the laptop learns of a loss in one way only: its timer ends. <a class="act" data-act="cong-timeout" data-call="drop">Destroy a single segment</a> in a steady transfer:</p>
+<p>One weakness is left, and it is a bad one. As built so far, the laptop learns of a loss in one way only: its timer ends. <a class="act" data-act="cong-timeout" data-set="floor=linux" data-call="drop">Destroy a single segment</a> in a steady transfer:</p>
 <figure class="demo" data-demo="cong-timeout" data-ratio="16:9"></figure>
 <p>The segments behind the lost one arrive, but the window cannot slide past the gap. The laptop sends what it is still allowed to and then falls silent, for 270 ms under Linux's timer floor and a full second under <a class="act" data-act="cong-timeout" data-set="floor=rfc">the standard's</a>. Then it starts again from a window of one segment. Counting the climb back, that one lost segment costs 19 round trips and the sending of 197 other segments. Under the standard's floor it is 30 round trips and 405 segments. Measurements at Google's servers in 2013 found that transfers which met a loss took five times longer on average.</p>
 
@@ -1297,13 +1324,13 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 <h2>Three hints instead of a timer</h2>
 <p>Look again at what followed that one lost segment. The laptop sat silent until its timer ended. Yet news was arriving the whole time. Every segment behind the lost one reached the server, and each drew an ACK at once, since a receiver does not hold back the ACK for a segment that arrives out of order. All of those ACKs named the same byte, the first one missing, and the laptop ignored them.</p>
 
-<p>An ACK that repeats the number of the one before it is a <strong>duplicate ACK</strong>. <a class="act" data-act="fr-dupacks" data-call="drop">Send eight segments and destroy the one at 2000</a>:</p>
+<p>Suppose the server has bytes 0 through 1999. Its first ACK 2000 reports progress. Only a further ACK 2000 with the same window and no new data counts here as a <strong>duplicate ACK</strong>. <a class="act" data-act="fr-dupacks" data-set="fast=true" data-call="drop">Send eight segments and lose the one at 2000</a>. How many times will 2000 have appeared by the time the laptop resends?</p>
 <figure class="demo" data-demo="fr-dupacks" data-ratio="3:2"></figure>
-<p>Each <span class="role-ack">duplicate</span> says "another segment has arrived, and I am still missing byte 2000". On the third, the laptop sends that segment again without waiting for anything. The gap is filled 120 ms after the lost segment left. The timer would have needed 305 ms; switch <a class="act" data-act="fr-dupacks" data-set="fast=false">the rule off</a> to watch it. The rule is known as <strong>fast retransmit</strong>.</p>
+<p>Four times. The first announces new bytes and the next three repeat the same number. Each <span class="role-ack">duplicate</span> says "another segment has arrived, and I am still missing byte 2000". On the third, the laptop sends that segment again without waiting for anything. The gap is filled 120 ms after the lost segment left. The timer would have needed 305 ms; switch <a class="act" data-act="fr-dupacks" data-set="fast=false">the rule off</a> to watch it. The rule is known as <strong>fast retransmit</strong>.</p>
 
 <p>Why wait for the third? Because a segment that was only overtaken on the way sets off duplicates as well. Choose how many later segments overtake the one at 2000, and how many duplicates the laptop waits for:</p>
 <figure class="demo" data-demo="fr-why3" data-ratio="16:9"></figure>
-<p>There is one duplicate for each segment that arrives ahead of the late one. Overtaken by one or two, it produces one or two duplicates and then turns up, and the ACKs move on. A sender that <a class="act" data-act="fr-why3" data-set="threshold=1">resends at the first duplicate</a> would send a <span class="role-fail">needless copy</span> every time. Three is a compromise. Reordering usually produces only one or two duplicates, so a third is strong evidence of a loss. It is not proof: a segment <a class="act" data-act="fr-why3" data-set="late=3,threshold=3">overtaken by three others</a> still draws a needless copy.</p>
+<p>There is one duplicate for each segment that arrives ahead of the late one. Overtaken by one or two, it produces one or two duplicates and then turns up, and the ACKs move on. A sender that <a class="act" data-act="fr-why3" data-set="threshold=1,late=2">resends at the first duplicate</a> would send a <span class="role-fail">needless copy</span> every time. Three is a compromise. Reordering usually produces only one or two duplicates, so a third is strong evidence of a loss. It is not proof: a segment <a class="act" data-act="fr-why3" data-set="late=3,threshold=3">overtaken by three others</a> still draws a needless copy.</p>
 
 <h3>Halve, don't restart</h3>
 
@@ -1314,23 +1341,24 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 
 <h3>More than one hole</h3>
 
-<p>Reno has a blind spot: it repairs one loss per window. <a class="act" data-act="fr-multi" data-call="send">Send a window of sixteen segments</a> with three of them lost:</p>
+<p>Reno has a blind spot: it repairs one loss per window. <a class="act" data-act="fr-multi" data-set="lost=3,rule=reno" data-call="send">Send a window of sixteen segments</a> with three of them lost:</p>
 <figure class="demo" data-demo="fr-multi" data-ratio="3:2"></figure>
 <p>Three duplicates arrive and the laptop resends the segment at 3000. The ACK that answers it says 6000. It has moved, but only as far as the next hole. The sender of 1990 takes the repair as finished. The rest of the window arrived long ago and drew its duplicates then, so too few new ones follow to raise a second alarm, and the sender ends up waiting for its timer after all.</p>
 
-<p>The fix is called <a class="act" data-act="fr-multi" data-set="rule=newreno">NewReno</a>. The sender notes how far it had sent when the repair began. An ACK that moves forward but stops short of that point can only mean another hole, exactly where the ACK stopped, so the sender resends that segment at once. That repairs one hole per round trip, with a single halving for the whole window. The three holes here are filled after 315 ms, where the rule of 1990 needed 585.</p>
+<p>The fix is called <a class="act" data-act="fr-multi" data-set="lost=3,rule=newreno">NewReno</a>. The sender notes how far it had sent when the repair began. An ACK that moves forward but stops short of that point can only mean another hole, exactly where the ACK stopped, so the sender resends that segment at once. That repairs one hole per round trip, with a single halving for the whole window. The three holes here are filled after 315 ms, where the rule of 1990 needed 585.</p>
 
 <p>One hole per round trip is still slow, and the cause is the cumulative ACK itself, which can name only the first hole. So let the ACK say more. Mark some segments as lost, and switch the longer ACK off and on:</p>
 <figure class="demo" data-demo="sack-blocks" data-ratio="16:9"></figure>
-<p>With it on, each ACK still carries its cumulative number and adds a list of the blocks that have arrived beyond it: "I have 3000 to 5000, 6000 to 9000, 10000 to 12000". (A real ACK puts first the block that the newest segment joined.) The laptop now sees every hole exactly and can fill them all in one round trip where it needed three. This is <strong>selective acknowledgement</strong>, or <strong>SACK</strong>.</p>
+<p>Choose <a class="act" data-act="sack-blocks" data-set="preset=three,sack=true" data-call="restore">three gaps</a>. ACK 2000 still covers bytes through 1999. The first block in the list describes the most recent arrival, from 10000 up to 12000. The right edge is the first byte <em>after</em> the block. The block therefore ends at 11999. The other two blocks cover 6000 through 8999 and 3000 through 4999. Which three segments should the laptop resend?</p>
+<p>The blanks start at 2000, 5000 and 9000. This is <strong>selective acknowledgement</strong>, or SACK. Here there’s room to send all three replacements in one round trip. Without the list our sender can find just one missing segment per round trip.</p>
 
-<p>The list travels as an option after the header, where there is room for at most four blocks, and for three when the timestamp option is in use as well, so with <a class="act" data-act="sack-blocks" data-set="preset=five">five holes</a> the laptop pieces the picture together from several ACKs. Both sides must agree to SACK in their SYNs, and in a scan of 2023, 91.4% of the million most visited sites did.</p>
+<p>The list travels as an option after the header, where there is room for at most four blocks, and for three when the timestamp option is in use as well, so with <a class="act" data-act="sack-blocks" data-set="preset=five,sack=true" data-call="restore">five holes</a> the laptop pieces the picture together from several ACKs. Both sides must agree to SACK in their SYNs, and in a scan of 2023, 91.4% of the million most visited sites did.</p>
 
 <h3>The last segment</h3>
 
-<p>One case escapes everything in this section. Duplicates are set off by the segments that follow a loss. What if nothing follows? <a class="act" data-act="fr-tail" data-call="send">Send the last five segments of the photo</a> and lose the final one:</p>
+<p>One case escapes everything in this section. Duplicates are set off by the segments that follow a loss. What if nothing follows? <a class="act" data-act="fr-tail" data-set="which=last,probe=false" data-call="send">Send the last five segments of the photo</a> and lose the final one:</p>
 <figure class="demo" data-demo="fr-tail" data-ratio="16:9"></figure>
-<p>Each of the first four segments advances the ACK. No later segment arrives to expose the gap at the end. The laptop waits for the timer, and the final ACK arrives after 425 ms. Now lose <a class="act" data-act="fr-tail" data-set="which=middle">the second of the five</a>. Each of the three later arrivals prompts a duplicate ACK, so the laptop can resend immediately.</p>
+<p>The last diagram uses piece numbers again. ACK 44 asks for the last piece. ACK 45 means all 44 have arrived. When piece 44 disappears, nothing comes after it to expose the gap. The last advancing ACK returns at 85 ms. Add 270 ms on the timer and 70 ms for the replacement and its reply. The laptop finishes at 425 ms. Now lose <a class="act" data-act="fr-tail" data-set="which=middle,probe=false">piece 41 instead</a>. Three later pieces can each trigger a duplicate.</p>
 <p>A method standardised in 2021 gives the sender another way to <a class="act" data-act="fr-tail" data-set="which=last,probe=true">check the last segment</a>. After two round trips without a reply, the laptop sends the last segment again. That gives the server another chance to acknowledge the end of the file. Here the exchange finishes in 295 ms. This extra transmission is a <strong>tail loss probe</strong>.</p>
 
 <p>In the Google measurements of the last section, 77% of losses were repaired by a timeout, and losses at the end of a burst are a large part of the reason.</p>
@@ -1345,24 +1373,26 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 
 <p>Take speed first. After a halving, the window climbs back by one segment per round trip. Choose a path and see how long the climb takes:</p>
 <figure class="demo" data-demo="mod-reno-slow" data-ratio="16:9"></figure>
-<p>On a 10 Gbit/s path with a 100 ms round trip, the window that fills the path is 83,333 full-size segments. After a single halving the climb back takes 41,667 round trips, which is 69 minutes. To keep such a link full, a connection could afford to lose one segment in five billion. On <a class="act" data-act="mod-reno-slow" data-set="rate=100,rtt=70">a 100 Mbit/s path</a> the same climb takes twenty seconds. A rule made for the links of 1988 leaves a long, fast path mostly empty.</p>
+<p>On <a class="act" data-act="mod-reno-slow" data-set="rate=10000,rtt=100">a 10 Gbit/s path with a 100 ms round trip</a> the link can send a billion bits while the first ACK is on its way. Here we count 1,500 bytes per packet including headers. Divide one billion by 1,500 × 8 and you get about 83,333 packets in flight.</p>
+<p>Halve the window. Regaining the missing 41,667 places one per round trip takes 4,167 seconds, about 69 minutes. The loss model from section 17 puts the tolerable loss at roughly one packet in five billion to sustain this rate. On <a class="act" data-act="mod-reno-slow" data-set="rate=100,rtt=70">a 100 Mbit/s path with a 70 ms round trip</a> the climb takes only twenty seconds.</p>
 
 <h3>Growing by the clock</h3>
 
-<p>The answer that Linux, Windows and Apple's systems all use by default is called <strong>CUBIC</strong>, after the shape of its curve. It sets the size of the window by the time that has passed since the last loss, not by counting ACKs. It still sends a segment only when an ACK comes back. Compare it with the old rule after a loss:</p>
+<p><strong>CUBIC</strong> takes its name from the shape of its growth curve. It is a common default on Linux, Windows and Apple systems. The target window depends on seconds since the last loss. ACKs still tell the sender that data has left the network. Keep the starting window fixed and double the round-trip time. Which curve takes twice as long to recover?</p>
 <figure class="demo" data-demo="mod-cubic" data-ratio="16:9"></figure>
 <p>CUBIC cuts the window to seven tenths, not to half, and then follows a curve in time. The curve rises steeply, flattens as it nears the window at which the loss happened, since that is where trouble is likely again, and then bends upwards to probe beyond.</p>
 
-<p>Measure how long the window takes to return to its size before the loss. For 10,000 segments, the CUBIC curve reaches that size after 19.6 seconds. The older rule takes 5.8 minutes at a 70 ms RTT. Try <a class="act" data-act="mod-cubic" data-set="wmax=83333">83,333 segments</a>. CUBIC takes 39.7 seconds. The older rule needs 48.6 minutes at 70 ms and 69 minutes at 100 ms because it adds only one segment per round trip.</p>
-<p>With <a class="act" data-act="mod-cubic" data-set="wmax=100">a small window</a>, the curve offers no speed advantage. CUBIC then uses linear growth at roughly half the old rate because it reduced its window by less in the first place. Here it recovers in 4.0 seconds against 3.5 for the older rule.</p>
+<p>Measure how long the window takes to return to its size before the loss. For 10,000 segments, the CUBIC curve reaches that size after 19.6 seconds. The older rule takes 5.8 minutes at a 70 ms RTT. Try <a class="act" data-act="mod-cubic" data-set="wmax=83333,rtt=70">83,333 segments</a>. CUBIC takes 39.7 seconds. The older rule needs 48.6 minutes at 70 ms and 69 minutes at 100 ms because it adds only one segment per round trip.</p>
+<p>With <a class="act" data-act="mod-cubic" data-set="wmax=100,rtt=70">a small window</a>, the curve offers no speed advantage. CUBIC then uses linear growth at roughly half the old rate because it reduced its window by less in the first place. Here it recovers in 4.0 seconds against 3.5 for the older rule.</p>
 
 <p>Seven tenths is still a cut by a fixed share of the window, which is the half of the old rule that drew unequal senders together in section 17.</p>
 
 <h3>The queue that is always full</h3>
 
-<p>Now the buffers. A router's queue lives in a buffer, memory set aside for packets that are waiting, and the size of the buffer is how long the queue can grow. A sender that slows down only when a packet is lost will fill whatever queue the bottleneck has, because a loss happens only when that queue overflows. A long queue is a long wait. Here is a home in which the phone is on a call. <a class="act" data-act="mod-bloat" data-set="upload=true">Start an upload on the laptop</a>, then change the size of the home router's buffer:</p>
+<p>Now the buffers. A router's queue lives in a buffer, memory set aside for packets that are waiting, and the size of the buffer is how long the queue can grow. A sender that slows down only when a packet is lost will fill whatever queue the bottleneck has, because a loss happens only when that queue overflows. A long queue is a long wait. Here is a home in which the phone is on a call. <a class="act" data-act="mod-bloat" data-set="upload=true,buffer=256,uplink=1">Start an upload on the laptop</a>, then change the size of the home router's buffer:</p>
 <figure class="demo" data-demo="mod-bloat" data-ratio="16:9"></figure>
-<p>A buffer of 256 KB in front of a 1 Mbit/s uplink, the link from the home out to its provider, takes two seconds to drain. The upload fills it in about four seconds, and every packet of the call then stands in line for two seconds. When the upload at last learns of a loss and halves its window, the wait is still more than a second. With <a class="act" data-act="mod-bloat" data-set="upload=true,buffer=16">a 16 KB buffer</a> the delay tops out at 128 ms, and the upload is exactly as fast as before. The large buffer bought nothing except delay.</p>
+<p>A packet joining behind 256 KB at 1 Mbit/s waits 256,000 × 8 ÷ 1,000,000 ≈ 2.05 seconds. The upload fills that buffer in about four seconds. Even after the laptop halves its window, more than a second of waiting can remain. A smaller window limits the next packets the laptop sends. It can’t pull back those already queued.</p>
+<p>Try <a class="act" data-act="mod-bloat" data-set="upload=true,buffer=16,uplink=1">a 16 KB buffer</a>. The wait tops out at 128 ms. In this experiment the upload can still keep the link busy. Now hold that buffer fixed and increase the uplink to 8 Mbit/s. What happens to the longest possible wait?</p>
 
 <p>Home equipment measured in 2009 and 2010 had buffers of just this size, and in December 2010 the effect was given its name: <strong>bufferbloat</strong>.</p>
 
@@ -1383,11 +1413,11 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 <p>The last answer goes further and stops treating loss as the signal. Look at what a path does as the amount of data in flight grows. Move the marker by hand first:</p>
 <figure class="demo" data-demo="mod-bbr" data-ratio="16:9"></figure>
 <p>At first each increase in the amount of data in flight raises the delivery rate. The round trip still takes 70 ms. Look for the bend where the slowest link reaches its full rate. At that point packets can keep it busy without having to wait in a queue.</p>
-<p>Move beyond the bend. The delivery rate stays flat. Extra packets wait their turn, so the round trip gets longer. With 2.5 times as much data in flight as the links can carry at once, the round trip takes 175 ms. Once the queue fills, the router starts discarding packets.</p>
+<p>Try <a class="act" data-act="mod-bbr" data-set="control=hand,buffer=2,inflight=2.5">2.5 times the amount at the bend</a>. At 100 Mbit/s the first 70 ms account for 875 KB. The extra 1.5 times that much must wait. At the same service rate that adds 1.5 × 70 = 105 ms to the trip. The total is 175 ms and the delivery rate is still 100 Mbit/s. Shrink the queue until the excess no longer fits and the router starts dropping packets.</p>
 
-<p>Hand the marker to <a class="act" data-act="mod-bbr" data-set="control=loss">control by loss</a> and it climbs to the far edge, falls back and climbs again. It spends its whole life in the queue.</p>
+<p>Hand the marker to <a class="act" data-act="mod-bbr" data-set="buffer=2,control=loss">control by loss</a> and it climbs to the far edge, falls back and climbs again. It spends its whole life in the queue.</p>
 
-<p><a class="act" data-act="mod-bbr" data-set="control=bbr">BBR</a>, published by engineers at Google in 2016, aims at the corner. The corner is marked by two measurements: the highest rate at which data has recently been delivered, and the shortest round trip recently seen. <strong>BBR</strong>, named for the two (bottleneck bandwidth and round-trip time), measures both and sends at that rate, steadily.</p>
+<p><a class="act" data-act="mod-bbr" data-set="buffer=2,control=bbr">BBR</a>, published by engineers at Google in 2016, aims at the corner. The corner is marked by two measurements: the highest rate at which data has recently been delivered, and the shortest round trip recently seen. <strong>BBR</strong>, named for the two (bottleneck bandwidth and round-trip time), measures both and sends at that rate, steadily.</p>
 
 <p>This gives up the rule that a segment leaves only when an ACK arrives. BBR sends by a clock of its own, set by what the ACKs have told it, and keeps a cap on the amount in flight: twice what the pipe holds. Now and then it sends a quarter faster for one round trip, to find out whether the rate has risen.</p>
 
@@ -1403,7 +1433,8 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 <h2>One connection, start to finish</h2>
 <p>Put the photograph aside for one last comparison. Here are all 34 packets of a public recording made on 13 May 2004. A client fetched a web page on port 80. Before reading the labels, see if you can spot the three packets that opened the connection.</p>
 <figure class="demo" data-demo="today-trace" data-ratio="16:9"></figure>
-<p>Packets 1 to 3 are the handshake; the reply to the SYN took 911 ms to come back. In their SYNs the client offers to accept segments of 1,460 bytes, the server 1,380. <a class="act" data-act="today-trace" data-set="packet=4">Packet 4</a> is the request, 479 bytes. The response is 18,364 bytes, in thirteen segments of 1,380 and one of 424, and the client acknowledges every one or two of them. Every packet states a window. The server sends its FIN 17.9 seconds in and the client its own at 30.1. Nothing was lost on this occasion.</p>
+<p>Packets 1 to 3 are the handshake. The reply to the SYN took 911 ms. The client offers to receive 1,460 bytes per segment, the server 1,380. Select <a class="act" data-act="today-trace" data-set="packet=4">packet 4</a>. Its first request byte has number 951057940. Add the 479 bytes in the request. Which ACK do you expect in <a class="act" data-act="today-trace" data-set="packet=5">packet 5</a>?</p>
+<p>The server asks for 951058419. Now follow <a class="act" data-act="today-trace" data-set="packet=6">packet 6 in the other direction</a>. The server starts its response at 290218380. Add 1,380 to predict the client’s next ACK. The complete response contains 13 × 1,380 + 424 = 18,364 bytes. The client acknowledges every one or two segments. Each packet states a window. The server sends its FIN at 17.9 seconds and the client its own at 30.1. There are no visible retransmissions.</p>
 
 <p>Here is the first of those packets, the SYN, as the 62 bytes that were recorded (the preamble and the frame's check were not kept). Click any byte:</p>
 <figure class="demo" data-demo="today-bytes" data-ratio="16:9"></figure>
@@ -1432,13 +1463,14 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 
 <h3>Where TCP stops</h3>
 
-<p>There are two things TCP cannot do, and together they are the reason it has a successor. Here is the first. A server sends three pictures at once over one connection, their segments taking turns. <a class="act" data-act="today-hol" data-call="drop">Destroy one segment</a>:</p>
+<p>There are two things TCP cannot do, and together they are the reason it has a successor. Here is the first. A server sends three pictures at once over one connection, their segments taking turns. <a class="act" data-act="today-hol" data-set="transport=tcp" data-call="drop">Destroy one segment</a>:</p>
 <figure class="demo" data-demo="today-hol" data-ratio="16:9"></figure>
 <p>All three pictures stop, including the two that lost nothing. Their bytes have arrived and are waiting in the laptop's memory, but TCP promised one stream in order, and it hands nothing over until the gap is filled. This is the price we noted in section 13, and it is called <strong>head-of-line blocking</strong>. If the three pictures travelled as <a class="act" data-act="today-hol" data-set="transport=streams">separate streams</a>, each numbered on its own, only one of them would wait. (A program can open one connection per picture today, and pays a handshake and a slow start for each.)</p>
 
-<p>The second. The laptop is part of the way through sending the photo when it is carried out of range of the Wi-Fi. <a class="act" data-act="today-move" data-call="move">Leave the Wi-Fi</a>:</p>
+<p>The second. The laptop is part of the way through sending the photo when it is carried out of range of the Wi-Fi. <a class="act" data-act="today-move" data-set="ids=false" data-call="move">Leave the Wi-Fi</a>:</p>
 <figure class="demo" data-demo="today-move" data-ratio="16:9"></figure>
-<p>A connection is named by its four values, and on the mobile network the laptop has a different address. Its next segment reaches the server from a stranger, matches no connection and is answered with <span class="role-fail">a reset</span>. Both programs are healthy and the photo is unfinished, and the connection is gone. If each packet carried <a class="act" data-act="today-move" data-set="ids=true">an ID for its connection</a>, the server would find the right record and simply note the new address.</p>
+<p>Compare the two pairs on the server. Its own address and port stayed the same. The client changed from 198.51.100.7 port 40001 to 203.0.113.80 port 61002. The next segment in this example finds no matching TCP connection and draws a reset. The photo remains unfinished.</p>
+<p>Give each packet <a class="act" data-act="today-move" data-set="ids=true" data-call="move">an ID for its connection</a>. Now the server can find the right record. The drawing omits a separate step in QUIC. Before relying on the new path, an endpoint checks that its peer can receive packets there.</p>
 
 <p>Why not repair TCP? Because it can be changed only with great care. Boxes along the path read its header, as NAT does, and some of them rewrite or throw away what they do not recognise: a study of 142 networks in 2010 and 2011 found an unfamiliar option removed from the SYN on 14% of paths to port 80. And TCP lives inside operating systems at both ends, which change slowly.</p>
 
@@ -1447,16 +1479,16 @@ figure[data-demo="hero-journey"] .control:last-child button:hover {background:va
 <section id="22-final">
 <h2>Put the photograph back together</h2>
 <p>Return to the red cross on the Atlantic map. This time, let every piece arrive except 10 and 24 before we start repairs. The server has 42 pieces in memory. The receiving program can read only the nine bright ones before the first gap.</p>
-<p>You’re sending from the laptop. Each square represents 1,460 bytes, starting with byte zero in the first square. Choose <a class="act" data-act="repair-photo" data-set="piece=24">piece 24</a>. Before you resend it, work out the first byte the server will still need. Compare your prediction with the ACK that comes back. Then repair the other gap.</p>
+<p>You’re sending from the laptop. Each square represents 1,460 bytes, starting with byte zero in the first square. Choose <a class="act" data-act="repair-photo" data-call="later">piece 24</a>. Before you resend it, work out the first byte the server will still need. Compare your prediction with the ACK that comes back. Then repair the other gap.</p>
 <figure class="demo" data-demo="repair-photo" data-ratio="16:9"></figure>
 <p>The first nine pieces contain 9 × 1,460 = 13,140 bytes. Counting from zero, they end at byte 13,139. The ACK therefore stays at 13,140 until piece 10 arrives. If you’ve already repaired 24, the server can then acknowledge the entire file in one jump to 64,240.</p>
 <p><a class="act" data-act="repair-photo" data-call="reset">Start over</a> and repair 10 first. The server now has the first 23 pieces in order, so its ACK stops at 23 × 1,460 = 33,580, the first byte of piece 24.</p>
-<p>Now <a class="act" data-act="repair-photo" data-call="reset">reset</a> and <a class="act" data-act="repair-photo" data-set="lose=true,piece=10">lose the reply to piece 10</a>. Resend 10. The program can read 33,580 bytes. The laptop still has confirmation for only 13,140. Resend 10 once more. The server discards the duplicate and repeats its ACK. Which counter moved?</p>
-<p>One question remains. Has the server saved your picture? Even the final ACK only says the receiving TCP has all the bytes. To know what the program did with them, you need a reply from the program itself.</p>
+<p>Now <a class="act" data-act="repair-photo" data-call="reset">reset</a> and <a class="act" data-act="repair-photo" data-call="unheard">lose the reply to piece 10</a>. Resend 10. The program can read 33,580 bytes. The laptop still has confirmation for only 13,140. Resend 10 once more. The server discards the duplicate and repeats its ACK. Which counter moved? Only the laptop’s count goes up. The new confirmation covers 33,580 − 13,140 = 20,440 bytes without delivering one extra byte to the program.</p>
+<p>Finish the picture and imagine the server’s disk is full. Which number on the laptop would be different? None. The laptop’s <code>send</code> could succeed as soon as its own system took the bytes. The final ACK tells it the other TCP has all 64,240. Only a reply from the receiving program can tell it whether the photograph was saved.</p>
 </section>
 <section id="21-reading">
 <h2>Further reading</h2>
-<p>These are the sources I found most useful, the general ones first. All but two are free to read. (An RFC, in the last entry, is one of the numbered documents in which the internet's standards are published.)</p>
+<p>If the gap in the photo still puzzles you, start with Peterson and Davie on reliable delivery. To follow a real connection like the one in section 20, try the packet exercises from Kurose and Ross. For the exact meaning of an ACK, look up the TCP specification in the last entry. The numbered documents in that entry are called RFCs.</p>
 
 <ul>
 <li><a href="https://book.systemsapproach.org/">Larry Peterson and Bruce Davie, "Computer Networks: A Systems Approach"</a>. The best free textbook, and the one that most often explains why a thing is built the way it is. Its chapters on links and on reliable delivery go further than sections 1 to 4 and 13 here.</li>
@@ -9382,6 +9414,16 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       frames.push({ src: from.value, dst: to.value, t0 });
       verdict = {};
     };
+    d.action('first',()=>{
+      from.set('A');to.set('D');
+      auto=null;table=[];frames=[];
+      send();
+    });
+    d.action('answer',()=>{
+      from.set('D');to.set('A');
+      auto=null;table=[{mac:'A',link:1,t,born:t-2}];frames=[];
+      send();
+    });
     const autoSend = () => { auto = null; frames.push({ src: from.value, dst: to.value, t0: t }); verdict = {}; };
     d.button({ id: 'send', label: tr('Send', 'Отправить') }, send);
     d.button({ id: 'clear', label: tr('Clear the table', 'Очистить таблицу') }, () => {
@@ -12755,7 +12797,9 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       ],
     });
 
-    const and = (a) => a.map((v, i) => v & MASK[i]);
+    const wide = d.toggle({id:'wide',label:tr('Use a /16 network','Сеть с маской /16'),value:false});
+    const mask = () => wide.value ? [255,255,0,0] : MASK;
+    const and = (a) => a.map((v, i) => v & mask()[i]);
     function model() {
       const dst = DEST[dest.value];
       const ln = and(LAP), dn = and(dst);
@@ -12773,13 +12817,14 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
           'Другая сеть: ' + dotted(M.dn) + ' — не ' + dotted(M.ln) + ', и пакет идёт домашнему маршрутизатору, 192.168.1.1.'));
     }
     let t = 0;
+    wide.onChange(() => { t = 0; say(); });
     dest.onChange(() => { t = 0; say(); });
     say();
     d.animate((dt) => { t += dt; });
 
     const AND = tr('AND mask', 'AND с маской');
     const rowsOf = (M) => [
-      { name: tr('the mask', 'маска'), bytes: MASK, gap: 0 },
+      { name: tr('the mask', 'маска'), bytes: mask(), gap: 0 },
       { name: NAME.lap, bytes: LAP, gap: 'group' },
       { name: AND, bytes: M.ln, result: true, gap: 'pair' },
       { name: tr('the destination', 'получатель'), bytes: M.dst, gap: 'group' },
@@ -12824,7 +12869,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       const mk = (withIp, tight) => {
         const size = tight ? 12 : 13;
         return [
-          { id: 'phone', kind: 'phone', name: NAME.phone, sub: withIp ? dotted(PHONE) : undefined, mono: true, hi: M.same, size },
+          { id: 'phone', kind: 'phone', name: M.same && dest.value==='near'?tr('other device','устройство'):NAME.phone, sub: withIp ? dotted(M.same && dest.value==='near'?DEST.near:PHONE) : undefined, mono: true, hi: M.same, size },
           { id: 'lap', kind: 'laptop', name: NAME.lap, sub: withIp ? dotted(LAP) : undefined, mono: true, hi: true, size },
           { id: 'home', kind: 'home', name: NAME.home, sub: withIp ? dotted(HOME) : undefined, mono: true, hi: !M.same, size, maxW: withIp ? 150 : undefined },
           { id: 'net', kind: 'cloud', under: cloudName, underW: withIp ? 150 : 80, hi: !M.same, size },
@@ -12851,8 +12896,8 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
         const xa = bx + a * (cell + 2) + Math.floor(a / 8) * 6, xb = bx + b * (cell + 2) + Math.floor(b / 8) * 6 + cell;
         return [xa, xb];
       };
-      const hy = L.rowsY - 6;
-      for (const [k0, k1, label] of [[0, 2, tr('network', 'сеть')], [3, 3, tr('machine', 'машина')]]) {
+      const hy = L.rowsY - 6, split = wide.value ? 2 : 3;
+      for (const [k0, k1, label] of [[0, split-1, tr('network', 'сеть')], [split, 3, tr('machine', 'машина')]]) {
         const [x0, x1] = spanX(k0, k1);
         kit.bracket(g, d, { x0: x0 + 1, x1: x1 - 1, y: hy, side: 'below', tick: 4 }, { role: k0 ? 'ink-2' : 'label' });
         kit.text(g, d, label, (x0 + x1) / 2, hy - 9, { size: 12, weight: 600, align: 'center', color: 'ink-2' });
@@ -12863,7 +12908,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
         const fail = r.result && !M.same ? M.diff : -1;
         const cellOf = (k) => {
           if (!r.result) return {};
-          if (MASK[k >> 3] === 0) return { dim: true };
+          if (mask()[k >> 3] === 0) return { dim: true };
           return { role: M.same ? 'label' : 'ink-2', fail: (k >> 3) === fail };
         };
         if (mode === 'bytes') {
@@ -14141,8 +14186,11 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
         return;
       }
       const p = num(100 * (1 - Math.pow(0.95, n)), 1);
-      d.note(tr('With ' + num(n) + ' fragments and a 5% chance of losing each, ' + p + '% of packets are lost.',
-        'При ' + num(n) + ' фрагментах и вероятности потерять каждый 5' + NB + '% теряется ' + p + NB + '% пакетов.'));
+      const next=cutOf(mtu.value)[1].off;
+      const gap=mtu.value-HDR-next;
+      const eq=num(next/8)+' × 8 = '+num(next);
+      d.note(tr('The second fragment starts at byte '+eq+'. '+(gap?'Rounding down leaves '+gap+' bytes unused in the first. ':'')+'At 5% independent loss per fragment, '+p+'% of packets fail.',
+        'Второй фрагмент начинается с байта '+eq+'. '+(gap?'После округления в первом осталось '+gap+' свободных байта. ':'')+'При независимых потерях фрагментов с вероятностью 5 % теряется '+p+' % пакетов.'));
     }
     // a changed setting sends again from the cut, already made
     const resend = () => { t = sendAt(cutOf(mtu.value).length); note(); };
@@ -14206,7 +14254,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       const dropDy = labOff + chipH / 2;
       const bUp = Math.max(half, mtuOff + MTU_H / 2), bDown = labOff + Math.max(chipH, rt0.label.h, ds0.label.h);
 
-      const roItems = [{ label: tr('fragments', 'фрагментов'), value: num(n) }, { label: tr('bytes on the link', 'байт в канале'), value: num(DATA + HDR * n) }];
+      const roItems = [{ label: tr('fragments', 'фрагментов'), value: num(n) }, { label: tr('IP bytes', 'байт IP'), value: num(DATA)+' + '+num(n)+' × 20 = '+num(DATA + HDR * n) }];
       const ro = kit.readout.measure(g, d, { x: F.x0, y: 0, w: F.w }, { items: roItems, align: 'center' });
       const statusH = 22, gap0 = phone ? 6 : 12;
       const base = 3 * stripH + 4 + bUp + bDown + 4 + statusH + ro.h + 4 * gap0;
@@ -15911,6 +15959,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     let seed = SEED, R, t, items;
     const start = (s) => { seed = s; R = rng(s); t = 0; items = []; };
     start(SEED);
+    for (const knob of [loss,reorder,dupl]) knob.onChange(()=>start(seed));
     d.button({ id: 'again', label: tr('Send twenty more', 'Отправить ещё двадцать') }, () => start(seed + 1));
 
     d.animate((dt) => {
@@ -16161,6 +16210,8 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     let seed = SEED, R, t, items;
     const start = (s) => { seed = s; R = rng(s); t = 0; items = []; };
     start(SEED);
+    loss.onChange(()=>start(seed));
+    d.action('sample',()=>{loss.set(10);numbered.set(true);start(SEED);});
     d.button({ id: 'send', label: tr('Send the photo again', 'Отправить фото ещё раз') }, () => start(seed + 1));
 
     d.animate((dt) => {
@@ -18184,10 +18235,12 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       id: 'hours', label: tr('Hours since the first lookup', 'Часов после первого поиска'), min: 0, max: 60, step: 0.5, value: 0.5,
       format: (v) => num(v, v % 1 ? 1 : 0) + NB + tr('h', 'ч'),
     });
+    const moved=d.toggle({id:'moved',label:tr('Address changes after 30 min','Через 30 минут адрес меняется'),value:false});
     let t = 0, askT = 0;
     const ask = () => { askT = t; };
     d.button({ id: 'ask', label: tr('Look it up again', 'Найти ещё раз') }, ask);
     hours.onChange(ask);
+    moved.onChange(ask);
     d.animate((dt) => { t += dt; });
     const LEG = 0.55, NEXT = 0.62;
     const TTL = [48, 48, 1];
@@ -18201,7 +18254,13 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     d.draw((g) => {
       const F = kit.frame(d);
       const h = hours.value, P = plan(h);
-      d.note(P.asked.length === 0
+      const current=moved.value && h>=0.5;
+      const answer=current && P.asked.length?'192.0.2.9':'192.0.2.1';
+      d.note(current ? P.asked.length
+        ? tr('The old entry expired. The resolver asks again and learns '+answer+'.','Срок записи истёк. Резолвер снова обращается к серверу и получает '+answer+'.')
+        : tr('The name server now says 192.0.2.9. The resolver can still return '+answer+' for another 30 minutes.',
+          'Сервер имён уже отвечает 192.0.2.9. Резолвер ещё 30 минут может возвращать '+answer+'.')
+        : P.asked.length === 0
         ? tr('The address is still in memory: the resolver answers at once and asks nobody.', 'Адрес ещё в памяти: резолвер отвечает сразу и никого не спрашивает.')
         : P.asked.length === 1
           ? tr('The address has expired, but the resolver still knows example.com’s servers: one question.', 'Адрес истёк, но резолвер ещё знает серверы example.com: один вопрос.')
@@ -18219,7 +18278,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       const names = [tr('the .com servers', 'серверы .com'), tr('example.com’s servers', 'серверы example.com'), 'example.com → 192.0.2.1'];
       const ttlText = [tr('2 days', '2 дня'), tr('2 days', '2 дня'), tr('1 hour', '1 час')];
       const rows = names.map((n, k) => ({ cells: [n, ttlText[k], ''], expired: h >= TTL[k], hi: k === P.row && t - askT > 0.1 }));
-      const title = tr('what the resolver remembers', 'что помнит резолвер');
+      const title = tr('cache before the lookup', 'кеш до запроса');
       let tgeo = { x: F.x0, y: 0, w: F.w };
       let tm = kit.table.measure(g, d, tgeo, { title, cols: COLS, rows, fill: true });
       if (tm.h + ro.h > F.h * 0.5) { tgeo = Object.assign({}, tgeo, { h: tm.h - 6 * rows.length }); tm = kit.table.measure(g, d, tgeo, { title, cols: COLS, rows, fill: true }); }
@@ -18228,9 +18287,9 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
 
       // the laptop's question, then each server the resolver still needs, then the answer
       const legs = [['up', Q, 'data']];
-      const ans = ['', tr('ask .com', 'спросите .com'), tr('ask example.com’s', 'спросите example.com'), '192.0.2.1'];
+      const ans = ['', tr('ask .com', 'спросите .com'), tr('ask example.com’s', 'спросите example.com'), answer];
       for (const k of P.asked) legs.push([k, Q, 'data'], ['~' + k, ans[k + 1], 'ack']);
-      legs.push(['down', '192.0.2.1', 'ack']);
+      legs.push(['down', answer, 'ack']);
       const since = t - askT;
       const chips = [], active = {}, used = {};
       legs.forEach(([route, label, role], j) => {
@@ -18993,6 +19052,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       say(msg);
     }
     function destroy() {
+      if(c.doneAt>=0) start();
       const f = c.flying(victim);
       if (f.length) c.destroy(f[0]);
       else if (c.doneAt < 0) { armed = true; msg = M.armed; say(msg); }
@@ -19250,6 +19310,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     let c, hold;
     function start() { c = conn({ n: PHOTO_N, win: win.value, rto: 1e9, owd: OWD, gap: GAP }); hold = -1; }
     start();
+    win.onChange(start);
     d.animate((dt) => {
       c.win = win.value;
       c.advance(c.t + dt / WS);
@@ -19264,13 +19325,15 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       const F = kit.frame(d);
       const W = win.value;
       const now = c.t * WS;
-      say(c.doneAt >= 0
-        ? tr('The last ACK is back: the whole photo has arrived.', 'Последний ACK вернулся: фото дошло целиком.')
-        : tr('Each ACK for the oldest segment slides the window one place and lets one more segment out.', 'Каждый ACK на самый старый сегмент сдвигает окно на одно место и выпускает ещё один сегмент.'));
+      const rounds=Math.ceil(PHOTO_N/W), tail=PHOTO_N-(rounds-1)*W;
+      const total=rounds*RTT;
+      const full=rateText(W*MSS*8/(RTT/1000));
+      say(tr('A full window every 70 ms gives '+full+'. The photo takes '+num(rounds)+' rounds, with '+num(tail)+' of '+num(W)+' places used in the last. The arrows are spread out for clarity.',
+        'С полным окном каждые 70 мс скорость равна '+full+'. Для фото нужно '+num(rounds)+' раундов. В последнем занято '+num(tail)+' из '+num(W)+' мест. Стрелки раздвинуты для наглядности.'));
       const items = [
         { label: tr('in flight', 'в пути'), value: num(c.next - c.base), role: 'data' },
-        { label: tr('rate', 'скорость'), value: rateText((W * MSS * 8) / (RTT / 1000)) },
-        { label: tr('the photo takes', 'фото идёт'), value: secText(Math.ceil(PHOTO_N / W) * RTT) },
+        { label: tr('photo average', 'в среднем'), value: rateText(PHOTO_N*MSS*8/(total/1000)) },
+        { label: tr('to final ACK', 'до ACK'), value: secText(total) },
       ];
       const ro = kit.readout.measure(g, d, { x: F.x0, y: 0, w: F.w }, { items, align: 'center' });
       const st = {
@@ -19306,6 +19369,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     const pick = d.slider({ id: 'pick', label: tr('Segment', 'Сегмент'), min: 1, max: 4, step: 1, value: 3 });
     let sel = pick.value, geom = null;
     pick.onChange(() => { sel = pick.value; });
+    d.action('third',()=>{size.set(1460);pick.set(3);sel=3;});
     // a click or a drag along the strip picks any segment; the slider reaches only the first four
     const choose = (p) => {
       if (!geom) return;
@@ -19837,6 +19901,60 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       }
     });
   });
+  Explainer.demo('seq-stream', d => {
+    d.phoneStage('6:5');
+    const size = d.slider({id:'size', label:tr('Bytes per segment','Байт в сегменте'), min:1, max:12, step:1, value:6});
+    const limit = d.slider({id:'limit', label:tr('Bytes per read, at most','Сколько байт запросить'), min:1, max:12, step:1, value:3});
+    const byte = d.slider({id:'byte', label:tr('Trace byte','Проследить за байтом'), min:0, max:11, step:1, value:4});
+    const msg = 'SENDPHOTONOW';
+    const split = n => Array.from({length:Math.ceil(msg.length/n)}, (_,k) => Math.min(n,msg.length-k*n));
+    function pick(p) {
+      const f = kit.frame(d);
+      byte.set(clamp(Math.floor(12*(p.x-f.x0)/f.w),0,11));
+    }
+    d.pointer({axis:'x',down:pick,drag:pick});
+    d.draw(g => {
+      const f = kit.frame(d), dx = f.w/12;
+      const rows = [
+        [tr('Laptop writes','Ноутбук пишет'), [4,5,3], 'label'],
+        [tr('TCP sends','TCP передаёт'), split(size.value), 'data'],
+        [tr('Server reads','Сервер читает'), split(limit.value), 'ack']
+      ];
+      const dy = (f.h - 28)/3, rh = clamp(dy-35, 23, 49);
+      const x = i => f.x0 + dx*i;
+      const text = (s,xx,yy,o={}) => kit.text(g,d,s,xx,yy,{size:13,align:'center',...o});
+      const cx = x(byte.value + 0.5);
+      for (let i=0;i<12;i++) text(i+'',x(i+0.5),f.y0+9,{size:12,color:i===byte.value?'data':'ink-2',mono:true});
+      g.save();
+      g.strokeStyle = d.color('data',0.54);
+      g.setLineDash([3,4]);
+      g.beginPath(); g.moveTo(cx,f.y0+20);g.lineTo(cx,f.y1-8);g.stroke();
+      g.restore();
+      const parts = rows.map(([name,lengths,role],j) => {
+        const y = f.y0+28+dy*(j+0.5) - rh/2 + 10;
+        let start=0, selected;
+        lengths.forEach((n,k) => {
+          const has = byte.value>=start && byte.value<start+n;
+          if (has) selected = {k,body:msg.slice(start,start+n)};
+          kit.box(g,d,{x:x(start)+2, y, w:dx*n-4, h:rh, r:4},{role,alpha:has?0.26:0.08,line:has?2:1});
+          for(let i=start;i<start+n;i++) {
+            const hot = i===byte.value;
+            if (hot) {
+              g.fillStyle=d.color('ink');
+              g.beginPath();g.roundRect(x(i)+4,y+3,dx-8,rh-6,3);g.fill();
+            }
+            text(msg[i],x(i+0.5),y+rh/2,{mono:true,weight:hot?750:540,size:dx>30?17:14,color:hot?'bg':'ink'});
+          }
+          start+=n;
+        });
+        text(name,f.x0,y-15,{align:'left',weight:650});
+        text((selected.k+1)+' / '+lengths.length+'   '+selected.body,f.x1,y-15,{align:'right',mono:true,weight:640,size:12,color:role});
+        return selected.k+1;
+      });
+      d.note(tr('Byte '+byte.value+' ('+msg[byte.value]+') belongs to write '+parts[0]+'. It travels in segment '+parts[1]+' and reaches the program on read '+parts[2]+'.',
+        'Байт '+byte.value+' ('+msg[byte.value]+') записан за вызов №'+parts[0]+'. Он попал в сегмент №'+parts[1]+', а программа получила его при чтении №'+parts[2]+'.'));
+    });
+  });
 })();
 
 </script>
@@ -20118,11 +20236,18 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
 
     function add() {
       const i = samples.length ? samples[samples.length - 1].i + 1 : 0;
-      const r = slowNext ? SLOW : base + R() * NOISE;
+      const spike = slowNext;
+      const r = spike ? SLOW : base + R() * NOISE;
       slowNext = false;
       const prev = samples[samples.length - 1];
       samples.push({ i, r, avg: prev ? prev.avg + (r - prev.avg) / +gain.value : r });
       if (samples.length > KEEP) samples.shift();
+      if (spike && prev) {
+        const result=samples[samples.length-1].avg;
+        const eq=num(prev.avg,1)+' + ('+num(r)+' − '+num(prev.avg,1)+') ÷ '+gain.value+' ≈ '+num(result,1);
+        d.note(tr('At the slow ACK the estimate was '+eq+' ms. The following samples pull it back.',
+          'В момент задержки ACK оценка составила '+eq+' мс. Следующие замеры тянут её обратно.'));
+      }
     }
     function resmooth() {
       samples.forEach((s, k) => { s.avg = k ? samples[k - 1].avg + (s.r - samples[k - 1].avg) / +gain.value : s.r; });
@@ -20143,6 +20268,12 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       base = base === 70 ? 150 : 70;
       events.push({ i: samples[samples.length - 1].i + 1, label: tr('route changes', 'маршрут меняется') });
       d.note(tr('The route now takes ', 'Новый маршрут: ') + ms(base) + tr(' there and back.', ' туда и обратно.'));
+    });
+    d.action('sample',()=>{
+      base=70; gain.set('8'); clock=0;
+      samples=Array.from({length:80},(_,i)=>({i,r:70,avg:70}));
+      events=[{i:80,label:tr('slow ACK','медленный ACK')}];
+      slowNext=true;add();
     });
     d.button({ id: 'spike', label: tr('One slow ACK', 'Один медленный ACK') }, () => {
       slowNext = true;
@@ -21327,177 +21458,48 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     });
   });
 
-  // ---- hs-isn: guess the server's next starting number ---------------------------------------
-
-  Explainer.demo('hs-isn', (d) => {
-    const rule = d.select({
-      id: 'rule', label: tr('The server picks its number by', 'Сервер выбирает номер по'), value: 'old',
-      options: [{ value: 'old', label: tr('A 1980s rule: a counter', 'правилу 1980-х: счётчик') }, { value: 'new', label: tr('Today’s rule: a keyed hash', 'нынешнему правилу: хеш с ключом') }],
-    });
-    const guess = d.select({
-      id: 'guess', label: tr('My guess', 'Моя догадка'), value: 'none',
-      options: [{ value: 'none', label: tr('Choose…', 'Выберите…') }, { value: 'a', label: tr('The first candidate', 'Первый вариант') },
-        { value: 'b', label: tr('The second candidate', 'Второй вариант') }, { value: 'c', label: tr('The third candidate', 'Третий вариант') }],
-    });
-    const STEP = 128000, TWO32 = 4294967296, TRUSTED = '192.0.2.20';
-    // the 1980s list starts at 2,021,824,000 and steps by 128,000; today's is seeded 32-bit noise
-    function numbers(kind) {
-      if (kind === 'old') {
-        const list = [0, 1, 2, 3, 4].map((i) => 2021824000 + i * STEP);
-        const last = list[4];
-        return { list, next: last + STEP, cand: [last + STEP, last + STEP / 2, last + 2 * STEP] };
+  Explainer.demo('hs-isn', d => {
+    d.phoneStage('6:5');
+    const rule=d.select({id:'rule',label:tr('Second SYN','Второй SYN'),value:'old',options:[
+      {value:'old',label:tr('Reuse 300','Снова 300')},{value:'new',label:tr('Start at 800','Начать с 800')}
+    ]});
+    const guess=d.select({id:'guess',label:tr('Byte 301 can start','Байт 301 может начать'),value:'none',options:[
+      {value:'none',label:tr('Choose…','Выберите…')},{value:'a',label:tr('Both replies','Оба ответа')},
+      {value:'b',label:tr('Only the first','Только первый')},{value:'c',label:tr('Only the second','Только второй')}
+    ]});
+    let reveal=false;
+    rule.onChange(()=>{reveal=false;guess.set('none');});
+    guess.onChange(()=>{reveal=false;});
+    d.button({id:'check',label:tr('Check','Проверить')},()=>{reveal=true;});
+    d.draw(g=>{
+      const f=kit.frame(d), fresh=rule.value==='new';
+      const cell=f.w/6;
+      const label=(s,x,y,o={})=>kit.text(g,d,s,x,y,{align:'center',size:13,weight:600,...o});
+      for(const j of [0,1]){
+        const seq=j&&fresh?800:300, dy=f.h/2, y=f.y0+dy*(j+0.46), h=Math.min(50,dy*0.33);
+        label(tr('Connection ','Соединение ')+(j+1),f.x0,y-h/2-21,{align:'left'});
+        label(tr('Server → laptop','Сервер → ноутбук'),f.x1,y-h/2-21,{align:'right',color:'ink-2',size:12});
+        for(let k=0;k<6;k++){
+          const x=f.x0+k*cell;
+          const hi=k===1&&reveal&&guess.value!=='none';
+          const role=!k?'label':hi?(seq===300?'ack':'fail'):'data';
+          kit.box(g,d,{x:x+2,y:y-h/2,w:cell-4,h,r:4},{role,alpha:hi?0.28:0.11,line:hi?2:1});
+          label(k?String(seq+k):'SYN',x+cell/2,y,{color:role,mono:true,weight:hi?750:600,size:cell<60?13:16});
+        }
+        label(String(seq),f.x0+cell*0.5,y+h/2+17,{mono:true,color:'label'});
+        const marker=reveal&&guess.value!=='none'?(seq===300?'301 = 301':'301 ≠ 801'):tr('first five data bytes','первые пять байтов данных');
+        label(marker,f.x0+cell*3.5,y+h/2+17,{color:'ink-2',size:12});
       }
-      const R = rng(1996);
-      const n32 = () => Math.floor(R() * TWO32);
-      const list = [0, 1, 2, 3, 4].map(n32);
-      const next = n32();
-      return { list, next, cand: [(list[4] + STEP) % TWO32, n32(), n32()] };
-    }
-    let T = 0, checking = false, asked = false;
-    const reset = () => { T = 0; checking = false; asked = false; };
-    rule.onChange(reset); guess.onChange(reset);
-    d.button({ id: 'check', label: tr('Check', 'Проверить') }, () => {
-      T = 0; asked = true; checking = guess.value !== 'none';
-    });
-    d.animate((dt) => { T += dt; });
-
-    const LOOP = 2.6, FL = 0.75;
-    const signed = (v) => (v >= 0 ? '+' : '−') + num(Math.abs(v));
-
-    d.draw((g) => {
-      const F = kit.frame(d);
-      const N = numbers(rule.value);
-      const pick = { a: 0, b: 1, c: 2 }[guess.value];
-      const t = checking ? T : T % LOOP;
-      const done = checking && t >= 3 * FL;
-      const right = checking && N.cand[pick] === N.next;
-      const size = F.w < 500 ? 12 : 13;
-
-      // left card: the numbers the attacker has seen, with the step from each to the next
-      const stA = {
-        title: tr('Numbers the server gave you', 'Номера, выданные вам'), size,
-        cols: [{ label: '', mono: true, align: 'right' }, { label: '', align: 'right' }],
-        rows: N.list.map((v, i) => ({ cells: [String(v), i ? signed(v - N.list[i - 1]) : '—'] })),
-      };
-      const A0 = kit.table.measure(g, d, { x: 0, y: 0 }, stA);
-      const needA = Math.max(A0.w, kit.measure(g, d, stA.title, { size: 13, weight: 600 }));
-      // right column: the three candidates as chips (in a row where three fit, else stacked), then
-      // what the server really picked
-      const cand = { h: size === 12 ? 24 : 30, size: size + 1 };
-      const cw = Math.max(...N.cand.map((v) => kit.chip.measure(g, d, { x: 0, y: 0, h: cand.h }, { label: String(v), size: cand.size, mono: true }).w));
-      const row3 = 3 * cw + 2 * 12;
-      const cols = F.w - needA - 24 >= row3 ? 3 : 1;
-      const Q = [tr('Which number did the server just pick?', 'Какой номер сервер выбрал сейчас?'), tr('Its next number?', 'Следующий номер?')];
-      // a stacked column is as wide as its question on one line, where there is the room, and the
-      // table and column then sit together in the middle rather than at the two edges
-      const qW = Q.map((q) => kit.measure(g, d, q, { size: 13, weight: 600 })).find((w) => w <= F.w - needA - 32) || cw;
-      const WB = cols === 3 ? Math.max(row3, Math.min(F.w - needA - 24, row3 + 120)) : Math.max(cw, qW);
-      const WA = cols === 3 ? F.w - WB - 24 : needA;
-      const xA = cols === 3 ? F.x0 : F.x0 + Math.max(0, (F.w - WA - 32 - WB) / 2);
-      let head = kit.wrap(g, d, Q[0], WB, { size: 13, weight: 600 });
-      if (head.length > 2) head = kit.wrap(g, d, Q[1], WB, { size: 13, weight: 600 });
-      const gH = cols === 3 ? cand.h : 3 * cand.h + 2 * 8;
-      const ro = [{ label: tr('the server picked', 'сервер выбрал'), value: String(N.next) }];
-      const roM = kit.readout.measure(g, d, { x: 0, y: 0, w: WB }, { items: ro, align: 'center' });
-      const headH = head.length * 17;
-
-      // the three machines, laid out for the longest state the server can show, each label inside
-      // the frame
-      const s = clamp(F.w * 0.065, 26, 44);
-      const maxW = F.w * 0.3;
-      const OPEN = tr('open, with the trusted machine', 'открыто, с доверенной машиной');
-      const srvSub = done && right ? OPEN : checking && t >= 2 * FL && !done ? W.half() : tr('listening', 'слушает');
-      const hosts = [
-        { kind: 'laptop', name: tr('the attacker', 'атакующий'), sub: tr('you', 'вы'), maxW },
-        { kind: 'server', name: SERVER(), sub: srvSub, maxW: F.w * 0.38, fail: done && right },
-        { kind: 'server', name: tr('a trusted machine', 'доверенная машина'), sub: TRUSTED, mono: true, maxW },
-      ];
-      const M0 = hosts.map((h, i) => kit.host.measure(g, d, { x: 0, y: 0, s }, i === 1 ? Object.assign({}, h, { sub: OPEN }) : h));
-      const xs = [Math.max(F.x0 + F.w * 0.14, F.x0 - M0[0].x0), F.x0 + F.w * 0.5, Math.min(F.x0 + F.w * 0.86, F.x1 - M0[2].x1)];
-      const down = Math.max(...M0.map((m) => m.y1));
-      const up = -Math.min(...M0.map((m) => m.y0));
-      // BAND: room above the machines for the refused ACK to rise into
-      const BAND = 22 + 10;
-      // the readout under the chips only where the column has the height for it (else the note says it)
-      const avail = F.h - BAND - up - down - 16;
-      // on a short stage the table's rows close up (kit.table tightens them when given less height)
-      const tableH = A0.h <= avail ? A0.h : kit.table.measure(g, d, { x: 0, y: 0, h: A0.h - 1 }, stA).h;
-      const showRo = Math.max(tableH, headH + 12 + gH + 12 + roM.h) <= avail;
-      const cardsH = Math.max(tableH, headH + 12 + gH + (showRo ? 12 + roM.h : 0));
-      // the space left over is shared equally above (with the band), between and below
-      const free = F.h - up - down - cardsH;
-      const share = Math.max(8, free / 3);
-      const top = Math.max(BAND, share);
-      const gap = Math.max(8, (free - top) / 2);
-      const hy = F.y0 + top + up;
-      const cardsY = hy + down + gap;
-
-      // wires first, then what travels, then the hosts over them
-      const H = hosts.map((h, i) => kit.host.measure(g, d, { x: xs[i], y: hy, s }, h));
-      const lanes = [[H[0].body.x1 + 2, H[1].body.x0 - 2], [H[1].body.x1 + 2, H[2].body.x0 - 2]];
-      kit.wire(g, d, { x1: lanes[0][0], y1: hy, x2: lanes[0][1], y2: hy }, {});
-      kit.wire(g, d, { x1: lanes[1][0], y1: hy, x2: lanes[1][1], y2: hy }, { role: done && right ? 'fail' : null, hi: done && right });
-      const chipM = (label) => kit.packet.measure(g, d, { x: 0, y: 0, h: 22 }, { label, size: 12 });
-      const room = (k) => lanes[k][1] - lanes[k][0] - 16;
-      const pick1 = (label, short, k) => (chipM(label).w <= room(k) ? label : short);
-      // a chip travels between the two machines and never under either
-      const along = (k, f, label) => {
-        const w = chipM(label).w, a = lanes[k][0] + 8 + w / 2, b = lanes[k][1] - 8 - w / 2;
-        return { x: b > a ? a + (b - a) * f : (a + b) / 2, y: hy };
-      };
-      const moving = [];
-      const synF = t / FL, ackF = (t - FL) / FL, fakeF = (t - 2 * FL) / FL;
-      const val = pick != null ? (N.cand[pick] + 1) % TWO32 : 0;
-      const ackLabel = pick1('ACK · ack ' + val, 'ACK ' + val, 0);
-      if (synF < 1) moving.push({ k: 0, f: synF, label: pick1('SYN · ' + tr('from ', 'от ') + TRUSTED, 'SYN', 0), role: 'label' });
-      if (synF >= 1 && ackF < 1) moving.push({ k: 1, f: ackF, label: pick1('SYN, ACK · seq ?', 'SYN, ACK', 1), role: 'ack' });
-      if (checking && ackF >= 1 && fakeF < 1) moving.push({ k: 0, f: fakeF, label: ackLabel, role: 'ack' });
-      for (const c of moving) kit.packet(g, d, along(c.k, ease(clamp(c.f, 0, 1)), c.label), { label: c.label, role: c.role, size: 12, h: 22 });
-      hosts.forEach((h, i) => kit.host(g, d, { x: xs[i], y: hy, s }, h));
-      if (checking && !right && fakeF >= 1 && t < 3 * FL + 2.4) {
-        // the refused ACK backs away from the server, up into the clear band, and fades
-        const since = t - 3 * FL, e = ease(clamp(since / 0.5, 0, 1));
-        const p0 = along(0, 1, ackLabel), p1 = along(0, 0.5, ackLabel);
-        const y1 = hy - up - BAND / 2 - 2;
-        g.save();
-        g.globalAlpha *= 1 - clamp((since - 1.6) / 0.8, 0, 1);
-        kit.packet(g, d, { x: p0.x + (p1.x - p0.x) * e, y: hy + (y1 - hy) * e, h: 22 }, { label: ackLabel, role: 'ack', size: 12, dropped: true });
-        g.restore();
-      }
-
-      kit.table(g, d, { x: xA, y: cardsY, w: WA, h: tableH < A0.h ? A0.h - 1 : undefined }, stA);
-      const xB = cols === 3 ? F.x1 - WB : xA + WA + 32;
-      kit.lines(g, d, head, xB, cardsY, { size: 13, weight: 600, color: 'ink', lineH: 17 });
-      // the candidates centred between the question and the readout's place at the foot
-      const foot = cardsY + cardsH - (showRo ? roM.h + 12 : 0);
-      const gy = (cardsY + headH + foot - gH) / 2;
-      N.cand.forEach((v, i) => {
-        const mine = i === pick;
-        const cx = cols === 3 ? xB + cw / 2 + i * (cw + 12) : xB + cw / 2;
-        const cy = cols === 3 ? gy + cand.h / 2 : gy + cand.h / 2 + i * (cand.h + 8);
-        const st = { label: String(v), size: cand.size, mono: true, role: mine ? (done ? 'ack' : 'label') : 'ink-2', hi: mine, dropped: mine && done && !right };
-        kit.packet(g, d, { x: cx, y: cy, h: cand.h }, st);
-      });
-      if (done && showRo) kit.readout(g, d, { x: xB, y: cardsY + cardsH - roM.h, w: cols === 3 ? row3 : WB }, { items: ro, align: cols === 3 ? 'left' : 'center' });
-
-      d.note(asked && !checking ? tr('Choose a candidate first.', 'Сначала выберите вариант.')
-        : !checking ? tr('You send a SYN that carries the trusted machine’s address as its source. The server’s reply goes to that machine, so you never see the number in it.',
-          'Вы отправляете SYN с адресом доверенной машины в поле отправителя. Ответ сервера уходит этой машине, и номера в нём вы не увидите.')
-          : !done ? tr('Your forged ACK carries your guess plus one.', 'Ваш поддельный ACK несёт вашу догадку плюс один.')
-            : right ? tr('Right. The server takes the ACK for the third message and opens a connection with a machine that never said a word.',
-              'Верно. Сервер принимает ACK за третье сообщение и открывает соединение с машиной, которая не сказала ни слова.')
-              : rule.value === 'old' ? tr('Wrong number, so the server drops the forged ACK.' + (showRo ? '' : ' It picked ' + N.next + '.') + ' Look at the steps in the table.',
-                'Номер не тот, и сервер отбрасывает поддельный ACK.' + (showRo ? '' : ' Он выбрал ' + N.next + '.') + ' Посмотрите на шаги в таблице.')
-                : tr('Wrong' + (showRo ? '' : ': the server picked ' + N.next) + '. A keyed hash leaves no pattern to follow, so a guess is right one time in ' + num(TWO32) + '.',
-                  'Мимо' + (showRo ? '' : ': сервер выбрал ' + N.next) + '. Хеш с ключом не оставляет закономерности, и догадка верна один раз из ' + num(TWO32) + '.'));
+      const right=guess.value===(fresh?'b':'a');
+      d.note(!reveal||guess.value==='none'?tr('A delayed segment from connection 1 starts at 301. Where does that number fit?','Задержавшийся сегмент из первого соединения начинается с 301. Куда подходит этот номер?'):
+        tr((right?'Correct. ':'Look at the first byte after each SYN. ')+(fresh?'Only connection 1 starts at 301. Connection 2 expects 801.':'Both streams start at 301. The numbers alone cannot tell them apart.'),
+          (right?'Верно. ':'Сравните первые байты после SYN. ')+(fresh?'Только первый поток начинается с 301. Во втором ждут 801.':'Оба потока начинаются с 301. По одному номеру их не различить.')));
     });
   });
 
-  // ---- hs-flood: forged SYNs fill the half-open table; SYN cookies store nothing ---------------
-
   Explainer.demo('hs-flood', (d) => {
     const digits = (v) => (Math.round(v * 4) % 2 ? 2 : v % 1 ? 1 : 0);
-    const rate = d.slider({ id: 'rate', label: tr('Forged SYNs a second', 'Поддельных SYN в секунду'), min: 0, max: 4, step: 0.25, value: 1, format: (v) => num(v, digits(v)) });
+    const rate = d.slider({ id: 'rate', label: tr('Unfinished handshakes per second', 'Незавершённых рукопожатий в секунду'), min: 0, max: 4, step: 0.25, value: 1, format: (v) => num(v, digits(v)) });
     const cookies = d.toggle({ id: 'cookies', label: 'SYN cookies', value: false });
     const SLOTS = 16, LIFE = 63, SPEED = 8, HOP = 0.45, LHOP = 0.6;
     const R = rng(4987);
@@ -21510,7 +21512,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     reset();
     cookies.onChange(reset);
     const say = (en, ru) => { notes = { text: tr(en, ru), at: t }; };
-    d.button({ id: 'connect', label: tr('The laptop tries to connect', 'Ноутбук пытается соединиться') }, () => { lap = { phase: 'syn', t0: t }; });
+    d.button({ id: 'connect', label: tr('The laptop tries to connect', 'Ноутбук пытается соединиться') }, () => { if (lap?.slot != null) slots[lap.slot]=null; lap = { phase: 'syn', t0: t }; });
 
     const free = () => slots.findIndex((x) => !x);
     d.animate((dt) => {
@@ -21557,17 +21559,11 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
 
       // readouts at the foot, in one row: shorter wordings where the long ones do not fit
       const of16 = num(taken) + tr(' of ', ' из ') + num(SLOTS);
-      const tiers = [
-        [tr('slots taken', 'занято слотов'), tr('forged SYNs needed to keep it full', 'поддельных SYN нужно, чтобы держать её полной'), tr('1 every ', '1 раз в ')],
-        [tr('slots taken', 'занято слотов'), tr('kept full by', 'полной держит'), tr('1 SYN every ', '1 SYN в ')],
-        [tr('taken', 'занято'), tr('kept full by', 'полной держит'), tr('1 SYN every ', '1 SYN в ')],
+      const items = [
+        { label: tr('slots taken', 'занято слотов'), value: of16, role:'label', fail:taken===SLOTS },
+        { label: tr('free', 'свободно'), value: num(SLOTS-taken), role:'window' }
       ];
-      let items, ro;
-      for (const [l1, l2, v2] of tiers) {
-        items = [{ label: l1, value: of16, role: 'label', fail: taken === SLOTS }, { label: l2, value: v2 + unit(4, 's', 'с') }];
-        ro = kit.readout.measure(g, d, { x: F.x0, y: 0, w: F.w }, { items, align: 'center' });
-        if (ro.h <= 30) break;
-      }
+      const ro = kit.readout.measure(g, d, { x:F.x0, y:0, w:F.w }, { items, align:'center' });
 
       // the server's memory: a 4 × 4 grid of slots for half-open connections, and beside it one
       // column of slots, row for row, for the connections open; full addresses where they fit
@@ -21589,14 +21585,14 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       // cloud for the made-up addresses
       const s = clamp(F.w * 0.06, 26, 42);
       const hosts = [
-        { kind: 'laptop', name: tr('an attacker', 'атакующий'), maxW: F.w * 0.26 },
+        { kind: 'laptop', name: tr('other clients', 'клиенты'), maxW: F.w * 0.26 },
         { kind: 'server', name: SERVER(), maxW: F.w * 0.26 },
         { kind: 'laptop', name: LAPTOP(), maxW: F.w * 0.26 },
       ];
       const HM = hosts.map((h) => kit.host.measure(g, d, { x: 0, y: 0, s }, h));
       const xs = [Math.max(F.x0 + F.w * 0.09, F.x0 - HM[0].x0), F.x0 + F.w * 0.5, Math.min(F.x0 + F.w * 0.91, F.x1 - HM[2].x1)];
       const cloudS = clamp(F.w * 0.045, 24, 34);
-      const cloud = { kind: 'cloud', name: tr('nobody', 'никого'), ghost: true, size: 12 };
+      const cloud = { kind: 'cloud', name: tr('no ACK', 'нет ACK'), ghost: true, size: 12 };
       const cm = kit.host.measure(g, d, { x: 0, y: 0, s: cloudS }, cloud);
       const down = Math.max(...HM.map((m) => m.y1)), upH = -Math.min(...HM.map((m) => m.y0));
       // a band over the machines holds the cloud on the left and a refused chip on the right
@@ -21701,9 +21697,9 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
 
       const fresh = notes && t - notes.at < 3.5;
       d.note(fresh ? notes.text
-        : cookies.value ? tr('Every SYN, forged or not, gets a reply, and nothing is stored.', 'Каждый SYN, поддельный или нет, получает ответ, и ничего не хранится.')
+        : cookies.value ? tr('With cookies the server can answer without reserving a slot.', 'С cookies серверу не нужно резервировать место для ответа.')
           : taken === SLOTS ? tr('All 16 slots are taken. Each is held for 63 s while the server resends its reply to an address where nobody answers.', 'Все 16 слотов заняты. Каждый держится 63 с, пока сервер шлёт свой ответ на адрес, где никто не отвечает.')
-            : tr('Each forged SYN takes a slot, and the server’s reply goes to an address where nobody answers.', 'Каждый поддельный SYN занимает слот, а ответ сервера уходит на адрес, где никто не отвечает.'));
+            : tr('Each slot holds a handshake waiting for the third message.', 'В занятой ячейке сервер ждёт третье сообщение рукопожатия.'));
     });
   });
 
@@ -22015,6 +22011,41 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     });
   });
 
+  Explainer.demo('hs-fit', d => {
+    d.phoneStage('1:1');
+    const mtu=d.slider({id:'mtu',label:tr('Path MTU, bytes','MTU пути в байтах'),min:1000,max:1500,step:10,value:1500});
+    const stamp=d.toggle({id:'stamp',label:tr('12 bytes for timestamps','12 байт на метки времени'),value:true});
+    d.draw(g=>{
+      const f=kit.frame(d), w=f.w, h=f.h;
+      const hdr=40+(stamp.value?12:0), n=mtu.value-hdr;
+      const file=64240, count=Math.ceil(file/n), rest=file-(count-1)*n;
+      const x=f.x0, right=f.x1;
+      const text=(s,xx,yy,o={})=>kit.text(g,d,s,xx,yy,{size:13,weight:600,...o});
+      const row=(a,b,t)=>{text(a,x,f.y0+h*t);text(b,right,f.y0+h*t,{align:'right',mono:true,weight:640});};
+      row(tr('Packet','Пакет'), 'MTU  '+num(mtu.value),0.045);
+      const y=f.y0+h*0.12, bh=Math.min(42,h*0.12);
+      let start=x;
+      for(const [bytes,role] of [[20,'label'],[20,'label'],[hdr-40,'signal'],[n,'data']]) {
+        if (!bytes) continue;
+        const dx=w*bytes/mtu.value;
+        kit.box(g,d,{x:start,y,w:dx,h:bh,r:1},{role,alpha:0.32,line:1.2});
+        start+=dx;
+      }
+      text(tr('Photo','Снимок')+'   '+num(n),right-10,y+bh/2,{align:'right',color:'data'});
+      row('IP + TCP',num(mtu.value)+' − 20 − '+num(hdr-20)+' = '+num(n),0.31);
+      row(tr('Photo','Снимок')+'   '+num(file),tr('Segments','Сегментов')+'   '+num(count),0.45);
+      const cols=11, lines=Math.ceil(count/cols), dx=w/cols, dy=h*0.31/lines;
+      for(let i=0;i<count;i++) {
+        const last=i===count-1;
+        const box={x:x+dx*(i%cols)+1.5,y:f.y0+h*0.52+Math.floor(i/cols)*dy,w:dx-3,h:dy-3,r:3};
+        if(last)kit.box(g,d,box,{role:'ink-2',alpha:0.05,line:1});
+        kit.box(g,d,{...box,w:Math.max(2,box.w*(last?rest/n:1)),r:2},{role:last?'window':'data',alpha:last?0.55:0.22,line:1});
+      }
+      row(tr('Last segment','Последний'),num(file)+' − '+num(count-1)+' × '+num(n)+' = '+num(rest),0.935);
+      d.note(tr('Each square holds up to '+num(n)+' photo bytes. The final packet carries '+num(rest)+' photo bytes and '+num(hdr)+' header bytes.',
+        'В каждой клетке помещается до '+num(n)+' байт снимка. В последнем пакете '+num(rest)+' байт снимка и '+num(hdr)+' байт заголовков.'));
+    });
+  });
 })();
 
 </script>
@@ -24436,6 +24467,43 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       kit.readout(g, d, { x: F.x0, y: roY, w: F.w }, { items, align: 'center' });
     });
   });
+  Explainer.demo('cong-room',d=>{
+    d.phoneStage('1:1');
+    const slider=(id,label,value)=>d.slider({id,label,min:id==='path'?1:0,max:8,step:1,value});
+    const room=slider('room',tr('Receive window','Окно приёма'),6);
+    const path=slider('path',tr('Congestion window','Окно перегрузки'),4);
+    const flight=slider('flight',tr('Already sent, awaiting ACK','Отправлено, ждём ACK'),3);
+    d.draw(g=>{
+      const f=kit.frame(d), dx=f.w/8, dy=f.h/4.65;
+      const left=Math.min(path.value,room.value), used=flight.value, free=Math.max(0,left-used);
+      const text=(s,x,y,o={})=>kit.text(g,d,s,x,y,{size:13,weight:620,...o});
+      const row=(j,name,n,role,on)=>{
+        const y=f.y0+(j+0.14)*dy;
+        text(name,f.x0,y);
+        text(num(n),f.x1,y,{align:'right',color:role,mono:true});
+        const h=Math.min(42,dy*0.48);
+        for(let i=0;i<8;i++){
+          const state=on(i), full=!!state;
+          const x=f.x0+i*dx;
+          const box={x:x+2,y:y+14,w:dx-4,h,r:4};
+          kit.box(g,d,box,{role:state || 'ink-2',alpha:full?0.22:0.035,line:full?1.5:1,stroke:full?state:'grid'});
+          if(full)text(j===3?(i<used?'·':'+'):String(i+1),x+dx/2,box.y+h/2,{align:'center',mono:true,color:state});
+        }
+      };
+      row(0,tr('Server advertises','Сервер разрешил'),room.value,'ack',i=>i<room.value&&'ack');
+      row(1,tr('Sender’s path limit','Предел для пути'),path.value,'window',i=>i<path.value&&'window');
+      row(2,tr('Awaiting ACK','Ждут ACK'),used,'data',i=>i<used&&'data');
+      row(3,tr('Can send now','Можно отправить'),free,'window',i=>i<used?'data':i<left?'window':null);
+      const x=f.x0+left*dx;
+      g.save();g.strokeStyle=d.color('ink');g.lineWidth=1.5;g.setLineDash([3,3]);
+      g.beginPath();g.moveTo(x,f.y0+dy*1.55);g.lineTo(x,f.y0+dy*4);g.stroke();g.restore();
+      text('max(0, '+left+' − '+used+') × '+num(1000)+' = '+num(free*1000)+tr(' B',' Б'),d.w/2,f.y1-dy*0.28,{align:'center',mono:true,size:f.w<380?12:14});
+      d.note(used>left?tr('The limit has fallen below the amount already sent. Those bytes stay in flight. The laptop waits before sending more.',
+        'Предел стал меньше объёма уже отправленных данных. Вернуть их нельзя. Ноутбук ждёт, прежде чем отправить новые.')
+        :tr('Each cell holds 1,000 bytes. The dashed line marks the tighter limit. Only the green plus signs on the last row count as new data.',
+        'В клетке 1 000 байт. Пунктир отмечает меньший предел. Только клетки с зелёным плюсом в нижнем ряду можно заполнить новыми данными.'));
+    });
+  });
 })();
 
 </script>
@@ -25322,6 +25390,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     });
     let lost = new Set(PRESETS.three), cols = null, said = null;
     preset.onChange((v) => { lost = new Set(PRESETS[v]); said = null; });
+    d.action('restore',()=>{lost=new Set(PRESETS[preset.value]);said=null;});
     sack.onChange(() => { said = null; });
 
     // a tap on any row marks that segment lost or not; the last one always arrives, since the ACK
@@ -25365,7 +25434,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       const ackTitle = [tr('the ACK after the last arrival', 'ACK после последнего прихода'), tr('the last ACK', 'последний ACK')];
       const tag = tr('three fit beside the timestamps', 'рядом с метками помещаются три');
       const fields = [{ id: 'ack', name: 'ACK ' + seqOf(S.a), bytes: 4, role: 'ack', alpha: 0.4 }, { id: 'ts', name: tr('timestamps', 'временные метки'), short: tr('stamps', 'метки'), bytes: 12, role: 'ink-2', hatch: true, alpha: 0.08 }];
-      if (on) for (const b of S.sent.slice().sort((p, q) => p[0] - q[0])) fields.push({ name: tr('have ', 'есть ') + seqOf(b[0]) + tr(' to ', '–') + seqOf(b[1]), short: seqOf(b[0]) + '–' + seqOf(b[1]), bytes: 8, role: 'ack', alpha: 0.18 });
+      if (on) for (const b of S.sent.slice().reverse()) fields.push({ name: tr('have ', 'есть ') + seqOf(b[0]) + tr(' to ', '–') + seqOf(b[1]), short: seqOf(b[0]) + '–' + seqOf(b[1]), bytes: 8, role: 'ack', alpha: 0.18 });
       const dropped = on && S.blocks.length > FIT;
       const tw = (s, w) => kit.measure(g, d, s, { size: 12, weight: w || 600 });
       const titleW = Math.max(...titles.map((t) => tw(t)), tw(ackTitle[0]), dropped ? tw(tag, 400) : 0);
@@ -25438,11 +25507,13 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       cols = { x0: sx, x1: sx + sw, y0: r0.stripY, y1: r2.stripY + rowH };
       kit.readout(g, d, { x: F.x0, y: roY, w: F.w }, { items, align: 'center' });
 
-      d.note(said || (on
+      const receipt = S.missing===0?tr('All twelve segments arrived. ACK 12000 covers every byte. No repairs are needed.',
+        'Все двенадцать сегментов пришли. ACK 12000 подтверждает все байты. Повторять ничего не нужно.'):null;
+      d.note(said || receipt || (on
         ? (dropped
-          ? tr('Five blocks, room for three: the earlier ACKs listed the other two, so the laptop still sees every hole.', 'Пять блоков, места для трёх: остальные два перечислили прежние ACK, так что ноутбук видит каждый пропуск.')
+          ? tr('Only the three most recent blocks fit here. Earlier ACKs described the rest. The laptop remembers all '+S.blocks.length+' blocks.', 'Здесь помещаются три последних блока. О других сообщили прежние ACK. Ноутбук запомнил все блоки ('+S.blocks.length+').')
           : tr('The ACK still names the first hole, and lists what arrived beyond it: the laptop sees every hole and resends them all at once.', 'ACK по-прежнему называет первый пропуск и перечисляет, что пришло дальше: ноутбук видит каждый пропуск и отправляет все сразу.'))
-        : tr('The ACK names only the first hole. Beyond it the laptop knows nothing, and finds one hole per round trip.', 'ACK называет только первый пропуск. Дальше ноутбук не знает ничего и находит по одному пропуску за оборот.')));
+        : tr('The ACK gives the first missing byte. Here the laptop repairs one missing segment per round trip, even when several are missing in a row.', 'ACK указывает первый недостающий байт. Здесь ноутбук восстанавливает по сегменту за оборот, даже если пропало несколько подряд.')));
     });
   });
 
@@ -28447,6 +28518,8 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       say('Select a tile or use the slider. Which first byte matches the ACK?', 'Коснитесь фрагмента или сдвиньте ползунок. У какого фрагмента первый байт совпадает с ACK?');
     }
     reset();
+    d.action('later', () => {reset();piece.set(24);});
+    d.action('unheard', () => {reset();drop.set(true);});
     d.button({id:'resend', label:tr('Resend selection','Отправить ещё раз')}, () => {
       const i = piece.value - 1, before = frontier();
       const fresh = gaps.delete(i);
@@ -28458,7 +28531,10 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       } else {
         confirmed = frontier();
         const ack = 'ACK ' + num(confirmed*MSS);
-        if (!fresh) {
+        if (!fresh && from<confirmed) {
+          say('No new bytes at the server. The repeated '+ack+' confirms another '+num((confirmed-from)*MSS)+' bytes at the laptop.',
+            'Сервер не получил новых байтов. Повторный '+ack+' подтвердил ноутбуку ещё '+num((confirmed-from)*MSS)+' байт.');
+        } else if (!fresh) {
           say('The server discards the duplicate and repeats ' + ack + '. The program gets no extra bytes.',
             'Сервер отбрасывает дубликат и повторяет ' + ack + '. Программа не получает лишних байтов.');
         } else if (before === confirmed) {

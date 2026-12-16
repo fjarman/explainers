@@ -553,14 +553,15 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <p><a class="act" data-act="hello" data-set="msg=letter,encrypt=true,padding=false,flip=false">Choose the longest letter</a>. The <span class="role-plain">words</span> stay hidden, but the first row grows from 16 bytes to 25. If Eve knows the three choices, she can identify this one by length alone.</p>
 <p><a class="act" data-act="hello" data-set="msg=veni,encrypt=true,padding=true,flip=false">Pad the short letter</a>. Alice adds nine spaces before encrypting. Bob removes them after opening the letter. Now all three choices look the same length to Eve. This trick works here because none of the letters ends with a space.</p>
 <p><a class="act" data-act="hello" data-set="msg=veni,encrypt=false,padding=false,flip=true">Turn off protection and flip one bit</a>. Look at the fourth character. The last bit of <code>01101001</code> changes from 1 to 0. Alice wrote “Veni”. Bob reads “Venh”.</p>
-<p><a class="act" data-act="hello" data-set="encrypt=true,flip=true">Turn protection back on</a>. Bob refuses the letter. <a class="act" data-act="hello" data-set="flip=false">Undo that bit change</a> on the same transmission. The keys and the <span class="role-proof">check value</span> in the second row stay fixed. Bob now gets the same value when he checks the bytes himself. This switch lets us replay one delivery. Send starts a fresh exchange.</p>
-<p>The calculations run here in your browser with repeatable demonstration secrets. You see both private cards. Eve sees the traffic between them. One question remains open even when the check passes. How does Alice know who is holding the other key?</p>
+<p><a class="act" data-act="hello" data-set="msg=veni,encrypt=true,padding=false,flip=true">Turn protection back on</a>. Bob refuses the letter. <a class="act" data-act="hello" data-set="flip=false">Undo that bit change</a> on the same transmission. The keys and the <span class="role-proof">check value</span> in the second row stay fixed. Bob now gets the same value when he checks the bytes himself. This switch lets us replay one delivery. Send starts a fresh exchange.</p>
+<p>What can you tell by looking at just Eve’s copy? The length survives, while the words disappear. Bob can also detect a change. Those are two different jobs. There’s a third question neither row answers. How does Alice know who holds the other key?</p>
+<p>Here the browser runs both sides with repeatable demonstration secrets. You can see both private cards. Eve gets only the traffic between them. To follow the first question about keys directly, jump to <a href="#14-keys">the cost of sharing keys</a>.</p>
 <p>Look for <span class="role-bad">red</span> where something goes wrong and <span class="role-work">violet</span> for intermediate steps. For bits and XOR see <a href="../how-cpus-work/index.html">How a CPU works</a>. For a different family of signatures and hashes see <a href="../how-ethereum-works/index.html">How Ethereum works</a>. We’ll start with an alphabet you can turn by hand.</p>
 </section>
 <section id="01-shift">
 <h2>1. Shift the alphabet</h2>
 <p>Take away the spaces and punctuation. <span class="role-plain">VENIVIDIVICI</span> is the line Julius Caesar had carried on a placard through Rome after a swift victory. “I came, I saw, I conquered.” For private correspondence he had a way of making familiar words look strange. According to the historian Suetonius, he replaced each letter with the one three places further along the alphabet.</p>
-<p>Find V on the outer ring of this wheel. That ring holds the <span class="role-plain">message</span> alphabet. Before you turn the inner ring, count three places from V. Which letter should line up with it? Drag the ring or move the slider.</p>
+<p>Find V on the outer ring. The inner ring already shows Caesar’s key. <a class="act" data-act="shift-wheel" data-set="key=0">Line up the two alphabets</a>, count three places forward from V, then turn the inner ring until that letter sits under V.</p>
 <figure class="demo" data-demo="shift-wheel" data-ratio="16:9"></figure>
 <p>With a turn of three, V becomes Y, E becomes H, and the message reads <span class="role-open">YHQLYLGLYLFL</span>. The whole method comes down to one number: how far the ring is turned. (I'm dropping spaces and punctuation, as hand ciphers usually did, and using today's 26 letters.)</p>
 <p>Alice and Bob can agree on the method, or <strong>cipher</strong>, long before deciding how far to turn the ring. The setting they choose is the <strong>key</strong>. The original message is called plaintext and the result is <strong>ciphertext</strong>.</p>
@@ -570,12 +571,12 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <p>Alice and Bob hold the <span class="role-key">key</span>. The wire carried only <span class="role-open">ciphertext</span>. Eve has a copy of the ciphertext, and we assume she also knows the method. That assumption is deliberate. In 1883 Auguste Kerckhoffs wrote that a cipher must not depend on being secret, and must be able to fall into the enemy's hands without harm. Machines are captured, clerks are bribed, methods leak; only the key can be counted on, because only the key can be changed. Every cipher on this page obeys that rule.</p>
 <p>So what does Eve do with <span class="role-open">YHQLYLGLYLFL</span>? She knows it is a shift cipher. She does not know the key, but only 25 keys change anything. Move the slider through her tries, or let her <a class="act" data-act="shift-all" data-call="run">try them all</a>:</p>
 <figure class="demo" data-demo="shift-all" data-ratio="16:9"></figure>
-<p>The third try reads as words, and no other does. Eve has <strong>broken</strong> the cipher: she reads the message without ever being given the key. It took no insight, only patience: about four minutes by hand, at one <strong>try</strong> every ten seconds.</p>
+<p>Eve recognises the words on her third try. A stranger who didn’t know Latin might have to keep several candidates. What she can always do is list every possible reading. At ten seconds per try, the full list takes about four minutes.</p>
 <p>The scale below Eve’s attempts compares the <strong>work</strong> needed for different ciphers. Each step along it doubles the number of tries. For now we assume that Eve has to check every possible key, so we mark the shift cipher at 25. That puts it between 2<sup>4</sup> = 16 and 2<sup>5</sup> = 32. Powers of two will let us use the same scale even for much larger numbers.</p>
 <p>What counts in the end is <strong>the work</strong>: the tries that the best known attack needs, which can be far fewer than the keys. Every cipher from here on is an attempt to push its mark to the right, and every attack a way of dragging the work back to the left.</p>
 <p>Could Alice rescue the cipher by using it twice, with two keys? Suppose she shifts the message by one key and then again by another. Move the two sliders below, and watch the dial, where the two turns end up as one:</p>
 <figure class="demo" data-demo="shift-twice" data-ratio="2:1"></figure>
-<p>Follow a single letter. A shift of 3 takes A to D. Another 10 takes D to N, exactly where one shift of 13 would have taken A. Two turns still leave Eve just 25 nonzero shifts to consider.</p>
+<p>Take the first letter on the screen. With <a class="act" data-act="shift-twice" data-set="a=3,b=10">shifts of 3 and 10</a>, V goes to Y. Two more steps take Y past Z to A. Eight steps remain, so the last row starts with I. A single turn of 13 gets there too. The settings come in pairs, but every pair ends at one of the same 26 positions, including zero.</p>
 <p><a class="act" data-act="shift-twice" data-set="a=13,b=13">Shift by 13 twice</a>. The inner ring makes one complete turn and the original message reappears. A single shift of 13 survives online as ROT13. People have used it since the 1980s to keep a punchline out of sight until the reader chooses to reveal it. To keep a real secret, Alice needs a cipher with many more possible keys.</p>
 </section>
 <section id="02-substitution">
@@ -585,13 +586,13 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <p>With the initial key we get <span class="role-open">UDYQUQNQUQRQ</span>. This is a <strong>substitution cipher</strong>. The 26 letters can be arranged in about 4 × 10<sup>26</sup> ways, or 2<sup>88</sup>. At a billion tries a second, checking every key would take 12.8 billion years, almost the age of the universe. Yet Eve can already say something about the I’s.</p>
 <p>But look at the ciphertext again. It has five Q's, exactly where the message had five I's. The scramble renamed the letters and left the pattern alone. To see why that matters we need a longer text, so Alice has written Bob a proper letter: 74 words of English, beginning BOB THE PLAN HAS CHANGED. (The ciphers on this page work on these English letters whichever language you are reading in.) Below, the letters of her text are counted as it grows. Drag the slider to count more of it:</p>
 <figure class="demo" data-demo="sub-count" data-ratio="16:9"></figure>
-<p>A dozen letters tell us little about how often each letter occurs in English. By the end of Alice’s letter, E accounts for 13.6% of the text, followed by T. Compare the bars with the outline, which comes from counting trillions of letters in printed books. The two distributions are surprisingly similar. A long sample tends to reflect the language even when the subject changes. <a class="act" data-act="sub-count" data-set="sort=true">Sort the bars by height</a> and compare the slopes.</p>
-<p>Now encrypt the letter with the scrambled alphabet and count again. The next demonstration puts the two counts one above the other:</p>
+<p>A dozen letters tell us little about how often each letter occurs in English. By the end of Alice’s letter, E accounts for 13.6% of the text, followed by T. Compare the bars with the outline, which comes from counting trillions of letters in printed books. The two distributions are surprisingly similar. A long sample tends to reflect the language even when the subject changes. <a class="act" data-act="sub-count" data-set="n=295,sort=true">Sort the bars by height</a> and compare the slopes.</p>
+<p>Now encrypt the same letter and count again. With the bars sorted by height, follow the tallest one in each chart. Turn sorting off. Where did those two bars go?</p>
 <figure class="demo" data-demo="sub-same" data-ratio="16:9"></figure>
-<p>The two charts have the same outline. The cipher gave each bar a new label and changed no height: the 40 appearances of E became 40 of D, the 36 of T became 36 of B. Press <a class="act" data-act="sub-same" data-call="shuffle">New key</a>: the labels jump and the outline stays. Whatever key Alice picks, the shape of English passes straight through the cipher.</p>
-<p>That is the whole attack, and it is old. Around 850, in Baghdad, the scholar al-Kindi described it: count the letters of the ciphertext, count the letters of an ordinary text in the same language, and match the commonest with the commonest. Today it is called <strong>frequency analysis</strong>. Step through Eve doing it to Alice's letter:</p>
+<p>In the initial key, all 40 copies of E became D and all 36 copies of T became B. <a class="act" data-act="sub-same" data-set="sort=true" data-call="shuffle">Sort and change the key</a>. The tallest bars line up again. Each plaintext letter gets one replacement, and no other letter can use it. That’s why no bar splits or merges.</p>
+<p>Around 850, in Baghdad, the scholar al-Kindi described how to use this clue. Count the letters in an ordinary text in the same language, then compare their ranks with the ciphertext. This is <strong>frequency analysis</strong>. Watch where Eve needs a second clue.</p>
 <figure class="demo" data-demo="sub-solve" data-ratio="4:3"></figure>
-<p>The commonest letter of the ciphertext, D, is her guess for E. The commonest group of three ends in that letter, which settles it: the group is THE, which gives T and H. After that the text itself helps: half-finished words suggest their missing letters, and each new letter finishes more words. Eve never tried a key. Of the 2<sup>88</sup>, she needed none.</p>
+<p>D is the most frequent letter, so Eve tries E. A common three-letter group ends in D. Could it be THE? That guess gives her T and H to try everywhere else. If the same substitutions complete other familiar words, her guess gains support. She’s building one key a few letters at a time, without searching the whole set of 2<sup>88</sup> keys.</p>
 <p>How much ciphertext does she need? The demonstration below does only the crudest part of her method, matching letters by rank, on as much of the ciphertext as the slider allows:</p>
 <figure class="demo" data-demo="sub-length" data-ratio="16:9"></figure>
 <p>With just <a class="act" data-act="sub-length" data-set="n=12">twelve letters</a>, matching letters by rank gets none of them right. Even with <a class="act" data-act="sub-length" data-set="n=295">all 295 letters</a> it identifies only E and T, about a quarter of the text. Eve made further progress because she could also recognise THE and complete familiar words.</p>
@@ -610,10 +611,11 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <p>On this scale random text scores 1. Alice’s original letter scores 1.97, almost twice as many matches as chance would predict. With TIBER the score falls to 1.22. That makes ordinary frequency analysis much less revealing. For 310 years after Bellaso’s book, until 1863, no solution appeared in print. The cipher earned the nickname <em>le chiffre indéchiffrable</em>, the indecipherable cipher.</p>
 <p>The way in was the keyword's own repetition. If a word of the message happens to fall twice on the same stretch of keyword, it is encrypted the same way twice. Below is the ciphertext of Alice's letter with every repeated group of three or more letters underlined. Use the slider to pick a repeat, and <a class="act" data-act="vig-repeat" data-set="why=true">look at what lies under it</a>:</p>
 <figure class="demo" data-demo="vig-repeat" data-ratio="4:3"></figure>
-<p>There are 13 such repeats, and under most of them sits the same piece of the message, met by the same letters of the keyword. That can happen only when the gap between the two places is a whole number of keywords. So Eve lists the gaps and looks for a number that divides nearly all of them. Twelve of the 13 divide by 5, and no other candidate comes close. The keyword has five letters. Friedrich Kasiski published this in 1863; Charles Babbage had found it some years earlier and never published it.</p>
+<p>For KAZFI the gap is 160 letters, enough for 32 copies of TIBER. So both stretches start at the same place in the keyword. The reverse inference needs care. Two pieces of ciphertext can also match by accident. Of the 13 gaps here, 12 are multiples of 5. That makes five a good candidate for the keyword length. Friedrich Kasiski published this method in 1863. Charles Babbage had found it some years earlier and never published it.</p>
 <p>A second way to find the length needs no lucky repeats. If the keyword has five letters, then every fifth letter of the ciphertext was shifted by the same amount. So deal the ciphertext into piles like cards: the first letter on pile 1, the second on pile 2, and so on round. Below, the slider is Eve's guess at the number of piles:</p>
 <figure class="demo" data-demo="vig-columns" data-ratio="16:9"></figure>
-<p>For a wrong guess every pile is a mixture of several shifts and its bars are flat, with an index near 1.2. <a class="act" data-act="vig-columns" data-set="n=5">At five piles</a> each pile holds letters that were all shifted alike, and its bars snap back into the shape of English: the index jumps to 2.02. Ten works too, being twice five. William Friedman made a method of this in 1922.</p>
+<p>At three piles the first pile gets positions 1, 4, 7 and so on. Those positions use T, E and I, so their counts mix different shifts. <a class="act" data-act="vig-columns" data-set="n=5">At five piles</a> the first gets positions 1, 6, 11 and so on, all shifted by T. The average index jumps from about 1.2 to 2.02.</p>
+<p>Why is the peak at <a class="act" data-act="vig-columns" data-set="n=10">ten piles</a> even higher here? The five original piles have each been split in two. Both halves still use the same shift. The score varies with the sample, so it pays to test the shorter period first. William Friedman developed this method in 1922.</p>
 <p>And once the piles are right, each one is a plain shift cipher: Caesar's. Eve does not even have to read through the tries. She can slide a pile's bars sideways until they sit on the English ones. Do it yourself below: pick a pile, find its shift, and watch the keyword fill in; or let her <a class="act" data-act="vig-solve" data-call="solve">solve the rest</a>:</p>
 <figure class="demo" data-demo="vig-solve" data-ratio="16:9"></figure>
 <p>Five small problems of 26 tries each (a keyword letter may be A, which shifts nothing, so every pile has 26 possibilities): 130 tries, against 11,881,376 possible keywords of five letters. The slots spell TIBER and the text begins BOBTHEPLANHASCHANGED. Once more the number of keys was beside the point.</p>
@@ -623,15 +625,16 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <h2>4. A key as long as the message</h2>
 <p>Imagine Alice carrying a pad of tear-off sheets. Bob has an identical copy. Each sheet contains as many letters as the message, chosen independently with every letter equally likely. They keep the sheet secret and use it just once. That last rule gives the <strong>one-time pad</strong> its name. Each pad letter sets one shift. Press <a class="act" data-act="pad-roll" data-call="roll">New pad</a> several times. Where do the repeated I’s go now?</p>
 <figure class="demo" data-demo="pad-roll" data-ratio="16:9"></figure>
-<p>Under the first pad our message becomes <span class="role-open">UIXYUHTFNARV</span>; under the next, something with no resemblance to it. The same message never looks the same twice, and its five I's come out as five unrelated letters. <a class="act" data-act="pad-roll" data-call="many">Roll a hundred pads</a> and every letter of ciphertext turns up about as often as any other. There is nothing to count.</p>
+<p>Under the first pad our message becomes <span class="role-open">UIXYUHTFNARV</span>. Putting an I in five places no longer forces those ciphertext letters to agree. They can still agree by chance. <a class="act" data-act="pad-roll" data-call="many">Roll a hundred pads</a>. The bars are roughly level, though the counts vary. A flat chart alone couldn’t prove that Eve learned nothing.</p>
 <p>The claim is stronger than "hard to break". Put yourself in Eve's place, holding UIXYUHTFNARV, with all the time in the world to try every possible pad. Choose what she hopes to find:</p>
 <figure class="demo" data-demo="pad-any" data-ratio="2:1"></figure>
-<p>Exactly one pad turns VENIVIDIVICI into the ciphertext Eve holds. One different pad does the same for ATTACKATDAWN, and another for RETREATATSIX. Every twelve-letter message has exactly one matching pad. Since every pad was equally likely, seeing this ciphertext gives Eve no reason to revise her opinion about which message Alice would send. Even a complete list of pads leaves every possibility open.</p>
+<p>The first ciphertext letter is U. To get there from V we have to move back one place, or forward 25. To get there from A, we have to move forward 20. Choose <a class="act" data-act="pad-any" data-set="guess=ATTACKATDAWN">ATTACKATDAWN</a> and check the first pad letter. U stands for 20 when A is zero.</p>
+<p>Repeat this reasoning at every position. Exactly one pad fits each possible twelve-letter message, including VENIVIDIVICI and RETREATATSIX. All those pads were equally likely. Eve may have preferred one message before seeing the ciphertext. The ciphertext gives her no reason to change those odds.</p>
 <p>In 1949 Claude Shannon proved this property and called it perfect secrecy. He also showed why the pad has to be so long. Perfect secrecy requires at least as many possible keys as possible messages. With the same alphabet for both, the pad therefore needs at least one letter per message letter.</p>
 <p>The idea is older than the proof. Frank Miller, a banker in Sacramento, described it for telegrams in 1882. In 1917 Gilbert Vernam built a teleprinter that mixed a key tape into the message automatically, though his patent did not require the tape to be random, and whether he saw that it must never be used twice is disputed.</p>
 <p>The words "one-time" carry all the weight. Suppose Alice runs short of pad and encrypts a second message with a sheet she has already used. For this one demonstration our text is bytes, and a byte is combined with a pad byte by XOR, which <a href="#06-bits">section 6</a> looks at closely. Eve holds both ciphertexts and XORs them together. Then she guesses that one of the messages contains the word " at ", and slides that guess along:</p>
 <figure class="demo" data-demo="pad-twice" data-ratio="2:1"></figure>
-<p>Combining the two ciphertexts cancels the pad. What remains is the two messages combined with each other, and no key at all. At most places Eve's guessed word gives junk. <a class="act" data-act="pad-twice" data-set="offset=6">At position 6</a> it gives "vidi": her guess sits in one message there, and the other message shows through. From that foothold she can extend both. With <a class="act" data-act="pad-twice" data-set="fresh=true">a fresh pad for the second message</a> there is nothing to find.</p>
+<p>Combining the two ciphertexts cancels the pad. What remains is the two messages combined with each other, and no key at all. At most places Eve's guessed word gives junk. <a class="act" data-act="pad-twice" data-set="fresh=false,offset=6">At position 6</a> it gives "vidi": her guess sits in one message there, and the other message shows through. From that foothold she can extend both. With <a class="act" data-act="pad-twice" data-set="offset=6,fresh=true">a fresh pad for the second message</a> there is nothing to find.</p>
 <p>This happened. In 1942, under the pressure of the German advance, a Soviet pad factory printed some 35,000 pages twice. American codebreakers noticed, and over the following decades read about 3,000 Soviet intelligence messages, in the project known as Venona.</p>
 <p>Used honestly the pad is hardly easier. The demonstration below counts the pad a group of people gets through in a year if every two of them are to talk:</p>
 <figure class="demo" data-demo="pad-cost" data-ratio="5:2"></figure>
@@ -647,12 +650,12 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <p>Since the current's route can be travelled either way, the machine undoes itself: <a class="act" data-act="enigma-path" data-call="reset">reset the rotors</a>, <a class="act" data-act="enigma-path" data-set="text=ct">type the ciphertext</a>, and the lamps spell the message. Bob needs the same machine and the same <strong>setting</strong>: which rotors, in which order, turned to which letters, with which cables. The setting is Enigma's key.</p>
 <p>If that were all, Enigma would be a substitution cipher with a complicated key. The point is that before each letter is encrypted, the wheels move. Step through five presses of the same letter:</p>
 <figure class="demo" data-demo="enigma-step" data-ratio="16:9"></figure>
-<p>Five presses of A light B, D, Z, G and O. Watch the right rotor advance one position before each letter. Once per revolution it advances the middle rotor, which in turn can advance the left rotor. <a class="act" data-act="enigma-step" data-set="start=ADU">Near a turnover</a> the middle rotor can advance on two consecutive key presses. This is called double stepping.</p>
+<p>With the cables removed and the rotors starting at AAA, five presses of A light B, D, Z, G and O. The right rotor moves before every letter. <a class="act" data-act="enigma-step" data-set="start=ADU,press=1">Start near a turnover</a> and the first press leaves ADV. On the next press the right rotor moves the middle one to E, giving AEW. Now the middle rotor itself is ready to turn the left one. Both move on the next press, giving BFX. The middle window has gone D, E, F on consecutive presses. That’s double stepping.</p>
 <p>The two rows below the windows show the current substitution alphabet. Double stepping skips 676 of the 17,576 possible positions in the repeating cycle. That leaves 16,900 letters before the same sequence of alphabets starts again.</p>
 <p>How many settings are there? Build the number up part by part:</p>
 <figure class="demo" data-demo="enigma-count" data-ratio="16:9"></figure>
-<p>Three rotors chosen from five, in order: 60 ways. Their starting positions: 17,576. Together, a little over a million. The plugboard with ten cables multiplies that by 150 trillion, for 1.59 × 10<sup>20</sup> settings in all: 2<sup>67</sup> on the ruler. (More cables are not always more settings: <a class="act" data-act="enigma-count" data-set="cables=13">thirteen</a> give fewer than ten.) Operators took each day's setting from a printed sheet, issued for a month and torn off day by day. No machine of the time could try 2<sup>67</sup> of anything.</p>
-<p>Nobody had to. The design has a peculiarity, and you may be able to guess it. Answer the question below before you press Reveal:</p>
+<p>Three rotors chosen from five, in order: 60 ways. Their starting positions: 17,576. Together, a little over a million. The plugboard with ten cables multiplies that by 150 trillion, for 1.59 × 10<sup>20</sup> settings in all: 2<sup>67</sup> on the ruler. (More cables are not always more settings: <a class="act" data-act="enigma-count" data-set="part=2,cables=13">thirteen</a> give fewer than ten.) Operators took each day's setting from a printed sheet, issued for a month and torn off day by day. No machine of the time could try 2<sup>67</sup> of anything.</p>
+<p>In the next grid, find the square where row A meets column A. It represents an A lighting its own lamp. Every square on the diagonal has the same meaning for its letter. Will a dot ever land there? Try different positions, then press Reveal.</p>
 <figure class="demo" data-demo="enigma-self" data-ratio="16:9"></figure>
 <p>No letter ever lights its own lamp, at any setting. The reflector joins the 26 contacts in 13 pairs, so the current always returns on a different wire from the one it arrived on. A letter can become any letter except itself. It looks like a harmless oddity. It is a gift to an attacker who can guess part of a message.</p>
 <p>And messages can be guessed. Weather reports began the same way every day, and quiet posts reported that nothing had happened in the same words. Codebreakers called such a guessed piece a <strong>crib</strong>. Suppose Eve expects the words VENIVIDIVICI somewhere in an intercepted message. Slide the crib along the ciphertext:</p>
@@ -676,10 +679,10 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <p>Each added bit doubles the search. A machine built for the purpose in 1998 goes through every 56-bit key in nine days, and would need more than 10<sup>20</sup> years for 128 bits. <a class="act" data-act="bits-search" data-set="who=btc,bits=80">All the computers mining Bitcoin</a>, an enormous search effort, cover 2<sup>80</sup> in 21 minutes and would need eleven billion years for 2<sup>128</sup>. (They compute hashes, not tries of a cipher key, so take this as a comparison of scale.) That is what <strong>n bits of security</strong> means: the best known attack takes about 2<sup>n</sup> steps. Somewhere near 128, searching stops being an engineering problem.</p>
 <p>Enigma had about 2<sup>67</sup> settings, yet its structure gave away clues. How can a designer make the relationship between a key and the encrypted bits harder to describe? In his 1949 paper on secrecy, Shannon called that goal confusion. Later ciphers achieve it with a step that <strong>tangles</strong> the bits. A small group of input bits selects a whole replacement group from a table. Change one input bit and several output bits can change together.</p>
 <p>A second step <strong>spreads</strong> the effect of a substitution. It sends the bits that came out of one table to several different tables on the next pass. Shannon called this diffusion. Each pass also mixes in key bits using XOR. One pass through all three operations is a <strong>round</strong>.</p>
-<p>Compare two 16-bit inputs that differ by just one bit. The key stays fixed. Before adding a round, predict which bits of the two outputs might differ.</p>
+<p>Compare two 16-bit inputs that differ by just one bit. Keep the key fixed. <a class="act" data-act="bits-mix" data-set="bit=0,rounds=0">Start with no rounds</a>. A filled square is a 1 in the first run. A dark outline marks a bit that differs in the second run. Which outlines can you follow through the first shuffle?</p>
 <figure class="demo" data-demo="bits-mix" data-ratio="16:9"></figure>
 <p>With no rounds, one bit differs. After one round the change has passed through one lookup table, an <strong>S-box</strong>, and a few bits differ. The shuffle hands those bits to different S-boxes, and <a class="act" data-act="bits-mix" data-set="rounds=4">after four rounds</a> about half of the 16 differ (between six and eleven, depending on the bit flipped): roughly as many as if the two outputs had nothing to do with each other. Move the flipped bit: wherever the change starts, within a few rounds it reaches about half the bits.</p>
-<p>This toy is far too small to protect anything, and a recipe is not a cipher. Someone had to build one that the whole world could use, and publish it.</p>
+<p>The count can also go down. Two changed inputs to one table can leave some of its output bits unchanged. Spreading a difference this quickly is useful evidence about the design. It tells us little about how many keys Eve would have to try. This toy has only 16 bits to work with.</p>
 </section>
 <section id="07-des">
 <h2>7. DES: sixteen rounds and a short key</h2>
@@ -688,11 +691,11 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <figure class="demo" data-demo="des-feistel" data-ratio="16:9"></figure>
 <p>Start with the right half of the block. A function combines it with the <strong>round key</strong>, a selection of key bits that changes each round. XOR the result into the left half, then swap the halves.</p>
 <p>Now look at the new left half. It contains the old right half, unchanged. Bob can therefore run the same function with the same round key and reproduce the value that was XORed in. Applying XOR a second time cancels that value. This is why Bob can take 69 back to 5C by using the round keys in reverse order, even if he can’t undo the function itself.</p>
-<p>The function is never run backwards, and so it can be anything at all: <a class="act" data-act="des-feistel" data-set="f=and">one that throws information away</a>, even <a class="act" data-act="des-feistel" data-set="f=const">a constant</a>, which makes a bad cipher that still decrypts. The designer is free to make the function as tangled as he likes.</p>
+<p>Try a function that <a class="act" data-act="des-feistel" data-set="f=and,step=9">throws bits away</a>. Then try <a class="act" data-act="des-feistel" data-set="f=const,step=9">always returning 7</a>. The right ladder still ends at 5C. With a constant, none of the key digits affects the result. Anyone could undo this cipher. Feistel’s construction guarantees we can get the message back. Secrecy still depends on the function.</p>
 <p>The real cipher is that ladder made wider: a block of 64 bits, sixteen rounds, and a function built around eight different S-boxes. Step through one of its rounds:</p>
 <figure class="demo" data-demo="des-round" data-ratio="16:9"></figure>
 <p>The 32-bit half is stretched to 48 bits by using some bits twice, then XORed with 48 bits drawn from the key. The result is cut into eight groups of six, and each group goes through its own S-box, which returns four bits. The 32 bits that come out are shuffled and XORed into the other half. Add the key, tangle, spread: the recipe of the last section, in hardware.</p>
-<p>Sixteen rounds of it are generous. Below, two encryptions differ in one bit of the message. Drag the number of rounds:</p>
+<p>Follow one changed bit through DES. The two blocks show the output bits themselves. Read the height of each bar as the number of places where the blocks disagree after that round.</p>
 <figure class="demo" data-demo="des-avalanche" data-ratio="16:9"></figure>
 <p>After one or two rounds only a few bits differ. By about the fifth round the differences have spread across the block. The count now fluctuates around half the bits, much as it would for two unrelated blocks. Half is an average. Change the starting bit and compare the results with this run, which ends with 22 differences out of 64. The cipher was published in January 1977 as the Data Encryption Standard, or <strong>DES</strong>.</p>
 <p>Two things about its birth started an argument that ran for twenty years. The National Security Agency had advised IBM, and the S-boxes came back from Washington changed. And the key, which one version of Lucifer had at 128 bits, was fixed at 56. Many suspected a weakness planted in the S-boxes. That turned out to be wrong: the changes had hardened DES against a kind of attack that academics would not find until 1990. The short key was the real concession.</p>
@@ -722,9 +725,9 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <figure class="demo" data-demo="aes-field" data-ratio="5:2"></figure>
 <p>Read the numbers here in hexadecimal. To double a byte, shift its bits one place left. If a 1 falls off the left edge, XOR the remaining byte with 1b, the correction specified by AES. To multiply 57 by 13, use the fact that 13 = 10 XOR 02 XOR 01. Combine the results of four doublings, one doubling and no doubling with XOR. The result is fe.</p>
 <p>This arithmetic has a useful property. For every byte except zero there’s another byte that gives 1 when you multiply the pair. That partner is called the inverse.</p>
-<p>The S-box replaces a byte by its inverse and then stirs the bits with a fixed pattern of XORs. Pick a byte:</p>
+<p>For the S-box, start with that inverse. Make four copies with the bits rotated left by one, two, three and four places. A bit that leaves the left edge comes back on the right. XOR all five rows together with the fixed byte 63. What comes out for <a class="act" data-act="aes-sbox" data-set="byte=0">the one byte that has no inverse</a>?</p>
 <figure class="demo" data-demo="aes-sbox" data-ratio="16:9"></figure>
-<p>The byte 53 goes to its inverse, ca, and then to ed. The small cells underneath show what the table is for: inputs one bit away from yours give outputs that differ, almost always, in several bits (for 53, from two to seven), with no regularity. This is the tangling step, and the only step of AES whose output bits are not plain XORs of its input bits.</p>
+<p>For input 00 the first step uses 00. All five rows stay zero and the output is 63. <a class="act" data-act="aes-sbox" data-set="byte=83">Go back to 53 in hex</a>. Its inverse is ca and the output is ed. The cells below show inputs one bit away from 53. Their outputs differ from ed by two to seven bits. The inversion makes this the one step of AES whose output bits can’t be written as XORs of input bits and constants.</p>
 <h3>Spreading</h3>
 <p>Two steps do the spreading. Step through them on a state taken from the standard's own worked example:</p>
 <figure class="demo" data-demo="aes-mix" data-ratio="16:9"></figure>
@@ -733,7 +736,7 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <h3>The key, eleven times</h3>
 <p>The last step of a round XORs the state with a <strong>round key</strong>. There are eleven: one used before the first round and one for each round, all grown from the single 16-byte key. Step through the growing:</p>
 <figure class="demo" data-demo="aes-keys" data-ratio="16:9"></figure>
-<p>Each new column of key is the previous column XORed with the column four back. Every fourth column is first turned, sent through the S-box and marked with a constant that changes from round to round, which the designers added to break up any symmetry between the rounds.</p>
+<p>To make the fifth column, start with a copy of the fourth. Rotate it by one byte, substitute each byte using the S-box and XOR the round constant into the first byte. Now XOR that result with the first column. For column six just XOR the new fifth column with the second. Repeat the extra work on the first column of each new round key. The changing constants break the symmetry between rounds.</p>
 <h3>All ten rounds</h3>
 <p>Now the whole thing, on our message. Step through it, or drag the scrubber and watch the bytes churn:</p>
 <figure class="demo" data-demo="aes-rounds" data-ratio="4:3"></figure>
@@ -753,12 +756,13 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <p>The second mode uses AES to generate a different pad for each block of the message. Step through the diagram and watch which numbers enter AES.</p>
 <figure class="demo" data-demo="ctr-pad" data-ratio="16:9"></figure>
 <p>For every block Alice prepares a different input to AES. The first part is a <strong>nonce</strong>, a value that must be unique to this message under this key. Alice sends it openly. The second part is a counter that advances once per block. This combination gives each block its own input even if the message contains many identical blocks.</p>
-<p>Here we start at 2, following GCM, a common way of using AES in counter mode. GCM reserves the preceding counter value for a job we’ll see in <a href="#12-mac">section 12</a>. Alice runs AES on these numbered inputs.</p>
+<p>Look at the two AES inputs. The first twelve bytes agree because the blocks belong to the same letter. The last four bytes count blocks, beginning at 2 here. We’re following GCM, a common way of using AES that reserves counter 1 for the check value we’ll meet in section 12.</p>
 <p>The encrypted counter blocks together form a <strong>keystream</strong>. Alice can generate as much of it as the message needs. She combines each byte with the corresponding message byte using XOR. Bob has the same key, the nonce and the rule for counting. He can reproduce the keystream exactly. A second XOR with each keystream byte restores the original letter.</p>
 <p>This is <strong>counter mode</strong>; the ways of stretching a block cipher over a message are called <strong>modes</strong>. Equal blocks of message now meet different keystream and come out different. The last block can be any length, since the keystream is simply cut short. And AES only ever runs forwards.</p>
 <p>It is no longer the one-time pad, of course. The keystream is not random, only impossible to tell from random for anyone who cannot break AES; the protection is AES's 128 bits and not perfection. And it inherits the pad's one fatal rule in a new form. The keystream depends on the key, the nonce and the counter. So use the same nonce for two messages:</p>
 <figure class="demo" data-demo="ctr-reuse" data-ratio="16:9"></figure>
-<p>The same key and the same nonce give the same keystream, and Eve is back where she was with the pad used twice, XORing two ciphertexts to cancel it. If she <a class="act" data-act="ctr-reuse" data-set="known=true">knows one message</a> she reads the other outright. <a class="act" data-act="ctr-reuse" data-set="reuse=false">With a nonce for each message</a> she has nothing. A nonce does not have to be secret or random. It has to be different every time under one key; people remember the word as "number used once".</p>
+<p>When two messages use the same nonce and start counting at the same number under the same key, the keystreams coincide. XOR the ciphertexts and the keystream disappears. If Eve <a class="act" data-act="ctr-reuse" data-set="reuse=true,known=true">knows the second message</a>, one more XOR leaves the first. <a class="act" data-act="ctr-reuse" data-set="reuse=false,known=true">Give the second message its own nonce</a>. Both keystreams now remain in the result, even though Eve still knows the second message.</p>
+<p>In this counter mode the nonce can be public and predictable. What matters is that it never repeats under one key. Think of “number used once”.</p>
 <p>Real systems have broken that rule. WEP, an early encryption scheme for Wi-Fi, had room for only 16 million nonces, and a busy network used them up in less than half a day. In 2017 an attack named KRACK tricked phones into starting their nonce counter again from the beginning.</p>
 <p>An older mode, CBC, works differently. Before a block of the message is encrypted it is XORed with the previous block of ciphertext (the first block with a random starting block), so equal blocks of message no longer give equal ciphertext. To decrypt, Bob runs the cipher backwards on a block and XORs the previous ciphertext block off again. Since the cipher takes only whole blocks, the message must first be filled up to a whole number of them, with bytes that say how many were added. Attacks on the starting block and on the filling dogged CBC for years, and <a href="#22-leaks">section 22</a> shows one. Today's protocols use the counter.</p>
 <p>So one problem is solved: a short key, a message of any length, no visible pattern. We are not done with the building blocks, though. AES has a rival worth knowing, and counter mode has a hole that neither it nor the one-time pad ever closed.</p>
@@ -773,13 +777,14 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <p>Its successor was designed by Daniel Bernstein in 2008 on the opposite principle: no table at all. <strong>ChaCha20</strong> keeps sixteen numbers of 32 bits, called words, in a square and scrambles them with three operations that every processor has: add, rotate, XOR. Build its starting square:</p>
 <figure class="demo" data-demo="cha-grid" data-ratio="16:9"></figure>
 <p>Each cell holds a 32-bit word. Read the first four words as text and you get “expand 32-byte k”. That explains where the fixed constants come from. The next eight words hold the 256-bit <span class="role-key">key</span>. The last row holds the block counter and the three words of the <span class="role-open">nonce</span>.</p>
-<p><a class="act" data-act="cha-grid" data-set="counter=2">Change the counter</a> by one. Only one cell changes in this starting square. Watch how much of that difference survives into the next block of keystream.</p>
+<p><a class="act" data-act="cha-grid" data-set="part=3,counter=2">Change the counter</a> by one. Only one cell changes in this starting square. Watch how much of that difference survives into the next block of keystream.</p>
 <p>The scrambling is one small routine applied to four of the numbers at a time. Step through it:</p>
 <figure class="demo" data-demo="cha-quarter" data-ratio="16:9"></figure>
-<p>First add two words. Combine the sum with a third word using XOR, then rotate the bits of that third word. Repeat this sequence four times with different choices of words to complete one <strong>quarter round</strong>. Why use all three operations? Addition can carry a change into a higher bit. Rotation can move that bit back towards the low end. XOR combines corresponding bits without a carry.</p>
+<p>Follow d in the first three steps. First a takes the sum of a and b, keeping only 32 bits. Then XOR that new a into d. Finally rotate d left by 16 places. The two halves exchange places. Addition can carry a difference towards the high end, rotation can bring it back to the low end, and XOR combines corresponding bits without a carry. Four such sequences with different words and rotation distances make one quarter round.</p>
 <p>One round applies this routine to each of the four columns. The next round applies it to the four diagonals. ChaCha20 repeats that pair ten times. Compare two starting squares whose counters are 1 and 2 and watch the differences spread over the twenty rounds.</p>
 <figure class="demo" data-demo="cha-rounds" data-ratio="16:9"></figure>
-<p>The two squares start out two bits apart. After one round the difference is in one column. After two it has reached all sixteen words, and by twenty the two squares have nothing in common. At the end the starting square is added onto the scrambled one, since otherwise the rounds could be run backwards from the output to the key. The result is 64 bytes of keystream. XORed with its first 16 bytes, our message becomes <span class="role-open">46 94 89 8d fd 1b 2f 7c 34 66 f1 3f d5 49 12 ad</span>.</p>
+<p>The counters 1 and 2 end in binary 01 and 10. That’s why the squares begin two bits apart. After one round the differences are confined to one column. Each diagonal takes one word from that column, so <a class="act" data-act="cha-rounds" data-set="rounds=2">after two rounds</a> all sixteen words differ. By <a class="act" data-act="cha-rounds" data-set="rounds=20">round twenty</a> roughly half the bits differ.</p>
+<p>Each scrambled word is then added to its original value, keeping 32 bits. Otherwise the output would expose the final state, and every operation leading to it could be reversed. This gives us 64 bytes of keystream. XOR the first 16 with our message and we get 46 94 89 8d fd 1b 2f 7c 34 66 f1 3f d5 49 12 ad.</p>
 <p>Why would anyone want a second cipher beside AES? One reason is the way AES is usually written in software: as lookups in tables, at places that depend on the key. A processor answers faster for a place it has looked at lately, and that difference can be measured from outside; <a href="#22-leaks">section 22</a> comes back to it. ChaCha20 looks nothing up, and which numbers it touches never depends on the key. The other reason is speed:</p>
 <figure class="demo" data-demo="cha-speed" data-ratio="5:2"></figure>
 <p>On a phone chip without AES instructions, measured in 2014, ChaCha20 ran three times faster than AES. (Each was timed together with its tag, a companion that <a href="#12-mac">section 12</a> introduces.) <a class="act" data-act="cha-speed" data-set="chip=xeon">On a server chip that has them</a>, AES won. So a connection negotiates: both ends know both ciphers and choose what suits the hardware. Today's standard for web connections requires AES and recommends ChaCha20 beside it.</p>
@@ -792,17 +797,23 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <figure class="demo" data-demo="hash-any" data-ratio="16:9"></figure>
 <p>Compare the digest of the 16-byte message with that of <a class="act" data-act="hash-any" data-set="msg=letter">Alice’s whole letter</a>. Both occupy 32 bytes. Anyone with the text can compute its digest because SHA-256 needs no secret key.</p>
 <p>Now change just the last letter <a class="act" data-act="hash-any" data-set="msg=vicj">from “vici” to “vicj”</a>. The map marks 120 differences among the 256 digest bits. Two unrelated digests would also differ in about half their bits. The map gives no obvious clue about where in the message you made the change.</p>
-<p>The inside will look familiar. Step through SHA-256 at work on our message:</p>
+<p>Keep one word in sight as SHA-256 works. In round 0 the letter V and the three bytes after it make the first message word, W0. Follow the arrows into the two sums. Where do the sums go?</p>
 <figure class="demo" data-demo="hash-round" data-ratio="16:9"></figure>
 <p>The message is laid out as sixteen words of 32 bits: its bytes, a marker, zeros, and its length. Those last three are the filling, which brings any message up to a whole block. The function keeps eight working words, which start from fixed public values.</p>
-<p>Each of the 64 rounds takes the eight working words, a word derived from the message and a constant. The algorithm uses addition, bit rotations and choices between individual bits to calculate two new words. Six existing words move to new positions.</p>
+<p>Each of the 64 rounds uses one message word and one constant. Once the original sixteen words run out, SHA-256 computes more from earlier ones. All the additions keep just the low 32 bits.</p>
+<p>Look at the choice in the first sum. Where e has a 1, copy the bit from f. Where e has a 0, copy it from g. The majority in the second sum picks whichever bit appears at least twice among a, b and c. The rotations in both sums bring in bits from other positions. Two sums suffice to replace a and e. Six old words slide along unchanged.</p>
 <p>After the final round SHA-256 adds the eight initial values back in, much as ChaCha20 does. For this one-block message the resulting eight words form the digest. You can reproduce the initial values and round constants from the first 32 binary digits after the point in the square roots and cube roots of small primes.</p>
 <p>A longer message is fed in 64 bytes at a time:</p>
 <figure class="demo" data-demo="hash-chain" data-ratio="5:2"></figure>
 <p>Each block stirs the eight words left by the one before, and the digest is simply the state after the last block. That is why its size is fixed whatever went in. It has another consequence, easy to miss, which the next section turns into an attack: the digest is the function's entire internal state.</p>
-<p>What must a hash function withstand? Given a digest, nobody should be able to find a message that has it. With 256 bits there are 2<sup>256</sup> digests to hit, and guessing takes about that many tries. But there is a second, subtler demand: nobody should be able to find any two messages with the same digest, a <strong>collision</strong>. Such pairs must exist, there being more messages than digests. Finding one is much easier than it sounds. The demonstration below keeps only the first few bits of the digest, so that collisions are within reach. Press Search:</p>
+<p>Give Bob one particular 256-bit digest. Each independent guess has one target among 2<sup>256</sup> possibilities if the hash behaves like a random function. Finding a message with that digest would take about 2<sup>256</sup> tries on average.</p>
+<p>Now let any two messages have the same digest. That’s a <strong>collision</strong>. A match anywhere will do. How many chances does the sixth message add? Count the squares in its row.</p>
+<figure class="demo" data-demo="hash-pairs" data-ratio="2:1"></figure>
+<p>The sixth message can match any of the previous five. Together the six messages give 1 + 2 + 3 + 4 + 5 = 15 pairs. <a class="act" data-act="hash-pairs" data-set="count=23,fixed=false">With 23 messages</a> there are 253 pairs. <a class="act" data-act="hash-pairs" data-set="count=23,fixed=true">Require a match with the first</a> and just 22 pairs count.</p>
+<p>Try it with real SHA-256 digests. Keep only the first 16 bits so a collision is easy to see. Which two messages match first?</p>
 <figure class="demo" data-demo="hash-birthday" data-ratio="16:9"></figure>
-<p>With 16 bits there are 65,536 possible digests, yet the search finds two messages sharing one after a few hundred tries. It is the birthday effect: 23 people are enough for an even chance that two share a birthday, because every pair of them is a chance. The number of tries needed is about the square root of the number of digests. <a class="act" data-act="hash-birthday" data-set="given=true">Looking for one given digest</a> takes far longer: nearly seventeen thousand tries here. So a digest of n bits gives only n/2 bits of security against collisions, and SHA-256's 256 bits give 128.</p>
+<p>Of the 65,536 possible prefixes, <a class="act" data-act="hash-birthday" data-set="bits=16,given=false" data-call="run">the first repeat</a> here is <code>c75d</code>. Both “157” and “251” give that prefix. <a class="act" data-act="hash-birthday" data-set="bits=16,given=true" data-call="run">Ask for the prefix of “0”</a> and it takes 16,873 attempts in this run.</p>
+<p>This is the birthday effect. In a group of 23 people the chance that two share a birthday is about half. In general the number of pairs grows roughly as the square of the group size. To get about as many pairs as there are possible digests, you need roughly the square root of that many messages. An n-bit digest gives about n/2 bits of security against collisions. For SHA-256 that’s 128 bits.</p>
 <p>Collisions matter because signatures and certificates, later on this page, are made on digests: if two documents share a digest, a signature on one is a signature on the other. And this is exactly where hash functions have fallen. Scrub through the history of two of them:</p>
 <figure class="demo" data-demo="hash-fall" data-ratio="5:2"></figure>
 <p>MD5, from 1991, has 128-bit digests, so a collision should cost 2<sup>64</sup> tries. In 2004 Wang, Feng, Lai and Yu found a shortcut. By 2008 it had been used to forge a certificate that let its makers vouch for any website they liked, the subject of <a href="#19-certificates">section 19</a>, and in 2012 to sign the Flame spying software in Microsoft's name; today an MD5 collision takes less than a second.</p>
@@ -816,14 +827,15 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <p>Bob decrypts and reads "Veni, vidi, fugi": I came, I saw, I fled. Nothing warns him. A stream ciphertext is the message XOR the keystream, so flipping a bit of ciphertext flips the same bit of the message and leaves the keystream out of it. Mallory XORed in the difference between "vici" and "fugi", the four bytes <span class="role-bad">10 1c 04 00</span>, and never needed the key. The one-time pad has the same hole: perfect secrecy says nothing about changes. Encryption hides a message. It does not protect it.</p>
 <p>What Bob needs is a short value, sent along with the message, that only someone holding the key could have computed: a <strong>tag</strong> (textbooks say message authentication code). A hash function seems made for the job: hash the key followed by the message and send the digest. Step through why that is wrong:</p>
 <figure class="demo" data-demo="mac-naive" data-ratio="16:9"></figure>
-<p>Remember that a digest is the hash function's entire state after its last block. The tag Alice sent is therefore a state that Mallory can load and carry on from. She hashes a few more bytes of her own and gets the correct tag for a longer message, key and all, without knowing the key; she needs only its length, which is easy to guess. (The longer message has the first one's filling stuck in its middle, which Bob's software will not mind.) Bob's check passes.</p>
+<p>For SHA-256 the digest contains all eight working words after the final block. The final block includes the filling. That detail matters here. The longer letter in the diagram still contains the old filling, followed by extra text. If Bob accepts arbitrary bytes and the key length is known or guessed correctly, his calculation passes through the very state Alice made public. The two routes on the screen now end at the same tag.</p>
 <p>The repair, from 1996, is to hash twice. Step through it:</p>
 <figure class="demo" data-demo="mac-hmac" data-ratio="5:2"></figure>
-<p>An inner hash covers the key and the message. An outer hash covers the key again and the inner digest. The inner state never leaves, so there is nothing to carry on from. This is <strong>HMAC</strong>. Bob recomputes it and compares, and <a class="act" data-act="mac-hmac" data-set="tamper=true">if Mallory has touched the message</a> his value has nothing in common with the tag she passed on, and he throws the message away.</p>
+<p>Look at the input to the outer hash. After the key block there’s room for exactly one inner digest. A longer letter changes that digest but can’t make it longer. So continuing the outer hash would produce the tag for a layout Bob never uses. This construction is called <strong>HMAC</strong>.</p>
+<p>Bob applies the same two hashes to the letter he received. <a class="act" data-act="mac-hmac" data-set="tamper=true,step=3">Change the last word</a>. Alice’s tag stays fixed. Bob’s inner digest and his final tag both change. He rejects the letter.</p>
 <p>There is a faster kind of tag, built on school algebra and no hash at all. Treat the pieces of the message as the coefficients of a polynomial, and work the polynomial out at a secret number. Below is a toy with small numbers, in which every result is the remainder left after dividing by 97:</p>
 <figure class="demo" data-demo="mac-poly" data-ratio="16:9"></figure>
 <p>Return to the twelve letters and number them from A = 1 to Z = 26. Start the total at zero. For each letter add its number, multiply the result by the secret 23 and take the remainder on division by 97. At the very end add the second secret, 60, and take the remainder again. Our message gets tag 22. <a class="act" data-act="mac-poly" data-set="msg=VENIVIDIFUGI,guess=22">Mallory’s version</a> would need tag 87.</p>
-<p>Why does the length of the message matter? Each new letter adds another multiplication by the secret number. Written out as a formula, our twelve steps form a polynomial of degree twelve. The letters determine its coefficients. With 97 possible inputs, two different polynomials of this degree can agree at most twelve times.</p>
+<p>Why does the length matter? After V the running total is 22 times the secret number. The next letter, E, contributes 5. The second multiplication acts on both terms, so V has now been multiplied twice and E once. By the last letter V has been multiplied twelve times. That gives a polynomial of degree twelve, with the letter values as coefficients. Two different such polynomials can agree at most twelve times on this prime clock.</p>
 <p>A blind guess at a tag has one chance in 97. Even allowing for the agreements above, the chance of a successful substitution is at most twelve in 97 here. The real calculation uses the prime 2<sup>130</sup> − 5 in place of 97. The corresponding chance of forgery is around one in 2<sup>100</sup>.</p>
 <p>The two secret numbers belong to a single message. Reuse them and the checks become related. In our example the last step always adds 60. Subtract one tag from the other on the clock of 97 and the two 60s cancel. A stream cipher gives us a way to use a fresh pair for every message.</p>
 <p>And that brings everything together. Step through a message being <strong>sealed</strong>:</p>
@@ -840,7 +852,7 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <figure class="demo" data-demo="pw-leak" data-ratio="2:1"></figure>
 <p>A server can store a digest and compare it with the digest of whatever you type on your next visit. Look at the rows joined by brackets. When two people choose the same password, a plain hash produces the same digest for both. Anyone reading the table can see which users share a password and how often it occurs.</p>
 <p><a class="act" data-act="pw-leak" data-set="store=salted">Add a <strong>salt</strong></a> to each row. The server generates a separate random value for each account, stores it alongside the digest and includes it when hashing the password. Even users with identical passwords now have different records. The salt can be public.</p>
-<p>The deeper trouble is that a password is not a key. A key is 128 random bits; a password is something a person can remember. The thief does not attack the hash function. She guesses:</p>
+<p>If the salt is public, how does it help? Imagine checking the same proposed password against two rows. With plain digests one calculation serves both rows. With separate salts you must calculate twice. For a single row, though, the salt is right there. How much does one calculation cost?</p>
 <figure class="demo" data-demo="pw-guess" data-ratio="2:1"></figure>
 <p>Hash functions are made to be fast, and one graphics card computes 28 billion SHA-256 digests a second. Every password of eight lowercase letters and digits falls in about 100 seconds. <a class="act" data-act="pw-guess" data-call="run">Run the small search</a>: it is the same attack on four digits, done in this page. LinkedIn stored unsalted digests, and when 164 million of them surfaced in 2016, most were cracked within days.</p>
 <p>The guessing can even be done before the theft. Step through a table prepared in advance:</p>
@@ -848,10 +860,11 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <p>The trick is a chain: hash a password, turn the digest into another password by some fixed rule, hash that, and so on, storing only the two ends of each chain. A stolen digest is walked forward until it reaches a stored end, and that chain, replayed from its start, passes through the password. Such a table trades a great deal of computing, done once, for quick lookups ever after. A salt ruins it: the table would have to be rebuilt for every value of the salt, and a long random salt has too many.</p>
 <p>A salt stops work done in advance and hides shared passwords. It does nothing to slow the guessing of one password. For that the hash itself has to be slow, on purpose and by an adjustable amount:</p>
 <figure class="demo" data-demo="pw-slow" data-ratio="5:2"></figure>
-<p>A <strong>slow hash</strong> such as bcrypt, from 1999, takes a cost setting, and each step up doubles the work. The server spends a moment longer on each login. The thief's guesses drop from 28 billion a second to a few thousand, and her 100 seconds become decades.</p>
+<p>A slow hash such as bcrypt, introduced in 1999, lets the server set that cost. Move the slider up one step. The amount of work per login doubles, so the same hardware can check about half as many guesses per second. The middle bar measures the time to try the whole set. At <a class="act" data-act="pw-slow" data-set="cost=12">cost 12</a>, the hundred seconds of the earlier example become decades.</p>
 <p>Graphics cards answered slow hashes by running thousands of guesses side by side, since each needs hardly any memory. The reply is a hash that needs a lot:</p>
 <figure class="demo" data-demo="pw-memory" data-ratio="16:9"></figure>
 <p>A <strong>memory-hard</strong> function such as scrypt or Argon2 reserves a block of memory and keeps using it throughout the calculation. If each calculation needs its own block, a graphics card with 32 GB of memory can run only as many in parallel as will fit. The marked settings come from the Argon2 standard and OWASP’s guidance for web developers.</p>
+<p>Each rectangle is a calculation in progress. At <a class="act" data-act="pw-memory" data-set="mem=6">2,048 MiB per calculation</a> the card fits 14. The memory figure on the card uses decimal gigabytes. The blocks use binary units. The count tells you how many fit side by side. To get a rate you’d also need to know how long each takes.</p>
 <p>In one 2026 test, eight high-end graphics cards together processed about 490 Argon2 guesses per second. The same cards managed 221 billion per second for plain SHA-256. The report omitted its Argon2 settings, so the first figure is specific to that test and can’t predict the speed of every Argon2 configuration.</p>
 <p>Even so, the scheme has a flaw that no hash can mend: you hand the secret itself to whoever asks for it, including a fake site that looks like the real one. The cure is to prove that you hold a secret without sending it, and that takes a tool from the second half of this page.</p>
 </section>
@@ -859,7 +872,8 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <h2>14. Too many keys and nobody to carry them</h2>
 <p>Cover the message and look at the two little keys on the first pair of cards. We’ve been assuming they match since the day Alice and Bob set their alphabet wheels. They could meet in person once. But what if everyone in a network wants to write privately to everyone else? Increase the number of people and count the pairs.</p>
 <figure class="demo" data-demo="keys-pairs" data-ratio="16:9"></figure>
-<p>If every two people need a key of their own, ten people need 45 keys and a hundred need 4,950: the number grows with the square of the crowd. Each of those keys had to travel in secret before the first message could, by courier or by registered post. And a stranger, someone you had never dealt with, could not be reached at all.</p>
+<p>Ten people each count nine neighbours. That gives 90 ends of lines, but Alice counting Bob and Bob counting Alice have counted the same key twice. Divide by two and you get 45 keys, just as for the rolls of pad in section 4. Add <a class="act" data-act="keys-pairs" data-set="n=11">one more person</a>. Only ten new lines appear, one to each existing person.</p>
+<p>For a hundred people that’s 100 × 99 ÷ 2 = 4,950 keys. Each pair needs a secret delivery before their first message. How can Alice write to a stranger she has never met?</p>
 <p>The obvious improvement is a middleman. Let everyone share one key with a trusted centre, and let the centre hand out a new key whenever two of them want to talk:</p>
 <figure class="demo" data-demo="keys-centre" data-ratio="16:9"></figure>
 <p>With a <strong>key distribution centre</strong>, each person needs to share just one long-term key with the centre. Choose <a class="act" data-act="keys-centre" data-call="talk">Start a conversation</a>. The centre creates a key for this conversation and sends two copies. It protects Alice’s copy with the key it shares with Alice and Bob’s copy with the key it shares with Bob. Kerberos is a well-known system based on this idea.</p>
@@ -868,7 +882,7 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <figure class="demo" data-demo="keys-puzzles" data-ratio="16:9"></figure>
 <p>Alice makes a large number of puzzles. Each is a small message encrypted under a deliberately weak key, one of only about as many keys as there are puzzles, and hides a serial number and a strong key. She sends them all. Bob picks one at random, breaks it by trying keys, and announces its serial number in the open. Alice looks up the key that went with that number, and now both hold it.</p>
 <p>Bob announces the serial number, but it’s hidden inside the puzzle he solved. Alice has a record of which key goes with that number. Eve has no such record. With a thousand puzzles she expects to look inside about five hundred before finding the right one.</p>
-<p>Making a thousand puzzles costs Alice a thousand units of work. Solving a single puzzle costs Bob about 500 units on average. For Eve, five hundred puzzles at five hundred units each come to about 250,000 units.</p>
+<p>Making a thousand puzzles costs Alice a thousand units of work. Solving one costs Bob about 500 on average. For Eve, five hundred puzzles at five hundred units each come to about 250,000 units. Compare the number in parentheses with the moving count. The first is an estimate over many runs. In a particular run the right puzzle could be the first one Eve opens.</p>
 <p>It is a real secret, made in public. But the gap between them is only a square. For Eve's work to reach 2<sup>80</sup>, Alice would have to make and send some 2<sup>41</sup> puzzles. What is wanted is an operation that is cheap to do and astronomically expensive to undo. It exists, and it comes from arithmetic on a clock.</p>
 </section>
 <section id="15-clock">
@@ -876,10 +890,14 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <p>Turn the cipher wheel into a clock. On the alphabet a step past Z takes you to A. On a clock five hours after ten brings you to three. What matters is where you land. Try adding a few steps, then <a class="act" data-act="clock-add" data-set="op=mul">switch to multiplying</a>.</p>
 <figure class="demo" data-demo="clock-add" data-ratio="16:9"></figure>
 <p>On a clock of 26 places V is 21, and a shift of 3 lands on 24, which is Y. Multiplying is repeated adding: 21 times 3 is 63, which is twice round and 11 more. The proper name is <strong>modular arithmetic</strong>. The size of the clock is the modulus, and one says "63 <strong>modulo</strong> 26 is 11". Nothing here is harder than taking a remainder.</p>
-<p>On a clock with a prime number of positions, every nonzero number has a multiplicative inverse. That’s a partner it can be multiplied by to give 1. On our clock of 23 positions, 5 × 14 = 70, which leaves remainder 1. So to undo a multiplication by 5, multiply by 14. This is what division by 5 means on this clock.</p>
+<p>Can we undo a multiplication? Look at 5 × 14. The product is 70. On a clock of 23 that leaves 1. Multiply any number by 5 and then by 14 on this clock and you’ve multiplied it by 1. We call 14 the <strong>multiplicative inverse</strong> of 5. That’s how we divide by 5.</p>
+<p>Try the same two numbers on the clock of 12 beside it. Each dot shows your product. Which partner gets you to 1 on the left?</p>
+<figure class="demo" data-demo="clock-inverse" data-ratio="2:1"></figure>
+<p>On the left <a class="act" data-act="clock-inverse" data-set="factor=5,trial=5">5 is its own inverse</a>. Now <a class="act" data-act="clock-inverse" data-set="factor=6,trial=4">multiply by 6</a>. Every jump on the left takes you halfway round the clock. From 0 you can reach only 6 and 0. Knowing the result won’t tell you where you started.</p>
+<p>Why does the right clock always have an inverse? Suppose two different positions gave the same product. The difference between those positions, times the multiplier, would have to be a multiple of 23. Since 23 is prime, one of the factors would itself have to be divisible by 23. Neither is. So for any nonzero multiplier on this clock, all 23 results are different. One must be 1.</p>
 <p>Now the next thing up from multiplying: powers. Pick a number, the <strong>base</strong>, and keep multiplying by it on the clock of 23:</p>
 <figure class="demo" data-demo="clock-powers" data-ratio="16:9"></figure>
-<p>The powers of 5 run 5, 2, 10, 4, 20, 8 and on, and visit all 22 places other than zero before they come back to 1. No order is visible in the route. (Not every base is so thorough: <a class="act" data-act="clock-powers" data-set="g=2">the powers of 2</a> visit only eleven places.) Hold on to this picture. The base and the clock are public, and the route they define is a fixed scrambling of the numbers from 1 to 22.</p>
+<p>The powers of 5 visit 5, 2, 10, 4, 20, 8 and eventually all 22 nonzero positions before returning to 1. <a class="act" data-act="clock-powers" data-set="g=2,k=22">Try the powers of 2</a>. They visit eleven positions twice. Multiplying by 2 can take a suitable input to any position. Repeatedly multiplying one starting number by 2 follows just one cycle.</p>
 <p>Computing a power is cheap, even an enormous one. Step through 5 to the 13th:</p>
 <figure class="demo" data-demo="clock-fast" data-ratio="16:9"></figure>
 <p>Write 13 in binary as 1101. Start with the leading 1, so the running value is 5 to the first power. Read each remaining bit from left to right. Squaring the current value doubles its exponent. If the next bit is 1, multiplying by 5 adds one more to that exponent. Watch the exponent go from 1 to 3 to 6 to 13.</p>
@@ -904,7 +922,8 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <p>Now with numbers. The clock of 23 places and the base 5 are public. Each side picks a secret exponent:</p>
 <figure class="demo" data-demo="dh-numbers" data-ratio="21:9"></figure>
 <p>Alice chooses 6 as her <span class="role-key">secret</span>. She computes 5<sup>6</sup> and sends its remainder on division by 23, which is <span class="role-open">8</span>. Bob chooses 15 and sends the remainder of 5<sup>15</sup>, which is <span class="role-open">19</span>. Alice now raises 19 to the sixth power. Bob raises 8 to the fifteenth. Both get remainder 2.</p>
-<p>Why do the sliders always give matching results? Alice has effectively raised 5 to the power 15 × 6, while Bob used 6 × 15. Taking remainders along the way leaves the final remainder unchanged.</p>
+<p>Alice has effectively raised 5 to the power 15 × 6, while Bob used 6 × 15. Taking remainders along the way leaves the final remainder unchanged. Could Eve simply <a class="act" data-act="dh-numbers" data-set="a=6,b=15,multiply=true">multiply 8 by 19</a>?</p>
+<p>She gets 14. Multiplying two powers of 5 adds their exponents, so she has raised 5 to 6 + 15. Alice and Bob multiplied the exponents and got 5 raised to 90. On this tiny clock the two routes can occasionally agree. <a class="act" data-act="dh-numbers" data-set="a=2,b=2,multiply=true">Give both sides 2</a>, then change one secret. Why did that match disappear?</p>
 <p>Eve saw 23, 5, 8 and 19. On our tiny clock she can reconstruct the missing exponent by trying a few powers. At realistic sizes we rely on the difficulty of computing the common result from the public values alone. This is the <strong>Diffie–Hellman exchange</strong>. Each public value sent across the wire is a <strong>key share</strong>. The value both sides compute privately is the <strong>shared secret</strong>.</p>
 <p>On 23 places Eve walks back in a moment. So here is the real thing, with a prime of 617 digits (2,048 bits), run in your browser:</p>
 <figure class="demo" data-demo="dh-real" data-ratio="16:9"></figure>
@@ -913,10 +932,10 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <p>The paper was not welcome everywhere. In July 1977 an employee of the National Security Agency wrote to the engineers' society that was about to host talks on the subject, warning that publishing such work fell under the laws on exporting arms. Hellman presented his paper anyway. Cryptography, until then almost entirely the business of governments, became an open academic field.</p>
 <p>The exchange has a hole, and it is not in the mathematics. Nothing in it says who is at the other end:</p>
 <figure class="demo" data-demo="dh-middle" data-ratio="16:9"></figure>
-<p>Mallory sits in the middle. She keeps Alice's key share and sends Bob her own, and does the same in the other direction. She ends with one shared secret with Alice and another with Bob, and decrypts everything that passes, reads it, and encrypts it again for the other side. Neither end sees anything wrong. <a class="act" data-act="dh-middle" data-set="mallory=false">Without her</a> the same steps give Alice and Bob their 2. The exchange defeats Eve, who listens. Against Mallory it needs some way of knowing whose key share this is, which is the subject of sections <a href="#18-signatures">18</a> and <a href="#19-certificates">19</a>.</p>
+<p>Mallory sits in the middle. She keeps Alice's key share and sends Bob her own, and does the same in the other direction. She ends with one shared secret with Alice and another with Bob, and decrypts everything that passes, reads it, and encrypts it again for the other side. Neither end sees anything wrong. <a class="act" data-act="dh-middle" data-set="mallory=false,step=5">Without her</a> the same steps give Alice and Bob their 2. The exchange defeats Eve, who listens. Against Mallory it needs some way of knowing whose key share this is, which is the subject of sections <a href="#18-signatures">18</a> and <a href="#19-certificates">19</a>.</p>
 <p>It also has a virtue that turned out to matter a great deal. The secrets can be thrown away. Choose a scheme below and press "Steal Bob's secrets today":</p>
 <figure class="demo" data-demo="dh-forward" data-ratio="2:1"></figure>
-<p>If Bob uses the same secret exponent for every conversation, a thief who records the traffic for years and one day steals that exponent opens every conversation in the archive. If both sides pick new secrets each time and erase them afterwards, <a class="act" data-act="dh-forward" data-set="scheme=fresh">there is nothing left to steal</a>: the keys that protected the old conversations no longer exist anywhere. This property is called <strong>forward secrecy</strong>, and today's protocols insist on it.</p>
+<p>If Bob always uses the same exponent, someone who recorded the public shares and later gets that exponent can repeat Bob’s calculation for every old conversation. Try <a class="act" data-act="dh-forward" data-set="scheme=fresh" data-call="steal">fresh secrets and erase them</a>. The public shares are still in the archive. What’s missing is the private exponent that went with each one. If the old session keys are also gone, stealing Bob’s long-term key later won’t unlock the archive. That property is called <strong>forward secrecy</strong>.</p>
 <p>That explains the two matching keys in our opening exchange. Each person needs a private input as well as the other’s public number. Both can derive a <strong>session key</strong> from their shared secret. One question the paint pots didn’t answer is whose mixture arrived. Another is how Alice can send Bob a first letter while he’s asleep.</p>
 </section>
 <section id="17-rsa">
@@ -927,10 +946,13 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <p>To use the pair, treat the message as a number below 3233:</p>
 <figure class="demo" data-demo="rsa-use" data-ratio="16:9"></figure>
 <p>Anyone can encrypt, by raising the message to the 17th power on a clock of 3233 places: <span class="role-plain">65</span> becomes <span class="role-open">2790</span>. Bob decrypts by raising that to the 2753rd power on the same clock, and gets 65 again. Drag the slider: it works for every number. The field of dots shows each message against its ciphertext, and there is no order in it to exploit. Think of the public key as a lock that snaps shut without a key, which Bob hands out by the thousand. Anyone can close one on a box, and only Bob can open it.</p>
-<p>Why does the second power undo the first? Because powers on a clock go round in cycles:</p>
+<p>Why does Bob’s second power undo Alice’s first? Split 65 into its remainders on the two prime clocks. Dividing by 61 leaves 4 and dividing by 53 leaves 12. Watch those two remainders as you <a class="act" data-act="rsa-residues" data-set="m=65,power=p">take 60 extra steps</a> from the first power, then <a class="act" data-act="rsa-residues" data-set="m=65,power=q">52 instead</a>.</p>
+<figure class="demo" data-demo="rsa-residues" data-ratio="2:1"></figure>
+<p>The first choice restores 4 but gives 14 on the other clock. The second restores 12 but gives 39 on the first. <a class="act" data-act="rsa-residues" data-set="m=65,power=both">Add 780 steps</a> and both dots land inside their rings. Now try <a class="act" data-act="rsa-residues" data-set="m=65,power=rsa">the product of the RSA exponents</a> with other messages.</p>
+<p>Here’s the same experiment on the big clock. Each dot is a power of the message, and the highlighted dots mark returns to the message itself.</p>
 <figure class="demo" data-demo="rsa-why" data-ratio="16:9"></figure>
 <p>On a prime clock with 23 positions, take any nonzero starting number and raise it to the power 22. The result is 1. Multiply once more by the starting number and you’re back at that number. Some sequences finish a cycle earlier. The powers of 2 repeat every 11 steps, so 22 steps complete two cycles. The powers of 5 need all 22 steps.</p>
-<p>Now 3233 is 61 × 53. Think of each position on the big clock as a pair of positions on two smaller clocks. Divide the number by 61 for the first remainder and by 53 for the second. Together those two remainders identify a unique position on the big clock. You can do a multiplication on each small clock separately and still get the correct pair.</p>
+<p>Why do two remainders settle the answer? If two numbers give the same pair, their difference is divisible by both 61 and 53. Those primes are distinct, so the difference must be a multiple of 61 × 53 = 3233. That’s a whole number of turns on the big clock.</p>
 <p>How many extra powers bring us back to the same position on both clocks? A multiple of 60 works on the first and a multiple of 52 on the second. A zero on either clock stays zero. The smallest shared multiple is 780. Four times that, 3120, works too.</p>
 <p>That’s why raising a message to power 781 or 3121 gives the original message back on our 3233-position clock. RSA encryption followed by decryption raises it to power 17 × 2753 = 46,801. Write that as 1 + 15 × 3120. All fifteen groups of 3120 leave the result where the first power put it.</p>
 <p>The person who chose the two primes can use 60 and 52 to find a private exponent that fits the public exponent 17. Recovering such an exponent from a properly sized public key alone is believed to be difficult. The extra information that makes the reverse calculation easy is called a <strong>trapdoor</strong>.</p>
@@ -938,7 +960,7 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <figure class="demo" data-demo="rsa-primes" data-ratio="16:9"></figure>
 <p>Pick a random odd number of the right size and test it. Primes are common: near 2<sup>512</sup> about one odd number in 177 is prime.</p>
 <p>And there is a quick test, which checks a property that every prime has, without factoring anything. A number that is not prime can fake it for at most a quarter of the numbers it is tested with, so the test is repeated with several, and a fake that survives them all is vanishingly unlikely. Your browser has just found a prime of about 155 digits. Two like it would make a key of 1,024 bits, a size no longer thought safe; today's keys start at twice that.</p>
-<p>The whole scheme stands on one question: can Eve split the public number into its primes? Press "Factor 3233", then try the slider:</p>
+<p>Anyone who can factor the public number can reconstruct Bob’s private exponent. This gives us a way to put an upper bound on RSA’s security. Try the small example, then move the slider.</p>
 <figure class="demo" data-demo="rsa-factor" data-ratio="16:9"></figure>
 <p>For 3233 she divides by each prime in turn and succeeds at the sixteenth, 53. From 53 and 61 she rebuilds the private key just as Bob made it. For large numbers the best method is the number field sieve again, and its progress is public. In 1977 the inventors offered a prize, through Martin Gardner's column in Scientific American, for factoring a number of 129 digits, and it was claimed in 1994. A number of 829 bits was factored in 2020, with 2,700 years of processor time.</p>
 <p>Then in September 2026 came two more records within three weeks, 862 and 896 bits, both from researchers who had AI systems rewrite the sieve to run on graphics processors. Neither used new mathematics, and by one team's own estimate 2,048 bits remains about a billion times harder than 1,024. NIST rates a key of 2,048 bits at 112 bits of security and one of 3,072 at 128. (The textbook formula of <a href="#15-clock">section 15</a>, behind the figure's marker, says 2<sup>117</sup> for 2,048 bits; it is good for ratios, and the rating is the more cautious number.)</p>
@@ -952,7 +974,8 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <p>Alice wants to show someone else that Bob signed a reply. A tag under their shared key won’t settle it. Alice could have made that tag herself. With a digital <strong>signature</strong> Bob alone holds the signing key, while anybody can check his work. Step through a toy RSA signature and watch which key each person uses.</p>
 <figure class="demo" data-demo="sig-rsa" data-ratio="2:1"></figure>
 <p>Bob does not sign the message itself, which may be long, but its digest, here cut down to the toy number 1234. He raises it to the power of his private key, 2753, gets <span class="role-proof">1512</span>, and sends that along with the message. Alice raises 1512 to the public 17th power and gets 1234 back. She hashes the message she received and also gets 1234. The two agree, so this is the message Bob signed. To <strong>sign</strong> takes the private key; to <strong>check</strong> takes only the public one.</p>
-<p>Notice how much rests on the hash: if Mallory could find another message with the same digest, Bob's signature would fit that one too. This is why collisions were worth a section.</p>
+<p>Why compute the digest twice? One copy comes from the signature, the other from the bytes Alice actually received. If two documents had the same digest, the check couldn’t distinguish them. That’s where collisions would matter.</p>
+<p>Here the tiny number goes straight into the RSA calculation so you can check the powers by hand. A signature scheme such as RSA-PSS first encodes the digest with additional structure and a salt. Verification also checks that encoding.</p>
 <p>Now let Mallory try:</p>
 <figure class="demo" data-demo="sig-change" data-ratio="16:9"></figure>
 <p>If she changes the message, Alice's digest changes and no longer equals what the signature yields. If she <a class="act" data-act="sig-change" data-set="change=sig">changes the signature</a>, what it yields no longer equals the digest. To forge one she would have to find the number whose 17th power is her digest, which is undoing RSA. On the toy she can <a class="act" data-act="sig-change" data-call="forge">simply guess</a>, there being only 3,233 possibilities; at real sizes guessing is hopeless.</p>
@@ -966,8 +989,9 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <p>Signatures mend what the section on passwords left broken. Step through a login with no password:</p>
 <figure class="demo" data-demo="sig-login" data-ratio="16:9"></figure>
 <p>Your device creates a key pair for a site and gives the site the public key. At login the site sends a fresh random challenge. The device signs a response bound to the challenge and the identity of the site. The site can check the response with the public key it stored. That public key alone can’t sign a new response.</p>
-<p>What happens on <a class="act" data-act="sig-login" data-set="phish=true,step=3">a look-alike site</a>? You have no password to type there, and the real site won’t accept a response made for a different site. This is how a <strong>passkey</strong> works. The industry reported 7 billion passkeys in use in October 2026.</p>
-<p>And yet. Here is Mallory once more, with a key pair of her own:</p>
+<p>Switch to <a class="act" data-act="sig-login" data-set="phish=true,step=3">the look-alike site</a>. Its name is b0b.example, with a zero. The challenge bytes can be identical. The browser and the phone still see that the request comes from a different site. They won’t use the passkey registered for bob.example. Follow the arrows. No signature leaves the phone.</p>
+<p>This site binding is part of how a <strong>passkey</strong> works. The real site also checks the origin in the signed response. The industry reported 7 billion passkeys in use in October 2026.</p>
+<p>At registration the site knew which account should receive that public key. What if Alice receives a signed letter and has no record of the sender’s key?</p>
 <figure class="demo" data-demo="sig-whose" data-ratio="2:1"></figure>
 <p>She writes a message, heads it "from Bob", signs it with her private key, and encloses her public key. Alice checks the signature with the key that came with it, and it passes. The check is correct. It says what it always says, that the holder of that key signed the message; it does not say that the holder is Bob. Only <a class="act" data-act="sig-whose" data-set="known=true,step=3">if Alice already has Bob's real public key</a> does the forgery fail.</p>
 <p>We are back at the problem of <a href="#14-keys">section 14</a> in a new and smaller form. The question is no longer how to deliver a secret key. It is how to know that a public key belongs to the one it names.</p>
@@ -978,7 +1002,7 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <figure class="demo" data-demo="cert-card" data-ratio="2:1"></figure>
 <p>The certificate links bob.example to a public key for a specified period. It names the organisation that vouches for the link, the <strong>certificate authority</strong>, or <strong>CA</strong>. The CA signs all those fields together. If a single byte changes, the signature check fails.</p>
 <p>Alice can verify that signature with the CA’s public key. How much confidence she has in the result depends on whether she trusts the issuer. The signature also covers the extra fields in the last step, including the log receipts we’ll examine shortly.</p>
-<p>Which only moves the question: whose key is the CA's? The chain has to end somewhere, and it ends inside your device. Step through what a browser does:</p>
+<p>Suppose a stranger sends Alice a second certificate to vouch for the first. Why should she trust that one? As you follow the chain, keep track of which certificates came from the server and which were already on her device.</p>
 <figure class="demo" data-demo="cert-chain" data-ratio="16:9"></figure>
 <p>In this example Bob’s server sends two certificates. The first ties the site name to Bob’s key and carries a CA’s signature. The second ties that CA to its own key and carries the signature of another CA. Where does Alice get the key to check that final signature?</p>
 <p>Her device already holds the second CA’s certificate, called a <strong>root</strong>. It came with the operating system or browser, so Bob doesn’t have to send it. Counting roots for every purpose, Apple’s list has about 140 and Mozilla’s about 170.</p>
@@ -987,10 +1011,10 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <figure class="demo" data-demo="cert-issue" data-ratio="16:9"></figure>
 <p>How does the CA check who controls bob.example? In this example it generates a random string and asks the applicant to make that string available at a specified address on the site. If the CA finds it there, the applicant has demonstrated control of the domain at that time. A certificate issued on this basis connects a key to the domain. It gives no assurance about the operator’s identity or honesty.</p>
 <p>Let’s Encrypt has provided this automated service free of charge since 2015. On one day in November 2026 it issued 9.5 million certificates.</p>
-<p>The weak point of the scheme is its breadth. Every root is trusted for every name:</p>
+<p>What if Bob’s own CA behaves perfectly, but another trusted CA issues a certificate for bob.example? The browser checks whether the chain ends at an accepted root. In this example either root is allowed to vouch for that name.</p>
 <figure class="demo" data-demo="cert-rogue" data-ratio="16:9"></figure>
 <p>In 2011 a Dutch CA, DigiNotar, was broken into, and the intruders issued themselves at least 531 certificates, one of them for google.com. Some 300,000 people in Iran who believed they were talking to Gmail were talking through someone in the middle, padlock and all. The figure shows why nothing warned them: the rogue certificate passes every check of the chain. (<a class="act" data-act="cert-rogue" data-set="hacked=false">With no CA broken into</a>, Mallory's certificate is refused.) DigiNotar was removed from every browser and was bankrupt within a month of being found out.</p>
-<p>The remedy adopted since does not prevent a rogue certificate. It makes one impossible to hide. <a class="act" data-act="cert-rogue" data-set="hacked=true,logs=true">Browsers now demand</a> that every certificate carry receipts from public <strong>logs</strong>, lists that are only ever added to and that anyone may read. A CA, honest or not, has to publish what it signs, and Bob, or software working for him, watches the logs for his own name.</p>
+<p><a class="act" data-act="cert-rogue" data-set="hacked=true,logs=true">Require receipts from public logs</a>. Look for bob.example in the list. Now another certificate appears under the same name. Bob can spot an issuer he never used, even if the certificate passes the browser’s checks. Public <strong>logs</strong> are designed to grow by appending entries. Spotting a mistake still takes someone watching them.</p>
 <p>A receipt says that a log has taken the certificate in. To check that the log really holds it, anyone can ask for proof that one particular certificate is among its entries, of which there may be a billion. The proof comes from a tree. Pick a certificate in a small one:</p>
 <figure class="demo" data-demo="cert-log" data-ratio="16:9"></figure>
 <p>Each certificate is hashed. The digests are hashed in pairs, and those in pairs again, up to a single digest at the top, which the log signs. To show that a certificate is in the tree, the log supplies only the digests that sit beside the path from that leaf to the top. The browser hashes its way up and must arrive at the signed top. For seven certificates that takes two or three digests; for <a class="act" data-act="cert-log" data-set="size=b">a billion</a>, thirty. Change or remove any entry and the top digest changes.</p>
@@ -1009,13 +1033,14 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <p><a class="act" data-act="ec-add" data-call="mirror">When the line is vertical</a>, you won’t find a third intersection on the drawing. We include one extra point called the point at infinity, written O, and define the sum in this case to be O. It plays the role of zero, so adding O to P leaves P unchanged. You can also see why P + Q equals Q + P. Swapping the names doesn’t change the line.</p>
 <p>Cryptography does not use the smooth curve. It uses the same equation on a clock, where the coordinates are whole numbers and every sum keeps only its remainder. On a clock of 17 places:</p>
 <figure class="demo" data-demo="ec-dots" data-ratio="4:3"></figure>
-<p>The <strong>curve</strong> has become 18 scattered <strong>points</strong>, 19 with O, in mirror pairs. A line means nothing here, but the formulas that came from the line work unchanged: a slope, worked out with the clock's kind of division from <a href="#15-clock">section 15</a>, and then two coordinates. (5,1) plus (6,3) is (10,6). No geometry is left to guide anyone. Only the rule remains.</p>
+<p>The <strong>curve</strong> now has 18 visible <strong>points</strong>, plus O. Each mirror pair has the same x, and the two y values add up to 17. Try <a class="act" data-act="ec-dots" data-set="p=1,q=18">the two points above 5</a>. Their sum is O, just as for the vertical line on the smooth curve.</p>
+<p>Now <a class="act" data-act="ec-dots" data-set="p=1,q=2">add (5,1) and (6,3)</a>. The slope is (3 − 1) ÷ (6 − 5) = 2. Square it and subtract both x coordinates. That gives 4 − 5 − 6 = −7, which wraps round to 10. This is the new x. For y, take 2 × (5 − 10) − 1 = −11, which wraps round to 6. Find (10,6) on the grid. For other slopes, division uses the inverse from <a href="#15-clock">section 15</a>.</p>
 <p>Now take one point, G = (5,1), and add it to itself again and again:</p>
 <figure class="demo" data-demo="ec-hops" data-ratio="16:9"></figure>
 <p>G, 2G, 3G and so on hop about the grid just as the powers of 5 hopped about the clock. Multiplying a point by a number is this world's version of raising to a power, and the same trick makes it quick: double, and add G when the bit says so. Thirteen times G takes three doublings and two additions, the same five steps as 5 to the 13th in <a href="#15-clock">section 15</a>. The way back, from a point to the number G was multiplied by, is a walk.</p>
 <p>Everything in <a href="#16-dh">section 16</a> carries over as it stands. Step through the exchange:</p>
 <figure class="demo" data-demo="ec-agree" data-ratio="16:9"></figure>
-<p>Alice's secret is 3, and she sends 3G. Bob's is 9, and he sends 9G. Each multiplies the point that arrives by their own secret, and both reach (13,7). Eve has G and the two points that crossed.</p>
+<p>Alice sends 3G and Bob sends 9G. Tripling 9G or taking nine copies of 3G both give 27G. Why does that point look familiar? <a class="act" data-act="ec-hops" data-set="k=19">At 19G</a> we’re back at O. That leaves <a class="act" data-act="ec-hops" data-set="k=8">eight more steps</a> to (13,7). Eve saw G, 3G and 9G. Only we could see the two multipliers on the private cards.</p>
 <p>Why go to this trouble? Because the sieve finds nothing to grip. On a well-chosen curve the best attack known is a general one that would work on any structure of this kind, and it takes about as many steps as the square root of the number of points. So the sizes are modest:</p>
 <figure class="demo" data-demo="ec-short" data-ratio="5:2"></figure>
 <p>For 128 bits of security a curve needs keys of 256 bits (the best attack on the curve of X25519, in very wide use, takes about 2<sup>125</sup> steps, and ratings round to the nearest level), where RSA or a prime clock needs 3,072, and <a class="act" data-act="ec-short" data-set="level=4">at higher levels</a> the gap widens. On the wire, a key share takes 32 bytes where it took 384, and a signature 64.</p>
@@ -1031,17 +1056,17 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <p>Unpredictability has to come from outside the program, and operating systems collect it:</p>
 <figure class="demo" data-demo="rand-pool" data-ratio="16:9"></figure>
 <p>Suppose two machines run the same program. A key press won’t occur at exactly the same instant on both, nor will a network packet arrive or a disk finish a read at precisely the same time. The operating system collects unpredictable parts of events like these and mixes them into a pool using a hash function.</p>
-<p>Once the system estimates that the pool contains 256 bits of uncertainty, it can use that material to initialise a stream cipher. Linux uses ChaCha20. When programs request random bytes, the system supplies bytes from that stream.</p>
+<p>Once the system estimates that the pool contains 256 bits of uncertainty, it can use that material to initialise a stream cipher. Linux uses ChaCha20. Each request then draws bytes from the stream. A long stream doesn’t create more uncertainty about the initial state. Two machines starting with identical state and receiving the same inputs would still produce the same bytes.</p>
 <p>The <strong>random number generator</strong> also needs to protect bytes it handed out yesterday. After each request it keeps part of the new output to replace the cipher key and erases the previous key. Knowing the new key alone shouldn’t let anyone reconstruct the old stream.</p>
-<p>Its weak moment is the beginning: <a class="act" data-act="rand-pool" data-set="early=true">a request that comes before the pool has filled</a>. A survey of the internet in 2012 found that the RSA keys of 0.5% of secure web servers could be factored outright. They belonged mostly to small devices that had made their keys at first start-up, from the same empty pool as other devices of the same model, and so had picked a prime that some other device also picked. Two public numbers that share a prime give it up to a calculation that Euclid knew.</p>
+<p>Its weak moment is the beginning: <a class="act" data-act="rand-pool" data-set="early=true,part=3">a request that comes before the pool has filled</a>. A survey of the internet in 2012 found that the RSA keys of 0.5% of secure web servers could be factored outright. They belonged mostly to small devices that had made their keys at first start-up, from the same empty pool as other devices of the same model, and so had picked a prime that some other device also picked. Two public numbers that share a prime give it up to a calculation that Euclid knew.</p>
 <p>The rest of this section is three more ways for randomness to fail. Each broke real systems without disturbing any mathematics.</p>
 <p>First: too little goes in. In 2006 a well-meant clean-up in the Debian system's copy of the standard cryptographic library stopped it from stirring any fresh material into its pool. The only input left was the number of the running process. Press "Generate them all":</p>
 <figure class="demo" data-demo="rand-debian" data-ratio="16:9"></figure>
 <p>There are 32,768 process numbers. So for twenty months every key of a given kind and size, on a given type of machine, was one of 32,768, and all of them can be made in advance and compared. The label on the box said 2,048 bits. The work was 2<sup>15</sup>.</p>
-<p>Second: a number that should be used once is used twice. A signature, <a href="#18-signatures">section 18</a> said, hides the private key behind a fresh number. (Unlike a nonce, which travels in the open, a fresh number must also stay secret.) Here are two signatures made with the same one:</p>
+<p>Which numbers may repeat? Bob’s long-term public key should be recognisable in every signature. The commitment, the first number of each signature in <a href="#18-signatures">section 18</a>, comes from a separate secret chosen for that message. Compare the commitments in these two signatures before moving on to their responses.</p>
 <figure class="demo" data-demo="rand-twice" data-ratio="16:9"></figure>
 <p>Each response is the fresh number plus the challenge times the private key: two equations with two unknowns. Subtract one from the other and the fresh number drops out, and what is left gives the private key, 7. In 2010 the key with which Sony signed software for the PlayStation 3 was recovered by the same algebra, on a curve: its fresh number was a constant.</p>
-<p>In 2013 a faulty generator on Android phones repeated fresh numbers, and Bitcoin wallets were emptied. <a class="act" data-act="rand-twice" data-set="fresh=true">With a new number each time</a> the subtraction has nothing to work on. Newer signature schemes no longer trust the generator for this at all: they derive the fresh number from the key and the message with a hash.</p>
+<p>In 2013 a faulty generator on Android phones repeated fresh numbers, and Bitcoin wallets were emptied. <a class="act" data-act="rand-twice" data-set="fresh=true,step=3">With a new number each time</a> the subtraction has nothing to work on. Newer signature schemes no longer trust the generator for this at all: they derive the fresh number from the key and the message with a hash.</p>
 <p>Third: the generator itself is rigged. In 2006 NIST standardised a generator built on a curve, with two public points whose origin went unexplained. Here is a toy version:</p>
 <figure class="demo" data-demo="rand-dual" data-ratio="16:9"></figure>
 <p>Each output is made from the hidden state and one of the points; the next state is made from the state and the other point. For someone who knows the secret number that turns one point into the other, <a class="act" data-act="rand-dual" data-set="eve=true">a single output</a> gives away the next state, and from then on they see every "random" number the generator will ever produce. (My toy adds 1 to each new state, so that the state can never be zero on so small a curve. The real generator hides a few bits of every output, which costs whoever holds the secret number 65,536 tries and no more.)</p>
@@ -1052,11 +1077,11 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <h2>22. The mathematics holds and the code leaks</h2>
 <p>Bob’s check ought to give the same answer for every invalid seal. On a real machine, “no” can come slowly or quickly. If the program stops at the first mismatched byte, its running time depends on where the mismatch sits. <a class="act" data-act="leak-compare" data-call="run">Run this toy comparison</a> and watch the amount of work the verifier does.</p>
 <figure class="demo" data-demo="leak-compare" data-ratio="16:9"></figure>
-<p>A guess whose first byte is right takes a moment longer to refuse, because the comparison went one byte further. So Mallory tries the 256 values of the first byte and keeps the slowest, then does the same for the second byte, and so on. A four-byte tag that should cost four billion guesses falls after about a thousand guesses at its bytes, each one timed many times over. A real tag of 32 bytes would fall after at most 8,192 such guesses.</p>
+<p>Read the height of a bar as time spent comparing bytes. The visible verdict is the same for two wrong tags, but one can cause more work than the other. In this idealised model the timing differences are easy to see. Its estimate of about a thousand trials for four bytes, or 8,192 for 32 bytes, counts distinct comparisons. Measuring a difference on a real machine can require many repetitions. These counts say nothing about the safety of a particular service.</p>
 <p><a class="act" data-act="leak-compare" data-set="const=true">Compare every byte every time</a> and watch the bars again. A difference in the first byte now costs the same amount of work as a difference in the last. This is the goal of <strong>constant-time</strong> code. For inputs of a given length the work must be independent of the secret values. Any unintended route by which information escapes, such as the time taken to reply, is called a side channel. We’ll call the information it reveals a <strong>leak</strong>.</p>
 <p>The same happens deep inside the arithmetic. Recall the quick way to compute a power: square for every bit of the exponent, and multiply as well when the bit is 1. Here is a record of a machine's effort while it does that with a secret exponent:</p>
 <figure class="demo" data-demo="leak-trace" data-ratio="16:9"></figure>
-<p>A multiplication shows wherever the secret has a 1. <a class="act" data-act="leak-trace" data-set="reveal=true">Read the trace</a> and you have read the key. On real hardware the difference is much fainter. Paul Kocher, who published the attack in 1996, needed statistics over hundreds of timings, and three years later he and his colleagues did the same from the electrical power a smart card draws.</p>
+<p>A multiplication shows wherever the secret has a 1. <a class="act" data-act="leak-trace" data-set="ladder=false,reveal=true">Read the trace</a> and you have read the key. On real hardware the difference is much fainter. Paul Kocher, who published the attack in 1996, needed statistics over hundreds of timings, and three years later he and his colleagues did the same from the electrical power a smart card draws.</p>
 <p>The cure is again sameness: <a class="act" data-act="leak-trace" data-set="ladder=true">do the same work for every bit</a>, and pick which result to keep without making a decision. X25519 was designed round exactly that. The table lookups of AES, mentioned in <a href="#10-chacha">section 10</a>, leak in the same way through the processor's cache, which <a href="../how-cpus-work/index.html#09-caches">How a CPU works</a> describes; that is one reason processors now have AES instructions, and one reason for ChaCha20.</p>
 <p>Error messages leak too. Recall the older CBC mode of <a href="#09-modes">section 9</a>: Bob decrypts a block with the cipher and then XORs in the previous block of ciphertext, and he expects the last block to end in filling, bytes that say how many were added: one byte of 01, or two of 02, and so on. Suppose a server answers one way when the filling is wrong and another way when something else is. Press "Ask about the next byte":</p>
 <figure class="demo" data-demo="leak-oracle" data-ratio="16:9"></figure>
@@ -1065,8 +1090,8 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <p>She moves a byte to the left and repeats. <a class="act" data-act="leak-oracle" data-call="all">Run it to the end</a>: sixteen bytes, at most 4,096 questions, no key. The server decrypted for her, one yes or no at a time. Serge Vaudenay described this in 2002. Bleichenbacher's attack on RSA padding in <a href="#17-rsa">section 17</a> is the same idea. Attacks of this family are the reason <a href="#12-mac">section 12</a> insisted on checking the tag before decrypting anything.</p>
 <p>Then there are bugs that have nothing to do with cryptography and undo it all the same. One of them, found in 2014, sat in a feature by which one end of a connection asks the other to send some bytes back, to show that it is still there:</p>
 <figure class="demo" data-demo="leak-heart" data-ratio="16:9"></figure>
-<p>The request states how many bytes it contains, and the server believed it. Ask for the 4 bytes of "bird" and you get "bird". <a class="act" data-act="leak-heart" data-set="n=64">Ask for 64</a> while sending 4, and the server sends back whatever lay next in its memory: in the figure a password, a cookie and part of a key. The real limit was 64 KB a request, and the bug, named Heartbleed, was present on 17.5% of the web's secure sites. <a class="act" data-act="leak-heart" data-set="fix=true,n=64">The fix</a> was a single comparison.</p>
-<p>And in the same year, in the then current systems of iPhones and Macs. Press "Run with a forged signature":</p>
+<p>The request states how many bytes it contains, and the server believed it. Ask for the 4 bytes of "bird" and you get "bird". <a class="act" data-act="leak-heart" data-set="fix=false,n=64">Ask for 64</a> while sending 4, and the server sends back whatever lay next in its memory: in the figure a password, a cookie and part of a key. The real limit was 64 KB a request, and the bug, named Heartbleed, was present on 17.5% of the web's secure sites. <a class="act" data-act="leak-heart" data-set="fix=true,n=64">The fix</a> was a single comparison.</p>
+<p>A length check helps only if the program actually reaches it. In 2014 a different check was skipped altogether on iPhones and Macs. Follow the highlighted line as this example runs. Does the program ever reach <code>check_signature</code>?</p>
 <figure class="demo" data-demo="leak-goto" data-ratio="12:5"></figure>
 <p>One line, written twice. The second copy is not governed by the test above it, so it always runs, and it jumps over the line that checks the server's signature while the error value still says "no error". Any server could then pass for any site. Try it <a class="act" data-act="leak-goto" data-set="fixed=true">without the stray line</a>.</p>
 <p>There are several ways to reduce what a system gives away. Designers can limit the combinations of features they support. Implementers can move sensitive operations into dedicated hardware and keep timing independent of secret data. For some code, software can even check a mathematical proof that the implementation meets its specification. Firefox adopted X25519 arithmetic verified this way in 2017.</p>
@@ -1081,13 +1106,14 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <p>What is left is small enough to follow whole. Step through the opening of a connection, the <strong>handshake</strong>:</p>
 <figure class="demo" data-demo="tls-hello" data-ratio="16:9"></figure>
 <p>The browser's <strong>hello</strong> lists what it can do and already contains a key share: its half of an exchange, sent on the chance that the server will accept it. The server's hello answers with its choices and its own key share.</p>
-<p>By the time the two hello messages have crossed, both ends can derive keys from their shared secret. The server can now encrypt its certificate chain and its signature over the handshake so far. Each side also sends a final tag covering the transcript up to that point.</p>
+<p>After the two hellos both ends have a shared secret and can encrypt the next messages. At that instant the browser still doesn’t know whose key share it received. Bob sends the certificate chain, then proves he holds the matching private key by signing a digest of the conversation so far. Each side sends a final tag over the transcript, the ordered record of handshake messages up to that point.</p>
 <p>Switch to <a class="act" data-act="tls-hello" data-set="eve=true,step=6">Eve’s view</a>. In this example she sees the hello messages, including the site name, and the lengths of the protected records that follow. A newer extension standardised in 2026 can also hide the site name when both ends support it.</p>
 <p>The signature is the answer to Mallory in the middle. It covers the <strong>transcript</strong>: every byte of both hellos, key shares included. If Mallory swapped a key share, what Bob's server signed is not what Alice's browser saw, and the check fails.</p>
 <p>The shared secret is not used as a key directly. Build up what happens to it:</p>
 <figure class="demo" data-demo="tls-keys" data-ratio="16:9"></figure>
 <p>What we called a session key in <a href="#16-dh">section 16</a> is really a set of keys. TLS derives them from the shared secret with a construction based on HMAC. The first pair protects the rest of the handshake. Alice sends with one key and Bob sends with the other. A second pair protects the application data.</p>
-<p>The derivation also uses a digest of the handshake messages exchanged so far. If the two ends have different versions of that transcript, they derive different keys and the checks fail. During the connection each side can derive a new sending key from its current one and erase the old key.</p>
+<p>The same calculation takes different labels for different jobs. On Alice’s sending side and Bob’s receiving side, the label for traffic from Alice must be the same. Reverse the direction and both use a different label. The calculation also includes a digest of the handshake so far. Different transcripts give different keys and the checks fail.</p>
+<p>Later a sender can update its traffic secret. The receiver makes the same update and both erase the previous value. Notice what is missing from that step. Neither side supplied a new, independent secret.</p>
 <p>When a browser or a server reports what a connection uses, it prints a row of names. Read one:</p>
 <figure class="demo" data-demo="tls-name" data-ratio="5:2"></figure>
 <p>An exchange on a curve: <a href="#20-curves">section 20</a>. A signature, <a href="#18-signatures">section 18</a>, backed by a certificate, <a href="#19-certificates">section 19</a>. A block cipher, <a href="#08-aes">section 8</a>, in counter mode with a tag, sections <a href="#09-modes">9</a> and <a href="#12-mac">12</a>. A hash, <a href="#11-hash">section 11</a>, to stretch the keys and to make the last tags. Five combinations of cipher and hash are permitted in all. That is the whole menu.</p>
@@ -1099,23 +1125,24 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <figure class="demo" data-demo="tls-attack" data-ratio="16:9"></figure>
 <p>She swaps a key share, and the signature over the transcript does not fit. She <a class="act" data-act="tls-attack" data-set="attack=strip">strips the hello down to weak choices</a>: there are none to choose, and worse for her, the keys that each side derives from the hellos no longer agree, so the server's first sealed record will not open. She <a class="act" data-act="tls-attack" data-set="attack=cert">presents a certificate of her own</a>, and no CA has signed her key for this name. She <a class="act" data-act="tls-attack" data-set="attack=replay">replays a recording of an old answer</a>, and again the keys do not agree, because today's hello carries fresh random bytes and a fresh key share.</p>
 <p>Anything that slipped past those would still meet the signature and the last tags. Each trick of the last thirty years runs into one particular check. That is what the redesign was for.</p>
-<p>In the third quarter of 2026, about 94% of the requests reaching one large network used TLS 1.3. One thing about it should bother you, though. Everything in a connection descends from the one exchange at its start, and whoever copies the keys in use reads all that follows. For loading a web page that means seconds. For a conversation between two phones it can mean years.</p>
+<p>In the third quarter of 2026, about 94% of the requests reaching one large network used TLS 1.3. Imagine someone copies the current traffic secret for Alice’s direction. They can repeat every later update in that direction, for as long as this connection lasts. A web page might load in seconds. How would we protect a conversation between two phones that lasts for years?</p>
 </section>
 <section id="24-ratchet">
 <h2>24. A new key for every message</h2>
 <p>Suppose Alice and Bob carry on the same conversation for years. If one key protected every letter, how much of that correspondence would be exposed by losing a phone on Tuesday? Move the marker for the loss. Watch the letters on both sides of the line.</p>
 <figure class="demo" data-demo="rat-seize" data-ratio="5:2"></figure>
 <p>Whoever gets the key gets everything: the messages recorded off the wire over past months, and every message still to come. Forward secrecy, as <a href="#16-dh">section 16</a> defined it, protected past conversations. Here there is only one.</p>
-<p>The first improvement is never to keep a key. Step through it:</p>
+<p>What if the phone erased the key after each message? It still needs a way to make the next one. Follow the two outputs from the first box and watch which one stays on the phone.</p>
 <figure class="demo" data-demo="rat-chain" data-ratio="2:1"></figure>
 <p>The phone holds a <strong>chain key</strong>. For each message it puts the chain key through a one-way function in two different ways: once to get a <strong>message key</strong>, used for that single message and then erased, and once to get the next chain key, which replaces the old one. Like a <strong>ratchet</strong>, the mechanism turns one way only.</p>
-<p>A thief who copies the phone finds the current chain key and can work out every later key. She cannot go back: the earlier keys are gone, and the function has no way back. (My toy multiplies, so that you can check the numbers. A real ratchet uses a hash.)</p>
+<p>The little numbers in this diagram come from multiplication on a clock. As we saw in section 15, you can undo it. A real ratchet uses a keyed hash here. From the current chain key it’s easy to compute the next one and infeasible to recover the previous one. A thief who copies the phone can still follow the chain forwards indefinitely.</p>
 <p>That protects the past. To protect the future, something has to enter the chain that the thief does not have:</p>
 <figure class="demo" data-demo="rat-turn" data-ratio="16:9"></figure>
 <p>Every message carries a key share. Whenever the conversation changes direction, the side that replies makes a new secret and a new key share, runs a Diffie–Hellman exchange against the other side's latest one, and stirs the result into a <strong>root key</strong> (no relation to a root certificate), from which a new chain grows. The secret behind that exchange did not exist when the thief looked. This is a second ratchet, turned by the exchange. The pair of them, announced by Moxie Marlinspike in 2013 with credit to Trevor Perrin, is the heart of the Signal protocol.</p>
 <p>Now compare. A thief copies everything on Alice's phone at some moment and then goes on listening to the wire:</p>
 <figure class="demo" data-demo="rat-heal" data-ratio="2:1"></figure>
-<p>Compare the twelve messages at the same moment of theft. With <a class="act" data-act="rat-heal" data-set="scheme=one">one key</a> the copy of the phone exposes all twelve. With <a class="act" data-act="rat-heal" data-set="scheme=chain">a chain alone</a>, erased keys protect earlier messages, but the copied state still determines the later keys. With <a class="act" data-act="rat-heal" data-set="scheme=double">both ratchets</a>, only a few later messages remain exposed. Once Alice’s new key share brings in a secret created after the theft, the copied state is no longer enough to derive the following keys.</p>
+<p>Copy Alice’s phone just after message 5. With <a class="act" data-act="rat-heal" data-set="t=5,scheme=one">one key</a> the copy opens all twelve messages. With <a class="act" data-act="rat-heal" data-set="t=5,scheme=chain">a chain alone</a> it opens messages 6 to 12. With <a class="act" data-act="rat-heal" data-set="t=5,scheme=double">both ratchets</a> it opens only 6 to 8.</p>
+<p>Why does the exposure last beyond the copy? Alice can still receive a reply calculated using her old private input, which the thief also has. When Alice generates her own fresh secret and combines it with Bob’s latest share, the thief can’t repeat that calculation. In this sequence message 9 is the first protected by that change.</p>
 <p>This assumes the thief made one copy and then only listened. Someone who retains access to the phone or actively impersonates Alice poses a different problem. Real phones can also retain keys for messages still in transit, a complication we’ve left out here.</p>
 <p>One practical obstacle is left. An exchange takes two, and phones are often switched off. Alice has to be able to start a conversation with a Bob who is asleep. Step through how:</p>
 <figure class="demo" data-demo="rat-offline" data-ratio="16:9"></figure>
@@ -1135,8 +1162,9 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <p>On a clock of 15 places the powers of 7 run 1, 7, 4, 13 and then 1 again. The sequence repeats every 4 steps: its <strong>period</strong> is 4. Other bases have other periods, and nothing about a base announces its period in advance. You find it by walking, which on a clock of 2,048 bits is the usual hopeless walk.</p>
 <p>The period is worth wanting because it is the trapdoor. Step through it:</p>
 <figure class="demo" data-demo="q-factors" data-ratio="2:1"></figure>
-<p>When the period is even, take the power half-way through the cycle. Multiplied by itself it gives 1 on this clock, though it is not 1 itself. So the number just below it and the number just above it multiply to a multiple of 15, while (with a little luck in the choice of base) neither is such a multiple alone.</p>
-<p>Each must then hold a piece of 15, and a greatest common divisor, which is cheap to compute, pulls the pieces out: 3 and 5. <a class="act" data-act="q-factors" data-set="n=21">Try 21</a>: the period is 6, and out come 7 and 3. Whoever can find periods can factor, and a similar argument turns period-finding into the way back from a power, on a clock or on a curve.</p>
+<p>Halfway through the four-step cycle, 7² leaves 4 on the clock of 15. Square 4 and you get 16, one more than 15. So 4² − 1 is a multiple of 15. Write the same expression as (4 − 1) × (4 + 1). The two neighbours, 3 and 5, give the factors.</p>
+<p>In general we need an even period to have a halfway step. If the halfway value is one short of a full turn, adding one already gives a multiple of the whole number and the split tells us nothing. We can try another base.</p>
+<p>In a useful split the neighbours need only contain the factors we want. <a class="act" data-act="q-factors" data-set="n=21,step=4">Try 21</a>. The period of 2 is six. Halfway round we reach 8. Its neighbours are 7 and 9. The biggest factors they share with 21, their greatest common divisors, are 7 and 3. Computing these is cheap. Finding the period is the hard part. A related period problem gives the way back from a power on a clock or a multiple on a curve.</p>
 <p>In 1994 Peter Shor showed that a quantum computer could find the period without walking. Such a machine keeps its numbers in quantum bits, or qubits.</p>
 <p>A register of ordinary bits holds one value. A register of qubits can be in a state that assigns a weight, called an amplitude, to every possible value. A measurement still returns just one value. The larger the magnitude of its amplitude, the more likely that value is to appear.</p>
 <p>What makes this useful is that amplitudes can cancel. Think of two arrows of equal length. Point them in opposite directions and their sum is zero. Point them the same way and their lengths add. A quantum algorithm arranges for contributions to the amplitudes to combine before we measure, making a useful pattern more likely to show up.</p>
@@ -1144,9 +1172,10 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <p>This demonstration simulates the calculation on an ordinary computer. For the clock of 15 it explicitly computes all 256 entries in the table. Compare the spacing of the peaks in the two rows.</p>
 <figure class="demo" data-demo="q-comb" data-ratio="16:9"></figure>
 <p>The top row shows which exponents can produce a particular result. If the period is four, the same result appears every four positions. Reading one of those positions at random would give you a single exponent. You couldn’t measure the spacing from one point.</p>
-<p>The bottom row shows what changes after the transformation. Peaks now appear at or near multiples of the table length divided by the period. For 256 entries and a period of four, that spacing is 256 ÷ 4 = 64. A single reading now tells us something about the spacing of the whole upper row.</p>
-<p><a class="act" data-act="q-comb" data-call="measure">Measure</a> selects a position. Divide that position by the table length and look for a nearby fraction with a small denominator. For example, 64 out of 256 gives 1/4, suggesting a period of four. A reading of 128 gives 1/2, whose denominator is only a divisor of the period. That’s why we check the proposed period and sometimes measure again.</p>
-<p>Be clear about what this figure is. Your browser computed 256 numbers for a clock of 15 places. For a 2,048-bit number the table has 2<sup>4096</sup> entries, and no ordinary computer will ever write it down. A quantum computer would not write it down either; for a moment it would be that table, in a few thousand qubits. The figure shows what Shor's method computes, not how fast.</p>
+<p>The lower row shows the result of adding arrows. At position 64 each step along the top row turns an arrow by 64/256 of a revolution. The contributing positions are four steps apart. Over that gap each arrow turns one full revolution, so the arrows line up. Halfway between peaks the arrows alternate in direction and cancel. That’s why the peaks are spaced 256 ÷ 4 = 64 apart.</p>
+<p>Now <a class="act" data-act="q-comb" data-set="case=15-11">change the base to 11</a>. The period is two. The contributing positions get closer together while the peaks move further apart. How big a turn per step brings each arrow back after two steps?</p>
+<p><a class="act" data-act="q-comb" data-set="case=15-7" data-call="measure">Measure</a> selects a position. Divide that position by the table length and look for a nearby fraction with a small denominator. For example, 64 out of 256 gives 1/4, suggesting a period of four. A reading of 128 gives 1/2, whose denominator is only a divisor of the period. That’s why we check the proposed period and sometimes measure again.</p>
+<p>For the 15-position clock your browser explicitly computed a table of 256 entries. The corresponding table for a 2,048-bit number in this illustration would have 2<sup>4096</sup> entries. A quantum computer can transform amplitudes on a register of a few thousand logical qubits without listing those entries. The price of reading the result is that each measurement gives us only one position.</p>
 <p>How far off is such a machine? Scrub back through the years:</p>
 <figure class="demo" data-demo="q-cost" data-ratio="5:2"></figure>
 <p>The falling series is the estimated size of a machine that breaks RSA at 2,048 bits: a billion qubits in a 2012 estimate, 20 million in 2019, under a million in 2025. A 2026 paper puts a 256-bit curve at under half a million; curves are the cheaper target, their numbers being shorter.</p>
@@ -1166,26 +1195,27 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <p>The set of points is a <strong>lattice</strong>, and a pair of arrows that reaches all of it is a <strong>basis</strong>. One lattice has many bases. The short pair, nearly at right angles, makes it easy to get anywhere. <a class="act" data-act="lat-basis" data-set="basis=bad">The long pair</a>, nearly parallel, reaches exactly the same points, but a near neighbour of the origin now takes large steps in opposite directions that almost cancel.</p>
 <p>Here is a question that sounds easy. Given a spot somewhere in the plane, which lattice point is nearest to it? Move the spot, or switch the arrows:</p>
 <figure class="demo" data-demo="lat-nearest" data-ratio="4:3"></figure>
-<p>The natural method is to write the spot as so many steps of each arrow and round both amounts to whole numbers. With <a class="act" data-act="lat-nearest" data-set="basis=good">the short arrows</a> that lands on the true nearest point. With the long ones it lands on a point nearly fourteen units away, though the nearest is next door.</p>
+<p>The natural method is to write the spot as so many steps of each arrow and round both amounts to whole numbers. With <a class="act" data-act="lat-nearest" data-set="tx=7.6,ty=5.3,basis=good">the short arrows</a> that lands on the true nearest point. With the long ones it lands on a point nearly fourteen units away, though the nearest is next door.</p>
 <p>In two dimensions you could just look. The lattices of cryptography have hundreds of dimensions, where nobody can look. A bad basis is easy to publish, and while a bad basis can be improved quickly up to a point, the best methods known for improving one enough to help take time that grows exponentially with the number of dimensions. As far as anyone knows, that holds for quantum computers too.</p>
 <p>Eve's problem is that one, finding the nearest point with only long arrows to work with. Its working form, though, looks nothing like geometry: it is about equations, and the connection will be clear once we have seen them. Take three unknown numbers, the secret, and some equations in them on a clock of 97 places. Step through solving them:</p>
 <figure class="demo" data-demo="lwe-solve" data-ratio="5:2"></figure>
-<p>This is school algebra: use one equation to remove an unknown from the others, repeat, and the secret, (5, 42, 73), drops out. Exact equations keep no secrets, however many unknowns there are.</p>
+<p>Each elimination step subtracts a multiple of one row from another so that one coefficient becomes zero. At <a class="act" data-act="lwe-solve" data-set="step=3">the bottom row</a> there’s only one unknown left. Divide using the inverse on the clock of 97, then substitute back into the other two rows. These three independent equations determine (5, 42, 73).</p>
 <p>Now spoil each equation a little. Add 1 to some right-hand sides, take 1 from others, leave some alone, and do not say which:</p>
 <figure class="demo" data-demo="lwe-noise" data-ratio="16:9"></figure>
-<p>The same method now returns nonsense. Three of the equations give one answer, <a class="act" data-act="lwe-noise" data-set="rows=b">another three</a> give a different one, and neither fits the remaining equations. Elimination multiplies equations by large numbers, and an error of 1, once multiplied, is no longer small: it is smeared right round the clock. <a class="act" data-act="lwe-noise" data-set="noise=false">Without the noise</a> every choice of equations gives the same true secret.</p>
+<p>The same method now returns nonsense. Three of the equations give one answer, <a class="act" data-act="lwe-noise" data-set="noise=true,rows=b">another three</a> give a different one, and neither fits the remaining equations. Elimination multiplies equations by large numbers, and an error of 1, once multiplied, is no longer small: it is smeared right round the clock. <a class="act" data-act="lwe-noise" data-set="noise=false">Without the noise</a> every choice of equations gives the same true secret.</p>
 <p>How do these equations connect to the drawing of a lattice? Temporarily remove the noise. For a particular secret, write down the right-hand side of each equation. Read the resulting list as the coordinates of a single point. Three equations would give you a point in three dimensions.</p>
 <p>Now increase the first secret number by one. Each coordinate changes by the coefficient of that number in its equation. Taken together, those changes give a fixed step from one point to another. The step is the same wherever you start.</p>
 <p>Each secret number gives us one such arrow, the corresponding column of coefficients. We can also move 97 places along any coordinate axis without changing a remainder on our clock. Whole steps along these arrows generate a lattice.</p>
-<p>The <strong>noise</strong> shifts the visible point slightly away from the exact one. In this picture, recovering the secret means finding the closest lattice point. The public equations give us the long, nearly parallel arrows that made that task awkward at the start of the section.</p>
+<p>For our six rows the exact point has six coordinates. Noise nudges each coordinate a little. Finding the nearby point that came from an exact solution would give us six clean equations to solve. This is the link to the nearest-point picture. The two arrows in that picture illustrate the difficulty of rounding. The six rows here have their own geometry.</p>
 <p>This problem is called learning with errors. We’ll keep calling it noisy equations. In 2005 Oded Regev showed a connection between two kinds of difficulty. Suppose someone could efficiently solve the typical noisy equations used to generate keys. Under the conditions of his proof, that method could also be used to solve even the hardest instances of certain lattice problems.</p>
 <p>No efficient solution to those lattice problems is known. That gives us a reason to trust ordinary, randomly generated instances. Regev’s argument uses a quantum computer to convert one problem into the other. It does not supply a fast solution to either one.</p>
 <p>How does anyone encrypt with that? The noisy equations are the public key, and the secret behind them is the private key. To send one bit:</p>
 <figure class="demo" data-demo="lwe-bit" data-ratio="16:9"></figure>
 <p>Alice picks some of Bob’s public equations at random and adds them together. The result is another equation with a small error. To send 0 she leaves the right-hand side alone. To send 1 she adds 48, almost half a turn on the clock of 97.</p>
 <p>Bob knows the secret, so he can calculate the result the equation would give without any error or extra shift. He compares it with the number Alice sent. A difference near zero means 0, and a difference near 48 means 1. The small errors explain why the hand usually falls a little to one side of the mark.</p>
-<p>Eve, without the secret, cannot tell a right-hand side with 48 added from one without. To her every noisy equation looks like random numbers.</p>
-<p>The noise is the protection and also the danger. <a class="act" data-act="lwe-bit" data-set="noise=9">Turn it up</a>, and the errors of the added equations pile up until the hand crosses into the wrong half and the bit is read wrong. With too little noise the equations can be solved after all. Real schemes choose the size of the clock and of the noise so that a wrong reading is astronomically unlikely while the best known attack still costs more than breaking AES.</p>
+<p>The noise column and Bob’s secret are visible to us so we can check the arithmetic. Alice normally sees only the public coefficients and noisy totals. Eve also sees the transmitted sum. At real sizes the assumption is that she can’t distinguish the two cases efficiently. This six-row example is small enough to check by hand.</p>
+<p><a class="act" data-act="lwe-bit" data-set="rows=sum,bit=1,noise=9">Set the noise to 9</a>. The four selected errors are +9, 0, +9 and +9. The hand moves from 48 to 75, across the boundary at 72. Bob reads 0. Keep four rows and the same noise setting, but <a class="act" data-act="lwe-bit" data-set="rows=cancel,bit=1,noise=9">pick two positive and two negative errors</a>. Their sum is zero and Bob reads 1 again.</p>
+<p>The errors can reinforce each other or cancel. Too little noise makes solving the equations easy. Too much risks a wrong reading. Real schemes choose parameters to make a decoding error extraordinarily unlikely while keeping the equations hard to solve.</p>
 <p>Two cautions before this becomes a standard. Keys made of whole tables of equations are big: more than a thousand bytes, where a curve needs 32. And this is young mathematics. Regev's proof is about the general problem, not about the particular sizes chosen for speed, which rest on estimates of the known attacks.</p>
 <p>In 2022, during NIST's contest for cryptography that resists quantum computers, which the next section describes, two other candidates built on different problems, each of which had survived years of study, were broken outright: one in about ten minutes on a single processor core, the other over a weekend on a laptop. Nobody concluded that lattices are next. Everybody concluded that the new mathematics should not yet be trusted alone.</p>
 </section>
@@ -1194,16 +1224,18 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <p>In December 2016 NIST opened one more contest, for cryptography that a quantum computer could not break, and accepted 69 designs into it. On 13 August 2024 the first standards came out, and the one for agreeing on keys is built from noisy equations. Its name is <strong>ML-KEM</strong>; the ML stands for module lattice, the particular kind it uses. It is not an exchange of the kind in <a href="#16-dh">section 16</a>; it has a different shape. Step through it:</p>
 <figure class="demo" data-demo="kem-shape" data-ratio="16:9"></figure>
 <p>Alice sends a public key and keeps its private partner. Bob uses her public key to generate a 32-byte shared secret and a ciphertext. Only the ciphertext travels back to Alice. With her private key she derives exactly the same 32 bytes. This is <strong>key encapsulation</strong>. The bytes shown here come from running ML-KEM in your browser.</p>
-<p><a class="act" data-act="kem-shape" data-set="compare=true,step=3">Compare this with Diffie–Hellman</a>. In that exchange both sides can prepare their public values independently. Here Bob needs Alice’s public key before he can form his reply. Both methods let the two parties agree on a secret, so both are forms of key agreement.</p>
-<p>Inside, it is the one-bit scheme of the last section, done 256 times together. Its clock has 3,329 places. Its unknowns and equations are packed into polynomials, which keeps the public key from growing with the square of the number of unknowns. Look at a single coefficient being decoded:</p>
+<p><a class="act" data-act="kem-shape" data-set="flip=false,compare=true,step=3">Compare this with Diffie–Hellman</a>. In that exchange both sides can prepare their public values independently. Here Bob needs Alice’s public key before he can form his reply. Both methods let the two parties agree on a secret, so both are forms of key agreement.</p>
+<p>What do the noisy equations carry? Bob starts with 32 fresh random bytes. He combines those bytes with a hash of Alice’s public key to derive two values, the shared secret and the randomness for encryption. He encrypts his original random bytes. Alice recovers them and repeats the calculation.</p>
+<p>Alice also repeats the encryption and compares the entire ciphertext. <a class="act" data-act="kem-shape" data-set="compare=false,flip=true,step=3">Change one bit in transit</a>. Her check fails. ML-KEM still returns 32 bytes, derived from the received ciphertext and a private fallback value. The two keys now differ. Alice and Bob won’t agree when they check a message with those keys.</p>
+<p>The 256 bits of Bob’s random input travel together in the ciphertext. ML-KEM packs the equations into polynomials on a clock of 3,329 places, keeping the public key much smaller than a full table. Follow the decoding of one coefficient.</p>
 <figure class="demo" data-demo="kem-poly" data-ratio="16:9"></figure>
-<p>A 1 is sent as 1,665, half-way round the clock, and a 0 as 0. Noise piles up on top, each piece of it a small number from −2 to 2. The receiver reads a 1 if the value falls in the half of the clock around 1,665, and a 0 otherwise. <a class="act" data-act="kem-poly" data-set="noise=880">Push the noise far enough</a> and the reading flips. The real parameters make that happen with a chance of 1 in 2<sup>164.8</sup>.</p>
+<p>A 1 starts at 1,665 and a 0 at zero. The little bars show the distribution of one noise term, ranging from −2 to 2. Many terms combine, and rounding adds a further error. The slider controls their combined effect. A value from 833 to 2,496 inclusive reads as 1. <a class="act" data-act="kem-poly" data-set="bit=1,noise=880">Add 880</a> and the hand passes that interval. For ML-KEM-768 the estimated chance of any decoding failure across all 256 bits of an honest exchange is about 1 in 2<sup>164.8</sup>.</p>
 <p>What does it cost? Compare:</p>
 <figure class="demo" data-demo="kem-bytes" data-ratio="16:9"></figure>
 <p>Not time: <a class="act" data-act="kem-bytes" data-set="what=speed">in one set of measurements</a> ML-KEM is quicker than X25519. It costs bytes. A key agreement that took 32 bytes each way takes 1,184 one way and 1,088 the other. The same contest chose <a class="act" data-act="kem-bytes" data-set="what=sign">new signature schemes</a>, most of them also built on lattices, and they are heavier still: 2,420 bytes where a curve's signature has 64. A first visit to a site carries about five signatures, counting those on the certificates, on their log receipts and on the handshake.</p>
 <p>Should the web move from X25519 to ML-KEM? It did something more careful:</p>
 <figure class="demo" data-demo="kem-hybrid" data-ratio="16:9"></figure>
-<p>It uses both. Each hello carries a key share on the curve and its ML-KEM counterpart, and the two resulting secrets are joined and stretched into the session key. <a class="act" data-act="kem-hybrid" data-set="shor=true">Break the curve</a> with a quantum computer, and the lattice secret still protects the key. <a class="act" data-act="kem-hybrid" data-set="shor=false,flaw=true">Find a flaw in ML-KEM</a>, and the curve still does. An attacker needs both. This <strong>hybrid</strong> was published as a proposed internet standard in August 2026.</p>
+<p>It uses both. Each hello carries a key share on the curve and its ML-KEM counterpart, and the two resulting secrets are joined and stretched into the session key. <a class="act" data-act="kem-hybrid" data-set="flaw=false,shor=true">Break the curve</a> with a quantum computer, and the lattice secret still protects the key. <a class="act" data-act="kem-hybrid" data-set="shor=false,flaw=true">Find a flaw in ML-KEM</a>, and the curve still does. An attacker needs both. This <strong>hybrid</strong> was published as a proposed internet standard in August 2026.</p>
 <p>The web had not waited for the standard:</p>
 <figure class="demo" data-demo="kem-spread" data-ratio="5:2"></figure>
 <p>Chrome enabled hybrid key agreement in 2024. Apple’s systems followed in 2025. One large network reported a share of 1.8% in March 2024 and a preliminary figure of about 57% for the third quarter of 2026. The figures suggest rapid adoption, although the network switched from counting connections to counting requests between the two dates.</p>
@@ -1229,7 +1261,8 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <p>In this scheme, Pascal Paillier's from 1999, multiplying two ciphertexts gives a ciphertext of the sum of the two numbers. A ciphertext is 36 raised to the number, times a random number raised to the 35th power, all on a clock of 1,225 places. Multiply two of them and the powers of 36 add up, just as 2<sup>3</sup> × 2<sup>4</sup> = 2<sup>7</sup>. The server multiplies 228 by 712, learns nothing, and returns 636, which Alice decrypts to 21.</p>
 <p>Votes can be counted like this. Doing both addition and multiplication, which is enough for any computation at all, was an open problem from 1978 until Craig Gentry solved it in 2009, with lattices. The ciphertexts of noisy equations can be added, as you might guess from the way the sender in <a href="#26-lattices">section 26</a> built hers. The trouble is the noise:</p>
 <figure class="demo" data-demo="he-noise" data-ratio="16:9"></figure>
-<p>Adding two ciphertexts also adds their errors. After enough operations the combined error can cross the decoding boundary and change the answer. Gentry found a way to <a class="act" data-act="he-noise" data-call="refresh">refresh</a> the ciphertext. The result encrypts the same value with less noise, and the computer doing the work never learns the value.</p>
+<p>Each ciphertext here adds three places of noise in the same direction. A bit takes half a turn, so adding two ones gives zero. With <a class="act" data-act="he-noise" data-call="five">five ciphertexts</a> the combined error is 15 places. At <a class="act" data-act="he-noise" data-call="six">six</a> it’s 18, past the boundary at 16.</p>
+<p>Gentry found a way to <a class="act" data-act="he-noise" data-call="refresh">refresh</a> a ciphertext without showing the computer its value. The catch is timing. A refresh preserves the bit the receiver would read now, even if it’s already wrong. Try refreshing at five and again at six. The simulation shows the effect on the error and leaves out the encrypted computation that performs the refresh.</p>
 <p>In the first working version in 2011, one refresh could take half an hour. For small values it can now take milliseconds. Computing on ordinary data is still much faster, but some specialised applications are practical. Since 2024 an iPhone can ask a server to identify a caller while keeping the phone number hidden from that server.</p>
 <h3>Splitting a secret</h3>
 <p>Last comes the simplest. In 1979 Adi Shamir, the S of RSA, asked how to cut a secret into parts so that any few of them, three of five say, can rebuild it and fewer reveal nothing. Choose how many you hold:</p>
@@ -1237,23 +1270,23 @@ figure[data-demo=hello] .control.button button,figure[data-demo=sealed-letter] .
 <p>Choose a rule of the form a + bx + cx² and do the arithmetic modulo 97. At x = 0 the terms containing x disappear, so the result is the secret a, here 42. The five <strong>shares</strong> are the values of the rule at x = 1, 2, 3, 4 and 5. Any three determine a, b and c. Reducing everything modulo 97 changes the shape of the plot, but the algebra still works.</p>
 <p>Now keep just two shares and <a class="act" data-act="share-curve" data-set="have=2,guess=60">pick any candidate for the secret</a>. That candidate supplies a third point, at x = 0. There’s always a rule through those three points. With the other coefficients chosen uniformly at random, every possible secret remains equally plausible.</p>
 <p>This is perfect in Shannon's sense, like the pad. The backup of the master key that signs the internet's directory of names is guarded by a scheme of this kind: its key is split among seven people, any five of whom can rebuild it.</p>
-<p>Pieces have one more property: they add. Step through three companies that want to know their combined payroll and nothing more:</p>
+<p>Our last example changes the sharing rule. Each company now splits its payroll into three numbers that add up to the payroll on a clock of 97. Follow one company’s row as the pieces travel. Why does adding the columns give the same total as adding the rows?</p>
 <figure class="demo" data-demo="share-sum" data-ratio="16:9"></figure>
 <p>Each cuts its number into random pieces, gives one to each of the others, and publishes only the sum of the pieces it holds. The published sums add up to the true total, and nobody saw anybody else's number. In January 2008, 1,200 Danish farmers traded sugar-beet contracts through a computation of this kind, because they would accept no single auctioneer to see their bids. In Boston, 69 employers used one to measure the gap in pay between women and men across 112,600 employees, without any of them disclosing its payroll.</p>
-<p>Proofs that reveal nothing and computing on ciphertext are not yet cheap, and cutting secrets is cheap but takes people to hold the pieces. All three follow the pattern of everything else on this page, though: an idea that sounds like a contradiction, a small construction that makes it true, and a long wait for machines quick enough to make it ordinary.</p>
+<p>Here 40 + 25 + 31 = 96 fits inside one turn. With a larger total we’d need a larger clock to read off the full amount. Changing the random pieces changes the column sums but leaves the grand total fixed. The companies also have to keep their individual pieces private. Two companies pooling what they know could deduce the third payroll from the total alone.</p>
 </section>
 <section id="30-final">
 <h2>Which letter belongs to Bob?</h2>
 <p>Back to “Veni, vidi, vici”. Bob already accepted letter 7. Now he expects 8. Alice and Bob have checked each other’s identities and agreed on a secret key. Can Bob deliver every envelope that bears a valid seal?</p>
 <p>Treat each envelope as a separate possibility. Bob expects 8 every time. Compare the tag on the letter with the one Bob calculates. Then check the number and decide whether to deliver the letter. On a narrow screen we show only the first few bytes. The check always uses all 16.</p>
 <figure class="demo" data-demo="sealed-letter" data-ratio="8:5"></figure>
-<p>One bit changed in a copy of letter 8. The tag caught the change. Letter 7 is genuine, down to the last bit. Only Bob’s memory of what he has already received can tell him that this one is old.</p>
-<p>Select the envelope numbered 7. At first Bob uses the number printed on the letter to form the nonce. Now <a class="act" data-act="sealed-letter" data-set="local=true">use the number Bob expects</a>. Which row changes? The same letter now fails the check. TLS 1.3 uses this idea with a counter and a starting value. The record number stays off the wire.</p>
+<p>Compare the two envelopes numbered 8. The transmitted tags agree. The ciphertexts differ in one bit of the fourth byte, just where “Veni” changed in the opening experiment. Only one of Bob’s computed tags matches. For letter 7 both tags can match even though it’s an old delivery.</p>
+<p><a class="act" data-act="sealed-letter" data-set="local=false" data-call="old">Find letter 7</a>. Bob first uses the number printed on the letter to form the nonce. Now <a class="act" data-act="sealed-letter" data-set="local=true" data-call="old">use the number Bob expects</a>. The ciphertext and received tag stay fixed. Bob’s own tag changes, and the same letter fails the check. TLS 1.3 combines its local counter with a starting value. The record number stays off the wire.</p>
 <p><a class="act" data-act="hello" data-set="msg=veni,flip=false,encrypt=true,padding=false" data-call="send">Send the first letter again</a>. Alice and Bob make fresh keys each time in that experiment. Here they kept the same key for two letters. The counter let Bob tell a new delivery from a second copy of an old one.</p>
 </section>
 <section id="29-reading">
 <h2>Further reading</h2>
-<p>Many of these original papers are short enough to read in one sitting. To try another case before you leave, <a href="#30-final">return to Bob’s inbox</a>.</p>
+<p>To check a calculation, keep the matching figure open beside the source. Start with the AES state in FIPS 197, the quarter round in RFC 8439 or the two hello messages in the illustrated TLS connection. To try another delivery, <a href="#30-final">return to Bob’s inbox</a>.</p>
 <ul>
 <li>Simon Singh, <em>The Code Book</em> (1999). The early sections of this page, told as stories, with worked breaks of the hand ciphers.</li>
 <li>Claude Shannon, <a href="https://archive.org/download/bstj28-4-656/bstj28-4-656_djvu.txt">"Communication Theory of Secrecy Systems"</a> (1949). Its second section assumes that the enemy knows the system, its tenth proves the pad perfect, and near the end is the recipe of tangling and spreading.</li>
@@ -9712,8 +9745,6 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     });
     which.onChange(() => { waveStart = clock; });
 
-    d.note(tr('A recipe, not a cipher: this toy is 16 bits wide with a fixed key, far too small to protect anything.',
-      'Рецепт, а не шифр: эта игрушка шириной 16 бит с постоянным ключом слишком мала, чтобы что-то защитить.'));
 
     function layout(g, R) {
       const W = d.w, H = d.h, narrow = W < 520, m = narrow ? 8 : 24;
@@ -9755,6 +9786,9 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     d.draw((g) => {
       const R = rounds.value, flipBit = which.value;
       const A = mixTrace(INPUT, R), B = mixTrace(INPUT ^ (0x8000 >>> flipBit), R);
+      const counts = A.states.map((a, i) => bits16(a ^ B.states[i]).reduce((n, v) => n + v, 0));
+      const trail = counts.map(v => num(v)).join(' → ');
+      d.note(tr('Outlined bits differ. Filled bits are 1 in the first run. Differences after each round, starting at the input: ', 'Рамка отмечает различия. Закрашены единицы первого запуска. Число различий на входе и после каждого раунда: ') + trail + '.');
       const L = layout(g, R);
       if (!target || d.w !== target.w || d.h !== target.h) { whShown = L.wh; topShown = L.top; }
       target = { wh: L.wh, top: L.top, w: d.w, h: d.h };
@@ -13576,10 +13610,10 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     });
 
     const CAPTIONS = [
-      tr('Round 0. The first sum takes h, e rotated, a bit-by-bit choice among e, f, g, the constant K0 and message word W0; the second takes a rotated and the majority of a, b, c. Both sums make the new a, d and the first sum the new e; the rest move along one place.',
-        'Раунд 0. Первая сумма берёт h, циклические сдвиги e, побитовый выбор из e, f, g, константу K0 и слово сообщения W0; вторая — циклические сдвиги a и большинство из a, b, c. Обе суммы дают новое a, d и первая сумма — новое e; остальные сдвигаются на одно место.'),
-      tr('Round 1 takes in word W1. The old a is now b: every round each word moves along one place, and h drops into the first sum.',
-        'Раунд 1 берёт слово W1. Старое a стало b: каждый раунд слова сдвигаются на одно место, а h уходит в первую сумму.'),
+      tr('Round 0 uses W0. Add both sums to get the new a. Add the first sum to the old d to get the new e. Follow the other six arrows.',
+        'В раунд 0 входит W0. Сложите обе суммы и получите новое a. Прибавьте первую сумму к старому d и получите новое e. Проследите за остальными шестью стрелками.'),
+      tr('Round 1 uses W1. The old a becomes b, and the old e becomes f. The old h contributes to the first sum.',
+        'В раунд 1 входит W1. Старое a становится b, а старое e становится f. Старое h входит в первую сумму.'),
       tr('Round 2, word W2. The new a and the new e each depend on all eight words.',
         'Раунд 2, слово W2. Новые a и e зависят от всех восьми слов.'),
       tr('Round 3 takes in W3, the last four bytes of our message: vici. The rest of the block is the marker, zeros and the length.',
@@ -13895,6 +13929,35 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
   });
 
   // ---------------------------------------------------------------------------------------------
+  Explainer.demo('hash-pairs', (d) => {
+    const count = d.slider({ id: 'count', label: tr('Messages', 'Сообщений'), min: 2, max: 23, value: 6, step: 1 });
+    const fixed = d.toggle({ id: 'fixed', label: tr('Match the first message only', 'Сравнивать только с первым'), value: false });
+    d.draw((g) => {
+      const n = count.value, one = fixed.value, side = Math.min((d.w - 142) / 22, (d.h - 56) / 22);
+      const left = (d.w - side * 22 - Math.min(260, d.w * 0.34)) / 2 + 20, top = (d.h - 22 * side) / 2;
+      for (let i = 1; i <= 22; i++) {
+        for (let j = 0; j < i; j++) {
+          const on = i < n && (!one || j === 0), newest = i === n - 1;
+          const x = left + j * side, y = top + (i - 1) * side;
+          kit.box(g, d, { x: x + 1, y: y + 1, w: side - 2, h: side - 2, r: 1.5 },
+            { role: on ? newest ? 'key' : 'proof' : 'muted', alpha: on ? 0.75 : 0.1, line: on ? 1 : 0 });
+        }
+        if (i === n - 1 || Math.abs(n - 1 - i) * side > 17 && (i === 1 || i === 22 || i % 5 === 4)) {
+          kit.label(g, d, num(i + 1), left - 5, top + (i - 0.5) * side, { align: 'right', size: 12, color: i === n - 1 ? 'key' : 'muted' });
+        }
+      }
+      kit.label(g, d, tr('New message', 'Новое сообщение'), left, top - 14, { size: 12, color: 'muted' });
+      const x = (left + 22 * side + d.w) / 2, y = d.h / 2;
+      const label = (line, dy, color, size) => kit.label(g, d, line, x, y + dy, { color, size, align: 'center', weight: 600 });
+      label(tr('New pairs', 'Новых пар'), -54, 'key', 13);
+      label('+' + (one ? 1 : n - 1), -30, 'key', 22);
+      label(tr('All pairs', 'Всего пар'), 8, 'ink-2', 13);
+      label(num(one ? n - 1 : n * (n - 1) / 2), 36, 'proof', 28);
+      d.note(one ? tr('Only the first column counts. Each new message has one chance to match the first.', 'Считаем только первый столбец. Сравниваем каждое новое сообщение с первым.')
+        : tr('Each square pairs the new message with one earlier message. The last coloured row shows how many pairs it adds.', 'Каждая клетка соответствует паре из нового сообщения и одного из предыдущих. Последняя цветная строка показывает прибавку.'));
+    });
+  });
+
   Explainer.demo('hash-birthday', (d) => {
     const CAP = 200000, PER_FRAME = 1200;
     // The first n bits of a digest, n at most 24.
@@ -14909,8 +14972,8 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
         'Внешний хеш: ключ с другим узором (5c), затем внутренний дайджест. Его дайджест и есть тег, который отправляет Алиса.'),
     ];
     const bobCap = (t) => (t
-      ? tr('Bob runs both hashes over what arrived. Mallory changed the last word, so his tag has nothing in common with the one she passed on: refused.',
-        'Боб прогоняет оба хеша по тому, что пришло. Мэллори изменила последнее слово, и его тег не имеет ничего общего с тем, что она передала: отклонено.')
+      ? tr('The last word changed. Bob computes both hashes again. His tag differs from the one he received, so he refuses the message.',
+        'Последнее слово изменилось. Боб заново вычисляет оба хеша. Его тег не совпадает с полученным, поэтому Боб отклоняет сообщение.')
       : tr('Bob runs both hashes over what arrived and compares his tag with the one that came with it: they match.',
         'Боб прогоняет оба хеша по тому, что пришло, и сравнивает свой тег с пришедшим: они совпадают.'));
     let tamper = null;
@@ -17196,6 +17259,34 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     }
   }
 
+  Explainer.demo('clock-inverse', (d) => {
+    const factor = d.slider({ id: 'factor', label: tr('Multiply by', 'Умножить на'), min: 1, max: 11, value: 5, step: 1 });
+    const trial = d.slider({ id: 'trial', label: tr('Try a partner', 'Подберите пару'), min: 0, max: 22, value: 14, step: 1 });
+    d.draw((g) => {
+      const a = factor.value, b = trial.value, r = Math.min(d.w / 4 - 8, d.h / 2 - 50);
+      const y = d.h / 2 - 14;
+      for (const [index, n] of [12, 23].entries()) {
+        const x = d.w * (1 + index * 2) / 4;
+        const results = Array.from({ length: n }, (_, i) => a * i % n);
+        const reached = [...new Set(results)], inverse = results.indexOf(1), v = a * b % n;
+        const marks = reached.map(i => ({ i, role: i === 1 ? 'key' : 'plain' }));
+        if (inverse < 0) marks.push({ i: 1, role: 'bad' });
+        kit.dial(g, d, { x, y, r }, { n, marks, role: 'muted' });
+        const text = (line, yy, color, size = 14) => kit.label(g, d, line, x, yy, { size, weight: 600, color, align: 'center' });
+        const angle = 2 * Math.PI * v / n - Math.PI / 2;
+        kit.ball(g, d, { x: x + (r + 5) * Math.cos(angle), y: y + (r + 5) * Math.sin(angle), r: 4.5 }, { role: 'open', rim: 'ink' });
+        text('mod ' + n, y - r - 20, 'ink');
+        text(a + ' × ' + b, y - 14, 'ink-2');
+        text('= ' + v, y + 12, v === 1 ? 'key' : 'open', r > 100 ? 26 : 20);
+        text(tr('Reached ', 'Доступно ') + reached.length + ' / ' + n, y + r + 21, 'plain', 13);
+        text(inverse < 0 ? tr('1 is unreachable', 'До 1 не дойти') : a + ' × ' + inverse + ' ≡ 1', y + r + 43, inverse < 0 ? 'bad' : 'key');
+      }
+      d.note(a % 2 === 0 || a % 3 === 0
+        ? tr('On the left some products coincide. Try each partner in turn. The dot skips 1 every time.', 'Слева некоторые произведения совпадают. Переберите все варианты. Точка каждый раз минует 1.')
+        : tr('Blue and green mark possible products. The dot marks your result. Can you land on 1 on each clock?', 'Синим и зелёным отмечены возможные произведения. Точка отмечает ваш результат. Как попасть на 1 на каждом циферблате?'));
+    });
+  });
+
   Explainer.demo('clock-powers', (d) => {
     const gS = d.slider({ id: 'g', label: tr('Base', 'Основание'), min: 2, max: 22, value: BASE, step: 1, role: 'plain', format: (v) => num(v) });
     const kS = d.slider({ id: 'k', label: tr('Powers shown', 'Показано степеней'), min: 1, max: 22, value: 22, step: 1, role: 'work', format: (v) => num(v) });
@@ -17955,6 +18046,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
   Explainer.demo('dh-numbers', (d) => {
     const a = d.slider({ id: 'a', label: tr("Alice's secret", 'Секрет Алисы'), min: 1, max: 21, value: 6, step: 1, role: 'key', format: (v) => num(v) });
     const b = d.slider({ id: 'b', label: tr("Bob's secret", 'Секрет Боба'), min: 1, max: 21, value: 15, step: 1, role: 'key', format: (v) => num(v) });
+    const multiply = d.toggle({ id: 'multiply', label: tr('Multiply the public shares', 'Перемножить открытые доли'), value: false });
     let shownNote = null;
 
     d.draw((g) => {
@@ -17962,7 +18054,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       const av = a.value, bv = b.value;
       const A = pow(G, av), B = pow(G, bv), sA = pow(B, av), sB = pow(A, bv);
       const m = narrow ? 8 : 24, ch = narrow ? 20 : 26, ph = narrow ? 20 : 24, size = narrow ? 12 : 13;
-      const rowH = narrow ? 42 : 46;
+      const rowH = narrow ? 39 : 46;
       const secretNote = narrow ? null : tr('secret', 'секрет');
 
       // Alice's values share one edge: on a wide stage the right one, just left of her name; on a
@@ -18023,8 +18115,20 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       const ey = ry + P1;
       pillRow(g, d, xe, ey, tr('What Eve sees:', 'Что видит Ева:'), [{ text: num(P) }, { text: num(G) }, { text: num(A) }, { text: num(B) }], ph, { size, color: 'bad' });
 
-      const note = tr('Both have raised 5 to the power ' + num(av) + ' × ' + num(bv) + ' = ' + num(av * bv) + ', which on this clock is ' + num(sA) + '.',
-        'Оба возвели 5 в степень ' + num(av) + ' × ' + num(bv) + ' = ' + num(av * bv) + ', а это на таком циферблате ' + num(sA) + '.');
+      const product = A * B % P;
+      const exponent = av * bv, sum = av + bv;
+      const same = product === sA;
+      const line = (a, op, b, e, result) => num(a) + op + num(b) + ' = ' + num(e) + '   →   ' + num(result);
+      const shared = line(av, ' × ', bv, exponent, sA);
+      const publicResult = line(av, ' + ', bv, sum, product);
+      if (multiply.value) {
+        kit.label(g, d, num(A) + ' × ' + num(B) + ' mod 23 = ' + num(product), xe, ey + ph / 2 + 13, { size: 13, weight: 650, color: same ? 'bad' : 'work', align: 'center' });
+      }
+      const note = multiply.value
+        ? tr('Exponents and results on the clock. Alice and Bob multiply the exponents. ', 'Показатели и результат на циферблате. Алиса и Боб перемножают показатели. ') + shared
+          + tr('. Multiplying shares adds the exponents. ', '. При умножении долей показатели складываются. ') + publicResult
+          + (same ? tr('. The two powers coincide here. Change one secret.', '. Здесь степени совпали. Измените один секрет.') : '.')
+        : tr('Both sides raise 5 to the same power. ', 'Обе стороны возводят 5 в одну степень. ') + shared + tr(' on this clock.', ' на этом циферблате.');
       if (note !== shownNote) { shownNote = note; d.note(note); }
     });
   });
@@ -18756,6 +18860,47 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
           kit.label(g, d, modT, x0 + kx + 2, sy + 16, { size, color: 'ink-2' });
         } else kit.rich(g, d, pw[i].concat([' ' + modT]), x0 + kx + 2, sy, { size, color: 'ink-2' });
       }
+    });
+  });
+
+  Explainer.demo('rsa-residues', (d) => {
+    const m = d.slider({ id: 'm', label: tr('Message', 'Сообщение'), min: 0, max: N - 1, step: 1, value: 65, format: sv });
+    const exp = d.select({ id: 'power', label: tr('Power', 'Степень'), value: 'p', options: [
+      { value: 'start', label: '1' }, { value: 'p', label: '1 + 60' }, { value: 'q', label: '1 + 52' },
+      { value: 'both', label: '1 + 780' }, { value: 'rsa', label: '17 × 2753' },
+    ] });
+    d.draw((g) => {
+      const n = m.value, k = { start: 1, p: P, q: Q, both: LAMBDA + 1, rsa: E * D }[exp.value];
+      const answer = pow(n, k), r = Math.min(d.w / 4 - 14, d.h / 2 - 66), y = d.h / 2 - 8;
+      const txt = (line, x, yy, color, size = 14) => kit.label(g, d, line, x, yy, { size, color, align: 'center', weight: 600 });
+      kit.rich(g, d, [{ base: sv(n), exp: k }, ' mod ' + N + ' = ' + answer], d.w / 2, 18, { size: 16, color: 'ink', align: 'center', weight: 600 });
+      for (const [i, prime] of [P, Q].entries()) {
+        const x = d.w * (1 + i * 2) / 4, start = n % prime, end = answer % prime;
+        const match = start === end, role = match ? 'key' : 'work';
+        txt('mod ' + prime, x, y - r - 17, 'ink-2');
+        const point = (v, distance) => {
+          const t = 2 * Math.PI * v / prime;
+          return { x: x + distance * Math.sin(t), y: y - distance * Math.cos(t) };
+        };
+        for (let v = 0; v < prime; v++) kit.ball(g, d, { ...point(v, r - 6), r: r > 90 ? 2.1 : 1.5 }, { role: v ? 'muted' : 'ink' });
+        const a = point(start, r - 6), b = point(end, r - 6);
+        g.beginPath();
+        g.arc(x, y, r - 6, 0, 2 * Math.PI);
+        g.strokeStyle = d.color('muted', 0.5);
+        g.lineWidth = 1;
+        g.stroke();
+        g.beginPath();
+        g.arc(a.x, a.y, 6, 0, 2 * Math.PI);
+        g.strokeStyle = d.color('plain');
+        g.lineWidth = 2;
+        g.stroke();
+        kit.ball(g, d, { ...b, r: 4 }, { role, rim: 'ink' });
+        txt(start + ' → ' + end, x, y - 12, role, r > 100 ? 22 : 16);
+        txt(match ? tr('same', 'совпали') : tr('changed', 'разные'), x, y + 12, role, 13);
+        txt((k - 1) + ' mod ' + (prime - 1) + ' = ' + ((k - 1) % (prime - 1)), x, y + r + 17, 'ink-2', 13);
+      }
+      txt(k === 1 ? tr('Original message', 'Исходное сообщение') : answer === n ? tr('Message restored', 'Сообщение вернулось') : tr('Only one remainder matches', 'Совпал лишь один остаток'), d.w / 2, d.h - 16, answer === n ? 'key' : 'work');
+      d.note(tr('The ring marks the original remainder and the dot marks the new one. Below each clock, check whether the extra steps divide evenly by the prime minus one.', 'Кольцо отмечает исходный остаток, точка — новый. Под каждым циферблатом видно, делится ли число лишних шагов на простое число без единицы.'));
     });
   });
 
@@ -19982,12 +20127,12 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       () => (f ? tr('A look-alike site, b0b.example, asks the real site for a challenge and passes it to the phone.',
         'Сайт-двойник b0b.example запрашивает вызов у настоящего сайта и передаёт его телефону.')
         : tr('To log in, the site sends a fresh random challenge.', 'Чтобы войти, сайт присылает свежий случайный вызов.')),
-      () => (f ? tr('The phone signs the challenge together with the name of the site that asked: b0b.example.',
-        'Телефон подписывает вызов вместе с именем сайта, который спросил: b0b.example.')
+      () => (f ? tr('The phone has a passkey for bob.example. The request comes from b0b.example, so that passkey stays unused.',
+        'В телефоне есть ключ доступа для bob.example. Запрос пришёл с b0b.example, поэтому телефон не использует этот ключ.')
         : tr('The phone signs the challenge together with the name of the site that asked: bob.example.',
           'Телефон подписывает вызов вместе с именем сайта, который спросил: bob.example.')),
-      () => (f ? tr('The look-alike passes the signature on. The real site checks it against the challenge and its own name, bob.example: it does not fit. Refused.',
-        'Двойник передаёт подпись дальше. Настоящий сайт проверяет её по вызову и своему имени, bob.example: не подходит. Отклонено.')
+      () => (f ? tr('No signature leaves the phone. The real site is still waiting for a signed response.',
+        'Телефон ничего не подписал. Настоящий сайт всё ещё ждёт подписанного ответа.')
         : tr('The site checks the signature with the stored public key, against the challenge and its own name: it fits. Alice is in, and typed nothing.',
           'Сайт проверяет подпись сохранённым открытым ключом по вызову и своему имени: подходит. Алиса вошла и ничего не вводила.')),
       () => tr('What a thief finds in the site\'s table: public keys, which anyone may have. The private key never left the phone.',
@@ -20005,14 +20150,12 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       const parties = [{ name: tr("Alice's phone", 'Телефон Алисы') }];
       if (f) parties.push({ name: FAKE, attacker: true });
       parties.push({ name: SITE });
-      const asker = f ? fake : site, sig = signFor(f ? FAKE : SITE), ok = pow(sig, BOB.e, BOB.n) === expect;
+      const asker = f ? fake : site, sig = f ? null : signFor(SITE), ok = !f && pow(sig, BOB.e, BOB.n) === expect;
       const A = (from, to, word, value, role, stepK, a, b) => ({ from, to, word, value, role, stepK, a, b });
       const arrows = [A(phone, site, tr('public key ', 'открытый ключ '), pair(BOB), 'open', 0, 0.3, 1.5)];
       if (f) {
         arrows.push(A(site, fake, tr('challenge ', 'вызов '), CHAL, 'open', 1, 0.2, 1.1));
         arrows.push(A(fake, phone, tr('challenge ', 'вызов '), CHAL, 'open', 1, 1.1, 2.0));
-        arrows.push(A(phone, fake, tr('signature ', 'подпись '), val(sig), 'proof', 2, 0.6, 1.8));
-        arrows.push(A(fake, site, tr('signature ', 'подпись '), val(sig), 'proof', 3, 0.2, 1.2));
       } else {
         arrows.push(A(site, phone, tr('challenge ', 'вызов '), CHAL, 'open', 1, 0.3, 1.5));
         arrows.push(A(phone, site, tr('signature ', 'подпись '), val(sig), 'proof', 2, 0.6, 1.8));
@@ -20062,8 +20205,11 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
         fade(g, ph(fa, 0, 0.15), () => kit.packet(g, d, { x: from + (mid - from) * fa, y, h: 20 }, { label, role: a.role, hi: true, mono: false }));
       });
       const lastRow = lad.rowY(arrows.length - 1);
-      if (s >= 3) {
-        const a = s > 3 ? 1 : ph(t, f ? 1.6 : 0.8, f ? 2.0 : 1.2);
+      if (f && s >= 2) {
+        kit.mark(g, d, { x: lad.xs[phone] - 12, y: lastRow, r: 7 }, { ok: false });
+        kit.label(g, d, tr('No signature', 'Нет подписи'), W / 2, lastRow + rowH / 2 + 5, { align: 'center', weight: 650, size: 13, color: 'bad' });
+      } else if (s >= 3) {
+        const a = s > 3 ? 1 : ph(t, 0.8, 1.2);
         fade(g, a, () => kit.mark(g, d, { x: lad.xs[site] + 14, y: lastRow, r: 7 }, { ok }));
       }
 
@@ -20083,7 +20229,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       if (s === 2 || s === 3) {
         // Without room beside the table it waits for the table to step aside.
         fade(g, s === 2 ? (wide ? ph(t, 0.1, 0.5) : ph(t, 0.3, 0.6)) : 1, () => {
-          const lw = kit.label(g, d, tr('signs', 'подписывает'), m, py, { size: 12, color: 'ink-2' });
+          const lw = kit.label(g, d, f ? tr('request', 'запрос') : tr('signs', 'подписывает'), m, py, { size: 12, color: 'ink-2' });
           kit.packet(g, d, { x: m + lw + 8, y: py, h: S.pkt, align: 'left' }, { label: signed, role: 'plain' });
         });
       }
@@ -27754,7 +27900,16 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     d.button({ id: 'subset', label: tr('Another subset', 'Другой набор строк') }, () => {
       let next;
       do next = [0, 1, 2, 3, 4, 5].filter(() => random() < 0.5); while (next.length < 2 || next.join() === subset.join());
+      rows.set('custom');
       subset = next;
+      restart();
+    });
+    const rows = d.select({ id: 'rows', label: tr('Combine errors', 'Как сложить ошибки'), options: [
+      { value: 'sum', label: tr('add up', 'усилить') }, { value: 'cancel', label: tr('cancel out', 'погасить') },
+      { value: 'custom', label: tr('other rows', 'другие строки') },
+    ], value: 'sum' });
+    rows.onChange(() => {
+      subset = rows.value === 'sum' ? [0, 2, 3, 5] : rows.value === 'cancel' ? [0, 1, 3, 4] : [0, 1, 2, 3];
       restart();
     });
     for (const c of [bitSel, noise]) c.onChange(restart);
@@ -27887,7 +28042,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       kit.mark(g, d, { x: dcx + vw / 2 - 7, y: vy, r: 7 }, { ok: !wrong });
 
       const sum = SECRET.map((s, j) => num(s) + ' × ' + num(enc.a[j])).join(' + ');
-      d.note(tr('Bob works out ', 'Боб считает ') + num(enc.c) + ' − (' + sum + ') = ' + num(v) + tr(' on the clock of ' + num(Q) + '.', ' на циферблате на ' + num(Q) + ' мест.'));
+      d.note(tr('Combined error ', 'Суммарная ошибка ') + signed(enc.noise) + tr('. Bob computes ', '. Боб считает ') + num(enc.c) + ' − (' + sum + ') = ' + num(v) + tr(' on the clock of ' + num(Q) + '.', ' на циферблате на ' + num(Q) + ' мест.'));
     });
   });
 })();
@@ -28158,7 +28313,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     const levels = Math.max(...chips.map((c) => c.levels.length));
     const at = (c, k) => c.levels[Math.min(k, c.levels.length - 1)];
     let k = 0;
-    const widthAt = (lv) => chips.reduce((w, c) => w + chipWidth(g, d, c, at(c, lv), o.h), 0) + 8 * (chips.length - 1) + (o.mark ? 22 : 0);
+    const widthAt = (lv) => chips.reduce((w, c) => w + chipWidth(g, d, c, at(c, lv), o.h), 0) + 8 * (chips.length - 1) + (o.mark != null ? 22 : 0);
     while (k < levels - 1 && widthAt(k) > o.limit) k++;
     if (!(o.alpha > 0)) return null;
     g.save();
@@ -28168,7 +28323,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       const b = drawChip(g, d, c, at(c, k), o.h, cx, o.y, o.side === 0 ? 'left' : 'right');
       cx = o.side === 0 ? b.x1 + 8 : b.x0 - 8;
     }
-    if (o.mark) kit.mark(g, d, { x: o.side === 0 ? cx + 6 : cx - 6, y: o.y, r: o.h < 24 ? 6 : 7 });
+    if (o.mark != null) kit.mark(g, d, { x: o.side === 0 ? cx + 6 : cx - 6, y: o.y, r: o.h < 24 ? 6 : 7 }, { ok: o.mark });
     g.restore();
     return cx;
   }
@@ -28197,22 +28352,28 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
   // ---------------------------------------------------------------------------------------------
   // kem-shape: three moves (I45), with real ML-KEM-768 bytes; beside it, section 16's exchange.
   Explainer.demo('kem-shape', (d) => {
-    const R = run();
+    const R = run(), damaged = R.c.slice();
+    damaged[0] ^= 1;
+    const fallback = KEM.decaps(R.dk, damaged);
+    let flip;
     const CAP = [
       () => tr('Alice makes a key pair and sends the public key: ' + size(R.ek.length) + '.',
         'Алиса создаёт пару ключей и отправляет открытый ключ: ' + size(R.ek.length) + '.'),
-      () => tr('From that key alone, Bob makes two things at once: a ciphertext of ' + size(R.c.length) + ' and a secret of ' + size(R.kBob.length) + '.',
-        'Из одного этого ключа Боб получает сразу две вещи: шифртекст в ' + size(R.c.length) + ' и секрет в ' + size(R.kBob.length) + '.'),
-      () => tr('Bob sends the ciphertext. It answers Alice\'s key: without that key he could not have made it.',
-        'Боб отправляет шифртекст. Это ответ на ключ Алисы: без её ключа его не сделать.'),
-      () => tr('Alice unwraps the ciphertext with her private key and holds the same ' + size(R.kAlice.length) + '. Neither of them chose them.',
-        'Алиса извлекает секрет из шифртекста своим закрытым ключом: те же ' + size(R.kAlice.length) + '. Ни один из них их не выбирал.'),
+      () => tr('Bob combines fresh randomness with the public key to make a ciphertext of ' + size(R.c.length) + ' and a secret of ' + size(R.kBob.length) + '.',
+        'Боб берёт открытый ключ и свежие случайные байты. У него получаются шифртекст в ' + size(R.c.length) + ' и секрет в ' + size(R.kBob.length) + '.'),
+      () => flip?.value ? tr('One bit changes in transit. Compare the first bytes.', 'По пути изменился один бит. Сравните первые байты.')
+        : tr('Bob sends only the ciphertext to Alice.', 'Боб отправляет Алисе только шифртекст.'),
+      () => flip?.value ? tr('The ciphertext fails Alice’s check. She gets a different 32-byte result. Compare the two keys.',
+        'Шифртекст не прошёл проверку Алисы. Она получает другие 32 байта. Сравните ключи.')
+        : tr('Alice uses her private key and gets the same 32 bytes as Bob.', 'С помощью закрытого ключа Алиса получает те же 32 байта, что и Боб.'),
     ];
     const BESIDE = () => tr(' In the exchange the two key shares are alike, and they can cross.', ' В обмене две доли ключа одного рода, и они могут разминуться в пути.');
     let since = 9, compare = null;
     const step = d.stepper({ id: 'step', count: 4, value: 0, caption: (i) => CAP[i]() + (compare && compare.value ? BESIDE() : '') });
     compare = d.toggle({ id: 'compare', label: tr('Beside the exchange of section 16', 'Рядом с обменом из раздела 16'), value: false });
     compare.onChange(() => step.set(step.value));
+    flip = d.toggle({ id: 'flip', label: tr('Flip one bit in transit', 'Изменить один бит по пути'), value: false });
+    flip.onChange(() => step.set(step.value));
     const wake = lazyClock(d, (dt) => { since += dt; if (since > 1.2) d.play(false); });
     step.onChange(() => { since = 0; wake(); });
 
@@ -28271,10 +28432,11 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
           { hex: R.c, chars: 4, spaced: true, hi: i === 1 }, { hex: R.c, chars: 2, hi: i === 1 },
         ] },
       ], { x: L.bx - inset, y: L.rowY(2), side: 1, h: chipH, alpha: appear(2), limit });
-      const f3 = appear(3);
+      const f3 = appear(3), received = flip.value ? fallback : R.kAlice;
+      const delta = C.hex(R.c.slice(0, 1)) + ' → ' + C.hex(damaged.slice(0, 1));
       message(g, d, { x: L.bx, y: L.rowY(3) }, { x: L.ax, y: L.rowY(3) },
-        { alpha: f3, label: [tr('ciphertext', 'шифртекст') + ' · ' + size(R.c.length), size(R.c.length)], active: i === 2, at: 0.3 + 0.2 * f3, room });
-      chipRow(g, d, [secretChip(R.kAlice, i === 3)], { x: L.ax + inset, y: L.rowY(4), side: 0, h: chipH, alpha: appear(4), limit, mark: C.equal(R.kAlice, R.kBob) });
+        { alpha: f3, role: flip.value ? 'bad' : 'open', label: flip.value ? [delta] : [tr('ciphertext', 'шифртекст') + ' · ' + size(R.c.length), size(R.c.length)], active: i === 2, at: 0.3 + 0.2 * f3, room: flip.value ? L.span - 30 : room });
+      chipRow(g, d, [secretChip(received, i === 3)], { x: L.ax + inset, y: L.rowY(4), side: 0, h: chipH, alpha: appear(4), limit, mark: C.equal(received, R.kBob) });
 
       if (!cmp) return;
       // The exchange: a secret each, two key shares that leave at once and cross, one shared secret.
@@ -28397,10 +28559,10 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       const read = value >= 833 && value <= 2496 ? 1 : 0, wrong = read !== b;
 
       // The line at the foot.
-      const head = [num(256) + tr(' such numbers carry the ' + num(32) + '-byte secret; ', ' таких чисел несут секрет из ' + num(32) + ' байт; ')];
+      const head = [num(256) + tr(' bits of random input. ', ' случайных битов. ')];
       const tail = rate == null
-        ? [tr('chance that any is read wrong: computing…', 'вероятность, что хоть одно прочитано неверно: считаю…')]
-        : [tr('chance that any is read wrong: ', 'вероятность, что хоть одно прочитано неверно: '), { base: '2', exp: num(Math.round(rate * 10) / 10, 1), color: 'ink' }];
+        ? [tr('Chance of a decoding error: computing…', 'Вероятность ошибки чтения: считаю…')]
+        : [tr('Chance of a decoding error: ', 'Вероятность ошибки чтения: '), { base: '2', exp: num(Math.round(rate * 10) / 10, 1), color: 'ink' }];
       const one = head.concat(tail), fs = narrow ? 12 : 13;
       const oneLine = !narrow && kit.rich(g, d, one, 0, 0, { size: fs, measure: true }) <= W - 2 * m;
       const footH = oneLine ? 18 : 34, footY = H - vm - footH;
@@ -29360,7 +29522,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     const shownK = () => (introOn ? Math.min(n.value, 1 + Math.floor(Math.max(0, intro - 0.2) / 0.9)) : n.value);
 
     function state() {
-      const k = shownK(), fresh = BITS.slice(base, base + (head ? k - 1 : k)), x = fresh.reduce((s, v) => s ^ v, 0);
+      const k = shownK(), fresh = Array.from({ length: head ? k - 1 : k }, (_, i) => BITS[(base + i) % BITS.length]), x = fresh.reduce((s, v) => s ^ v, 0);
       const bits = head ? [head.bit].concat(fresh) : fresh;
       const carried = head ? head.bit ^ x : x, truth = head ? head.truth ^ x : x, noise = E * k;
       const pos = mod(HALF * carried + noise, Q), read = Math.abs(pos - HALF) < LIMIT ? 1 : 0;
@@ -29377,6 +29539,17 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       event = s.ok ? 'fresh' : 'late';
       d.play(true);
     });
+    const restart = (count) => {
+      base = 0;
+      head = null;
+      event = null;
+      introOn = false;
+      n.set(count);
+      d.play(true);
+    };
+    d.button({ id: 'reset', label: tr('Start again', 'Начать заново') }, () => restart(2));
+    d.action('five', () => restart(5));
+    d.action('six', () => restart(6));
     n.onChange(() => { event = null; introOn = false; d.play(true); });
 
     let cen = HALF * BITS[0], nz = E;
@@ -29876,6 +30049,10 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     d.button({id:'reject',label:tr('Reject','Отклонить')},()=>decide(false));
     d.button({id:'reset',label:tr('Shuffle','Перемешать')},reset);
     reset();
+    d.action('old', () => {
+      choice.set(labels[records.findIndex(r => r.n !== expected)]);
+      report();
+    });
     d.stage.addEventListener('click',e=>{
       const rect=d.stage.getBoundingClientRect();
       const x=(e.clientX-rect.left)*d.w/rect.width,y=(e.clientY-rect.top)*d.h/rect.height;

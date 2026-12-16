@@ -675,7 +675,7 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
 
 <p>Compare <a class="act" data-act="cabin-in-orbit" data-set="place=Low orbit,hours=24">a day in low orbit</a> with <a class="act" data-act="cabin-in-orbit" data-set="place=GPS orbit,hours=24">a day at the height of GPS satellites</a>. The scale reads zero in both. In one orbit your <span class="role-traveler">traveling clock</span> falls behind your friend’s <span class="role-reference">ground clock</span>. In the other it pulls ahead. Both clocks are working perfectly.</p>
 
-<p>The slip shows how far apart the clock readings are. The symbol μs means a millionth of a second. Choose an orbit and let some time pass. We’ll use your reading in the GPS chapter. You can <a class="act" data-act="two-rate-effects" data-set="source=Your slip,step=0">take a look at the two effects on your clock</a> now or follow Einstein’s route to the answer.</p>
+<p>The slip compares two clocks that started together. A minus sign means your friend’s clock is ahead. Each μs is a millionth of a second. Choose an orbit and set the length of your trip. We’ll use your reading in the GPS chapter. You can <a class="act" data-act="two-rate-effects" data-set="source=Your slip,step=0">take a look at the two effects on your clock</a> now or follow Einstein’s route to the answer.</p>
 
 <p>In 1907, Albert Einstein was working at the patent office in Bern when he found a clue to gravity in what a person falling freely would feel. It took him eight years, help from friends and several wrong turns to build a theory from that clue.</p>
 
@@ -699,11 +699,11 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
 
 <p><a class="act" data-act="same-push" data-set="mass=2">Double the mass</a> and the same push gives half the acceleration. This resistance to a change in motion is what we measure as <strong>inertial mass</strong>. Isaac Newton’s rule for ordinary speeds says to add up the forces, taking their directions into account, then divide by the mass to find the acceleration.</p>
 
-<p>Pack two cases with different loads. There’s no air in this shaft to slow either one. Predict which will land first, then drop them.</p>
+<p>The light case has a mass of one kilogram. Choose how much to put in the other. There’s no air in this shaft to slow either one. Predict which will land first, then drop them.</p>
 
 <figure class="demo" data-demo="two-drops" aria-label="A vacuum drop race" data-ratio="16:9"></figure>
 
-<p>Pack four times as much mass into one case. Earth now pulls on it four times as hard. You might expect it to reach the ground first. But remember the trolley. It takes four times as much force to give that heavier load the same acceleration. The extra pull is exactly enough to make up the difference.</p>
+<p><a class="act" data-act="two-drops" data-set="load=4" data-call="drop">Drop the four-kilogram case</a>. Earth pulls on it with 39.2 newtons. Divide by four kilograms and you get the same acceleration as for the light case, 9.8 meters per second each second. The heavier case gets four times the pull, and our trolley experiment showed why it needs every bit of that extra force to keep up.</p>
 
 <p>We now have two ways to measure mass. We can push the case and see how hard it is to speed up, or we can measure how strongly Earth pulls on it. The second measurement gives us its <strong>gravitational mass</strong>.</p>
 <p>Why do the two measurements agree so precisely? Even when the MICROSCOPE satellite compared how titanium and platinum alloys fell in orbit, it found no detectable difference in their acceleration.</p>
@@ -714,7 +714,7 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
 
 <figure class="demo" data-demo="from-the-center" aria-label="Gravity at different distances from Earth" data-ratio="16:9"></figure>
 
-<p><a class="act" data-act="from-the-center" data-set="radius=2">Twice as far from the center</a> means a quarter of the acceleration. Three times as far means a ninth. This is Newton’s <strong>inverse-square law</strong>. The arrow always points toward Earth’s center.</p>
+<p><a class="act" data-act="from-the-center" data-set="radius=2">Set the distance to two Earth radii</a>. You’re one radius above the ground, twice as far from the center as you were at the surface. The acceleration drops to a quarter. Three times as far means a ninth. This is Newton’s <strong>inverse-square law</strong>. The arrow always points toward Earth’s center.</p>
 
 <p>Give the probe a sideways push 400 kilometers up, ignoring the atmosphere. Nudge the speed up from 98 to 99 percent of the speed for a circle.</p>
 
@@ -741,7 +741,7 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
 
 <figure class="demo" data-demo="chase-light" aria-label="Chasing a luggage trolley or a light pulse" data-ratio="16:9"></figure>
 
-<p>Subtract the two speeds as we did for the trolley and you’d predict 40 percent of light speed. Check the readings. The lab sees light cover one light-second in one second. A light-second is the distance light travels in a second. In the cabin, the same two events are half a light-second apart and half a second apart. Divide 0.5 by 0.5 and you get 1 again. Each observer measures the same speed of light.</p>
+<p>Subtract the two speeds as we did for the trolley and you’d predict 40 percent of light speed. Check the readings. Mark two events, the flash leaving the lamp and the flash reaching the detector. The lab puts them one light-second apart and one second apart. The cabin crew uses its own rulers and clocks. They get half a light-second and half a second. Divide 0.5 by 0.5 and you get 1 again. Each observer measures the same speed of light.</p>
 
 <p>A lab equipped with rulers and clocks at rest relative to one another gives us a <strong>frame of reference</strong>. The cabin carries a second set. Imagine them coasting past each other in empty space.</p>
 
@@ -771,7 +771,11 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
 
 <p>Both observers agree on the mirror gap. In the lab the upper mirror slides sideways while light climbs, forcing a diagonal trip. At the same light speed the longer path takes more time.</p>
 
-<p><a class="act" data-act="diagonal-tick" data-set="observer=Watch it pass,beta=0.6,progress=1">At 60 percent of light speed</a>, the cabin clock ticks once while 1.25 seconds pass on the lab’s clocks. This is <strong>time dilation</strong>. The lab measures more time between ticks than the moving clock does.</p>
+<p>How much longer? Try half a second on the lab clock. In that time light can cover half a light-second. But at 60 percent of light speed the upper mirror has already moved 0.3 light-seconds sideways. The flash could reach the spot where the mirror used to be.</p>
+<p>Give the flash more time. The curved line shows how far light can get from the starting point in any direction. Stop when it touches the center of the moving mirror.</p>
+<figure class="demo" data-demo="meet-the-mirror" aria-label="Find the moment an expanding flash reaches a moving mirror by comparing two distances" data-ratio="16:9"></figure>
+<p><a class="act" data-act="meet-the-mirror" data-set="speed=0.60 c,trial=0.625">At 0.625 seconds</a> the mirror has moved 0.375 light-seconds sideways. The gap is still 0.5. Those are the two short sides of a right triangle. In eighths of a light-second the sides are 3 and 4, so the diagonal is 5. Light covers those five eighths in exactly the time we allowed.</p>
+<p>The return trip takes another 0.625 seconds. <a class="act" data-act="diagonal-tick" data-set="observer=Watch it pass,beta=0.6,progress=1">Check the whole tick</a>. The cabin clock records one second while the lab clocks record 1.25. Physicists call this difference <strong>time dilation</strong>.</p>
 
 <p>Would a different clock beside the mirrors keep up with the lab instead? If it did, the passenger could spot steady motion just by comparing two clocks inside a closed room. That would violate Einstein’s first starting point. The effect shows up in real atomic clocks too.</p>
 
@@ -786,14 +790,14 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
 <p>Why does the lab get a shorter length? Think of timing a train as it passes a crossing. If you know its speed, you can work out its length by timing how long it takes to pass.</p>
 <p>Put a clock beside the track. It records when the front of the ruler passes and when the back passes. The ruler also carries two synchronized clocks, one at each end. Each records the moment it passes the clock beside the track.</p>
 
-<p>To someone riding with the ruler, the trackside clock is moving. Between those two crossings it records only four fifths as much time as the pair of clocks on the ruler. Both observers agree on the speed. Multiply that speed by the shorter time on the trackside clock and you get the shorter length measured in the lab.</p>
+<p>To someone riding with the ruler, the trackside clock is moving. For every 1.25 seconds on the ruler’s clocks, the moving trackside clock records one second. That’s four fifths as much time. Both observers agree on the speed. Multiply that speed by the shorter time on the trackside clock and you get the shorter length measured in the lab.</p>
 
 <p>A lamp flashes halfway between two markers fixed to the lab. Each contact has a place and time. We call this an <strong>event</strong>. Guess which contact comes first by the cabin clocks. Then reveal their readings.</p>
 
 <figure class="demo" data-demo="two-arrivals" aria-label="Two distant contacts recorded by synchronized clocks" data-ratio="16:9"></figure>
 
 <p>In the lab, light has the same distance to travel in each direction. It reaches the two markers at the same time.</p>
-<p>From the cabin, both markers are moving left. The marker on the right moves toward the light coming to meet it. The one on the left moves away. Light travels equally fast both ways, so it reaches the right marker first. <a class="act" data-act="two-arrivals" data-set="direction=Left">Reverse the cabin</a> and check which marker the light reaches first now.</p>
+<p>When the cabin travels right, its passengers see both markers moving left. The marker on the right moves toward the light coming to meet it. The one on the left moves away. Light travels equally fast both ways, so it reaches the right marker first. <a class="act" data-act="two-arrivals" data-set="direction=Left">Reverse the cabin</a> and check which marker the light reaches first now.</p>
 
 <p>These are records made at the contacts themselves. We’ve already accounted for the time it takes light to reach a distant eye. What changed was which events the two networks count as simultaneous. This loss of a universal “now” is part of <strong>special relativity</strong>.</p>
 
@@ -815,7 +819,8 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
 
 <figure class="demo" data-demo="feel-the-floor" aria-label="A suitcase scale at the same upward speed with different accelerations" data-ratio="16:9"></figure>
 
-<p>The spring has to push harder to speed the case upward. As the lift slows, the floor gives way and the spring pushes less. The <strong>scale reading</strong> tells us the size of that supporting push. At constant speed or at rest it balances Earth’s pull of 19.6 newtons.</p>
+<p>The spring has to push harder to speed the case upward. As the lift slows, the floor gives way and the spring pushes less. The <strong>scale reading</strong> tells us the size of that supporting push. At constant speed or at rest the spring balances Earth’s pull of 19.6 newtons.</p>
+<p>Try <a class="act" data-act="feel-the-floor" data-set="accel=2">speeding up at 2 m/s²</a>. The two-kilogram case needs an extra four newtons upward, so the scale reads 23.6. <a class="act" data-act="feel-the-floor" data-set="accel=-2">Brake just as hard</a> and the scale reads 15.6. How far can you reduce that push?</p>
 
 <h3>The thought that pleased Einstein</h3>
 
@@ -829,7 +834,7 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
 
 <p>Fasten a small mass inside a box with a spring. Measure the spring’s supporting force and divide by the mass. This <strong>accelerometer</strong> reads about 9.8 m/s² upward sitting on your desk. Drop it and it reads zero.</p>
 
-<p>What does the instrument on your desk register? To find out, take Earth away.</p>
+<p>Why does a box sitting still on your desk give the same reading as a rocket speeding up? Let’s take Earth away and see what it takes to reproduce that reading.</p>
 
 <h3>Pull the room instead</h3>
 
@@ -843,7 +848,7 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
 
 <figure class="demo" data-demo="covered-windows" aria-label="A blind test comparing Earth and a lift accelerating in space" data-ratio="16:9"></figure>
 
-<p>The same scale reading, the same gap under the key, the same landing time. Only the view out the window gives it away.</p>
+<p>Switching worlds leaves the scale reading and the gap under the key unchanged. The view outside gives the game away. Later we’ll find an experiment sensitive enough to do it with the shutters closed.</p>
 
 <h3>A universe with a different rule</h3>
 
@@ -880,7 +885,7 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
 
 <figure class="demo" data-demo="across-the-room" aria-label="A detector record of light crossing two lifts, one falling freely and one supported" data-ratio="16:9"></figure>
 
-<p>Double the width and the light spends twice as long crossing. The rising room has twice as long to gain speed and twice as long to travel at that higher average speed. The miss grows fourfold. The marks in the supported lift trace a downward curve.</p>
+<p>Compare <a class="act" data-act="across-the-room" data-set="width=10,join=true">a ten-meter crossing</a> with <a class="act" data-act="across-the-room" data-set="width=20,join=true">a twenty-meter crossing</a>. In the wider room the trip takes twice as long. Starting from rest, the room reaches twice the speed by the end. Its average speed doubles too. Twice the time at twice the average speed gives four times the rise. The marks in the supported lift trace a downward curve.</p>
 
 <p>In free fall the marks stay level, to the accuracy of our experiment. In either room an observer measures light passing a nearby instrument at speed c.</p>
 
@@ -905,7 +910,7 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
 <h3>Where did the missing ticks go?</h3>
 
 <p>The upper clock counts fewer than one pulse per tick. Could some pulses have gone missing? Leave the lamp running. Every pulse makes it to the top, and they aren’t piling up on the way.</p>
-<p>The lower clock sends one pulse per tick. If the upper clock counts more ticks than there are pulses, it must be ticking faster than the lower one.</p>
+<p>The lower clock sends one pulse per tick. Start counting at the first arrival and stop at the sixth. Five intervals have passed on the sending clock. If the receiving clock has ticked through a little more than five intervals, it runs faster. The difference keeps growing as long as you keep counting.</p>
 
 <p>Drag the upper clock to different shelves. The two records start together. The display enlarges the lead after a day. A nanosecond is a billionth of a second.</p>
 
@@ -951,13 +956,14 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
 
 <p>Newton’s rule already predicts these effects. Close to a spherical body, moving out to twice the distance from its center cuts the pull to a quarter. It cuts the difference in pull across the same small ring even further, to an eighth.</p>
 
-<h3>What “local” buys us</h3>
+<h3>How small is a local experiment?</h3>
 
 <p>Suppose the instruments can only detect a change of at least one micrometer. Back near Earth, drag the right instrument closer to the left one, then shorten the fall. Reveal the predicted drift once it disappears from the display.</p>
 
 <figure class="demo" data-demo="shrink-the-room" aria-label="How spacing and duration affect drift" data-ratio="16:9"></figure>
 
-<p>Try cutting the initial distance in half. The change in the gap also drops by half. Now keep the original gap and halve the time you let the instruments fall. You get only a quarter as much change. These simple ratios hold for short falls and small gaps.</p>
+<p><a class="act" data-act="shrink-the-room" data-call="half-gap">Halve the gap</a> and the drift drops from 1.54 to 0.77 micrometers. <a class="act" data-act="shrink-the-room" data-call="half-time">Halve the time instead</a> and the drift falls to 0.39 micrometers. Two different motions gave the same blank reading.</p>
+<p>Why a quarter this time? The instruments have only half as long to pick up speed toward one another, and that lower average speed acts for only half as long. These simple ratios hold for short falls and small gaps.</p>
 
 <p>That’s what <strong>local</strong> means in the equivalence principle. A small enough lab and a brief enough experiment can hide the differences from any particular instrument.</p>
 
@@ -1004,7 +1010,7 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
 
 <h3>Give time a direction on the page</h3>
 
-<p>Once every second on the lab clock, mark the moving clock’s position with a dot. Its position from left to right tells you where the clock was, in light-seconds. Its height tells you when the tick happened in the lab.</p>
+<p>Once every second on the lab clock, mark the moving clock’s position with a dot. Its position from left to right tells you where the clock was, in light-seconds. Its height tells you when the lab made that mark. The moving clock might have ticked fewer times.</p>
 <p>If the clock stays in one place, the dots stack up in a vertical line. Change how fast the clock moves and pick a second to inspect.</p>
 
 <figure class="demo" data-demo="map-a-tick" aria-label="A clock’s path in spacetime" data-ratio="16:9"></figure>
@@ -1013,13 +1019,13 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
 
 <p>Along the traveling clock’s path, add the small amounts of time the clock records. The total is its <strong>proper time</strong>. It’s the answer you can read off its face when you meet it again.</p>
 
-<p>We need a rule that tells us what a clock or a ruler would actually measure between two nearby points on this diagram. Physicists call that rule the <strong>metric</strong>. So far, the rule from special relativity works everywhere on our diagram.</p>
+<p>We need a rule that tells us what a clock or a ruler would actually measure between two nearby points on this diagram. Physicists call that rule the <strong>metric</strong>. For example, pick two marks one lab second apart. If the clock moved 0.6 light-seconds between them, we know it recorded 0.8 seconds. If it stayed put, it recorded a full second. So far the same rule works everywhere on our diagram.</p>
 
 <p>Pin two meetings ten seconds apart on the home clock. Drag the traveling watch’s turnaround point sideways. Compare both time strips at reunion. We assume an instant reversal.</p>
 
 <figure class="demo" data-demo="two-meetings" aria-label="Comparing clocks between two meetings" data-ratio="16:9"></figure>
 
-<p>A longer detour requires faster travel. The traveling clock records less time. At <a class="act" data-act="two-meetings" data-set="turn=3">three light-seconds out</a> the outward trip takes five seconds at home. That’s three light-seconds in five seconds, or 60 percent of light speed. Remember the mirror clock? Each tick takes 1.25 home seconds. Five divided by 1.25 gives four ticks on the way out. Four more on the way back make eight. <a class="act" data-act="two-meetings" data-call="straight">Remove the detour</a> and it records ten. Here the undisturbed path gives the most time.</p>
+<p>A longer detour requires faster travel. The traveling clock records less time. At <a class="act" data-act="two-meetings" data-set="turn=3">three light-seconds out</a> the outward trip takes five seconds at home. That’s three light-seconds in five seconds, or 60 percent of light speed. Remember the mirror clock? Each tick takes 1.25 home seconds. Five divided by 1.25 gives four ticks on the way out. Four more on the way back make eight. <a class="act" data-act="two-meetings" data-call="straight">Remove the detour</a> and it records ten. The two journeys start and finish at the same events. Only the traveler has to reverse direction to get to the second meeting. That’s why we can tell which clock will show less time when they meet.</p>
 
 <h3>Throw a clock</h3>
 
@@ -1030,7 +1036,7 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
 
 <figure class="demo" data-demo="toss-the-clock" aria-label="Height and speed in a two-second toss" data-ratio="16:9"></figure>
 
-<p>The watch records the most time when it rises 4.9 meters. Toss a watch so it comes back in two seconds and that’s exactly how high it goes. A higher trip would gain a little more time from altitude, but the extra speed needed would cost even more.</p>
+<p>The watch records the most time when it rises 4.9 meters. You can check the height using Newton’s rule. The trip down from the top takes one second. Starting from zero vertical speed, the watch finishes that second moving at 9.8 meters per second. Its average speed was 4.9 meters per second. A higher trip would gain a little more time from altitude, but the extra speed needed would cost even more.</p>
 
 <p>We’ve just recovered an ordinary falling path from a rule about the time a clock accumulates. This is a modern way to see the idea. We’ve used a small region near Earth, slow speeds and a family of simple arcs.</p>
 
@@ -1074,13 +1080,13 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
 
 <h3>What the final equation measures</h3>
 
-<p>Move the four falling instruments farther from Earth, starting each pair one meter apart. A flat slice seems to grow. Drag the view to reveal two more instruments, one in front and one behind. What happens to the volume of the little ball they trace out?</p>
+<p>Return to the falling ring just outside Earth. Start the top and bottom instruments one meter apart. Do the same for the pair on the sides. The ring grows taller faster than it gets narrower. Drag the view to reveal two more instruments, one in front and one behind. What happens to the volume of the little ball they trace out?</p>
 
 <figure class="demo" data-demo="third-direction" aria-label="Six instruments measuring three perpendicular gaps in free fall" data-ratio="16:9"></figure>
 
 <p>The vertical stretch is twice as strong as either sideways squeeze. Count each squeeze as minus one and the stretch as plus two. The three initial accelerations add to zero.</p>
 
-<p>Why add them? Imagine a box one meter on each side. Increase its length by 2 percent and shrink its width and height by 1 percent each. Multiply the three sides. You get 1.02 × 0.99 × 0.99 cubic meters, almost exactly the original volume.</p>
+<p>Why add them? Imagine a box one meter on each side. Increase its length by 2 percent and shrink its width and height by 1 percent each. Multiply the three sides. The front face now covers 1.02 × 0.99 = 1.0098 square meters. Multiply by the new depth of 0.99 meters and you get 0.999702 cubic meters. The face grew by almost one percent, yet the whole box lost only about three hundredths of one percent.</p>
 
 <p>For tiny changes we can estimate the change in volume by adding the percentage changes along the three sides. Now start the instruments at rest relative to one another. Measure how fast each gap begins to accelerate, divide by the original gap and add the three results.</p>
 <p>Outside Earth, in empty space, the sum gets closer to zero as we make the ball smaller. In the limit, the volume has zero acceleration at the moment we release the instruments. The shape can change right away, and the volume can change later.</p>
@@ -1102,7 +1108,7 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
 <p><strong>G<sub>μν</sub> = (8πG/c⁴) T<sub>μν</sub></strong></p>
 
 <p>There are two different G’s here. Start with the plain G inside the parentheses. It’s Newton’s gravitational constant. The whole factor in parentheses tells us how to convert between the two sides.</p>
-<p>The G on the left describes a combination of spacetime curvatures. The T on the right describes stress-energy. Each stands for a collection of numbers. The two small letters μ and ν tell you which number to read from each collection.</p>
+<p>The G on the left combines several measurements of spacetime curvature. A zero here can coexist with very real stretching, as our six instruments showed. The T on the right describes stress-energy. Each stands for a collection of numbers. The two small letters μ and ν tell you which number to read from each collection.</p>
 
 <p>Watching one falling ball tells you only part of what’s in the equation. Imagine repeating the experiment everywhere, launching the ball at every possible starting velocity. Together those measurements would give you the full relationship.</p>
 <p>Even in empty space, where the volume initially has zero acceleration, the ball can stretch in one direction and narrow in another. We saw that happen above Earth.</p>
@@ -1147,9 +1153,14 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
 
 <h3>One extra tenth of an arcsecond</h3>
 
-<p>In the geometry around a spherical Sun, Einstein’s rule for free paths changes the relation between how far Mercury has turned around the Sun and how far it is from the Sun. By the time the distance reaches its minimum again, Mercury has gone a little beyond a complete turn.</p>
+<p>Imagine marking a finish line from the Sun through Mercury at its closest approach. In Newton’s two-body orbit, Mercury crosses that line again just as it stops getting closer. In Einstein’s theory it’s still moving slightly inward when it crosses. The next minimum comes a little later.</p>
+<p>Can we predict the difference without using the astronomers’ answer? Draw a line from the Sun out to the orbit at right angles to that finish line. Call its length <em>p</em>. For Mercury it’s about 55.46 million kilometers.</p>
+<p>Solving Einstein’s equations for a nearly Newtonian orbit gives a short rule for the extra fraction of a turn. First multiply Newton’s gravitational constant <em>G</em> by the Sun’s mass <em>M</em>. Divide by the square of light speed and multiply by three. That gives a length, 3GM/c², about 4.43 kilometers for the Sun. Divide this length by <em>p</em> to get the extra fraction of a turn. A full turn contains 360 × 3,600 arcseconds.</p>
+<p>Stretch the whole orbit to <a class="act" data-act="predict-turn" data-set="size=2,span=One orbit">twice its size</a> without changing its shape. What happens to the extra angle in one orbit? Now switch to a century.</p>
+<figure class="demo" data-demo="predict-turn" aria-label="Calculate the extra turn from orbital size and compare equal numbers of trips with equal times" data-ratio="16:9"></figure>
+<p>Doubling the distance halves the turn per trip. A planet on the bigger orbit also takes longer to get around the Sun. In a century it gets only about 147 trips instead of 415, so its extra turn falls to about 7.6 arcseconds.</p>
 
-<p>Here’s the leading correction for a weak field like the Sun’s at Mercury. Start with <a class="act" data-act="count-the-turns" data-set="cycles=1">one trip</a>, then let the small differences accumulate. The orbits can show the extra turn enlarged a thousand times. The strip below records the actual extra angle at each closest approach.</p>
+<p>Let’s go back to Mercury itself. Start with <a class="act" data-act="count-the-turns" data-set="cycles=1,zoom=true">one trip</a>, then let the small differences accumulate. The orbits can show the extra turn enlarged a thousand times. The strip below records the actual extra angle at each closest approach.</p>
 
 <figure class="demo" data-demo="count-the-turns" aria-label="Relativistic advance over many orbits" data-ratio="16:9"></figure>
 
@@ -1195,11 +1206,13 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
 
 <p>With the stars all on one ring, a small change in magnification can imitate the whole effect of gravity. Now add the outer stars. Magnification moves those stars even farther on the photograph, while gravity bends their light less. Try finding a single screw setting that matches both rings.</p>
 
-<p>Here’s a reconstruction using seven star positions and shifts from the smaller Sobral telescope. Pick star 11, then star 3. The ruler enlarges each shift. Compare the predicted ring and measured dot for no bending, half and full bending. For a score, multiply each gap by itself and add the results. This gives large misses extra weight.</p>
+<p>Here’s a reconstruction using seven star positions and shifts from the smaller Sobral telescope. Start with <a class="act" data-act="seven-stars" data-set="prediction=Half,row=1,sample=This star">star 11 alone</a>. The dot marks the measured shift. The ring marks the prediction. Which prediction puts the ring closest to the dot?</p>
+<p>To score several stars, square each gap and add the squares. That way a miss to the left won’t cancel a miss to the right. A big miss also counts more heavily. A smaller score means a closer fit.</p>
 
 <figure class="demo" data-demo="seven-stars" aria-label="Reconstructed sky and seven measured star shifts at Sobral" data-ratio="3:2"></figure>
 
-<p>If you looked at star 11 alone, you’d pick the smaller bend. Put all seven measurements together and the larger prediction fits much better. The score here is a quick comparison we made for this demo. The expedition used a more detailed calculation to estimate the bend at the Sun’s edge from the smaller shifts in the photographs.</p>
+<p>Star 11 moved 0.20 arcseconds. The half prediction is 0.16, a miss of just 0.04. The full prediction is 0.32, a miss of 0.12. But <a class="act" data-act="seven-stars" data-set="prediction=Full,row=7,sample=All seven">all seven stars together</a> favor the full bend. Is star 3, with its big shift, deciding the result? <a class="act" data-act="seven-stars" data-set="prediction=Full,row=7,sample=Other six">Leave it out</a>. The full bend still wins.</p>
+<p> The score here is a quick comparison we made for this demo. The expedition used a more detailed calculation to estimate the bend at the Sun’s edge from the smaller shifts in the photographs.</p>
 
 <h3>The troublesome telescope</h3>
 
@@ -1244,7 +1257,8 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
 
 <figure class="demo" data-demo="which-clock" aria-label="Shared and individual timing errors" data-ratio="16:9"></figure>
 
-<p>Advance both transmitters by the same amount. The receiver can explain both readings by correcting its own clock, so its position stays put. Now advance just one transmitter. No single clock correction can explain the difference, so the estimated position moves too.</p>
+<p><a class="act" data-act="which-clock" data-set="which=Both clocks,offset=10">Advance both by 10 microseconds</a>. Each signal now seems to have left later, so each trip looks about 3 kilometers shorter. The difference between the two readings stays the same. The receiver concludes that its own clock is slow.</p>
+<p><a class="act" data-act="which-clock" data-set="which=Left only,offset=10">Advance only the left clock</a>. The left reading drops by about 3 kilometers and the right one stays put. The difference drops by 3 kilometers. Remember why we divided that difference by two? The receiver now places the train about 1.5 kilometers too far left.</p>
 <p>That’s why knowing the error in one distance measurement won’t tell you how far off your phone’s position will be.</p>
 
 <h3>The two clocks from the beginning</h3>
@@ -1284,10 +1298,12 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
 <figure class="demo" data-demo="cabin-keys" aria-label="Two keys in free fall, with a dial showing the change in their separation" data-ratio="16:9"></figure>
 <p><a class="act" data-act="cabin-keys" data-set="orbit=Equal rates,radial=false,seconds=5">After five seconds side by side</a>, the keys are about 11.4 micrometers closer. Each falls toward Earth’s center. <a class="act" data-act="cabin-keys" data-set="orbit=Equal rates,radial=true,seconds=5">Start one above the other</a> and the lower one falls a little faster. The gap grows by about 22.8 micrometers.</p>
 <p><a class="act" data-act="cabin-keys" data-set="orbit=GPS,radial=false,seconds=5">Try the same drop at GPS height</a>. Check the new scale on the dial. The gap shrinks by only about half a micrometer, yet the satellite clock gains about 38.5 microseconds a day.</p>
+<p>Now go back to <a class="act" data-act="cabin-keys" data-set="orbit=Low,radial=false,seconds=5">low orbit</a>. The change in the gap gets bigger even though the cabin clock now loses time. The keys measure how differently two nearby objects fall. The clock comparison depends on the whole trip, including your speed.</p>
 <p>Einstein’s falling observer feels weightless because everything nearby falls together to a very good approximation. The second key lets you measure just how good that approximation is. Even when the clocks agree, the changing distance between two freely falling objects can reveal the curvature of spacetime.</p>
 </section>
 <section id="11-reading">
 <h2>Further reading</h2>
+<p>To follow Einstein’s own argument, start with the chest. For the modern calculation behind the tossed clock, go straight to Feynman.</p>
 <ul>
 <li><a href="https://www.gutenberg.org/files/5001/5001-h/5001-h.htm">Einstein’s <em>Relativity</em></a>. Start at chapter XX for the chest with a hook on its lid, then try the rotating disk in XXIII.</li>
 <li><a href="https://sites.pitt.edu/~jdnorton/teaching/HPS_0410/chapters/general_relativity_pathway/index.html">Einstein’s Pathway to General Relativity</a>. John Norton follows the clues and shows pages from Einstein’s Zürich notebook.</li>
@@ -3375,8 +3391,10 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
 
   Explainer.demo('two-drops', d => {
     const guess = d.select({ id: 'guess', label: 'First down', options: ['Light case', 'Together', 'Heavy case'], value: 'Heavy case' });
+    const load = d.slider({id:'load',label:'Heavy case',min:2,max:4,value:4,step:1,unit:'kg'});
     const gravity = 9.8, duration = Math.sqrt(2 / gravity);
     let t = 0;
+    load.onChange(() => { t=0; d.play(false); });
     guess.onChange(() => {
       t = 0;
       d.play(false);
@@ -3402,7 +3420,7 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
       k.chip(g,d,{x:mid,y:d.h*.085},{text:num(t,3)+' s',size});
       g.fillStyle=d.color('ink-2');g.fillRect(pad,floor,d.w-2*pad,4);
       for(let i=0;i<2;i++){
-        const x=d.w*(.20+.55*i),role=i?'reference':'traveler',mass=i?4:1;
+        const x=d.w*(.20+.55*i),role=i?'reference':'traveler',mass=i?load.value:1;
         const ax=x+width*.78;
         label(g,d,x,d.h*.085,mass+' kg',{role,size:size+2,weight:600});
         label(g,d,x,d.h*.172,num(mass*gravity,1)+' N pull',{size});
@@ -3412,7 +3430,7 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
         }
         k.velocity(g,d,{x1:ax,y1:start,x2:ax,y2:start+gap*mass/4},{role,width:3,head:10});
         k.suitcase(g,d,{x,y:at(t),w:width},{role});
-        if(i)for(let j=0;j<3;j++){
+        if(i)for(let j=0;j<load.value-1;j++){
           g.fillStyle=d.color('ivory');g.fillRect(x+(.1+j*.055)*width,at(t)-width*.24,width*.033,width*.14)
         }
         g.fillStyle=d.color(landed?'signal':'muted');g.fillRect(x-.65*width,floor,width*1.3,5);
@@ -3422,7 +3440,7 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
       const pick = { 'Light case': 'the light case first', 'Heavy case': 'the heavy case first', Together: 'a tie' };
       if (!t) d.note('You predicted ' + pick[guess.value] + '.');
       else if (!landed) d.note('The fall is slowed down six times.');
-      else d.note(guess.value === 'Together' ? 'You called it. Both land together.' : 'Both land together. You predicted ' + pick[guess.value] + '.');
+      else d.note('Both land together. The heavier case gets '+num(gravity*load.value,1)+' N ÷ '+load.value+' kg = 9.8 m/s². The light case gets 9.8 N ÷ 1 kg = 9.8 m/s².');
     });
   });
 
@@ -3988,6 +4006,49 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
     d.draw(g=>{
       lightClock(g,d,progress.value,beta.value,beta.value*projection,false);
       d.note('One cabin second takes '+seconds(gamma(beta.value))+' in the lab. Each small division marks 0.1 s.');
+    });
+  });
+
+  Explainer.demo('meet-the-mirror',d=>{
+    const speed=d.select({id:'speed',label:'Cabin speed',options:['At rest','0.60 c','0.80 c'],value:'0.60 c'});
+    const trial=d.slider({id:'trial',label:'Lab time',min:.4,max:.95,step:.005,value:.5,format:t=>num(t,3)+' s'});
+    const beta=()=>parseFloat(speed.value)||0;
+    d.button({id:'hit',label:'Find contact'},()=>trial.set(.5*gamma(beta())));
+    const move=p=>trial.set(.4+.55*clamp((p.x/d.w-.09)/.82,0,1));
+    d.pointer({axis:'x',down:move,drag:move});
+    d.draw(g=>{
+      const {w,h,c,ink,dim,cyan,gold,line,text,pulse,beam,mirror,fs}=bench(g,d);
+      const t=trial.value,x=beta()*t,dist=Math.hypot(.5,x),delta=dist-t;
+      const hit=abs(delta)<.00001,u=min(.75*h,.68*w),ox=w*.5-.33*u,oy=h*.56,X=ox+x*u,Y=oy-.5*u;
+      const l=w*.09,r=w*.91,mid=w*.5;
+      g.save();
+      g.beginPath();g.rect(0,0,w,oy+2);g.clip();
+      g.beginPath();g.moveTo(ox,oy);g.arc(ox,oy,t*u,-PI*.57,-PI*.07);g.closePath();
+      const fill=g.createRadialGradient(ox,oy,0,ox,oy,t*u);
+      fill.addColorStop(0,c('signal',.02));fill.addColorStop(1,c('signal',.15));
+      g.fillStyle=fill;g.fill();
+      g.beginPath();g.arc(ox,oy,t*u,-PI*.57,-PI*.07);
+      g.strokeStyle=c('signal',.85);g.lineWidth=2;g.stroke();
+      g.restore();
+      line(ox,Y,X,Y,gold,1.5,[4,4]);line(ox,oy,ox,Y,dim,1.3,[4,3]);
+      for(let i=0;i<6;i++)line(ox-4,oy-.1*i*u,ox+4,oy-.1*i*u,dim);
+      text('0.5',ox-9,(oy+Y)/2,dim,fs,'right');
+      kit.chip(g,d,{x:mid,y:Y-23},{text:"Across  "+num(x,3),role:"support",size:fs});
+      const f=min(1,t/dist);
+      line(ox,oy,X,Y,ink,1.6,[3,3]);beam(ox,oy,ox+f*x*u,oy-f*u*.5);
+      mirror(X,Y,min(w*.058,25),-1);
+      mirror(ox,oy,19);
+      pulse(ox,oy);if(hit)pulse(X,Y);
+      const end=z=>l+(r-l)*z;
+      for(const [title,val,color,base] of [['Light can cover',t,cyan,.755],['To mirror',dist,ink,.925]]){
+        const y=h*base;
+        text(title,l,y-16,color,fs,'left');
+        text(num(val,3)+' ls',r,y-16,color,fs,'right');
+        line(l,y,r,y,c('ink',.2),1.5);
+        line(l,y,end(val),y,color,3);line(end(val),y-5,end(val),y+5,color,2);
+      }
+      d.note(hit?'Contact at '+num(t,3)+' lab seconds. The trip back takes just as long, for a total of '+num(2*t,3)+' s.':
+        (delta>0?'Too soon. Light still has '+num(delta,3)+' light-seconds to go.':'Too late. Light could already have reached the mirror.')+' Each distance is in light-seconds (ls).');
     });
   });
 
@@ -6193,7 +6254,9 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
   Explainer.demo('shrink-the-room',d=>{
     const gap=d.slider({id:'gap',label:'Initial gap',min:.1,max:4,value:2,step:.1,unit:'m'});
     const seconds=fallTime(d,1,2);
-    const reveal=d.toggle({id:'reveal',label:'Reveal the exact drift',value:false});
+    const reveal=d.toggle({id:'reveal',label:'Show model prediction',value:false});
+    d.button({id:'half-gap',label:'Half the gap'},()=>{gap.set(1);seconds.set(1);reveal.set(true)});
+    d.button({id:'half-time',label:'Half the time'},()=>{gap.set(2);seconds.set(.5);reveal.set(true)});
     const unit=()=>d.w*.19;
     let start;
     d.pointer({axis:'x',down(p){start={x:p.x,gap:gap.value}},
@@ -6233,7 +6296,7 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
       text(g,d,a+9,v,micrometers(base,false)+' at 2 m and 1 s','ink-2',13,'left');
       const pct=Math.round(10000*drift/base)/100;
       d.note(hidden?'The predicted change lies inside the detector’s blind band. Reveal the drift to see what it misses.':
-        'The gap closes by '+num(pct,Number.isInteger(pct)?0:2)+'% of the reference drift. The shaded band marks the detector’s limit.');
+        'Compared with 2 m for 1 s, the drift is '+num(gap.value/2,2)+' × '+num(seconds.value,1)+' × '+num(seconds.value,1)+' = '+num(pct,Number.isInteger(pct)?0:2)+'%. '+(drift<1e-6?'The instrument can’t resolve it.':'The instrument can detect it.'));
     });
   });
 
@@ -7940,6 +8003,46 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
     k.velocity(g, d, { x1: tail.x, y1: tail.y, x2: tip.x, y2: tip.y }, { role });
   }
 
+  Explainer.demo('predict-turn',d=>{
+    const size=d.slider({id:'size',label:'Orbit size',min:.5,max:2,step:.05,value:1,format:v=>num(v,2)+' × Mercury'});
+    const span=d.select({id:'span',label:'Compare',options:['One orbit','One century'],value:'One orbit'});
+    const reset=()=>size.set(1);
+    d.button({id:'mercury',label:'Mercury'},reset);
+    d.pointer({axis:'x',drag:(_,delta)=>size.set(size.value+delta.x*3/d.w)});
+    d.draw(g=>{
+      const {w,h}=d,scale=size.value,century=span.value==='One century',font=w<490?12:14;
+      const y=h*.285,unit=Math.min(.202*w,.126*h),x=w*.5+unit*.26;
+      const turn=advancePerOrbit/second;
+      const revs=36525*86400/tau*Math.sqrt(m*299792458**2/a**3);
+      const total=s=>turn/s*(century?revs/s**1.5:1);
+      const print=(x,y,str,role='ink',align='center')=>label(g,d,x,y,str,{role,size:font,align,weight:580});
+      k.stars(g,d,x,y);
+      for(const s of [1,scale]){
+        k.orbit(g,d,{x:x-unit*s*e,y,r:unit*s,ry:unit*s*b/a},
+          s===1&&scale!==1?{role:'reference',width:1.6,dash:[4,4]}:{role:'traveler',width:2.2});
+      }
+      k.planet(g,d,{x,y,r:Math.min(11,unit*.24)},{sun:true});
+      segment(g,d,x,y,x,y-unit*scale*(1-e*e),"support",2.5);
+      print(x+9,y-unit*scale*(1-e*e)*.64,"p","support","left");
+      const near=x+unit*scale*(1-e);
+      mercuryDisc(g,d,{x:near,y,r:5});
+      const l=.06*w,r=w-l;
+      const dist=num(p/1e9*scale,2)+' million km';
+      print(w*.5,.598*h,'p = '+dist);
+      const limit=Math.max(total(.9),total(scale));
+      for(const [s,title,color,base] of [[1,'Mercury','reference',.745],[scale,'Your orbit','traveler',.921]]){
+        const top=base*h;
+        const v=total(s);
+        print(l,top-13,title,color,'left');
+        print(r,top-13,num(v,century?2:4)+'″',color,'right');
+        segment(g,d,l,top+5,r,top+5,'axis',1.2);
+        segment(g,d,l,top+5,l+(r-l)*v/limit,top+5,color,4);
+      }
+      d.note(century?num(revs/scale**1.5,1)+' orbits per century × '+num(turn/scale,5)+'″ per orbit. Orbital shape and solar mass stay fixed.':
+        'Extra fraction of a turn = 4.43 km ÷ '+dist+'. Multiply by 1,296,000 arcseconds per turn. Values shown are rounded.');
+    });
+  });
+
   Explainer.demo('count-the-turns', d => {
     const cycles = d.slider({ id: 'cycles', label: 'Completed orbits', min: 1, max: 415, value: 415, step: 1, role: 'traveler' });
     const zoom = d.toggle(zoomControl);
@@ -8406,6 +8509,7 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
   Explainer.demo('seven-stars',d=>{
     const prediction=d.select({id:'prediction',label:'Prediction',options:['None','Half','Full'],value:'Half'});
     const row=d.slider({id:'row',label:'Choose a star',min:1,max:7,step:1,value:7,role:'traveler',format:i=>'Star '+stars[i-1][0]});
+    const sample=d.select({id:'sample',label:'Score',options:['This star','All seven','Other six'],value:'All seven'});
     let plate,select;
     d.pointer({axis:'x',down:p=>select?.(p),drag:p=>select?.(p)});
     d.draw(g=>{
@@ -8421,9 +8525,11 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
       text('Outward shifts',center,y*.5,dim,fs);
       const a=left+(small?24:38),b=right-4,plot=z=>a+(b-a)*z/1.2;
       const rowHeight=S/8;
-      let score=0;
+      const scores=[0,0,0];
+      const include=i=>sample.value==='All seven'||(sample.value==='This star')===(i===active);
       for(let i=0;i<stars.length;i++){
         const [id,,,full,measured]=stars[i],[px,py]=coords[i],hot=i===active;
+        g.save();if(!include(i))g.globalAlpha=.48;
         const dir=[1,1,-1,-1,-1,1,1][i],r=min(S*.023,9)*(hot?1:.59),color=hot?gold:ink;
         const dy=i===4?-6:i===6?6:i===0?-8:0;
         halo(px,py,r*1.6,'ink',.73);dot(px,py,clamp(S*.0039,1.1,2.1),ink);
@@ -8436,7 +8542,8 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
         line(a,Y,b,Y,c('ink',.22));
         line(A,Y,B,Y,dim,hot?2.1:1.2);
         dot(B,Y,hot?3.9:2.7,gold);dot(A,Y,hot?5.8:4.5,cyan,hot?2:1.4);
-        score+=(full*factor-measured)**2;
+        g.restore();
+        if(include(i))for(let j=0;j<3;j++)scores[j]+=(full*j/2-measured)**2;
       }
       select=p=>{
         let j=0;
@@ -8467,7 +8574,9 @@ figure[data-demo="one-clock-too-many"] .stage { min-height: 290px; }
       line(scale(measured),Y,scale(predictionValue),Y,ink,2.2);
       halo(scale(measured),Y,17,'support',.65);
       dot(scale(measured),Y,4.1,gold);dot(scale(predictionValue),Y,7.4,cyan,2);
-      d.note('Star '+id+' misses by '+num(abs(predictionValue-measured),factor===.5?3:2)+'″. Total squared error for all seven stars is '+num(score,4)+' arcsec².');
+      const group=sample.value==='This star'?'Star '+id:sample.value==='Other six'?'Without star '+id:'All seven';
+      const best=['No bend','Half','Full'][scores.indexOf(min(...scores))];
+      d.note(group+' · squared error in arcsec². None '+num(scores[0],4)+' · Half '+num(scores[1],4)+' · Full '+num(scores[2],4)+'. '+best+' fits best. The selected star misses by '+num(abs(predictionValue-measured),factor===.5?3:2)+'″.');
     });
   });
 

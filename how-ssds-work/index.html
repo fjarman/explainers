@@ -728,8 +728,9 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <h3>Two ways to ask for data</h3>
 <p>How can a machine with that much housekeeping read nearly 15 gigabytes a second? Give five drives a 50 GB file. The race measures just the read side of a copy, using each model’s published sequential speed. It leaves out the time to write the destination. The clock speeds up after 15 seconds.</p>
 <figure class="demo" data-demo="hero" data-ratio="16:9"></figure>
-<p>The first drive needs 400 seconds. The last finishes in 3.4, about 118 times sooner. Now <a class="act" data-act="hero" data-set="job=reads">read a thousand scattered pieces</a>, asking for each only when the last arrives.</p>
-<p>For scattered reads, even the first SSD is about 140 times as fast as the hard disk. How much faster did SSDs get at this particular job? Among the drives with comparable figures, the fastest takes half as long as the first SSD. The maker of the fifth drive doesn’t publish a figure for this test. Watch what has to move inside each drive before it can return a single piece.</p>
+<p>For the hard disk, divide 50,000 MB by 125 MB/s. That gives 400 seconds. At 14,800 MB/s the last SSD takes 3.4 seconds. Would you expect the same 118-fold advantage if each piece of the file needed a separate request?</p>
+<p><a class="act" data-act="hero" data-set="job=reads">Read a thousand scattered pieces</a>, asking for each only when the last arrives. Now a delay of one millisecond per request adds a whole second to the race. The disk spends 12.7 seconds on those thousand reads. The first SSD needs about 0.091 seconds, a 140-fold gain. The fastest SSD with a comparable result halves that again. The fifth drive’s maker gives no figure for this test.</p>
+<p><a class="act" data-act="inside" data-call="read">Ask both drives for a file.</a> What has to move before the first byte can leave?</p>
 <figure class="demo" data-demo="inside" data-ratio="16:9"></figure>
 <p>The disk swings an arm and turns a platter. On the SSD board, a <strong>controller</strong> runs the drive, RAM holds working data and flash chips keep the file when power goes off. This drive answers in millionths of a second, or microseconds (µs). The disk needs thousandths, or milliseconds (ms).</p>
 <p>We’ll use the transistor from <a href="../how-cpus-work/index.html">How a CPU works</a> and the ideas of files and the kernel from <a href="../how-operating-systems-work/index.html">How an operating system works</a>. First, let’s take the lid off the hard disk.</p>
@@ -741,9 +742,9 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>First the arm moves the head to the right track. This <strong>seek</strong> takes 8.5 ms on average. The head is now over the right circle, but your bytes might be on the opposite side. Waiting for the <strong>rotation</strong> of the platter to bring them under the head takes half a turn on average, or 4.2 ms.</p>
 <p>Reading the 4 KB takes just 0.03 ms of the 12.7 ms total <strong>access time</strong>. <a class="act" data-act="disk-read" data-call="again">Try another place</a> and watch the two waits change. The time spent reading stays the same.</p>
 <h3>Spinning faster</h3>
-<p>The rotation looks like the easier wait to shorten: turn the platter faster. Choose a spin speed and watch where the last forty reads land:</p>
+<p>If we double the speed of the platter, which part of those 12.7 ms can we expect to halve? The dots mark the last forty reads.</p>
 <figure class="demo" data-demo="disk-rpm" data-ratio="16:9"></figure>
-<p>A read arrives at a random moment, so it waits anything from nothing to one full turn, and half a turn on average. At 5,400 turns a minute that average is 5.6 ms. At <a class="act" data-act="disk-rpm" data-set="rpm=15000">15,000</a> it is 2.0 ms, and that is where drive makers stopped. The arm's 8.5 ms is untouched, so this drive would still need about 10.5 ms a read: 95 reads a second where it now manages 79.</p>
+<p>At 7,200 rpm a full turn takes 60 seconds divided by 7,200, or 8.33 ms. Bytes that have just passed the head make us wait nearly that long. Bytes about to arrive cost almost nothing. That gives the 4.2 ms average. It rises to 5.6 ms at 5,400 rpm and falls to 2.0 ms at <a class="act" data-act="disk-rpm" data-set="rpm=15000">15,000 rpm</a>, where drive makers stopped. With the same arm we still pay 8.5 ms to seek. A read would take about 10.5 ms, enough for 95 reads a second instead of 79.</p>
 <h3>Two jobs</h3>
 <p>Those 79 reads a second are one of two very different numbers that describe the same disk. Once the arm is on a track, bytes stream off the platter at 125 MB/s. But every time the disk has to go somewhere else, it pays the full wait again. The slider sets how large each scattered piece is:</p>
 <figure class="demo" data-demo="disk-two-jobs" data-ratio="16:9"></figure>
@@ -751,7 +752,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>We’ll keep using both tests from the race. For <strong>the big copy</strong>, we read one 50 GB file from start to finish and count how many MB go by each second. For <strong>the small reads</strong>, we fetch a thousand scattered pieces of 4 KB one at a time and measure how long each takes. The second test is closer to what a computer often does in everyday use.</p>
 <p>And it does not ask politely, one read at a time. Applications send requests whenever they like, and the disk serves them one by one. Raise the rate at which they arrive:</p>
 <figure class="demo" data-demo="disk-queue" data-ratio="16:9"></figure>
-<p>As long as fewer than about 79 reads arrive each second, the disk can catch up. The queue stays short and requests wait a few tens of milliseconds. <a class="act" data-act="disk-queue" data-set="rate=100">Send 100 requests a second</a>. Each second the disk falls behind by another 21 requests. The animation runs ten times slower, so you’ll see about two extra requests join the queue each second. Every application that needs the disk has to wait in that queue.</p>
+<p><a class="act" data-act="disk-queue" data-set="rate=60" data-call="sample">Run ten seconds at 60 requests a second.</a> Arrivals are random. This run gets 561 requests and finishes 558, leaving three, including the one under the head. <a class="act" data-act="disk-queue" data-set="rate=100" data-call="sample">Repeat at 100 a second.</a> Now 955 arrive and 789 finish. Even if requests stopped now, clearing those 166 would take roughly two seconds.</p>
+<p>Reset to see the queue grow at a tenth of real speed. Over a long run it gains about 100 − 79 = 21 requests per second. A faster arm would help every request. Can we help only the ones at the back of the queue?</p>
 <h3>Twenty years of trying</h3>
 <p>Hard disks improved enormously, in every respect but this one. Here are two drives made twenty years apart. The newer one holds 2,500 times as much. How much sooner does it answer a read? Make a guess:</p>
 <figure class="demo" data-demo="access-gap" data-ratio="2:1"></figure>
@@ -759,7 +761,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Over those same twenty years, the rate of continuous reading rose 140 times. As manufacturers doubled the density of bits again and again, more data fit on the disk and more bits passed under the head each turn. Packing bits closer together did little to shorten the trip to the first byte.</p>
 <p>So people worked round it. Here are the three usual tricks: disks of the 15,000-turn kind just described, several disks side by side, and keeping recently used data in RAM:</p>
 <figure class="demo" data-demo="disk-tricks" data-ratio="16:9"></figure>
-<p>Each raises the number of reads a second. <a class="act" data-act="disk-tricks" data-set="disks=8">Eight disks</a> serve eight reads at once, 630 a second. A cache that <a class="act" data-act="disk-tricks" data-set="hits=90">answers nine reads in ten</a> brings the average wait down to 1.3 ms. But look at the last number in the readout. A read that has to go to a platter still takes 12.7 ms, or 5.7 ms on those 15,000-turn disks with their quicker arm, whatever else you buy.</p>
+<p><a class="act" data-act="disk-tricks" data-set="disks=8,fast=false,hits=0">Eight disks</a> serve eight reads at once, about 630 a second. Each still needs 12.7 ms. Now give <a class="act" data-act="disk-tricks" data-set="hits=90,fast=false,disks=1">one disk a cache that answers nine reads in ten</a>. Of ten reads, nine cost almost no time and one costs 12.7 ms. That’s 1.3 ms on average. Look at the last number. If your bytes missed the cache you still wait the full 12.7 ms, or 5.7 ms on the 15,000 rpm drives with a quicker arm.</p>
 <p>Imagine removing the arm and the motor. Every address could be reached electrically. But the disk has one virtue we need to keep. Unplug it overnight and your files are still there.</p>
 </section>
 <section id="02-cell">
@@ -771,7 +773,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <h3>A gate wired to nothing</h3>
 <p>The idea is to bury a second gate inside the insulator, a piece of conductor connected to nothing at all: a <strong>floating gate</strong>. The gate on top, the one we can reach, is now called the <strong>control gate</strong>. <span class="role-charge">Electrons</span> placed on the floating gate have nowhere to go, and since they repel other electrons, they work against the control gate's pull on the channel. Put some there:</p>
 <figure class="demo" data-demo="floating-gate" data-ratio="16:9"></figure>
-<p>Every electron raises the threshold a little. In a cell of the 1990s, about 6,200 of them raise it by one volt. This cell is built so that with nothing on its floating gate the threshold is −2 V. A threshold below zero means the cell is already on with 0 V on its control gate. <a class="act" data-act="floating-gate" data-set="charge=13000">Add 13,000 electrons</a> and the threshold passes 0 V: the cell is off, though nobody touched the control gate. This transistor with a floating gate is one <strong>cell</strong> of flash memory, and <span class="role-charge">the charge</span> on its floating gate is what it remembers.</p>
+<p>In a cell of the 1990s, about 6,200 electrons raise the threshold by one volt. <a class="act" data-act="floating-gate" data-set="charge=0,gate=0">Start with an empty floating gate.</a> Its threshold is −2 V. Even 0 V on the control gate is above that, so current flows. How many electrons would it take to push the threshold up to zero?</p>
+<p>Two volts take 12,400 electrons. <a class="act" data-act="floating-gate" data-set="charge=13000,gate=0">Add 13,000.</a> The threshold is now −2 + 13,000 ÷ 6,200 ≈ +0.1 V. The very same 0 V leaves the transistor off. This transistor is one <strong>cell</strong> of flash memory. What it remembers is the <span class="role-charge">charge</span> on its floating gate.</p>
 <p>Reading it takes one comparison. Here are two cells, one with few electrons and one with many. A <span class="role-signal">read voltage</span> goes on both control gates; move it along the axis:</p>
 <figure class="demo" data-demo="cell-read" data-ratio="16:9"></figure>
 <p>With the read voltage between the two thresholds, the empty cell conducts and the full one does not. By convention a cell that conducts is read as 1 and a cell that blocks as 0. Slide the read voltage <a class="act" data-act="cell-read" data-set="vread=-4">below both thresholds</a> or <a class="act" data-act="cell-read" data-set="vread=5">above both</a> and the two cells answer alike. A read only works if the read voltage sits in the gap.</p>
@@ -780,7 +783,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <figure class="demo" data-demo="tunnel" data-ratio="16:9"></figure>
 <p>At 6 V you would wait far longer than the universe has existed. At <a class="act" data-act="tunnel" data-set="gate=14">14 V</a> it takes hours, at 16 V a tenth of a second, and at <a class="act" data-act="tunnel" data-set="gate=18">18 V</a> sixteen millionths of a second. The electrons do not climb over the wall. They pass through it, which quantum mechanics allows when a barrier is thin and the <strong>field</strong> across it is strong, and which is called <strong>tunnelling</strong>.</p>
 <p>For the same voltage, a thinner layer gives a stronger electric field. Divide the voltage across the oxide by its thickness to get the field in millions of volts per centimetre (MV/cm).</p>
-<p>There are two insulating layers, one above the floating gate and one below. We need only the part of the voltage that falls across the lower one. I couldn’t find a measured fraction, so the model assumes half. With 18 V on the control gate, that gives 9 V across 10 nm of oxide, or 9 MV/cm.</p>
+<p>There are two insulating layers, one above the floating gate and one below. We need the voltage across the lower one. I couldn’t find a measured fraction, so the model assumes half. At 18 V on the control gate that leaves 9 V across 10 nm. Ten nanometres is a millionth of a centimetre. Dividing by that tiny distance gives 9 million volts per centimetre, or 9 MV/cm.</p>
 <p>The flow depends on the field extremely steeply: it grows ten million times between 7 and 10 MV/cm. That steepness is why one and the same oxide can hold a charge for years and let it through in a moment. There is a second effect, which will matter in section 4. Electrons already on the floating gate push back against newcomers, so the first electrons cross much sooner than the last. (The times in the figure come from a simple curve I fitted to that one measured fact, for a single cell on its own. Read them as orders of magnitude.)</p>
 <p>Pushing electrons into the floating gate is called <strong>programming</strong> the cell, and pulling them out is <strong>erasing</strong> it. (Programming a cell has nothing to do with writing software. From here on I call software an application, and keep the word program for flash.) Try both:</p>
 <figure class="demo" data-demo="cell-erase" data-ratio="16:9"></figure>
@@ -789,7 +792,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <h3>Power off</h3>
 <p>Now pull the plug. On the left is a cell of RAM, on the right our programmed flash cell. Move the first slider to let time pass:</p>
 <figure class="demo" data-demo="power-off" data-ratio="16:9"></figure>
-<p>The RAM cell is empty at once. The floating gate sits behind a wall with no field across it, and loses a handful of electrons a day. At two a day its threshold sinks by 1.2 V in ten years and the cell still reads as 0. <a class="act" data-act="power-off" data-set="leak=100,time=5">Let a hundred a day escape</a> and the bit is gone before the first year is out. How leaky the oxide is depends on the state it is in, which brings us to the catch.</p>
+<p>The RAM cell empties almost immediately on this clock. How much charge can the flash cell afford to lose? Its threshold starts at +2 V. Losing 12,400 electrons would bring it down to the read voltage of 0 V. At <a class="act" data-act="power-off" data-set="leak=2,time=7">two electrons a day for ten years</a> it loses about 7,300. The threshold falls 1.2 V and the bit survives. At <a class="act" data-act="power-off" data-set="leak=100,time=5">a hundred a day</a> the margin is gone in 124 days. We’ve assumed a constant leak. What could make an oxide leakier?</p>
 <p>Every trip through the oxide does it a little harm. Run a cell through more and more cycles of programming and erasing:</p>
 <figure class="demo" data-demo="cell-wear" data-ratio="16:9"></figure>
 <p>Some electrons get trapped in the oxide. They raise the threshold even after the cell is erased. The programmed threshold rises too, but more slowly. Watch the <span class="role-fail">margin</span> between the erased threshold and the read voltage shrink. When that gap closes, even an erased cell can block current and look programmed.</p>
@@ -807,7 +810,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>What if eight cells shared a single contact? Connect them end to end, with one contact to the bit line at the top and a connection to ground (0 V) at the bottom. Now we have a <strong>string</strong>. Any one of the eight cells can stop the current. How can we tell which one did?</p>
 <p>Apply the read voltage to the cell we want to read. Give the other seven a <strong>pass voltage</strong> high enough to exceed even the highest programmed threshold. This forces all seven to conduct. Pick a cell and see what happens as you lower the pass voltage.</p>
 <figure class="demo" data-demo="string-read" data-ratio="7:2"></figure>
-<p>With 6 V on the seven other word lines, those cells conduct whatever they hold, and the string conducts or not according to the chosen cell alone. <a class="act" data-act="string-read" data-set="pass=3">Drop the pass voltage to 3 V</a> and the two cells whose thresholds are 3 V and 3.5 V stay shut: now the string is blocked wherever you look, and every cell reads as 0.</p>
+<p><a class="act" data-act="string-read" data-set="select=3,pass=6">Read cell 3 with 6 V on the other gates.</a> Those seven all conduct. Cell 3 is erased, so it conducts at 0 V and we read 1. <a class="act" data-act="string-read" data-set="select=3,pass=3">Lower the other gates to 3 V.</a> Cells 5 and 8 have thresholds of 3 V and 3.5 V. Either can break the path. We read 0 even though the charge in cell 3 hasn’t changed.</p>
 <p>Here is what the chain buys and what it costs, in the figures that the makers specified for two real chips, one wired each way:</p>
 <figure class="demo" data-demo="nor-vs-nand" data-ratio="16:9"></figure>
 <p>The same area holds 100 cells where it held 40. The two wirings take their names from logic gates (the <a href="../how-cpus-work/index.html#02-gates">CPU page</a> builds both): a contact per cell is <strong>NOR</strong> flash, strings are <strong>NAND</strong> flash.</p>
@@ -820,14 +823,15 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <figure class="demo" data-demo="page-program" data-ratio="16:9"></figure>
 <p>A bit line held at 0 V keeps the channel under its cell at 0 V. The full field stands across the oxide and electrons tunnel in: that cell becomes a 0.</p>
 <p>To leave a cell alone, the chip raises its bit line by a few volts. The transistor connecting the string to that line conducts only when its gate voltage is well above the bit line voltage. Raising the line closes that gap and disconnects the string.</p>
-<p>Now the channel is electrically isolated. When the seven other word lines above it rise to about 10 V, they pull the channel up to about 8 V. What matters for tunnelling is the difference. The selected word line is at 18 V, just 10 V above the channel. At 10 V the clock in section 2 showed that practically no electrons could cross during a pulse. The cell keeps its 1.</p>
+<p>Once isolated, the channel can rise with the gates above it. The other seven word lines rise to about 10 V and pull it up to about 8 V. Compare two neighbours on the same 18 V word line. One sees 18 − 0 = 18 V between gate and channel, the other just 18 − 8 = 10 V. At 10 V the clock in section 2 barely budged during a pulse. That cell keeps its 1.</p>
 <p>All the cells of the page are handled by the same pulse, and that is where NAND gets its writing speed: the NAND chip in the comparison stores 2,048 bytes at a stroke where the NOR chip stores 32. <a class="act" data-act="page-program" data-call="shuffle">Load other data</a> and step through again to see different cells spared.</p>
 <p>Cells make pages, and it goes on from there. Zoom out, and switch between a chip of 2004 and one of today:</p>
 <figure class="demo" data-demo="zoom" data-ratio="16:9"></figure>
 <p>On the 2004 chip a page holds 2,048 bytes. Sixty-four pages form a <strong>block</strong> of 128 KB, and 1,024 blocks form the chip, 128 MB on one piece of silicon. Such a piece is called a <strong>die</strong>. <a class="act" data-act="zoom" data-set="era=today,level=5">A die today</a> holds about a terabit, 125 GB, in cells that store three bits each (section 8 explains how) and pages of up to 16 KB and blocks of several megabytes, and sixteen of them make a 2 TB drive. A page is what is read and programmed together. A block is what is erased together, for a reason the next section gives.</p>
 <p>What does the page cost an application that wants a single byte? Ask for more bytes with the slider:</p>
 <figure class="demo" data-demo="page-wait" data-ratio="5:2"></figure>
-<p>The first byte takes 25 µs on the NAND chip of the comparison, because the whole page has to be sensed before any of it can leave. After that each further byte follows in 0.025 µs, and <a class="act" data-act="page-wait" data-set="bytes=2048">the full page</a> is out in 76 µs. Flash deals in pages. Even so, that one byte arrives about 500 times sooner than from the hard disk of section 1.</p>
+<p>It takes 25 µs to sense a page into a row of temporary storage called a buffer. Each byte we take from there costs another 0.025 µs. For <a class="act" data-act="page-wait" data-set="bytes=2048,edge=false">the full page</a> we pay 25 + 2,048 × 0.025 = 76.2 µs. Even the first byte arrives about 500 times sooner than from the disk in section 1.</p>
+<p>Now ask for <a class="act" data-act="page-wait" data-set="bytes=2,edge=false">two adjacent bytes</a>. Can moving the start of the request nearly double the wait? <a class="act" data-act="page-wait" data-set="bytes=2,edge=true">Start at the very last byte of a page.</a> The transfer still costs 0.05 µs. To get the second byte we have to fill the buffer again, another 25 µs.</p>
 <p>The row of cells gives us the page from the opening picture. Reading one takes tens of microseconds. Now try reversing the operation. If you can select just one page to read, can you select just that page to erase?</p>
 </section>
 <section id="04-rules">
@@ -837,24 +841,24 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>All eight pages are <span class="role-free">empty</span>. The erase voltage does not travel along a word line. It goes on the silicon body under the cells, and all the cells of a block sit on one shared body. There is no way to erase one page. A block is, by its construction, the smallest thing that can be erased, and an erased block reads as all 1s.</p>
 <p>Then why erase at all? Why not program the new data straight over the old? Here are eight cells holding the letter A as eight bits. Choose another letter and program it on top:</p>
 <figure class="demo" data-demo="one-way" data-ratio="5:2"></figure>
-<p>Programming adds electrons. It can turn a 1 into a 0. Going from 0 back to 1 would mean removing electrons. <a class="act" data-act="one-way" data-call="program">Program B</a> over A and compare the bits one column at a time. Wherever either letter has a 0, the result has a 0. The resulting byte represents neither letter. To restore the missing 1s you’d have to erase the whole block.</p>
+<p><a class="act" data-act="one-way" data-set="want=B" data-call="overA">Program B over A.</a> Only the last two bits differ. A ends in <code>01</code>, B in <code>10</code>. Adding electrons clears the last bit. To set its neighbour to 1 we’d have to take electrons out. So we get <code>01000000</code>, the character @. Erase first and try B again. Starting from eight ones, any byte is within reach.</p>
 <h3>Slow, slower, slowest</h3>
 <p>The diagram in section 2 made programming look like one long pulse. Real cells fill at slightly different rates. A long pulse at full voltage would take them well past their target thresholds. Instead the chip starts with a short pulse at 14 V, checks every cell and gives only the ones still below target another pulse.</p>
 <p>Why raise the voltage for each pulse? The electrons added by the previous pulse repel the next ones. A small increase offsets this repulsion, so each pulse raises the threshold by roughly the same amount. Choose a step size and run the sequence.</p>
 <figure class="demo" data-demo="pulses" data-ratio="16:9"></figure>
-<p>With steps of 0.5 V the page needs ten pulses, from 14 V to 18.5 V, and its cells end up within half a volt of each other. <a class="act" data-act="pulses" data-set="stepv=0.25">Halve the step</a> and they land twice as close together, after twice as many pulses. Keep that trade in mind. It comes back in section 8, where being exact starts to matter a great deal.</p>
+<p>At <a class="act" data-act="pulses" data-set="stepv=0.5" data-call="finish">0.5 V per step</a> the last of the 64 cells passes the check on pulse ten, at 18.5 V. A cell that just missed on the previous pulse can overshoot by almost a whole step. <a class="act" data-act="pulses" data-set="stepv=0.25" data-call="finish">Halve the step.</a> Now the thresholds fit into a quarter of a volt, at the cost of twenty pulses. In section 8 we’ll have to fit several such groups side by side.</p>
 <p>So one chip has three speeds. Run the three operations in the same slow motion:</p>
 <figure class="demo" data-demo="three-times" data-ratio="5:2"></figure>
 <p>On the chip of 2004 that lends its timings to our toy drive, reading a page takes 25 µs, programming one takes 300 µs, and erasing a block takes 2 ms. Programming is 12 times slower than reading, and erasing 80 times. (These are the times the cells need. Carrying the bytes in and out, as in section 3, comes on top. And this is not the chip of that section's comparison, which erased in 0.5 ms.)</p>
 <h3>Doing it the disk's way</h3>
 <p>Now we can change one page the way a hard disk would, in place. Take a block that belongs to a single file, B, with page 5 to change. The whole block has to be saved first. Step through it:</p>
 <figure class="demo" data-demo="in-place" data-ratio="16:9"></figure>
-<p>The drive reads eight pages, erases the block and programs all eight pages again. That takes 4.6 ms, fifteen times the 0.3 ms needed to program a single page. <a class="act" data-act="in-place" data-set="cut=true,step=3">Cut the power just after the erase</a>. At that instant the only copy of the block is in volatile memory. You lose all eight pages, including the seven you never changed.</p>
+<p>Eight reads cost 8 × 25 = 200 µs. Add 2,000 µs to erase and 8 × 300 = 2,400 µs to program. That makes 4.6 ms, fifteen times the cost of programming one page. <a class="act" data-act="in-place" data-set="cut=true,step=3">Cut power just after the erase.</a> The only copy was in volatile memory. All eight pages are gone, including seven that never changed.</p>
 <p>On the real chip with 64 pages per block, the same update takes 22.8 ms. Even the hard disk could finish sooner.</p>
 <h3>A budget of erases</h3>
 <p>There is a fourth rule, and we have met it: the oxide wears. One program and one erase make a <strong>cycle</strong>, and a block is rated for a certain number of them. Choose a kind of cell and how often its block is rewritten:</p>
 <figure class="demo" data-demo="block-wear" data-ratio="16:9"></figure>
-<p>The one-bit cells of the 2000s were rated for 100,000 cycles. Smaller cells, and cells made to hold several bits (section 8), are rated for far fewer: about 1,000 for <a class="act" data-act="block-wear" data-set="kind=b3">three bits</a>. A block rewritten a hundred times a day would then last ten days.</p>
+<p>The one-bit cells of the 2000s were rated for 100,000 cycles. Smaller cells, and cells made to hold several bits (section 8), are rated for far fewer: about 1,000 for <a class="act" data-act="block-wear" data-set="kind=b3,daily=100">three bits</a>. A block rewritten a hundred times a day would then last ten days.</p>
 <p>A hundred rewrites a day is not far-fetched when every small change rewrites a whole block. Here is the entire toy drive, used the disk's way. File A is written once and left alone. File B is small and changes all the time. Each block's header counts its erases, and a toy block is rated for 100:</p>
 <figure class="demo" data-demo="hot-spot" data-ratio="16:9"></figure>
 <p>After 194 writes one of B's two blocks has been erased 100 times and <span class="role-fail">fails</span>. The other fourteen blocks have never been erased once. The drive is dead with nearly all of its life unused.</p>
@@ -863,9 +867,9 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <section id="05-map">
 <h2>The address stays put</h2>
 <p>The number 5 in our first diagram is an <strong>address</strong>. The computer can read it and write it. Only the drive needs to know the exact row of cells holding the data. Our model gives the computer one address per 4 KB page. A real logical block address (LBA) often names 512 bytes. That use of the word “block” is separate from the flash block we erase.</p>
-<p>The two blocks from the opening are now numbered 0 and 1. We’ve already used two pages of block 1 for addresses 8 and 9, and added an empty block 2. Read <code>0 · 5</code> as block 0, page 5. <a class="act" data-act="redirect" data-set="addr=5,step=1">Write the new version.</a> We’re down from 14 free pages to 13. Which version does the arrow still point to?</p>
+<p>Let’s number the opening blocks 0 and 1 and add an empty block 2. Of 24 pages, eight in block 0 and two in block 1 already hold addresses 0 through 9. That leaves 14 free. Read <code>0 · 5</code> as block 0, page 5. <a class="act" data-act="redirect" data-set="addr=5,step=1">Write a new version of address 5.</a> One more page is occupied. Does that change what a read returns?</p>
 <figure class="demo" data-demo="redirect" data-ratio="16:9"></figure>
-<p>The arrow still ends at the original. <a class="act" data-act="redirect" data-set="addr=5,step=2">Change row 5</a> to <code>1 · 2</code>. Now the old page is <span class="role-stale">stale</span>. The table is the <strong>map</strong>. <a class="act" data-act="redirect" data-set="addr=5,step=3">Read address 5 again.</a> We get the new version without erasing a single page. We still have 13 free pages.</p>
+<p>The arrow still ends at the original. <a class="act" data-act="redirect" data-set="addr=5,step=2">Change row 5</a> to <code>1 · 2</code>. Now the old page is <span class="role-stale">stale</span>. The table is the <strong>map</strong>. <a class="act" data-act="redirect" data-set="addr=5,step=3">Read address 5 again.</a> We get the new version without erasing a single page. We still have 13 free pages. Removing the arrow did nothing to the electrons in the old page.</p>
 <p>Between writes a page is <span class="role-free">free</span> if erased and ready to program, <span class="role-valid">valid</span> if the map points to it, or <span class="role-stale">stale</span> if it holds an old version. During the handover the dashed outline marks a new page waiting for its turn. The controller fills the <strong>write block</strong> one page at a time. The <strong>write pointer</strong> marks its next free page.</p>
 <p>Reading has to go through the map too, since data no longer sits where its address would suggest. Pick an address, then scramble things by overwriting a few:</p>
 <figure class="demo" data-demo="lookup" data-ratio="16:9"></figure>
@@ -873,7 +877,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <h3>Whatever the computer does</h3>
 <p>Now let the computer write as it pleases, and compare the bill with that of the last section. Choose a pattern of addresses:</p>
 <figure class="demo" data-demo="log-writes" data-ratio="16:9"></figure>
-<p>Watch the write pointer. It moves straight through the flash whether the computer sends addresses in order, picks them at random or writes to <a class="act" data-act="log-writes" data-set="pattern=same">the same four over and over</a>. Even in that last case, sixty-four writes program 64 pages in 19.2 ms without a single erase. Updating those four addresses in place would have meant programming 484 pages and erasing blocks 60 times. Now even writes to a single address spread over several blocks.</p>
+<p>Watch the write pointer. It moves straight through the flash even when we write <a class="act" data-act="log-writes" data-set="pattern=same" data-call="reset">the same four addresses over and over</a>. Sixty-four writes fill eight blocks. At 300 µs each that’s 19.2 ms without an erase.</p>
+<p>Where does the other counter get 484 pages? In place, the first four writes also find erased pages. Each of the next sixty needs an erase and eight page programs. That’s 4 + 60 × 8 = 484. The map has saved all sixty erases so far. We still have to deal with the old versions.</p>
 <p>The piece of the drive that does this is called the <strong>translation layer</strong> (in full, the flash translation layer, FTL). A patent that Amir Ban filed in 1993 describes it in so many words: a table turns the computer's addresses into places in the flash, and a rewrite goes to a place not yet written.</p>
 <h3>The price of the map</h3>
 <p>Early memory cards could not afford a row for every page, because their controllers had almost no RAM. They kept one row per block. Change one page under each kind of map:</p>
@@ -882,7 +887,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p><a class="act" data-act="block-vs-page" data-set="map=page">Give each page its own row</a> and you can redirect it independently. No neighbours move. The map now needs eight times as many rows. On a chip with 64 pages per block it needs 64 times as many.</p>
 <p>How long is that? One row per 4 KB of drive, four bytes a row:</p>
 <figure class="demo" data-demo="map-size" data-ratio="5:2"></figure>
-<p>The map is about a thousandth of the size of the drive. A 1 TB drive has 244 million addresses and a map of just under 1 GB, which is why an SSD carries its own RAM chip: Samsung's data sheets list 1 GB of it on a 1 TB drive and 2 GB on a <a class="act" data-act="map-size" data-set="size=3">2 TB drive</a>. Once RAM was cheap enough for that, around 2008, the page map won.</p>
+<p>A terabyte is a trillion bytes. Divide by 4,096 bytes per page to get about 244 million addresses. Four bytes apiece come to 977 MB, roughly a thousandth of the drive. Samsung lists 1 GB of RAM for a 1 TB model and 2 GB for a <a class="act" data-act="map-size" data-set="size=3">2 TB model</a>. By about 2008 RAM had become cheap enough to make page maps practical. Section 11 shows how a controller can manage with less.</p>
 <h3>The catch</h3>
 <p>All of this works by never cleaning up. Here is the toy drive holding three files, A, B and C, of 32 pages each. The computer is shown 96 addresses, and there are 128 pages of flash: the drive keeps the other 32 to itself, and you are about to see why. File B keeps changing:</p>
 <figure class="demo" data-demo="fills-up" data-ratio="16:9"></figure>
@@ -890,10 +895,13 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="06-collect">
 <h2>The cost of getting space back</h2>
-<p>Imagine the drive has one empty block left. You could fill it with eight more writes. Where would you put the pages that still matter when the next erase comes due? This is why the controller starts reclaiming space early. Watch what it does with an old block containing just three current pages.</p>
+<p>Back up to a moment before the drive ran out of space. Block 9 already holds pages 77 and 3. We have six free slots. Block 5 has five stale pages and three we still need. Could we fit six more writes before erasing it?</p>
 <figure class="demo" data-demo="collect-step" data-ratio="16:9"></figure>
 <p><a class="act" data-act="collect-step" data-set="step=1">Copy the three valid pages.</a> Follow address 12. For the moment its row still reads <code>5 · 1</code>. <a class="act" data-act="collect-step" data-set="step=2">Switch the map.</a> A read of 12 now goes to <code>9 · 2</code>. Only now can we safely erase block 5. Eight pages become free there. Three were used for the copies, so we can take five new writes.</p>
-<p>This took 2,975 µs, mostly for the erase. The whole operation is called <strong>garbage collection</strong>, or collection for short. The block chosen for erasure is the <strong>victim</strong>.</p>
+<p>Each copy takes 25 µs to read and 300 µs to program. Three copies and an erase take 3 × 325 + 2,000 = 2,975 µs. The whole operation is called <strong>garbage collection</strong>, or collection for short. The block chosen for erasure is the <strong>victim</strong>.</p>
+<p>Try it again with just these two blocks available. Each plus sign is a new write to an unrelated address. <a class="act" data-act="copy-room" data-set="early=3,collect=false">Spend three slots first.</a> Where can 12, 40 and 41 go?</p>
+<figure class="demo" data-demo="copy-room" data-ratio="16:9"></figure>
+<p><a class="act" data-act="copy-room" data-set="early=3,collect=true">Collect now.</a> The last three slots take the copies. Erasing block 5 takes us from three free pages to eight. <a class="act" data-act="copy-room" data-set="early=4,collect=true">Accept a fourth write first</a> and we’re stuck with two slots. No safe order of moves can make three pages fit. That’s why the controller starts early.</p>
 <p>Which block should that be? Here are five full blocks with different numbers of valid pages. Choose one and collect it:</p>
 <figure class="demo" data-demo="victim" data-ratio="2:1"></figure>
 <p>Every valid page in the victim costs a copy and is a page not gained. A block with one valid page yields seven free pages for 2.3 ms of work. A block with <a class="act" data-act="victim" data-set="block=4">seven valid pages</a> yields one page for 4.3 ms, and a block that is all valid costs 4.6 ms and yields nothing. So the drive keeps count of the valid pages in every block and takes the block with the fewest.</p>
@@ -904,9 +912,9 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>The strip below shows how long each write took. Most finished in 0.3 ms. About one in nine arrived when the drive was short of free blocks. Those writes took 6 to 16 ms because they had to wait for one or more rounds of collection.</p>
 <p>The setting that matters most is how much of the flash the drive keeps to itself. So far the computer has been shown 12 blocks' worth of addresses out of 16. Change that:</p>
 <figure class="demo" data-demo="spare" data-ratio="16:9"></figure>
-<p>Let the computer use <a class="act" data-act="spare" data-set="shown=8">half the flash</a> and write amplification falls to 1.3. Let it use <a class="act" data-act="spare" data-set="shown=14">14 blocks out of 16</a> and the ratio rises to 6.5. Why does leaving space unused save so much work?</p>
+<p>Let the computer use <a class="act" data-act="spare" data-set="shown=8" data-call="finish">half the flash</a> and write amplification falls to 1.3. Let it use <a class="act" data-act="spare" data-set="shown=14" data-call="finish">14 blocks out of 16</a> and the ratio rises to 6.5. Why does leaving space unused save so much work?</p>
 <p>The more space the controller has in reserve, the longer it can wait before reclaiming a block. While it waits, the computer overwrites more addresses and more pages in that block go stale. With half the flash spare, the controller has to copy just 1.7 valid pages per block on average. With only two blocks spare, it has to copy 6.8.</p>
-<p>The flash a drive holds back is its <strong>spare space</strong> (the trade says over-provisioning). Every SSD has some. A drive sold as 128 GB shows the computer 128 billion bytes, while its flash, made in powers of two, holds 137 billion. That difference alone is 7.4 %.</p>
+<p>Flash held back this way is <strong>spare space</strong>, also called over-provisioning. Mind the denominator. The diagram gives the fraction of all the flash. Drive makers can also quote the extra space relative to what you buy. A drive sold as 128 GB might contain 128 × 2³⁰ bytes, about 137.44 GB. The extra 9.44 GB is 7.4% of 128 GB and 6.9% of the flash.</p>
 <p>With so little, and writes spread evenly over every address, a published analysis puts write amplification at about 6.6. (The toy reached 6.5 with more spare space than that. Among sixteen blocks, the one being written and the free ones held in reserve take up most of the spare space. Among thousands they are next to nothing.) Evenly spread writes are a hard case, and the rest of this section is about why real use is kinder.</p>
 <h3>Why a new drive is fast</h3>
 <p>Collection only begins when free pages are short. Start again with a drive that has never been written:</p>
@@ -914,7 +922,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>While free pages last, every write is one page programmed: 300 µs. Once each page has been used, collection starts and the drive takes fewer writes a second: the line in the chart falls. It levels off at what is called the drive's <strong>steady state</strong>, the red line. A write then takes 1,418 µs on average, 4.7 times as long. (The run in the figure is too short to get all the way there.)</p>
 <p>Early consumer SSDs showed this. A report of February 2009 on drives built round one cheap controller says that their performance "degrades significantly over time as the drive is used", and that under heavy use they made applications "hiccup and hang".</p>
 <h3>What the drive is not told</h3>
-<p>The file system knows which pages belong to file C. The drive knows only their addresses. Suppose the file system removes C from its directory and says nothing to the drive. <a class="act" data-act="trim" data-set="trim=false" data-call="delete">Delete C without telling the drive.</a> How many of its 32 pages will the controller still copy?</p>
+<p>The file system knows which pages belong to file C. The drive knows only their addresses. <a class="act" data-act="trim" data-set="trim=false" data-call="delete">Remove C from the directory without telling the drive.</a> How many of its 32 pages would the controller still have to save if it collected their blocks?</p>
 <figure class="demo" data-demo="trim" data-ratio="16:9"></figure>
 <p>All 32 remain in the map. Watch the counts under the picture. They come from a second copy of the model running faster. Add the copies to the computer’s writes, then divide by those writes. The ratio settles near 2.5. <a class="act" data-act="trim" data-set="trim=true" data-call="delete">Delete C again and send TRIM.</a></p>
 <p>With <strong>TRIM</strong>, the computer tells the drive which addresses it no longer needs. The controller clears their rows in the map and marks the pages stale. It erases nothing yet. The saving comes at the next collection, when it can skip those pages. Write amplification drops to 1.3. Windows has sent TRIM since Windows 7 in 2009. Linux gained support between late 2008 and 2010.</p>
@@ -928,19 +936,19 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>File A fills 64 pages with photos. File B is a database whose 16 pages keep changing. The photos are <strong>cold</strong> data, the database is <strong>hot</strong>. Watch each block’s <strong>erase count</strong> above the pages and on the bars below. Our model gives each block 100 erases. Does redirecting writes spread them evenly?</p>
 <figure class="demo" data-demo="wear-uneven" data-ratio="16:9"></figure>
 <p>B's writes go round and round the eight blocks that do not hold photos. Those blocks are collected and erased again and again while the eight under the photos stay at zero. The first block reaches its limit after 5,131 writes. That is 26 times better than the 194 of section 4, and it still leaves half the drive unworn when the drive is finished.</p>
-<p>Two more ideas fix it. Compare all four ways of running this drive:</p>
+<p>We’ll stop each run when the first block reaches 100 erases. Would you pick the policy with the fewest internal copies, or the one that uses the largest share of those 1,600 possible erases?</p>
 <figure class="demo" data-demo="wear-policies" data-ratio="16:9"></figure>
 <p>Try the simplest rule first. Whenever the controller needs a new block, it chooses the free one with the fewest erases. This spreads wear among the available blocks without any extra copying. The drive lasts 6,099 writes. Why are half the bars still empty? The blocks holding the photos never appear on the list of free blocks.</p>
 <p>Now <a class="act" data-act="wear-policies" data-set="policy=static">move the photos occasionally</a>. All sixteen blocks end up with between 89 and 100 erases, and the drive lasts 8,188 writes. Spreading erases across blocks like this is called <strong>wear levelling</strong>.</p>
 <p>The move itself looks wasteful, since it copies data that nobody changed. Step through one:</p>
 <figure class="demo" data-demo="cold-move" data-ratio="16:9"></figure>
-<p>Look for a block of photos with a much lower erase count than the most worn block. The controller copies the photos into a free block that has already been erased many times. The photos rarely change, so that worn block can go a long time without another erase. The controller can now use the fresher block for the busy database.</p>
-<p>One move costs eight copies and an erase, 4.6 ms, and this is why write amplification rose from 1.02 to 1.44 in the last figure. (Both are far below the 2.5 of section 6, because here only sixteen pages keep changing, with half the drive to move around in.) On the toy the drive moves when the gap exceeds ten erases. Real drives do the same kind of thing, with thresholds their makers do not publish.</p>
+<p><a class="act" data-act="cold-move" data-set="step=0">Compare counts 2 and 14.</a> Their gap of 12 beats our threshold of ten erases. Which block should get the photos? <a class="act" data-act="cold-move" data-set="step=3">Check where they landed.</a> The one with 14 erases can now rest. The block that started at two has been erased a third time and is taking new database writes.</p>
+<p>Moving eight unchanged pages and erasing their old block costs 4.6 ms. Write amplification rises from 1.02 to 1.44. The payoff is another 8,188 − 6,099 = 2,089 writes before the first failure. Both ratios are smaller than the 2.5 in section 6 because only sixteen pages keep changing here. Real drives also move cold data, with thresholds their makers don’t publish.</p>
 <h3>How long is a lifetime</h3>
 <p>With wear spread evenly, a drive's life is a short sum. Set the three quantities that go into it:</p>
 <figure class="demo" data-demo="lifetime" data-ratio="5:2"></figure>
 <p>A drive’s <strong>endurance</strong> tells you how much data the computer can write before the cells wear out. Imagine filling a 1 TB drive repeatedly. If every cell lasts 1,500 cycles, multiply the capacity by that count to get the total amount the flash can accept. Some of that goes on internal copies. Divide by the write amplification, here 2.5, and the computer can write 600 TB.</p>
-<p>For the 1 TB Samsung 990 PRO, the warranty ends at 600 TB written or five years, whichever comes first. Samsung doesn’t disclose the cycle count. I chose 1,500 cycles and an amplification of 2.5 as one combination that fits. At 20 GB a day it would take 82 years to reach 600 TB. Even at <a class="act" data-act="lifetime" data-set="daily=50">50 GB a day</a> it would take 33. This calculation tells you when you’d hit the write limit. It can’t predict how long the drive will work.</p>
+<p>For the 1 TB Samsung 990 PRO, the warranty ends at 600 TB written or five years, whichever comes first. Samsung doesn’t disclose the cycle count. I chose 1,500 cycles and an amplification of 2.5 as one combination that fits. At 20 GB a day it would take 82 years to reach 600 TB. Even at <a class="act" data-act="lifetime" data-set="cycles=1500,wa=2.5,daily=50">50 GB a day</a> it would take 33. This calculation tells you when you’d hit the write limit. It can’t predict how long the drive will work. To reach it in five years would take 600,000 ÷ (5 × 365) ≈ 329 GB every day.</p>
 <p>The end, when it comes, is gradual. Here are 64 blocks of a worn drive, eight of them set aside as spares. (They are part of the flash the drive keeps to itself, the spare space of section 6.) Raise the wear:</p>
 <figure class="demo" data-demo="bad-blocks" data-ratio="16:9"></figure>
 <p>Blocks do not all give out at the same count. A flash chip may even leave the factory with up to 2 % of its blocks marked bad. When a block <span class="role-fail">fails</span>, the drive retires it and brings in a spare, and the computer notices nothing. When the spares are gone, the drive can no longer hide a failure. Its last resort is to stop accepting writes and only read, and the health log of section 14 has a flag for that state.</p>
@@ -955,13 +963,13 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Why humps and not sharp lines? Because of the staircase of pulses from section 4. Program a page and watch where its cells stop:</p>
 <figure class="demo" data-demo="landing" data-ratio="16:9"></figure>
 <p>As soon as a pulse pushes a cell’s threshold past the target, the chip stops sending that cell pulses. Some cells just reach the target. Others overshoot by nearly a full step. That makes the hump about as wide as one step.</p>
-<p>For two bits per cell, a step of 64 units leaves room between humps. Switch to <a class="act" data-act="landing" data-set="bits=3">three bits</a> and the same humps run together. A <a class="act" data-act="landing" data-set="bits=3,stepu=32">step of 32</a> separates them again. The extra precision takes about twice as many pulses, which is why programming slows down.</p>
+<p>For two bits per cell, a step of 64 units leaves room between humps. Switch to <a class="act" data-act="landing" data-set="bits=3,stepu=64">three bits</a> and the same humps run together. A <a class="act" data-act="landing" data-set="bits=3,stepu=32">step of 32</a> separates them again. The extra precision takes about twice as many pulses, which is why programming slows down.</p>
 <p>Where humps do run into each other, a cell out in the tail of its hump lies on the wrong side of a read voltage and is taken for a cell of the next level. Make the humps wider and narrower:</p>
 <figure class="demo" data-demo="misread" data-ratio="16:9"></figure>
-<p>The share of wrong bits among all the bits read is the <strong>raw error rate</strong>, and it reacts violently to crowding. The slider sets a hump's spread, which is about a quarter of its full width. With three bits and a spread of 10 units, 4 bits in 10,000 are wrong. Give the same humps to <a class="act" data-act="misread" data-set="bits=2">two bits</a> and fewer than one bit in ten billion is wrong. With <a class="act" data-act="misread" data-set="bits=4">four bits</a> it is 26 in 1,000. (The figure treats every hump as a bell curve, which real humps only roughly are.)</p>
+<p>The share of wrong bits among all the bits read is the <strong>raw error rate</strong>, and it reacts violently to crowding. The slider sets a hump's spread, which is about a quarter of its full width. With three bits and a spread of 10 units, 4 bits in 10,000 are wrong. Give the same humps to <a class="act" data-act="misread" data-set="bits=2,width=10">two bits</a> and fewer than one bit in ten billion is wrong. With <a class="act" data-act="misread" data-set="bits=4,width=10">four bits</a> it is 26 in 1,000. (The figure treats every hump as a bell curve, which real humps only roughly are.)</p>
 <p>Which bits should each level stand for? It matters more than it seems. Here are the eight levels of a three-bit cell with their bits written above them:</p>
 <figure class="demo" data-demo="gray-code" data-ratio="16:9"></figure>
-<p>The bits are assigned so that neighbouring levels differ in exactly one bit, an order known as a <strong>Gray code</strong>. The usual mistake, a cell taken for its neighbour, then costs one wrong bit. <a class="act" data-act="gray-code" data-set="gray=false,slip=3">Number the levels in plain binary</a> and the slip from level 3 to level 4 turns 011 into 100: three wrong bits from one small error.</p>
+<p>Read the columns at levels 3 and 4 from top to bottom. <a class="act" data-act="gray-code" data-set="gray=false,slip=3,page=p3">In plain binary</a> a slip by one level turns 011 into 100. All three bits change. <a class="act" data-act="gray-code" data-set="gray=true,slip=3,page=p3">Keep the same slip and change the labels.</a> Now 101 becomes 100. Only the bottom bit changes. An ordering that does this for every neighbouring pair is a <strong>Gray code</strong>.</p>
 <p>Read across just one row of bits in the diagram. Each time the bit changes between neighbouring levels, the chip needs a read voltage there to tell them apart. Count the changes. The third bit needs one comparison, the second needs two and <a class="act" data-act="gray-code" data-set="gray=true,page=p1">the first needs four</a>.</p>
 <p>Why read just one bit of a cell? All the first bits along a word line make up one page, all the second bits make up another, and the third bits make up a third page. The chip can read each page independently. The page that needs fewer comparisons is quicker to read.</p>
 <p>So what does a bit cost? These times come from a study that measured 45 chips, and are its fitted curves read off for cells 25 nm across. Program a page in each:</p>
@@ -970,31 +978,33 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <h3>Smaller cells, less room</h3>
 <p>Until about 2014 flash grew cheaper the way all chips do, by making the cells smaller on the flat surface of the silicon: flat flash, as I will call it. Two things squeezed the humps harder with every shrink. The first is the cell next door. Floating gates stand so close together that each one feels the charge on its neighbours. The cell in the middle here is finished. Now program the cell above it:</p>
 <figure class="demo" data-demo="neighbours" data-ratio="16:9"></figure>
-<p>Watch the middle cell even though only the row above it is being programmed. In cells 15 to 19 nm across, raising the thresholds of the three cells above by 200 units shifts the middle cell’s threshold by 30. That’s almost half of the 64 units available to a level in a three-bit cell. In the previous generation, with <a class="act" data-act="neighbours" data-set="node=2y">cells a little over twenty nanometres across</a>, the shift was just 17.</p>
-<p>Try programming <a class="act" data-act="neighbours" data-set="node=1x,twopass=true">in two passes</a>. The first pass brings each cell close to its target. By the time the chip makes its final adjustments, most of the disturbance from the neighbours has already happened.</p>
+<p>Watch the middle cell even though only the row above it is being programmed. In cells 15 to 19 nm across, raising the thresholds of the three cells above by 200 units shifts the middle cell’s threshold by 30. That’s almost half of the 64 units available to a level in a three-bit cell. In the previous generation, with <a class="act" data-act="neighbours" data-set="node=2y,move=200,twopass=false">cells a little over twenty nanometres across</a>, the shift was just 17.</p>
+<p>Try programming <a class="act" data-act="neighbours" data-set="node=1x,move=200,twopass=true">in two passes</a>. The first pass brings each cell close to its target. By the time the chip makes its final adjustments, most of the disturbance from the neighbours has already happened.</p>
 <p>The second is how little charge there is to divide. Shrink the cell:</p>
 <figure class="demo" data-demo="electrons" data-ratio="16:9"></figure>
-<p>A cell of the 1990s had about 25,000 electrons between empty and full (6,200 a volt, over 4 V). The small flat cells of the 2010s, from 25 nm down, have about 100. Share those among the eight levels of a three-bit cell and neighbouring levels are 14 electrons apart. Losing five electrons meant nothing to the old cell. Here it is a third of the way to the next level.</p>
+<p>Our 1990s cell held about 25,000 extra electrons when full, 6,200 per volt over 4 V. In the 2010s a flat cell 25 nm across or smaller held about 100. Count the gaps from empty to full. Eight levels leave seven gaps, so neighbours are only 100 ÷ 7 ≈ 14 electrons apart. Losing five electrons moves a cell more than a third of the way to its neighbour.</p>
 <p>Finally, the wear that shifted thresholds in section 2 also widens every hump. Raise the cycle count:</p>
 <figure class="demo" data-demo="worn-humps" data-ratio="16:9"></figure>
 <p>All humps widen at the same pace, but the more of them share the range, the sooner they overlap too far. In this model two-bit cells pass the line at about 3,000 cycles and three-bit cells at about 1,000, while <a class="act" data-act="worn-humps" data-set="bits=4,cycles=0">four-bit cells</a> of this size are on it from the first cycle. The line is a raw error rate of 1 in 1,000, about as much as a drive of that time could put right (how is the subject of the next section). (Those cycle counts are the ratings of flat cells of 15 to 19 nm, and I tuned the model to meet them.)</p>
-<p>Two bits in a cell were demonstrated in 1998. Three-bit cells reached consumer SSDs in 2012 and four-bit cells in 2018. Each step made flash cheaper per gigabyte and pushed the humps closer. With three bits in a small cell they touch, and every read of such a page comes back with some of its bits wrong.</p>
+<p>Two bits in a cell were demonstrated in 1998. Three-bit cells reached consumer SSDs in 2012 and four-bit cells in 2018. Each step lowered the price per gigabyte. How often can a whole page escape a mistake when even one bit in a thousand is wrong?</p>
 </section>
 <section id="09-errors">
 <h2>Reading an uncertain signal</h2>
 <p>A 16 KB page holds 131,072 bits. Suppose the cells of a worn block misread one bit in a thousand. Would you expect to see even one perfectly clean page? Read a few before the controller gets to correct them.</p>
 <figure class="demo" data-demo="every-read" data-ratio="16:9"></figure>
-<p>About 131 bits are <span class="role-fail">wrong</span>. <a class="act" data-act="every-read" data-call="read">Read another page</a> and other bits are wrong, about as many of them. Fresh 3D cells (section 10), measured in a study of 2018, came out at 1 to 4 in 10,000, which is still 13 to 52 wrong bits in every page. A flash chip does not return what it was given. Everything a drive hands to the computer has been repaired on the way out.</p>
+<p>131,072 × 0.001 gives about 131 <span class="role-fail">wrong</span> bits on average. <a class="act" data-act="every-read" data-set="rate=3" data-call="read">Read another page.</a> The count varies, and so do the positions. Even the fresh 3D cells in a 2018 study gave 1 to 4 errors per 10,000 bits, an average of 13 to 52 per page this size. How can the controller find them without a second copy of the page?</p>
 <h3>Bits that point at mistakes</h3>
 <p>The repair relies on extra bits stored with the data and computed from it in such a way that a mistake gives away its position. The smallest useful example has four data bits and three <strong>check bits</strong>. Each check bit covers its own group of four positions and is set so that the number of 1s in the group is even. Make a bit wrong with the first slider:</p>
 <figure class="demo" data-demo="hamming" data-ratio="16:9"></figure>
-<p>With one wrong bit, every group containing it has an odd number of ones. Add the numbers of the checks that failed. That sum gives you the position of the wrong bit. This works because each of the seven positions belongs to a unique combination of groups. The failed checks spell out its position in binary. Once you know which bit is wrong, flip it.</p>
+<p><a class="act" data-act="hamming" data-set="a=5,b=0">Flip bit 5 alone.</a> Checks 1 and 4 include it, so each now sees an odd number of ones. Check 2 still sees an even count. Add the failed checks, 1 + 4 = 5. This works because each position belongs to a different combination of groups. The failed checks spell out the position in binary. Flip that bit back.</p>
 <p>This scheme is an <strong>error-correcting code</strong>. The data and its check bits together form a <strong>codeword</strong>. Recovering the original data from that codeword is called <strong>decoding</strong>.</p>
-<p>Now <a class="act" data-act="hamming" data-set="a=5,b=3">flip a second bit</a>. The two mistakes together produce the same pattern of failed checks as a single mistake in a third position. The decoder flips that perfectly good bit and we end up with three errors. Every code has a limit on how many errors it can reliably correct. Beyond it, an attempted correction can make things worse.</p>
+<p>Now <a class="act" data-act="hamming" data-set="a=5,b=3">flip bit 3 as well.</a> It belongs to groups 1 and 2. Group 1 has seen two flips, so it looks even again. Only checks 2 and 4 fail. The decoder adds them and flips bit 6, which was right. We end up with three errors. This code guarantees correction of just one.</p>
 <p>The codes in SSDs work the same way on a larger scale: a codeword carries about 1 KB of data and enough check bits to locate dozens of wrong bits. Here are 200 such codewords. Raise the error rate:</p>
 <figure class="demo" data-demo="budget" data-ratio="16:9"></figure>
-<p>This code can correct up to 40 wrong bits in each codeword. At an error rate of 1 in 1,000 the average is nine wrong bits. Only two or three codewords in a million billion would have more than 40.</p>
-<p>Raise the rate to <a class="act" data-act="budget" data-set="rate=3">3 in 1,000</a> and one codeword in 200 is beyond repair. At <a class="act" data-act="budget" data-set="rate=5">5 in 1,000</a> it’s two in three. Even a small increase can suddenly leave many codewords unreadable. That’s why the controller tries to keep every page well below the limit. This code needs about 560 check bits for each 8,192 bits of data.</p>
+<p>Our model protects 8,192 data bits with 569 extra bits, 8,761 bits in all. At one error in a thousand that’s about nine wrong bits per word. A decoder that can fix 40 has ample room. If errors occur independently, only two or three words in a million billion would exceed 40.</p>
+<p>At <a class="act" data-act="budget" data-set="t=40,rate=3">three in a thousand</a>, about 4.6 words per thousand exceed the limit. We see one in this sample of 200. At <a class="act" data-act="budget" data-set="t=40,rate=5">five in a thousand</a> roughly two thirds exceed it. Now keep the total fixed. How many ways can you divide 80 errors between two words so both decode?</p>
+<figure class="demo" data-demo="split-errors" data-ratio="16:9"></figure>
+<p><a class="act" data-act="split-errors" data-set="first=40">Forty in each</a> is the only solution. <a class="act" data-act="split-errors" data-set="first=41">Move one error.</a> The second decoder has one correction to spare, but its check bits contain no information about the first word. A failed attempt here means we need another way to read that word.</p>
 <h3>Data that will not sit still</h3>
 <p>Staying inside the budget would be easy if the humps stayed where they were written. They do not. Charge leaks, as in section 2, and it leaks fastest from the fullest cells. Let time pass for a block that has been through 1,000 cycles:</p>
 <figure class="demo" data-demo="drift" data-ratio="16:9"></figure>
@@ -1026,15 +1036,15 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Stacking would be no bargain if each layer had to be made the way a chip is made, with its own round of printing a pattern and etching it. It does not. Build a stack:</p>
 <figure class="demo" data-demo="build-stack" data-ratio="16:9"></figure>
 <p>The manufacturer deposits one continuous film on top of another. A mask on top of the stack marks where material should be removed. One etching step cuts <strong>holes</strong> through the entire stack. Three thin coatings line each hole from top to bottom, then silicon fills it to form the channel.</p>
-<p>Follow one hole down through the stack. The same etch and coatings help form a cell at every layer the hole crosses. Adding another layer is relatively cheap because it shares those steps with all the others.</p>
+<p><a class="act" data-act="build-stack" data-set="step=5">Count the cells.</a> Follow one hole down through eight plates to find eight cells on the same string. Now follow one plate sideways. It meets both holes and supplies a gate to each. Two holes times eight plates gives sixteen cells. Another plate would add two cells while sharing the etch and coatings.</p>
 <p>Look at the middle coating in the close-up. This cell has no floating gate. Its charge is kept in a thin layer of insulator that holds electrons in traps, a <strong>charge-trap layer</strong>. Why an insulator is the better place shows when the oxide has a flaw. Switch one on:</p>
 <figure class="demo" data-demo="trap-vs-gate" data-ratio="16:9"></figure>
 <p>A floating gate is a conductor. Its electrons move about freely, so one leaky spot in the oxide drains all of them. In an insulator each electron stays where it was put, and a flaw lets out only the few right beside it. Most 3D flash is built this way, though one pair of makers kept floating gates in their 3D chips for years. Charge-trap cells do have a habit of their own: they lose a little charge during the first hours after programming, and the drive has to allow for it.</p>
 <h3>Deeper and deeper</h3>
 <p>What stops a maker from stacking a thousand layers? Mostly the hole. Add layers:</p>
 <figure class="demo" data-demo="deep-hole" data-ratio="4:3"></figure>
-<p>Through 128 layers, a hole extends 6 to 8 micrometres down. A micrometre (µm) is a thousand nanometres. The opening is just 120 nm across, so the hole is 50 to 67 times as deep as it is wide. Imagine trying to keep it that same width all the way to the bottom.</p>
-<p>A deeper hole takes longer to etch, and the coatings still have to reach the bottom evenly. The tension in so many films can even bend the wafer, the thin disc of silicon on which chips are made. Manufacturers split tall stacks into <a class="act" data-act="deep-hole" data-set="layers=256,decks=2">two or three decks</a>, etch each separately and align the holes where the decks meet.</p>
+<p>At <a class="act" data-act="deep-hole" data-set="layers=128,decks=1">128 layers</a> the model uses 55 nm per layer. That gives 7,040 nm, or 7.04 micrometres (µm), within the published range of 6 to 8 µm. Divide by the width of 120 nm. The hole is nearly 59 times as deep as it is wide. <a class="act" data-act="deep-hole" data-set="layers=256,decks=1">Double the layers.</a> How could we keep the depth of each cut the same?</p>
+<p>A deeper hole takes longer to etch, and the coatings still have to reach the bottom evenly. The tension in so many films can even bend the wafer, the thin disc of silicon on which chips are made. Manufacturers split tall stacks into <a class="act" data-act="deep-hole" data-set="layers=256,decks=2">two or three decks</a>, etch each separately and align the holes where the decks meet. Two decks of 128 layers bring us back to 7.04 µm per cut. The difficulty has moved to the joint.</p>
 <p>Layers are what the makers now race on. Move through the generations:</p>
 <figure class="demo" data-demo="layer-race" data-ratio="16:9"></figure>
 <p>From 24 layers in 2013 the stacks have grown to <a class="act" data-act="layer-race" data-set="layers=400">more than 400</a> in a chip presented in 2025. A square millimetre of silicon held about 4 gigabits in the generation of 64 layers and holds 28 in that chip, seven times as much. The gain came almost wholly from more layers.</p>
@@ -1048,7 +1058,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <h2>Inside the controller</h2>
 <p>Can a slow die deliver four pages in the time it takes to read one? Divide it into four <strong>planes</strong>. Each is an array of blocks with its own sensing circuits. In this chip all four can read or program a page at once.</p>
 <figure class="demo" data-demo="one-die" data-ratio="16:9"></figure>
-<p>A plane reads a page in about 45 µs, inside the range published for such dies. With all four planes reading, 64 KB leave the die every 45 µs, about 1.4 GB/s. <a class="act" data-act="one-die" data-set="job=write">Writing</a> three bits to a cell, the die manages 0.19 GB/s, a record when it was shown early in 2023.</p>
+<p>A plane reads a page in about 45 µs, inside the range published for such dies. With all four planes reading, 64 KB leave the die every 45 µs, about 1.4 GB/s. <a class="act" data-act="one-die" data-set="job=write,planes=4">Writing</a> three bits to a cell, the die manages 0.19 GB/s, a record when it was shown early in 2023.</p>
 <p>The box of the newest drive in the race at the top of the page says 14.8 GB/s for reading and 13.4 GB/s for writing. Eleven such dies would be needed to read that fast, and seventy-one to write that fast. (Makers do not say which dies are in their drives. The die here is assembled from published figures of several, with a page of 16 KB assumed, and stands for all of them through this section.)</p>
 <h3>Many hands</h3>
 <p>To reach those speeds the drive needs many dies working at once. The controller divides the requests among them. It’s a chip with a few processor cores running the firmware that does the work we’ve followed since section 5. It maintains the map, reclaims space, spreads wear and corrects errors. Add dies and watch how the controller shares out a write.</p>
@@ -1056,7 +1066,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Each die works on its own share and the speeds add up. Sixteen dies, a 2 TB drive, write about 3 GB/s between them. <a class="act" data-act="many-dies" data-set="job=read,dies=16">Reading</a>, the same sixteen could sense 22.8 GB/s, more than the connection to the computer can carry. Writing is still far below the box, and we will come back to that.</p>
 <p>The controller cannot have a private set of wires to each die. It has about eight sets, each called a <strong>bus</strong>, and several dies hang on every one. Does sharing undo the gain? Put dies on one bus:</p>
 <figure class="demo" data-demo="shared-bus" data-ratio="16:9"></figure>
-<p>On a write, a die spends 80 µs receiving bytes over the bus. Then it spends a millisecond programming its cells. During that millisecond the controller can send data to other dies. Here twelve dies can share a bus before it fills up.</p>
+<p>A die takes 80 µs to receive 192 KB over the bus. It then programs the cells on its own. In a cycle of about 1,010 µs, how much bus time is left? <a class="act" data-act="shared-bus" data-set="job=write,dies=12">Twelve dies</a> use 12 × 80 = 960 µs between them. <a class="act" data-act="shared-bus" data-set="job=write,dies=13">A thirteenth</a> would need 1,040 µs in all. Someone now has to wait.</p>
 <p><a class="act" data-act="shared-bus" data-set="job=read,dies=2">On a read</a>, a die spends 27 µs out of every 45 sending bytes over the bus. Now two dies are enough to keep it busy all the time. Eight such buses can still carry 19 GB/s in total, more than the speed printed on the box.</p>
 <p>The number of dies even shows in a maker's catalogue. Here is one model, Samsung's 980 PRO, with the same controller in four sizes:</p>
 <figure class="demo" data-demo="small-drive" data-ratio="5:2"></figure>
@@ -1065,25 +1075,29 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>How can a drive with fewer than sixteen dies write faster than the 3 GB/s we just saw? Recall the pulse counts in section 8. Storing a single bit in a cell takes fewer pulses. A page took 195 µs to program that way, compared with 1,914 µs at three bits per cell.</p>
 <p>The controller sets aside part of the flash and uses just one bit of each cell there. Incoming data goes to this fast area first. It’s called the <strong>SLC cache</strong>. Write a file long enough to fill it.</p>
 <figure class="demo" data-demo="slc-cache" data-ratio="16:9"></figure>
-<p>Samsung's 860 EVO of 500 GB writes at 520 MB/s while its 22 GB cache lasts, which is 42 seconds, and at 300 MB/s after that. With <a class="act" data-act="slc-cache" data-set="drive=qlc,cache=42,write=100">four bits to a cell</a> the fall is deeper: the 870 QVO of 1 TB drops from 530 to 80 MB/s, slower than a hard disk. (Its data sheet does not give the size of its cache, so the slider is yours to set.) The number on a box is the speed inside the cache. Most writes are smaller than the cache, so most of the time the box tells the truth.</p>
-<p>The cache has to be emptied before the next burst. The drive does that when it has nothing else to do:</p>
+<p><a class="act" data-act="slc-cache" data-set="drive=tlc,cache=22,write=60" data-call="finish">Finish 60 GB on the 500 GB Samsung 860 EVO.</a> The first 22 GB go into the cache at 520 MB/s, taking 42.3 seconds. The other 38 GB take 126.7 seconds at 300 MB/s. Divide 60,000 MB by those 169 seconds and the whole file averages 355 MB/s.</p>
+<p>With <a class="act" data-act="slc-cache" data-set="drive=qlc,cache=42,write=100" data-call="finish">four bits per cell</a> the fall is steeper. The 1 TB Samsung 870 QVO drops from 530 to 80 MB/s, below the hard disk’s 125. I’ve assumed a 42 GB cache here. Its data sheet gives the two rates without specifying that size.</p>
+<p>What if the next write starts before the cache is empty? Watch how a drive makes room between bursts.</p>
 <figure class="demo" data-demo="fold" data-ratio="2:1"></figure>
 <p>The data in three blocks written one bit to a cell is copied into one block at three bits to a cell, and the three blocks are erased. This is called <strong>folding</strong>. It has a price: every byte that went through the cache has been programmed twice, a write amplification of 2 before collection has added anything.</p>
+<p>Return to the 22 GB cache and write two 20 GB files. For this experiment assume the drive frees 250 MB each second it sits idle and does no folding while writing. That’s a trial rate I chose. How long a pause would let the whole second file fit?</p>
+<figure class="demo" data-demo="cache-rest" data-ratio="16:9"></figure>
+<p><a class="act" data-act="cache-rest" data-set="rest=0,size=20">Start immediately</a> and only 2 GB fit. <a class="act" data-act="cache-rest" data-set="rest=40,size=20">Forty seconds</a> frees another 10 GB. To free all 18 GB we need 18,000 ÷ 250 = <a class="act" data-act="cache-rest" data-set="rest=72,size=20">72 seconds</a>. The second file takes 38.5 seconds instead of 63.8. A pause that long helps if you’re doing other work anyway. Waiting on purpose takes the pair from 102.3 to 148.9 seconds.</p>
 <h3>Memory and heat</h3>
 <p>The controller's other possession is the RAM for the map, about 1 GB for each terabyte. Cheap drives leave that chip out. They keep the map in the flash and hold only part of it at hand, in a few dozen megabytes borrowed from the computer's own memory. Lower the share:</p>
 <figure class="demo" data-demo="ram-map" data-ratio="16:9"></figure>
-<p>When the map is in RAM, the controller knows where to go and reads the flash once, taking 45 µs. If the entry is missing from RAM, the controller reads the flash twice, first for the address and then for the data. With <a class="act" data-act="ram-map" data-set="share=50">half the map in RAM</a>, a random read is equally likely to take one trip or two. The average is 67.5 µs.</p>
+<p>When the map is in RAM, the controller knows where to go and reads the flash once, taking 45 µs. If the entry is missing from RAM, the controller reads the flash twice, first for the address and then for the data. With <a class="act" data-act="ram-map" data-set="share=50,where=all">half the map in RAM</a>, a random read is equally likely to take one trip or two. The average is 67.5 µs.</p>
 <p>One controller's specification states the two cases side by side: 280,000 small reads a second with borrowed memory and 140,000 without. (Those are reads made many at a time. One at a time, 280,000 a second would leave 3.6 µs for each.) <a class="act" data-act="ram-map" data-set="share=10,where=near">Reads that keep to one small area</a> hardly notice, which is why such drives do well in everyday use.</p>
 <p>All this work ends up as heat, in a board the size of a stick of chewing gum. Run a drive flat out:</p>
 <figure class="demo" data-demo="heat" data-ratio="16:9"></figure>
-<p>Samsung's SATA drive of 2018 drew 4.5 W at most. The data sheets of its PCIe drives give averages of 5 to 6 W and peaks of 8.5 to 10 W. One drive of the newest generation starts to slow itself down at 81 °C and switches off at 90 °C. In my simple model of the heat, a bare drive that keeps drawing 9 W reaches 81 °C in under a minute and then runs at about three-quarters of its speed. <a class="act" data-act="heat" data-set="sink=true">With a heatsink</a> it never gets there.</p>
+<p>Samsung's SATA drive of 2018 drew 4.5 W at most. The data sheets of its PCIe drives give averages of 5 to 6 W and peaks of 8.5 to 10 W. One drive of the newest generation starts to slow itself down at 81 °C and switches off at 90 °C. In my simple model of the heat, a bare drive that keeps drawing 9 W reaches 81 °C in under a minute and then runs at about three-quarters of its speed. <a class="act" data-act="heat" data-set="sink=true,power=9">With a heatsink</a> it never gets there.</p>
 <p>Look at the controller’s two jobs together. It has to find a spare page for each edit, and it has to keep many dies busy at once. Now suppose they all finish reading together. Can the connection to the computer carry all those bytes?</p>
 </section>
 <section id="12-link">
 <h2>Filling the link</h2>
 <p>Take two Samsung drives. One stores two bits per cell and the other stores four. One appeared in 2018, the other in 2020. Both read at 560 MB/s. Both use <strong>SATA</strong>, the interface hard disks began using in 2003. Its 2009 revision carries 600 MB/s. Call the connection to the computer the <strong>link</strong>. Try fitting this drive with faster flash.</p>
 <figure class="demo" data-demo="sata-wall" data-ratio="16:9"></figure>
-<p>However much the flash can deliver, the computer receives 600 MB/s at most. Intel's X25-M read at 250 MB/s in 2008. Samsung's 860 PRO read at 560 MB/s in 2018, which is 93 % of the limit, and its 870 QVO of 2020 read at 560 MB/s again. That drive's data sheet says it "approaches the limits of performance available with the SATA interface". With the flash of the last section behind this cable, four-fifths of the speed would go unused.</p>
+<p>Give <a class="act" data-act="sata-wall" data-set="flash=3000,link=600">the 600 MB/s link a 3,000 MB/s source</a>. The lower bar can cover only one fifth of the upper one. Intel’s X25-M read at 250 MB/s in 2008. By 2018 the Samsung 860 PRO reached 560 MB/s, already 93% of this limit. The 870 QVO reached the same 560 MB/s in 2020. Its data sheet says it “approaches the limits of performance available with the SATA interface”.</p>
 <p>The cable was half the problem. The other half was the rules by which a computer talks to a SATA drive, a set called AHCI. They were written for a disk with one arm, which can do only one thing at a time anyway. Let more processor cores send reads:</p>
 <figure class="demo" data-demo="one-queue" data-ratio="16:9"></figure>
 <p>All the CPU cores share a queue with room for 32 commands. Even if several slots are free, only one core at a time can add a command. It takes a lock so another core can’t try to use the same slot.</p>
@@ -1099,7 +1113,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>The queues deserve a closer look, because they are the reason NVMe costs the processor so little. Each one is a ring of slots in the computer's own memory. Follow a read through:</p>
 <figure class="demo" data-demo="ring" data-ratio="16:9"></figure>
 <p>The computer puts a 64-byte command in the first ring, the <strong>submission queue</strong>. The command says which bytes to read and where to put them in memory. To tell the drive how far the queue now extends, the computer writes one number into a register on the drive. That register is called the <strong>doorbell</strong>.</p>
-<p>The drive fetches the command from the computer’s memory, reads the flash and transfers the data straight to the requested buffer. It leaves a 16-byte report in the second ring, the <strong>completion queue</strong>.</p>
+<p>The drive fetches the command from the computer’s memory, reads the flash and transfers the data straight to the requested buffer. It leaves a 16-byte report in the second ring, the <strong>completion queue</strong>. <a class="act" data-act="ring" data-set="step=4">Find tag 7 in that report.</a> It identifies the request. The driver can match the reply to the right caller even when several reads are outstanding. The 4 KB of data went to the buffer.</p>
 <p>When the computer has taken the answer, it writes one more number into a second doorbell, to hand the slot back. That makes two writes to the drive's registers per command where AHCI needed up to nine, and one write to a doorbell can announce many entries at once.</p>
 <p>The group that wrote NVMe measured what this saved with the software of the time, in cycles of the processor per command:</p>
 <figure class="demo" data-demo="cost-per-command" data-ratio="5:2"></figure>
@@ -1107,8 +1121,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <h3>The big numbers, decoded</h3>
 <p>With many queues and many dies, a drive can have hundreds of reads in progress at once. The number in flight is called the <strong>depth</strong> (benchmarks say queue depth), and reads a second are abbreviated IOPS. The data sheet of the 990 PRO gives the two ends of the range. Move between them:</p>
 <figure class="demo" data-demo="depth" data-ratio="16:9"></figure>
-<p>Send one read at a time and the drive finishes 22,000 reads a second. You wait 45 µs for each reply. Keep <a class="act" data-act="depth" data-set="depth=9">512 reads in flight</a> and the drive finishes 1.4 million a second, the figure on the box.</p>
-<p>Now check the second bar. From the moment you send a request to the moment you get its reply, the average wait is 366 µs, eight times as long. Many requests can make progress together, even while any one request spends longer in the queue. Only the endpoints are published. I used a straight line between them.</p>
+<p>At <a class="act" data-act="depth" data-set="depth=0">depth one</a> we get 22,000 replies a second. A million microseconds divided by 22,000 gives 45.5 µs per reply. This is also the time each request waits, because there’s only one in progress. Now try <a class="act" data-act="depth" data-set="depth=9">512 at once</a>. At 1.4 million replies a second the gap shrinks to 0.714 µs. Can the flash really read that fast?</p>
+<p>Look at the second bar. We replace every completed request immediately, so every microsecond of wall time adds a microsecond of waiting to each of 512 requests. In one second they accumulate 512 million microseconds between them. Divide by 1.4 million completions and each read takes 366 µs on average. That’s eight times the wait at depth one. Only the endpoints are published. I joined their waiting times with a straight line.</p>
 <p>Which numbers, then, did the new link move? Here are four of Samsung's top drives, beginning with its top SATA model of 2018:</p>
 <figure class="demo" data-demo="not-moved" data-ratio="16:9"></figure>
 <p>From 2018 to 2022 the drives got 13 times faster at reading one large file and 14 times faster at <a class="act" data-act="not-moved" data-set="measure=deep">many small reads in parallel</a>. With <a class="act" data-act="not-moved" data-set="measure=one">small reads one at a time</a>, the rate merely doubled, from 11,000 to 22,000 a second.</p>
@@ -1120,7 +1134,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>An application that reads a file does not talk to the drive. It makes a <a href="../how-operating-systems-work/index.html#03-modes">system call</a>, and the kernel, the core of the operating system, does the rest. It looks whether the data is already in memory, in its <a href="../how-operating-systems-work/index.html#13-crash">page cache</a>. If not, it finds where the file lives, builds a request, hands it to the driver, and puts the application to sleep until an <a href="../how-operating-systems-work/index.html#04-interrupts">interrupt</a> announces the answer.</p>
 <p>Here is that path with a stopwatch, measured on Linux in 2019. The drive is a special one that is not made of flash and answers in 7 µs (section 16 comes to it), so the software's part shows clearly. Step through it:</p>
 <figure class="demo" data-demo="kernel-path" data-ratio="16:9"></figure>
-<p>Thirteen steps and 12.8 µs, of which the drive took 7.3 µs and the software about 5.6 µs. The two largest items in the software are putting the application to sleep and waking it up again, about 1.9 µs between them. If the data is <a class="act" data-act="kernel-path" data-set="hit=true">already in the page cache</a>, hardly any of this happens: the request turns round after half a microsecond and the drive is never asked.</p>
+<p><a class="act" data-act="kernel-path" data-set="hit=false,step=12">Finish the read.</a> The measured total is 12.82 µs. Take away the drive’s 7.26 µs and the software accounts for 5.56 µs, including 1.90 µs to put the application to sleep and wake it up. The published steps add to 12.70 µs. The small grey remainder is the 0.12 µs left unassigned.</p>
+<p><a class="act" data-act="kernel-path" data-set="hit=true,step=0">Put the data in the page cache</a> and advance one step. The kernel skips straight from lookup to copying the bytes. That’s 0.30 + 0.21 = 0.51 µs. The drive never sees the request.</p>
 <p>Five or six microseconds. While drives took milliseconds, nobody had a reason to mind them. Change the drive under the same software:</p>
 <figure class="demo" data-demo="software-share" data-ratio="5:2"></figure>
 <p>Beside the 12.7 ms of a hard disk, the software is 0.04 % of a read. Beside a SATA SSD it is about 6 %, beside <a class="act" data-act="software-share" data-set="device=5">an NVMe SSD</a> about 11 %, and with <a class="act" data-act="software-share" data-set="device=8">the 7 µs drive</a> 43 %. The kernel did not get slower. The device under it got more than a thousand times faster.</p>
@@ -1135,7 +1150,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>With a <a class="act" data-act="sleep-or-spin" data-set="device=0">hard disk</a> you’d barely notice the difference, and sleeping gives the processor 12.7 ms to do other work. With <a class="act" data-act="sleep-or-spin" data-set="device=8">the 7 µs drive</a> there’s little time to use that way. Checking repeatedly gets the answer to the application 28 % sooner. This repeated checking is called <strong>polling</strong>. Fast drives made it useful again.</p>
 <p>What remains is the system call itself, paid once per request. A newer interface in Linux, io_uring, of 2019, borrows NVMe's idea: two rings in memory that the application and the kernel share. Change the size of the batch:</p>
 <figure class="demo" data-demo="batch-ring" data-ratio="16:9"></figure>
-<p>The application writes a batch of requests into one ring, then makes a single system call to tell the kernel they’re ready. A thousand requests in batches of 8 take 125 calls. Batches of 64 take just 16 calls. The application reads the answers from the other ring without a system call. If <a class="act" data-act="batch-ring" data-set="sqpoll=true">a kernel thread watches the first ring</a>, it can pick up new requests without waiting for a call either.</p>
+<p>The application puts a batch into one ring and makes one system call to announce it. A thousand requests in batches of eight take 125 calls. What happens if the batch size doesn’t divide 1,000 evenly? <a class="act" data-act="batch-ring" data-set="sqpoll=false,batch=64,last=true">Stop at request 1,000 with batches of 64.</a> Fifteen calls covered 960 requests. The forty dots still need a sixteenth call.</p>
+<p>The application takes replies from the other ring without a system call. If <a class="act" data-act="batch-ring" data-set="sqpoll=true,last=false">a kernel thread watches the first ring</a>, it can also pick up incoming requests without a call. The processor then spends time checking the ring.</p>
 <p>In its author's test one core drove 608,000 reads a second through the interface Linux had before and 1.7 million through the rings with polling. On a core of three billion clock cycles a second that is about 1,800 of them a read, where the first NVMe software of section 12 spent 34,000.</p>
 <p>Some old cleverness had to be switched off as well. For a hard disk it pays to sort the waiting requests by their place on the platter, so that the arm sweeps across once and does not zigzag. Try both orders, then change the drive:</p>
 <figure class="demo" data-demo="elevator" data-ratio="16:9"></figure>
@@ -1143,11 +1159,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <h3>What you notice</h3>
 <p>If drives became so much faster, why does a game not load ten times sooner? Here are some measured loading times:</p>
 <figure class="demo" data-demo="game-load" data-ratio="2:1"></figure>
-<p>In a test of 2018 one game loaded in 42.4 s from a hard disk, 33.9 s from a SATA SSD and about 29 s from an NVMe SSD. On paper the NVMe drive reads a large file about six times faster than the SATA one. It loaded the game 14 % sooner. Most of the time goes to the processor, which unpacks what was read and sets it up, and no drive shortens that.</p>
+<p>In a test of 2018, one game loaded in 42.4 s from a hard disk, 33.9 s from a SATA SSD and about 29 s from an NVMe SSD. The last drive reads a large file about six times as fast as the SATA drive. It saved 4.9 seconds out of 33.9, about 14%. The processor still has to unpack the data and prepare it for use. The totals alone can’t tell us how much of that work overlaps the reads.</p>
 <p>Even <a class="act" data-act="game-load" data-set="test=forspoken">a game written for fast drives</a> gained little from PCIe 5 over PCIe 4: 10.9 s became 10.5 s. <a class="act" data-act="game-load" data-set="test=boot">Starting Windows</a> took 27 to 29 s on four SSDs, two SATA and two NVMe. (The split of the first set of bars is my estimate. It assumes that the 27.1 s of the quickest drive in the test contain no waiting for the drive.)</p>
 <p>The same thinking decodes a benchmark. The usual tool prints four rows with labels like RND4K Q32T16. Choose a row:</p>
 <figure class="demo" data-demo="bench-rows" data-ratio="16:9"></figure>
-<p>SEQ means reading one large file in order. RND means fetching scattered pieces, here 4 KB each. Q tells you how many requests each thread keeps in progress. T tells you how many threads there are. Multiply Q by T to find how many reads the drive can work on at once.</p>
+<p>SEQ means reading one large file in order. RND means fetching scattered pieces, here 4 KB each. Q tells you how many requests each thread keeps in progress. T tells you how many threads there are. Multiply Q by T to find how many reads the drive can work on at once. For these rows 4K means 4,096 bytes. To convert reads per second to MB/s, multiply by 4,096 and divide by one million.</p>
 <p>The <a class="act" data-act="bench-rows" data-set="row=seq">top row</a> shows what the link can carry, 7,450 MB/s for the 990 PRO. <a class="act" data-act="bench-rows" data-set="row=deep">RND4K Q32T16</a> keeps 512 small reads in progress, enough to use many dies at once. The drive completes 1.4 million reads a second, or 5,734 MB/s.</p>
 <p><a class="act" data-act="bench-rows" data-set="row=q1">RND4K Q1T1</a> asks for one piece and waits for the reply. That gives 22,000 reads a second, or 90 MB/s. On the very same drive, the top and bottom rows differ by a factor of eighty. Starting an application or opening a project is usually closer to the last row.</p>
 <p>In the small read we’ve been following, software now takes about a tenth of the time. Let’s go back to the save. What if the controller was halfway through changing the map when somebody pulled the plug?</p>
@@ -1158,11 +1174,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <figure class="demo" data-demo="two-deaths" data-ratio="16:9"></figure>
 <p>In one large fleet about one SSD in a hundred failed each year, slightly fewer than hard disks of the same age doing the same job, which was starting servers. If those yearly rates held, 51 of a thousand SSDs would be gone after five years against 67 hard disks. The records do not say what each drive died of. But when reviewers once wrote small consumer drives to death on purpose, the drives took between 728 TB and more than 2,400 TB, which at 20 GB a day is a century and more.</p>
 <p>The deaths that made the news were of another kind. <a class="act" data-act="two-deaths" data-set="bug=true,years=4">Switch on the fault</a>: in one batch of datacentre drives a fault in the firmware stopped every drive for good after exactly 32,768 hours of operation, and drives that had been switched on together failed together, 3 years and 270 days later.</p>
-<p>Wearing out is the death people fear, and by these numbers it is far off. The other ways to lose data are worth knowing.</p>
+<p>A drive that survives 728 TB in a continuous writing test has demonstrated an amount of writing. Converting that figure to a century of light use tells us nothing about whether its controller will still work then. And there’s a third clock to consider when the drive is unplugged.</p>
 <h3>Leaking and nudging</h3>
 <p>Charge leaks whether a drive has power or not. With power, the drive notices pages going bad and rewrites them. In a drawer nobody does. How long data lasts without power is a drive's <strong>retention</strong>, and a presentation by the committee behind section 9's standard has a table for it. Change the temperatures:</p>
 <figure class="demo" data-demo="drawer" data-ratio="16:9"></figure>
-<p>A consumer drive (the standard says "client") that worked at 40 °C must keep its data for 52 weeks in a drawer at 30 °C. Each five degrees more in the drawer about halves that, and <a class="act" data-act="drawer" data-set="off=55">at 55 °C</a> it is two weeks. A <a class="act" data-act="drawer" data-set="class=enterprise,on=55,off=40">datacentre drive</a> (the standard says "enterprise"), which works hotter, is asked for 13 weeks at 40 °C.</p>
+<p>A consumer drive (the standard says "client") that worked at 40 °C must keep its data for 52 weeks in a drawer at 30 °C. Each five degrees more in the drawer about halves that, and <a class="act" data-act="drawer" data-set="class=client,on=40,off=55">at 55 °C</a> it is two weeks. A <a class="act" data-act="drawer" data-set="class=enterprise,on=55,off=40">datacentre drive</a> (the standard says "enterprise"), which works hotter, is asked for 13 weeks at 40 °C.</p>
 <p>The two temperatures matter at different times. Extra heat in the drawer speeds up charge loss. During use, though, warmth helps the oxide recover some of the damage from writing in the pauses between writes. That’s why a drive that ran warm can keep its data longer than one that ran cold when you store them side by side.</p>
 <p>Check the caption too. The table assumes the drive has already used up its rated writes. A lightly worn drive can hold data much longer, though the standard gives no figure for it.</p>
 <p>Even reading leaves a trace. A string runs through every page of its block, so to read one page the drive puts the pass voltage on all the other word lines of the block. That is far below a programming voltage, but it is not nothing. Read one page over and over:</p>
@@ -1175,23 +1191,24 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <figure class="demo" data-demo="power-cut" data-ratio="16:9"></figure>
 <p>Writes 1 and 2 survived. Writes 3 through 6 were still in RAM. The computer had received a reply for each of them. Power failures can also damage data on a real drive. In one study researchers subjected 15 SSDs to more than 3,000 power cuts. Of those drives, 13 lost or corrupted data.</p>
 <p><a class="act" data-act="power-cut" data-set="caps=true,flush=false" data-call="trial">Repeat with capacitors.</a> Their stored energy lets the drive finish all four pending writes. Watch the flash count rise as the charge falls. Some datacentre drives have this protection.</p>
-<p>Or <a class="act" data-act="power-cut" data-set="caps=false,flush=true" data-call="trial">wait for flash</a>. At the same instant only two replies have arrived. Both writes survived. This model sends one request at a time when waiting and stretches the timing so we can watch. NVMe offers a flag to request durable completion for an individual write and a flush command for the volatile cache.</p>
+<p>Or <a class="act" data-act="power-cut" data-set="caps=false,flush=true" data-call="trial">wait for flash</a>. At the same instant only two replies have arrived. Both writes survived. This model sends one request at a time when waiting and stretches the timing so we can watch. NVMe offers a flag to request durable completion for an individual write and a flush command for the volatile cache. Keep an eye on the difference between the two counts. Six replies and two pages in flash leave four promises depending on RAM. Two replies and two pages leave none.</p>
 <h3>Which copy survives a restart?</h3>
 <p>The map in RAM disappears too. A controller can record each logical address alongside the data in flash and scan those records on startup. Here’s the problem with relying on the address alone. <a class="act" data-act="recover-map" data-set="cut=data,record=false">Cut power after programming the new page.</a> Which page says 5?</p>
 <figure class="demo" data-demo="recover-map" data-ratio="2:1"></figure>
 <p>Both do. We can see the version labels, but in this experiment the controller sees only the address. Give it one more clue. Suppose the drive also saves a copy of row 5 in flash and can update that row in one indivisible step.</p>
-<p><a class="act" data-act="recover-map" data-set="cut=data,record=true">Read the saved row.</a> It still points to A. <a class="act" data-act="recover-map" data-set="cut=map,record=true">Cut after saving the map</a> and it points to B. The same two pages survived both cuts. The saved row decides which one comes back. This is a simplified recovery rule. Actual drives differ in how they protect their maps.</p>
+<p><a class="act" data-act="recover-map" data-set="cut=data,record=true">Read the saved row.</a> It still points to A. <a class="act" data-act="recover-map" data-set="cut=map,record=true">Cut after saving the map</a> and it points to B. The same two pages survived both cuts. The saved row decides which one comes back. This is a simplified recovery rule. Actual drives differ in how they protect their maps. For this controller to promise that a save will survive a restart, it needs both the page and a way to find it again.</p>
 <p>Can any of this be seen coming? A drive keeps a health log, which tools still show under its old name, SMART. Write to this 1 TB drive, rated for 600 TB:</p>
 <figure class="demo" data-demo="health-log" data-ratio="2:1"></figure>
-<p>"Percentage used" is the maker's estimate of how much of the rated life is gone. At 100 the rating is used up. The drive has not failed, and the count goes on past 100. "Available spare" says how much of the spare blocks is left, and a warning is raised when it <a class="act" data-act="health-log" data-set="tb=1000">falls below its threshold</a>. Wearing out announces itself long in advance. Now take a healthy drive and <a class="act" data-act="health-log" data-set="tb=120" data-call="bug">set off a fault in the firmware</a>. The last reading before the drive stopped answering shows nothing wrong. The log watches the flash, and no row in it watches the firmware.</p>
+<p>At <a class="act" data-act="health-log" data-set="tb=600">600 TB</a> this model has used 100% of its rated writes. It still has 88% of its spare blocks. Those percentages count different things. “Percentage used” is a maker’s estimate and can pass 100. “Available spare” tracks the pool of replacements. Here it <a class="act" data-act="health-log" data-set="tb=1000">falls below the warning threshold</a> much later. The rate at which blocks fail is an assumption in this example.</p>
+<p><a class="act" data-act="health-log" data-set="tb=120" data-call="bug">Trigger a firmware fault at 120 TB.</a> Would either percentage have warned you? The last reading looks healthy.</p>
 <h3>Gone, and not gone</h3>
 <p>Two last differences from a hard disk concern deleted data, and they point in opposite directions. Delete a file on each and try to get it back:</p>
 <figure class="demo" data-demo="undelete" data-ratio="16:9"></figure>
-<p>The hard disk has no map. Its sectors, the fixed places it writes to, keep the old bytes until something else is written there, and an undelete tool finds them. The SSD was sent TRIM. From that moment it is free to answer a read of those addresses with zeros, and this one does. The stale pages are still in the flash, until collection gets round to them, but no command reaches them.</p>
+<p>On the disk in this experiment, the file’s sectors still contain the bytes. The recovery tool can read them until another write takes their place. The SSD received TRIM and returns zeros for those addresses. The controller removed the old pages from the map. If collection hasn’t reached them yet, what would we find in the cells?</p>
 <p>Then is deleted data on an SSD safely gone? Try to destroy a secret file by writing over it:</p>
 <figure class="demo" data-demo="shred" data-ratio="16:9"></figure>
 <p>The zeros went to other pages. The secret is still in the flash, marked stale, and someone who unsolders the chips can read it. Researchers who did just that found that tools for overwriting a single file left up to three quarters of it recoverable.</p>
-<p>What works is a command built into the drive that <a class="act" data-act="shred" data-call="sanitize">erases every block</a>, including those that no address points to, known as a <strong>secure erase</strong>. (It is worth checking afterwards. In the same study, of seven drives whose erase could be checked, four carried it out reliably, and one reported success with all the data still there.) Or, on a drive that encrypts whatever it stores, <a class="act" data-act="shred" data-call="key">throwing away the key</a>: every page stays and none can be read.</p>
+<p>A drive can offer a <strong>secure erase</strong> command to <a class="act" data-act="shred" data-call="sanitize">erase every block</a>, including unmapped pages. The result depends on the firmware. In that study, four of seven drives the researchers could check did it reliably. One reported success with all the data still there. The <a class="act" data-act="shred" data-call="key">key experiment</a> assumes every page was encrypted and the only copy of its key is gone. The cells still hold the encrypted bytes.</p>
 <p>A pause between saves lets the controller reclaim space and empty its fast cache. What does the next write cost when there is never a pause?</p>
 </section>
 <section id="15-datacentre">
@@ -1201,13 +1218,16 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>The consumer drive reaches its advertised speed while it writes into the cache. After we write just 4 % of the drive’s capacity, the cache fills up. From then on we get 58 % of the advertised speed.</p>
 <p>The empty datacentre drive starts at more than four times its advertised speed. When it has to reclaim blocks, it slows to the advertised rate and stays there. That’s because the manufacturer quotes the steady-state speed from section 6. To measure it, you fill the drive and keep writing until the speed settles.</p>
 <p>(The slope of the descent is drawn, not measured. Its two ends are real: eight empty drives together took 4.7 million writes a second, 587,500 each, and the data sheet promises 135,000.)</p>
-<p>The second promise is about the worst case, not the average. Here are writes to the toy drive, one bar for each. Take spare blocks away:</p>
+<p>How often do we have to wait for collection? The upper strip shows recent writes to the toy drive. Below it are 200,000 simulated writes, sorted from quickest to slowest. Take spare blocks away.</p>
 <figure class="demo" data-demo="tail" data-ratio="16:9"></figure>
-<p>About nine writes in ten finish in 300 µs even when very little space is spare. The others have to wait for collection. With <a class="act" data-act="tail" data-set="spare=0">eight spare blocks</a> the slowest write in a hundred takes 5.6 ms. With <a class="act" data-act="tail" data-set="spare=4">two</a> it takes 34.5 ms, more than a hundred times the usual wait.</p>
-<p>Imagine a service that sends a hundred requests in parallel and needs all the results to answer one user. That user waits for the last reply. The median misses this delay entirely and the average barely shows it. Datacentres therefore look for <strong>tail latency</strong> on a drive’s data sheet. It tells them how long the slowest request in a thousand or ten thousand might take.</p>
+<p>Roughly nine writes in ten take 300 µs even with little spare space. Look farther along the curve. At the 99th percentile we’ve reached write 198,000 of 200,000. With <a class="act" data-act="tail" data-set="spare=0">eight spare blocks</a> that write takes 5.6 ms. With <a class="act" data-act="tail" data-set="spare=4">two</a> it takes 34.5 ms. These high percentiles describe <strong>tail latency</strong>. A particular batch of a hundred writes might contain several slow ones, or none.</p>
+<p>Suppose a service writes to a hundred separate drives in parallel. It owes the user a reply in 12 ms and needs every write to finish first. How often does it miss the deadline? For this experiment we draw each wait independently from the same sorted results.</p>
+<figure class="demo" data-demo="fanout" data-ratio="16:9"></figure>
+<p>Read the middle row. With four spare blocks, 602 of 200,000 writes took longer than 12 ms. <a class="act" data-act="fanout" data-set="limit=12,requests=1">One write</a> is on time with probability 0.99699. For <a class="act" data-act="fanout" data-set="limit=12,requests=100">all hundred</a> to be on time, multiply that number by itself a hundred times. We get about 0.74. The remaining 26% of users wait too long. Drives that slow down together would give different odds.</p>
 <p>Spare space is also how endurance is sold. Here are two drives from one maker's catalogue, built from the same flash:</p>
 <figure class="demo" data-demo="writes-per-day" data-ratio="16:9"></figure>
 <p>One shows the computer 7.68 TB and is rated for one complete rewrite a day for five years, 14,000 TB in all. The other shows 6.4 TB and is rated for three a day, 35,000 TB. The drive that shows a sixth less capacity is rated for two and a half times the writing, and the spare-space figure in section 6 showed how that can be: with more room in hand there is less copying for each write. The unit is called drive writes per day, DWPD.</p>
+<p>Check the second rating by multiplying 6.4 TB × 3 × 365 × 5. The result is a write allowance over five years. Extending that line on the graph doesn’t extend the warranty.</p>
 <h3>Telling the drive more</h3>
 <p>The copying that is left comes from something the drive cannot know: which data will be replaced together. An application does know. Here two files, X and Y, fill the toy drive, and X is rewritten three times as often as Y:</p>
 <figure class="demo" data-demo="placement" data-ratio="16:9"></figure>
@@ -1220,7 +1240,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Before resetting a zone, the software decides which pages to keep and moves them elsewhere. In this model that leaves the drive with no copying to do, so it needs little spare space and a much smaller map. In one comparison using the same hardware, a database wrote twice as fast and its slowest reads in a thousand were two to four times quicker.</p>
 <p>Datacentres run one more race, for size. Step through the years:</p>
 <figure class="demo" data-demo="giants" data-ratio="16:9"></figure>
-<p>Solidigm's biggest SSD held 61 TB in 2023, and Kioxia's holds 246 TB in 2025, both with four bits to a cell. Seagate's hard disks for datacentres went from 24 TB in the model of 2023 shown here to <a class="act" data-act="giants" data-set="year=2026">44 TB in 2026</a>. A petabyte now takes five such SSDs or twenty-three such hard disks.</p>
+<p>Solidigm's biggest SSD held 61 TB in 2023, and Kioxia's holds 246 TB in 2025, both with four bits to a cell. Seagate's hard disks for datacentres went from 24 TB in the model of 2023 shown here to <a class="act" data-act="giants" data-set="year=2026">44 TB in 2026</a>. A petabyte now takes five such SSDs or twenty-three such hard disks. Four 245.76 TB drives hold 983.04 TB. The missing 16.96 TB is what forces a fifth drive.</p>
 <p>Even with a whole server to organise writes, the drive still has to erase in blocks. Could we build a cell that lets us change one bit directly?</p>
 </section>
 <section id="16-beyond">
@@ -1231,16 +1251,16 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Change the resistance at that crossing and the edit is done. You can leave every neighbour alone. The page copies and block erases of section 4 disappear. The exact material inside the cell is disputed. Researchers who took the chips apart identified a phase-change material, while Intel disputed that description.</p>
 <p>What did that buy? Race it against flash at the one job where flash had stopped improving:</p>
 <figure class="demo" data-demo="depth-one" data-ratio="16:9"></figure>
-<p>Intel's P4800X of 2017 answered a read in under 10 µs by Intel's figures (the 7 µs drive of section 13 was of this kind), where three-bit flash takes 45 µs. Samsung replied with flash built for speed, one bit to a cell, at 12 to 20 µs.</p>
-<p>Now <a class="act" data-act="depth-one" data-set="measure=price">look at the price</a>. The Optane drive cost $4.05 per gigabyte in 2017. The cheapest flash SSD cost about $0.21 per gigabyte. That makes Optane roughly twenty times as expensive, though the drives were in different classes and the prices use dollars from different years. Optane cut the wait for a single read more than any of the flash drives in this comparison. That advantage proved hard to sell at such a premium. Micron left the technology in 2021 and Intel wound it down in 2022.</p>
+<p>Intel gave a time under 10 µs for the P4800X of 2017, the same kind of memory as the 7 µs drive in section 13. In 45 µs, while the three-bit flash drive finishes one small read, the Optane drive could finish at least four in succession. Samsung’s faster one-bit flash needed 12 to 20 µs.</p>
+<p><a class="act" data-act="depth-one" data-set="measure=price">Switch to price per gigabyte.</a> The comparison changes here. The flash price belongs to the cheapest SSD recorded in 2017. The 990 PRO in the timing test came later. The P4800X cost $1,520 for 375 GB, or $4.05 per GB. The low end of flash was about $0.21 per GB in 2020 dollars. The roughly twentyfold gap gives a sense of scale across different markets and dollar values. Micron left the technology in 2021 and Intel wound it down in 2022.</p>
 <h3>The roads flash has left</h3>
 <p>Flash goes on along the two roads it has. One is the link. Step through its generations:</p>
 <figure class="demo" data-demo="next-link" data-ratio="2:1"></figure>
-<p>Two further generations of PCIe are already written, for about 30 and 60 GB/s over four lanes. The first drive for <a class="act" data-act="next-link" data-set="gen=6">generation 6</a> reads at 28 GB/s. It comes only in shapes for datacentres, cooled by air or by liquid, and by the middle of 2026 no drive of that generation had been announced for ordinary PCs. The link no longer holds drives back. Heat does.</p>
+<p>Four lanes of the next two PCIe generations can carry about 30 and 60 GB/s. The first drive for <a class="act" data-act="next-link" data-set="gen=6">generation 6</a> reads at 28 GB/s. It comes in datacentre enclosures with air or liquid cooling. By mid-2026 no drive of that generation had been announced for ordinary PCs. To use the extra link speed for long copies, the drive also has to shed the heat we saw in section 11.</p>
 <p>The other road is density: more layers, and more bits in a cell. Try both:</p>
 <figure class="demo" data-demo="taller" data-ratio="16:9"></figure>
-<p>Chips with more than 300 layers are in production. Manufacturers’ plans call for <a class="act" data-act="taller" data-set="layers=1000">a thousand</a> around 2030. At that height, my simple estimate puts the depth of a hole at 55 µm, over 450 times its width. That makes several shorter decks a likely choice.</p>
-<p>What about <a class="act" data-act="taller" data-set="layers=300,bits=5">a fifth bit</a>? Each level would have only 16 units of space. With the spread we see today, the humps would overlap so much that even the strongest code in our model couldn’t correct all the errors. Five-bit cells have been demonstrated, but none are in production.</p>
+<p>Chips with more than 300 layers are in production. Manufacturers’ plans call for <a class="act" data-act="taller" data-set="layers=1000,bits=3">a thousand</a> around 2030. At that height, my simple estimate puts the depth of a hole at 55 µm, over 450 times its width. That makes several shorter decks a likely choice.</p>
+<p>Keep 300 layers and go from <a class="act" data-act="taller" data-set="layers=300,bits=4">four bits</a> to <a class="act" data-act="taller" data-set="layers=300,bits=5">five</a>. We gain a quarter more data. But 16 levels become 32, so each gets only 512 ÷ 32 = 16 units. At the spread assumed here about 21 bits in a thousand go wrong. The strongest code in this model copes with about five. Five-bit cells have been demonstrated. The model shows why their reliability is a separate question.</p>
 <p>And the hard disk of section 1? It is still made, for one reason. Follow the price of a terabyte:</p>
 <figure class="demo" data-demo="disks-stay" data-ratio="16:9"></figure>
 <p>In 2003 a terabyte of flash cost 255 times as much as a terabyte of hard disk. In 2008 it was 18 times, in <a class="act" data-act="disks-stay" data-set="year=2018">2018</a> 4.4 times, and in <a class="act" data-act="disks-stay" data-set="year=2023">2023</a>, where this series ends, 2.4 times. Flash closed most of the gap and never all of it. Where data is mostly kept and seldom read, an arm over a platter is still the cheapest place for it.</p>
@@ -1251,15 +1271,16 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Why does one small read take about 50 µs on a drive that moves gigabytes in a second? We now have every part of the answer. Follow one read through the whole machine, with a stopwatch. The drive is the PCIe 4 one of the race, the newest whose maker prints this figure:</p>
 <figure class="demo" data-demo="one-read" data-ratio="16:9"></figure>
 <p>The kernel spends about 3 µs on the way down (section 13). An entry goes into a ring and the doorbell is written (section 12). The controller finds the page in its map (section 5). Then one die reads one page, and that takes nearly all of the drive's 45 µs (sections 3 and 8). The bytes cross the bus in under 2 µs, the controller checks and corrects them (section 9), and the kernel needs 2 µs more to wake the application.</p>
-<p>That makes about 51 µs, and more than four-fifths of it is spent waiting for flash cells to say what they hold. (The parts were measured on different machines, hence "about". Makers do not publish how the drive's 45 µs divide, so the split inside it is drawn, not measured.)</p>
+<p>Add the three parts of the stopwatch. We spent 3.24 µs in the kernel on the way down, 45.5 µs at the drive and 2.20 µs on the way back. That makes 50.94 µs. The times come from different machines. Within the drive I’ve drawn about 43 µs for sensing, over four fifths of the total. The maker publishes no breakdown.</p>
 <p>Now put that bar beside the same read on three other drives:</p>
 <figure class="demo" data-demo="budgets" data-ratio="16:9"></figure>
-<p>A hard disk spends 99.7 % of the time moving the head and waiting for the platter. Switch to <a class="act" data-act="budgets" data-set="drive=sata">the SATA SSD</a> and that wait disappears. Of the remaining 97 µs, most goes to reading the flash and some to transferring the data. <a class="act" data-act="budgets" data-set="drive=nvme">The NVMe SSD</a> halves the total wait again.</p>
-<p>Watch the time spent in software. It was barely visible on the hard disk’s bar. Now it accounts for a tenth of the wait. On <a class="act" data-act="budgets" data-set="drive=xpoint">the crosspoint drive</a> it accounts for 43 %. As the drive gets faster, the same software takes up more of the total. Select <a class="act" data-act="budgets" data-set="scale=true">True scale</a> and three bars almost disappear beside the first.</p>
+<p>A hard disk spends 99.7 % of the time moving the head and waiting for the platter. Switch to <a class="act" data-act="budgets" data-set="drive=sata,scale=full">the SATA SSD</a> and that wait disappears. Of the remaining 97 µs, most goes to reading the flash and some to transferring the data. <a class="act" data-act="budgets" data-set="drive=nvme,scale=full">The NVMe SSD</a> halves the total wait again.</p>
+<p>Watch the time spent in software. It was barely visible on the hard disk’s bar. Now it accounts for a tenth of the wait. On <a class="act" data-act="budgets" data-set="drive=xpoint,scale=full">the crosspoint drive</a> it accounts for 43 %. As the drive gets faster, the same software takes up more of the total. Select <a class="act" data-act="budgets" data-set="scale=true">True scale</a> and three bars almost disappear beside the first.</p>
 <h3>The crowd</h3>
-<p>And how does the newest drive of the race read 14.8 GB/s? Not by reading any page sooner. Raise the number of pages in flight:</p>
+<p>How many pages must the newest SSD finish every 45 µs to deliver 14.8 GB/s? For the speed calculation in section 11 and here, we use decimal units. Each page holds 16,000 bytes.</p>
 <figure class="demo" data-demo="big-read" data-ratio="16:9"></figure>
-<p>Read one page at a time and the flash from section 11 delivers 0.36 GB/s. Keep <a class="act" data-act="big-read" data-set="flight=41">41 pages in flight</a> across the dies and planes and it delivers 14.6 GB/s, close to the advertised rate. Each page still takes 45 µs. What changed is how many pages finish in that time.</p>
+<p>At 14.8 GB/s we need 666,000 bytes every 45 µs. Divide by 16,000 and we get 41.625 pages. <a class="act" data-act="big-read" data-set="flight=41,gen=5">Keep 41 pages in flight</a> and the cells offer 14.6 GB/s. <a class="act" data-act="big-read" data-set="flight=42,gen=5">One more page</a> takes us past the target. This is an idealised minimum. We’ve left out any gaps between reads.</p>
+<p><a class="act" data-act="big-read" data-set="flight=42,gen=4">Keep those 42 planes busy and change only the link.</a> Now the computer sees at most 7.9 GB/s. Even <a class="act" data-act="big-read" data-set="flight=23,gen=4">23 planes</a> can supply that much. Every page still takes 45 µs.</p>
 <p>During a large copy, the computer requests megabytes at once. The controller can start reading many pages together. If the computer waits for one small piece before asking for the next, the controller has no second request to start while the first is running.</p>
 <p>Here is the history of this page as one picture. Move through the eras:</p>
 <figure class="demo" data-demo="bottleneck" data-ratio="16:9"></figure>
@@ -1275,31 +1296,31 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p><a class="act" data-act="write-cost" data-set="edits=1,phase=write,limit=7,probe=4">Change address 5.</a> Look at its neighbour, address 4. Can we erase A yet?</p>
 <figure class="demo" data-demo="write-cost" data-ratio="2:1"></figure>
 <p><a class="act" data-act="write-cost" data-set="edits=1,phase=copy,limit=6,probe=4">Make only six copies.</a> We copy in order from 6 through 7, then from 0 through 3. The line still ends in A. <a class="act" data-act="write-cost" data-set="edits=1,phase=erase,limit=6,probe=4">Force the erase.</a> The edit at 5 survived. But we’ve destroyed the only copy of 4. Try reading both addresses.</p>
-<p><a class="act" data-act="write-cost" data-set="edits=1,phase=erase,limit=7,probe=4">Repeat with all seven copies.</a> Now 4 leads to the last page in B. The edit cost 300 µs. Copying each neighbour took 25 µs to read and 300 µs to program. Add 2,000 µs to erase A and the total is 4,575 µs. Only the edit had to happen right away.</p>
+<p><a class="act" data-act="write-cost" data-set="edits=1,phase=erase,limit=7,probe=4">Repeat with all seven copies.</a> Now 4 leads to the last page in B. The edit cost 300 µs. Copying each neighbour took 25 µs to read and 300 µs to program. Add 2,000 µs to erase A and the total is 4,575 µs. Only the edit had to happen right away. Why is that only 25 µs cheaper than the 4,600 µs in section 4? Here we read seven neighbours. The update in place read all eight pages first, including the one we replaced.</p>
 <p><a class="act" data-act="write-cost" data-set="edits=8,phase=erase,limit=0,probe=4">Change all eight pages and copy none.</a> We can still read every address. The chip spent 4,400 µs, nearly as long as before. But now all eight programs were edits we asked for. Write amplification fell from eight to one.</p>
 </section>
 <section id="19-final">
 <h2>Back to the file</h2>
-<p>When you saved the file, the program kept its address. The controller found a fresh page, put the new bits there and changed the map. Our white line moved. The old bits could sit undisturbed until the drive needed their block again.</p>
+<p>Our edit changed two things inside the SSD. It gave a fresh page in B a new pattern of charge, and it changed where row 5 pointed. The computer could ask for address 5 again and get the new bytes. Address 4 still needed its old page in A. That neighbour decided when A could be erased.</p>
 <p>The next time you see a speed on a drive box, ask what the test let the controller do. Could it read dozens of pages together? Did it have time to reclaim space between writes? Even for that one-line edit, the amount of work depended on which pages shared the block and when you changed them.</p>
 </section>
 <section id="18-reading">
 <h2>Further reading</h2>
-<p>These are the sources I found most useful, in roughly the order of the page.</p>
+<p>For the cell, start with Cai. For the cost of a write, compare the model in section 6 with Desnoyers’s tables. For one read, follow the SPDK driver alongside Lee’s timings.</p>
 <ul>
-<li><a href="https://archive.ll.mit.edu/HPEC/agendas/proc04/invited/patterson_keynote.pdf">Latency Lags Bandwidth</a>, slides by Patterson: why a hard disk's access time hardly improved while its capacity and transfer speed soared, with real drives, in 25 slides.</li>
-<li><a href="https://terpconnect.umd.edu/~blj/CS-590.26/micron-tn2919.pdf">NAND Flash 101</a>, Micron's technical note TN-29-19: pages, blocks, commands and NAND against NOR, at the level of a data sheet.</li>
-<li><a href="https://arxiv.org/abs/1706.08642">Error Characterization, Mitigation, and Recovery in Flash-Memory-Based Solid-State Drives</a>, by Cai, Mutlu and colleagues: the best single path from the cell to the firmware. Levels, Gray codes, pulses, every kind of error, and the codes that repair them.</li>
-<li><a href="https://www.usenix.org/legacy/event/fast12/tech/full_papers/Grupp.pdf">The Bleak Future of NAND Flash Memory</a>, by Grupp and colleagues: measured read and program times, error rates and endurance of 45 chips, by cell size and bits per cell. The times in section 8 come from it.</li>
-<li><a href="https://courses.grainger.illinois.edu/ece598ms/fa2021/papers/paper71.pdf">DFTL</a>, by Gupta and colleagues: its second section is the clearest short tour of translation layers with a row per page, per block and in between.</li>
-<li><a href="https://www.ccs.neu.edu/home/pjd/papers/pjd-systor12.pdf">Analytic Modeling of SSD Write Performance</a>, by Desnoyers: write amplification as a formula of spare space, with tables to check a simulator like this page's toy drive against.</li>
-<li><a href="https://nvmexpress.org/wp-content/uploads/NVMe_Overview.pdf">NVMe Overview</a>, by the group that wrote the standard: five pages with the queues, the history and the cycles per command.</li>
-<li><a href="https://spdk.io/doc/nvme_spec.html">NVMe Driver Internals</a>, from the SPDK project: rings and doorbells step by step, as a real driver uses them.</li>
-<li><a href="https://www.usenix.org/system/files/atc19-lee-gyusun.pdf">Asynchronous I/O Stack</a>, by Lee and colleagues: a timing of every stage of a read in Linux, the source of the stopwatch in section 13.</li>
-<li><a href="https://kernel.dk/io_uring.pdf">Efficient IO with io_uring</a>, by Axboe: the rings shared with the kernel, explained by their author.</li>
-<li><a href="https://www.vldb.org/pvldb/vol16/p2090-haas.pdf">What Modern NVMe Storage Can Do, and How to Exploit It</a>, by Haas and Leis: what an application must do to get millions of reads a second out of today's drives.</li>
-<li><a href="https://www.usenix.org/conference/fast16/technical-sessions/presentation/schroeder">Flash Reliability in Production</a>, by Schroeder and colleagues: six years of drives in Google's datacentres, and a correction to most intuitions about wear and age.</li>
-<li><a href="https://www.usenix.org/conference/atc21/presentation/bjorling">ZNS: Avoiding the Block Interface Tax for Flash-based SSDs</a>, by Bjørling and colleagues: what a zoned drive gives up and what the software above it takes on.</li>
+<li><a href="https://archive.ll.mit.edu/HPEC/agendas/proc04/invited/patterson_keynote.pdf">Latency Lags Bandwidth</a>. Patterson compares access time, capacity and transfer speed on real disks.</li>
+<li><a href="https://terpconnect.umd.edu/~blj/CS-590.26/micron-tn2919.pdf">NAND Flash 101</a>. Micron’s TN-29-19 compares NAND and NOR pages, blocks and commands.</li>
+<li><a href="https://arxiv.org/abs/1706.08642">Error Characterization, Mitigation, and Recovery in Flash-Memory-Based Solid-State Drives</a>. Cai, Mutlu and colleagues connect programming pulses and Gray codes to recovery.</li>
+<li><a href="https://www.usenix.org/legacy/event/fast12/tech/full_papers/Grupp.pdf">The Bleak Future of NAND Flash Memory</a>. Grupp and colleagues measured the 45 chips behind the timings in section 8.</li>
+<li><a href="https://courses.grainger.illinois.edu/ece598ms/fa2021/papers/paper71.pdf">DFTL</a>. Gupta and colleagues compare page and block maps in section 2.</li>
+<li><a href="https://www.ccs.neu.edu/home/pjd/papers/pjd-systor12.pdf">Analytic Modeling of SSD Write Performance</a>. Desnoyers calculates how spare space affects write amplification.</li>
+<li><a href="https://nvmexpress.org/wp-content/uploads/NVMe_Overview.pdf">NVMe Overview</a>. The standards group explains queues and processor cycles per command.</li>
+<li><a href="https://spdk.io/doc/nvme_spec.html">NVMe Driver Internals</a>. SPDK follows commands through rings and doorbells.</li>
+<li><a href="https://www.usenix.org/system/files/atc19-lee-gyusun.pdf">Asynchronous I/O Stack</a>. Lee and colleagues timed each stage in Linux for the stopwatch in section 13.</li>
+<li><a href="https://kernel.dk/io_uring.pdf">Efficient IO with io_uring</a>. Axboe explains how applications share rings with the kernel.</li>
+<li><a href="https://www.vldb.org/pvldb/vol16/p2090-haas.pdf">What Modern NVMe Storage Can Do, and How to Exploit It</a>. Haas and Leis reach millions of reads per second.</li>
+<li><a href="https://www.usenix.org/conference/fast16/technical-sessions/presentation/schroeder">Flash Reliability in Production</a>. Schroeder and colleagues track six years of wear and failures at Google.</li>
+<li><a href="https://www.usenix.org/conference/atc21/presentation/bjorling">ZNS: Avoiding the Block Interface Tax for Flash-based SSDs</a>. Bjørling and colleagues move placement decisions into software.</li>
 </ul>
 </section>
 </main>
@@ -7216,7 +7237,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     const SPEED = 0.1;            // drive time runs at one tenth of real time
     const FLIGHT = 25;            // ms of drive time a command is drawn travelling along the wire
     const WINDOW = 2000, SAMPLE = 20, CAP = 1000 / ACCESS;
-    const pick = Explainer.util.rng(7);
+    let pick = Explainer.util.rng(7), arrived = 0, completed = 0, paused = false;
     let now = 0, pending = [], genT = 0, queue = [], serving = null, x = 0.5, hist = [], nextSample = 0, waits = [], done = [], spin = 0;
 
     // Arrivals are Poisson at the asked rate; one read at a time, each a toy seek (Z40), a wait
@@ -7244,9 +7265,10 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
         now = t;
         if (ts <= ta) {
           waits.push(serving.end - serving.cmd.arr); if (waits.length > 20) waits.shift();
+          completed++;
           done.push(serving.end);
           serving = null;
-        } else { pending.shift(); queue.push({ arr: t }); }
+        } else { arrived++; pending.shift(); queue.push({ arr: t }); }
         if (!serving && queue.length) startService(now);
       }
       sample(end);
@@ -7254,10 +7276,20 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       while (done.length && done[0] < now - 2000) done.shift();
     };
     advance(WINDOW);
-    rate.onChange(() => { pending = pending.filter((t) => t <= now + FLIGHT); genT = pending.length ? pending[pending.length - 1] : now; });
-    d.button({ id: 'reset', label: tr('Reset', 'Сбросить') }, () => { queue = []; waits = []; });
+    const reset = (hold) => {
+      paused = hold;
+      pick = Explainer.util.rng(7);
+      now = genT = nextSample = arrived = completed = spin = 0;
+      pending = []; queue = []; hist = []; waits = []; done = [];
+      serving = null;
+      x = 0.5;
+      advance(hold ? 10000 : WINDOW);
+    };
+    rate.onChange(() => reset(paused));
+    d.button({ id: 'reset', label: tr('Reset', 'Сбросить') }, () => reset(false));
+    d.button({ id: 'sample', label: tr('Stop after 10 seconds', 'Остановить через 10 секунд') }, () => reset(true));
 
-    d.animate((dt) => { spin += dt * 2.5; advance(dt * 1000 * SPEED); });
+    d.animate((dt) => { if (paused) return; spin += dt * 2.5; advance(dt * 1000 * SPEED); });
 
     const yMaxOf = (n) => [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000].find((v) => v >= n * 1.15) || 20000;
 
@@ -7269,7 +7301,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       const ro = { rows: [
         { label: tr('asked for', 'запрошено'), value: perSec(rate.value) },
         { label: tr('served', 'выполнено'), value: perSec(done.length / 2) },
-        { label: tr('a read now waits', 'чтение сейчас ждёт'), value: mean == null ? '—' : kit.dur(mean / 1000), fail: over },
+        { label: tr('last 20, mean', 'среднее за 20'), value: mean == null ? '—' : kit.dur(mean / 1000), fail: over },
       ] };
 
       // Row 1: the computer, the wire, the queue, the disk. Row 2: the chart and the readout.
@@ -7344,11 +7376,16 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
         y: { min: 0, max: yMax, n: narrow ? 2 : 4, ticks: narrow ? [0, yMax / 2, yMax] : undefined, label: tr('commands waiting', 'команд в очереди') },
         series: [{ pts, kind: 'step', role: over ? 'fail' : 'signal' }],
       });
+      if (paused) {
+        d.note(tr('In 10 seconds ', 'За 10 секунд поступило ') + num(arrived) + tr(' arrived and ', ' запросов, выполнено ') + num(completed) +
+          tr(' finished. Still pending ', '. Осталось ') + num(arrived - completed) + (serving ? tr(' including one at the head.', ' с учётом одного в работе.') : '.'));
+        return;
+      }
       d.note(over
         ? tr('The disk serves about ' + num(Math.round(CAP)) + ' reads a second, so the queue grows by about ' + num(Math.round(rate.value - CAP)) + ' every second. Slowed down 10 times.',
           'Диск выполняет около ' + num(Math.round(CAP)) + ' чтений в секунду, и очередь растёт примерно на ' + num(Math.round(rate.value - CAP)) + ' каждую секунду. Замедлено в 10 раз.')
-        : tr('The disk can serve about ' + num(Math.round(CAP)) + ' reads a second, so the queue stays short. Slowed down 10 times.',
-          'Диск успевает около ' + num(Math.round(CAP)) + ' чтений в секунду, и очередь остаётся короткой. Замедлено в 10 раз.'));
+        : tr('The disk can serve about ' + num(Math.round(CAP)) + ' reads a second. Bursts can still form a queue. Slowed down 10 times.',
+          'Диск успевает около ' + num(Math.round(CAP)) + ' чтений в секунду. При всплесках очередь всё равно растёт. Замедлено в 10 раз.'));
     });
   });
 
@@ -9479,19 +9516,24 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
 
   Explainer.demo('page-wait', (d) => {
     const bytes = d.slider({ id: 'bytes', label: tr('Bytes wanted', 'Сколько байт нужно'), min: 1, max: 2048, step: 1, value: 1, format: (v) => num(v) });
+    const edge = d.toggle({ id: 'edge', label: tr('Start at the last byte of a page', 'Начать с последнего байта страницы'), value: false });
+    const pages = () => edge.value && bytes.value > 1 ? 2 : 1;
     let t = 0;
+    edge.onChange(() => { t = 0; });
     const moveS = () => bytes.value * T_BYTE * SLOW;
-    const cycle = () => T_SENSE * SLOW + moveS() + TRAVEL + HOLD;
+    const cycle = () => pages() * T_SENSE * SLOW + moveS() + TRAVEL + HOLD;
     bytes.onChange(() => { t = 0; });
     d.animate((dt) => { t += dt; if (t > cycle()) t = 0; });
 
     d.draw((g) => {
-      const A = inner(d), n = bytes.value, total = T_SENSE + n * T_BYTE, ratio = Math.round(T_DISK / total);
+      const A = inner(d), n = bytes.value, total = pages() * T_SENSE + n * T_BYTE, ratio = Math.round(T_DISK / total);
       const tSense = T_SENSE * SLOW, clock = Math.min(t / SLOW, total);
-      const out = t < tSense ? 0 : Math.min(n, Math.floor((t - tSense) / (T_BYTE * SLOW)) + 1);
+      const second = pages() === 2 && t >= tSense + T_BYTE * SLOW;
+      const phase = t - (second ? tSense + T_BYTE * SLOW : 0);
+      const out = Math.min(n, +second + Math.max(0, Math.floor((phase - tSense) / (T_BYTE * SLOW))));
       const rows = [
         { label: tr('a contact per cell', 'контакт у каждой ячейки'), segs: [{ value: T_NOR * n, role: 'valid', label: false }] },
-        { label: tr('strings', 'цепочки'), hi: true, segs: [{ label: tr('sense the page', 'считать страницу'), value: T_SENSE, role: 'valid' }, { label: tr('move the bytes', 'передать байты'), value: T_BYTE * n, role: 'signal' }] },
+        { label: tr('strings', 'цепочки'), hi: true, segs: [{ label: tr('sensing', 'чтение'), value: pages() * T_SENSE, role: 'valid' }, { label: tr('move the bytes', 'передать байты'), value: T_BYTE * n, role: 'signal' }] },
         { label: tr('hard disk', 'жёсткий диск'), segs: [{ value: T_DISK, label: false }] },
       ];
       const tbSpec = { rows, log: true, min: 0.01, max: 1e5, format: usText, tickFormat: tickText, barH: kit.narrow(d) ? 12 : 16, minSeg: 4, valueAfter: true };
@@ -9509,18 +9551,18 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       const used = sceneH + 12 + roH + 16 + tbH, extra = Math.max(0, A.h - used);
       let y = A.y + extra * 0.35;
 
-      const sensing = t < tSense;
+      const sensing = phase < tSense;
       const cells = Array.from({ length: ncell }, (_, i) => ({ x: A.x + i * pc * 1.2, y, w: pc, h: pc }));
-      cells.forEach((c, i) => kit.cellIcon(g, d, c, { level: (i * 5) % 3 ? PROGRAMMED : ERASED, opaque: true }));
+      cells.forEach((c, i) => kit.cellIcon(g, d, c, { level: (i * 5 + +second) % 3 ? PROGRAMMED : ERASED, opaque: true }));
       if (sensing) {
         kit.ring(g, d, { x: A.x - 3, y: y - 3, w: rowW + 6, h: pc + 6, r: 4 }, { role: 'valid', gap: 6, width: ST.thin });
         for (const f of [1 / 6, 1 / 2, 5 / 6]) kit.arrow(g, d, [[A.x + rowW * f, y + pc + 2], [A.x + rowW * f, y + pc + gapRB - 1]], { role: 'valid', width: ST.thin, head: 5 });
       }
       const buf = { x: A.x, y: y + pc + gapRB, w: rowW, h: bufH, r: 4 };
       kit.box(g, d, buf, { role: 'ink-2', alpha: 0.08, line: ST.thin, stroke: 'axis' });
-      const fill = Math.min(1, t / tSense);
+      const fill = Math.min(1, phase / tSense);
       if (fill > 0) kit.box(g, d, { x: buf.x + 2, y: buf.y + 2, w: (buf.w - 4) * fill, h: buf.h - 4, r: 3 }, { role: 'valid', alpha: 0.42, line: 0 });
-      const bufText = tr('page buffer', 'буфер страницы');
+      const bufText = pages() === 1 ? tr('page buffer', 'буфер страницы') : tr('buffer · page ', 'буфер · стр. ') + num(1 + +second);
       if (kit.measure(g, d, bufText, ST.small) <= buf.w - 10) kit.label(g, d, bufText, buf.x + buf.w / 2, buf.y + buf.h / 2 + 0.5, { size: ST.small, align: 'center', baseline: 'middle', color: 'ink' });
 
       const wordOf = (k) => kit.plural(k, ['byte', 'bytes'], ['байт', 'байта', 'байт']);
@@ -9531,7 +9573,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       kit.tag(g, d, counter, A.x + A.w - cMax / 2, cy, { role: out > 0 ? 'signal' : undefined });
       const nb = Math.min(n, 40);
       for (let k = 0; k < nb; k++) {
-        const j = Math.floor((k * n) / nb), f = (t - tSense - j * T_BYTE * SLOW) / TRAVEL;
+        const j = Math.floor((k * n) / nb), f = (t - tSense * (pages() === 2 && j ? 2 : 1) - (j + 1) * T_BYTE * SLOW) / TRAVEL;
         if (f < 0 || f > 1) continue;
         const q = W.at(f);
         kit.ball(g, d, { x: q.x, y: q.y, r: 3.2 }, { role: 'signal' });
@@ -9541,6 +9583,11 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       y += roH + 16 + extra * 0.3;
       kit.timebar(g, d, { x: A.x, y, w: A.w }, tbSpec);
 
+      if (pages() === 2) {
+        d.note(tr('Two page reads cost 50 µs. The first supplies one byte, the next supplies ', 'Две страницы читаются за 50 мкс. Первая даёт один байт, следующая ещё ') + num(n - 1)
+          + tr('. Transfer time stays at ', '. Передача занимает те же ') + usText(n * T_BYTE) + '.');
+        return;
+      }
       d.note(n === 1
         ? tr('Sensing the page takes ' + usText(T_SENSE) + '; the one byte wanted then leaves in ' + usText(T_BYTE) + '.', 'Считать страницу — ' + usText(T_SENSE) + '; нужный байт затем выходит за ' + usText(T_BYTE) + '.')
         : tr('Sensing the page takes ' + usText(T_SENSE) + '; the ' + num(n) + ' bytes wanted then leave in ' + usText(n * T_BYTE) + '.', 'Считать страницу — ' + usText(T_SENSE) + '; ' + num(n) + kit.NB + wordOf(n) + ' затем выходят за ' + usText(n * T_BYTE) + '.'));
@@ -9740,22 +9787,37 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       t += dt;
       if (anim && t >= DUR[anim]) {
         cells = to.slice();
-        if (anim === 'program') { result = cells.slice(); resultFor = want.value; } else result = null;
+        result = anim === 'program' ? cells.slice() : null;
         last = anim; anim = null;
         d.play(false);
       }
     });
     const wantBits = () => bitsOf(BYTES[want.value]);
-    d.button({ id: 'program', label: tr('Program', 'Программировать') }, () => {
+    function program() {
       if (anim) return;
+      resultFor = want.value;
       const w = wantBits();
       from = cells.slice(); to = cells.map((b, k) => b & w[k]);
       anim = 'program'; t = 0; wake();
-    });
+    }
+    d.button({ id: 'program', label: tr('Program', 'Программировать') }, program);
     d.button({ id: 'erase', label: tr('Erase', 'Стереть') }, () => {
       if (anim) return;
       from = cells.slice(); to = new Array(8).fill(1);
       anim = 'erase'; t = 0; wake();
+    });
+
+    const resetA = () => {
+      cells = bitsOf(BYTES.A);
+      from = cells.slice();
+      to = cells.slice();
+      result = resultFor = anim = last = null;
+      t = 0;
+    };
+    d.button({ id: 'reset', label: tr('Restore A', 'Вернуть A') }, resetA);
+    d.action('overA', () => {
+      resetA();
+      program();
     });
 
     const charText = (byte) => (byte >= 0x21 && byte <= 0x7e ? String.fromCharCode(byte) : byte === 0xff ? tr('erased', 'стёрто') : '');
@@ -9763,7 +9825,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     d.draw((g) => {
       const p = kit.pad(d);
       const inner = { x: p, y: p, w: d.w - 2 * p, h: d.h - 2 * p };
-      const W = wantBits();
+      const W = anim === 'program' ? bitsOf(BYTES[resultFor]) : wantBits();
       const names = [tr('in the flash', 'во флеш-памяти'), tr('wanted', 'нужно'), tr('after programming', 'после программирования')];
       const labelW = Math.max(...names.map((s) => kit.measure(g, d, s, ST.label)));
       const letterW = Math.max(kit.measure(g, d, '@', 18, 600), kit.measure(g, d, tr('erased', 'стёрто'), ST.small)) + 4;
@@ -9870,6 +9932,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     let rt = 0;
     stepv.onChange(() => { rt = 0; });
     d.button({ id: 'go', label: tr('Program', 'Программировать') }, () => { rt = 0; });
+    d.button({ id: 'finish', label: tr('Finish programming', 'Закончить запись') }, () => { rt = LEAD + model().n * PER + MOVE + 1; });
     d.animate((dt) => { rt += dt; });
 
     const model = () => {
@@ -11260,7 +11323,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     pages: (n) => kit.plural(n, ['page', 'pages'], ['страница', 'страницы', 'страниц']),
     blocks: (n) => kit.plural(n, ['block', 'blocks'], ['блок', 'блока', 'блоков']),
   };
-  const pct = (v) => num(v) + NB + '%';
+  const pct = (n) => num(n * 6.25, n % 2 ? 2 : n % 4 ? 1 : 0) + NB + '%';
   const us = (v) => kit.qty(Math.round(v), 0, 'us');
 
   // Z9's drive: addresses 0 … U·8 − 1 written once, then `warm` random overwrites from rng(seed).
@@ -11348,6 +11411,10 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       if (!A || !B) continue;
       const u = kit.ease(f), lift = Math.min(18, Math.abs(B.x - A.x) * 0.15) * Math.sin(Math.PI * u);
       const r = { x: lerp(A.x, B.x, u), y: lerp(A.y, B.y, u) - lift, w: A.w, h: A.h };
+      if (o.markers) {
+        kit.ball(g, d, { x: r.x + r.w / 2, y: r.y + r.h / 2, r: clamp(r.h / 5, 1.5, 4) }, { role: 'signal', rim: true });
+        continue;
+      }
       const text = !L.labels ? null : typeof label === 'function' ? label(c.lpn, c.to.b, c.to.p, 'valid') : num(c.lpn);
       kit.page(g, d, r, { state: 'valid', opaque: true, label: text, alpha: 0.5 });
     }
@@ -11517,6 +11584,44 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
   });
 
   // ------------------------------------------------------------------ victim
+
+  Explainer.demo('copy-room', (d) => {
+    const early = d.slider({ id: 'early', label: tr('New writes before collection', 'Новых записей до сборки'), min: 0, max: 6, step: 1, value: 3, format: num });
+    const collect = d.toggle({ id: 'collect', label: tr('Try to reclaim block 5', 'Попробовать освободить блок 5'), value: true });
+    const old = [33, 12, 19, 58, 40, 41, 64, 85], keep = [12, 40, 41];
+    d.draw((g) => {
+      const pad = kit.pad(d), w = d.w - 2 * pad, h = (d.h - 2 * pad) / 3;
+      const free = 6 - early.value, missing = Math.max(0, 3 - free);
+      const done = collect.value && !missing;
+      const head = (name, count, y, role) => {
+        kit.label(g, d, name, pad, y, { weight: 600, size: 13, baseline: 'middle', color: 'ink' });
+        kit.label(g, d, count, d.w - pad, y, { size: 13, baseline: 'middle', weight: 600, align: 'right', css: kit.roleText(d, role) });
+      };
+      const row = (index, cells) => {
+        const dx = w / 8;
+        cells.forEach((s, i) => kit.page(g, d, { x: pad + i * dx + 2, y: pad + index * h + h * 0.34, w: dx - 4, h: h * 0.52 }, s));
+      };
+      head(tr('Block 5', 'Блок 5'), done ? tr('erased', 'стёрт') : tr('3 pages to save', 'перенести 3 страницы'), pad + 10, done ? 'free' : 'valid');
+      row(0, old.map(a => {
+        if (done) return { state: 'free' };
+        const i = keep.indexOf(a);
+        return { label: num(a), state: i < 0 ? 'stale' : 'valid', fail: collect.value && i >= free };
+      }));
+      head(tr('Block 9', 'Блок 9'), tr('Room left', 'Свободно') + ' · ' + num(free - (done ? 3 : 0)), pad + h + 10, missing && collect.value ? 'fail' : 'free');
+      const dest = [77, 3].map(a => ({ label: num(a), state: 'valid' }));
+      for (let j = 0; j < early.value; j++) dest.push({ label: '+', state: 'valid', role: 'signal' });
+      if (done) keep.forEach(a => dest.push({ label: num(a), state: 'valid' }));
+      while (dest.length < NP) dest.push({ state: 'free' });
+      row(1, dest);
+      const room = done ? free + 5 : free;
+      head(tr('Free pages in both', 'Свободно всего'), num(room), pad + 2 * h + 12, done ? 'free' : 'signal');
+      const rule = done ? num(free) + ' − 3 + 8 = ' + num(room) : num(free) + (missing ? ' < 3' : ' ≥ 3');
+      kit.label(g, d, rule, d.w / 2, d.h - pad - h * 0.3, { size: 17, align: 'center', baseline: 'middle', weight: 600, color: 'ink' });
+      d.note(!collect.value ? tr('The plus signs are new writes. Where could 12, 40 and 41 go?', 'Плюсы обозначают новые записи. Куда перенести 12, 40 и 41?')
+        : missing ? tr('Erasing would lose the pages marked in red. Collection stops before moving anything.', 'При стирании пропадут страницы в красных рамках. Сборка останавливается ещё до переноса.')
+          : tr('First copy 12, 40 and 41, then change their map entries. The erase releases eight pages. The net gain is five.', 'Сначала копируем 12, 40 и 41 и меняем их строки в карте. Стирание освобождает восемь страниц. Выигрыш составляет пять.'));
+    });
+  });
 
   Explainer.demo('victim', (d) => {
     const VALID = [1, 3, 5, 7, 8];
@@ -11776,6 +11881,13 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     };
     start(shown.value);
     shown.onChange((U) => start(U));
+    d.button({ id: 'finish', label: tr('Finish the measurement', 'Завершить замер') }, () => {
+      if (S.warm < WARM) {
+        while (S.warm < WARM) { S.M.write(Math.floor(S.rm() * S.n)); S.warm++; }
+        S.M.mark();
+      }
+      while (S.M.host - S.M.h0 < MEASURE) S.M.write(Math.floor(S.rm() * S.n));
+    });
     d.animate((dt) => {
       if (S.warm < WARM) {
         const k = Math.min(PER_FRAME, WARM - S.warm);
@@ -11796,8 +11908,8 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       const U = S.U, a = WA[U];
       const measured = S.warm >= WARM && S.M.host - S.M.h0 >= 500 ? S.M.wa() : null;
       const rowsOf = (u) => [
-        { label: tr('shown to the computer', 'видно компьютеру'), value: num(u * NP) + NB + W.pages(u * NP) + ' · ' + pct(Math.round((u / 16) * 100)) },
-        { label: tr('spare', 'запас'), value: num(16 - u) + NB + W.blocks(16 - u) + ' · ' + pct(Math.round(((16 - u) / 16) * 1000) / 10) },
+        { label: tr('shown to the computer', 'видно компьютеру'), value: num(u * NP) + NB + W.pages(u * NP) + ' · ' + pct(u) },
+        { label: tr('spare', 'запас'), value: num(16 - u) + NB + W.blocks(16 - u) + ' · ' + pct(16 - u) },
         { label: tr('write amplification', 'усиление записи'), value: num(WA[u], 2) },
         { label: tr('valid pages in a victim, on average', 'актуальных страниц в жертве, в среднем'), value: num(NP * (1 - 1 / WA[u]), 1), role: 'valid' },
       ];
@@ -11834,7 +11946,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
         rdLayout = 'row';
       }
       const spec = fullRows(g, d, gridR, { drive: S.R.D, label: true });
-      const L = drawDrive(g, d, gridR, S.R, { flash: Object.assign({}, spec, { valign: 'top' }) });
+      const L = drawDrive(g, d, gridR, S.R, { markers: true, flash: Object.assign({}, spec, { valign: 'top' }) });
       // Centred over the grid, or from the grid's left edge when wider than the grid.
       const c = cellFor(inner.w, [g1W, g2W]), gW = g1W + 8 + 16 * c + 15 * 3 + 8 + g2W, cy = gaugeR.y + GH / 2;
       const gx = clamp(gW <= L.w ? L.x + L.w / 2 - gW / 2 : L.x, gaugeR.x, gaugeR.x + gaugeR.w - gW), cx0 = gx + g1W + 8;
@@ -13801,8 +13913,8 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
         endLabels: false,
       });
 
-      d.note(tr('Every read of a page comes back with about ' + num(Math.round(m)) + ' wrong bits, each time in other places.',
-        'Каждое чтение страницы приносит около ' + num(Math.round(m)) + ' неверных битов, каждый раз в других местах.'));
+      d.note(tr('This error rate gives an average of ' + num(Math.round(m)) + ' wrong bits per page. Compare the count with that average.',
+        'При этой частоте ошибок на странице в среднем ' + num(Math.round(m)) + ' неверных битов. Сравните результат со средним.'));
     });
   });
 
@@ -13956,7 +14068,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
   // Z25, D42: 200 codewords of 8,761 bits; binomial wrong bits; lost above t.
 
   Explainer.demo('budget', (d) => {
-    const rate = d.slider({ id: 'rate', label: tr('Raw error rate, wrong bits in 1,000', 'Доля ошибок до исправления, неверных на' + NB + '1' + NB + '000'), min: 0.5, max: 8, step: 0.5, value: 1, format: (v) => num(v, v % 1 ? 1 : 0) });
+    const rate = d.slider({ id: 'rate', label: tr('Raw error rate, wrong bits in 1,000', 'Ошибок на 1' + NB + '000 бит'), min: 0.5, max: 8, step: 0.5, value: 1, format: (v) => num(v, v % 1 ? 1 : 0) });
     const T = d.select({
       id: 't', label: tr('The code corrects', 'Код исправляет'), value: '40',
       options: [8, 24, 40, 72].map((v) => ({ value: String(v), label: num(v) + NB + kit.plural(v, ['bit', 'bits'], ['бит', 'бита', 'бит']) })),
@@ -14038,7 +14150,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
 
       d.note(nLost === 0
         ? tr('All 200 codewords are within what the code corrects.', 'Все 200 кодовых слов в пределах того, что исправляет код.')
-        : tr(num(nLost) + ' of these 200 codewords have more wrong bits than the code corrects.', 'У ' + num(nLost) + ' из этих 200 кодовых слов неверных битов больше, чем исправляет код.'));
+        : tr('Codewords over the limit in this sample of 200', 'Сверх предела в этой выборке из 200 слов') + ' · ' + num(nLost));
     });
   });
 
@@ -14076,6 +14188,31 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
   }
 
   const axisWords = () => tr('threshold voltage', 'пороговое напряжение');
+
+  Explainer.demo('split-errors', (d) => {
+    const first = d.slider({ id: 'first', label: tr('Errors in the first word', 'Ошибок в первом слове'), min: 0, max: 80, step: 1, value: 41, format: num });
+    d.draw((g) => {
+      const p = kit.pad(d), w = d.w - 2 * p, pitch = (d.h - p * 2) / 2;
+      const counts = [first.value, 80 - first.value];
+      counts.forEach((count, index) => {
+        const y = p + pitch * index;
+        const over = count > BUDGET, role = over ? 'fail' : 'valid';
+        const title = tr('Word ', 'Слово ') + num(index + 1) + ' · ' + num(count) + ' / ' + num(BUDGET);
+        kit.label(g, d, title, p, y + 10, { size: 13, weight: 600, baseline: 'middle', color: 'ink' });
+        const s = over ? tr('over limit by ', 'сверх предела ') + num(count - BUDGET) : tr('correctable', 'можно исправить');
+        kit.label(g, d, s, d.w - p, y + 10, { size: 13, weight: 600, baseline: 'middle', align: 'right', css: kit.roleText(d, role) });
+        const dx = w / 20, dy = (pitch - 38) / 4;
+        for (let j = 0; j < 80; j++) {
+          const x = p + (j % 20) * dx, row = Math.floor(j / 20), r = { x: x + 1.5, y: y + 24 + row * dy + (row >= 2 ? 5 : 0), w: dx - 3, h: dy - 2, r: 2 };
+          kit.box(g, d, r, j >= count ? { role: 'ink-2', line: 1, alpha: j >= BUDGET ? 0.02 : 0.09, ghost: j >= BUDGET } : { role: j < BUDGET ? 'valid' : 'fail', alpha: 0.68, line: 1.2 });
+        }
+        kit.line(g, d, [[p, y + 25.5 + dy * 2], [p + w, y + 25.5 + dy * 2]], { role: 'ink-2', width: 1.5 });
+      });
+      d.note(counts[0] === BUDGET
+        ? tr('Both words decode. Each uses all 40 corrections. The total is still 80 errors.', 'Обе части удалось прочесть. В каждой исправлено по 40 ошибок. Всего по-прежнему 80.')
+        : tr('Only word ', 'Только слово ') + num(counts[0] > BUDGET ? 2 : 1) + tr(' decodes. Its unused corrections cannot be lent to its neighbour.', ' удалось прочесть. Его запас исправлений нельзя передать соседу.'));
+    });
+  });
 
   Explainer.demo('drift', (d) => {
     const time = d.slider({ id: 'time', label: tr('Time since written', 'Время после записи'), min: 0, max: 6, step: 1, value: 0, format: timeText });
@@ -16202,15 +16339,18 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     });
     const cache = d.slider({ id: 'cache', label: tr('Size of the cache, GB', 'Размер кэша, ГБ'), min: 12, max: 78, step: 2, value: 22, format: (v) => kit.qty(v, 0, 'gb') });
     const write = d.slider({ id: 'write', label: tr('Size of the write, GB', 'Объём записи, ГБ'), min: 5, max: 200, step: 5, value: 60, format: (v) => kit.qty(v, 0, 'gb') });
-    let run = 0;
+    let run = 0, finished = false;
+    const reset = () => { run = 0; finished = false; };
+    d.button({ id: 'finish', label: tr('Finish the write', 'Закончить запись') }, () => { finished = true; });
+    d.button({ id: 'reset', label: tr('Replay', 'Повторить') }, reset);
     for (const c of [drive, cache, write]) c.onChange(() => { run = 0; });
-    d.animate((dt) => { run += dt; });
+    d.animate((dt) => { if (!finished) run += dt; });
 
     const model = () => {
       const D = SLC[drive.value], c = cache.value, w = write.value;
       const tFast = (Math.min(w, c) * 1000) / D.fast, T = tFast + (Math.max(0, w - c) * 1000) / D.slow;
       // The whole write plays in 5 to 14 s on screen, then holds for 3 s and starts again.
-      const K = Math.max(20, T / 14), play = T / K, s = run % (play + 3), m = Math.min(T, s * K);
+      const K = Math.max(20, T / 14), play = T / K, s = run % (play + 3), m = finished ? T : Math.min(T, s * K);
       const gb = m <= tFast ? (m * D.fast) / 1000 : Math.min(w, c) + ((m - tFast) * D.slow) / 1000;
       return { D, c, w, tFast, T, m, gb, done: m >= T, rate: m >= T ? 0 : m < tFast ? D.fast : D.slow };
     };
@@ -16366,7 +16506,40 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     });
   });
 
-  // ------------------------------------------------------------------------------- ram-map
+  Explainer.demo('cache-rest', (d) => {
+    const rest = d.slider({ id: 'rest', label: tr('Idle time between files', 'Пауза между файлами'), min: 0, max: 100, step: 1, value: 0, format: v => kit.qty(v, 0, 's') });
+    const size = d.slider({ id: 'size', label: tr('Second file', 'Второй файл'), min: 1, max: 30, step: 1, value: 20, format: v => kit.qty(v, 0, 'gb') });
+    d.draw((g) => {
+      const p = kit.pad(d), w = d.w - 2 * p, pitch = (d.h - 2 * p) / 3.35;
+      const used = Math.max(0, 20 - 0.25 * rest.value), fast = Math.min(size.value, 22 - used), slow = size.value - fast;
+      const timing = (gb, rate) => 1000 * gb / rate;
+      const t1 = timing(20, SLC.tlc.fast), tFast = timing(fast, SLC.tlc.fast), tSlow = timing(slow, SLC.tlc.slow);
+      const gb = v => kit.qty(v, v % 1 ? 2 : 0, 'gb'), sec = v => kit.qty(v, 1, 's');
+      const row = (index, title, unit, split, end, a, b) => {
+        const y = p + pitch * index;
+        kit.label(g, d, title, p, y + 10, { size: 13, weight: 600, baseline: 'middle', color: 'ink' });
+        kit.label(g, d, unit, p + w, y + 10, { size: 13, weight: 600, baseline: 'middle', align: 'right', color: 'ink' });
+        const rect = { x: p, y: y + 21, w, h: Math.max(10, pitch - 47), r: 3 };
+        kit.box(g, d, rect, { role: 'ink-2', alpha: 0.06, line: 1 });
+        const part = (offset, amount, role) => {
+          if (amount > 0) kit.box(g, d, { ...rect, x: p + offset * w, w: amount * w, r: Math.min(w * amount / 2, 3) }, { role, alpha: 0.46, line: 1.2 });
+        };
+        part(0, split, 'valid');
+        part(split, end - split, index === 0 ? 'free' : 'stale');
+        const side = (text, right, role) => kit.label(g, d, text, right ? p + w : p, y + pitch - 15, { size: 12, weight: 600, baseline: 'middle', align: right ? 'right' : 'left', css: kit.roleText(d, role) });
+        side(a, false, 'valid');
+        side(b, true, index === 0 ? 'free' : 'stale');
+      };
+      row(0, tr('Cache before file 2', 'Кэш перед файлом 2'), gb(22), used / 22, 1, tr('Occupied ', 'Занято ') + gb(used), tr('Free ', 'Свободно ') + gb(22 - used));
+      row(1, tr('File 2', 'Файл 2'), gb(size.value), fast / 30, size.value / 30, tr('Fast ', 'Быстро ') + gb(fast), tr('Slow ', 'Медленно ') + gb(slow));
+      row(2, tr('Time to write file 2', 'Запись файла 2'), sec(tFast + tSlow), tFast / 100, (tFast + tSlow) / 100, sec(tFast), sec(tSlow));
+      kit.label(g, d, tr('Both files including pause ', 'Оба файла с паузой ') + sec(t1 + rest.value + tFast + tSlow), d.w / 2, d.h - p - pitch * 0.12, { size: 13, weight: 600, align: 'center', baseline: 'middle', color: 'ink' });
+      d.note(slow && !used ? tr('The cache is empty. Only the first 22 GB can use it.', 'Кэш пуст. В него поместятся только первые 22 ГБ.')
+        : slow ? tr('At 250 MB/s the model needs another ', 'При 250 МБ/с в модели нужно ещё ') + kit.qty(4 * Math.min(used, slow), 0, 's') +
+        (size.value > 22 ? tr(' to empty the cache. Even empty it holds only 22 GB.', ', чтобы освободить весь кэш. Больше 22 ГБ туда не поместится.') : tr(' of idle time to fit file 2 entirely in the cache.', ' простоя, чтобы второй файл поместился целиком.'))
+        : tr('The entire second file fits in the fast area. Extra idle time can no longer shorten its write.', 'Второй файл целиком помещается в быструю область. Дальнейшая пауза уже не ускорит его запись.'));
+    });
+  });
 
   // E26, J29, Z64: a read whose row of the map is not in RAM first reads that piece of the map
   // from the flash: two flash reads of 45 µs instead of one.
@@ -16770,7 +16943,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
   const sataName = (L) => 'SATA ' + num(L.gbit, L.digits) + NB + tr('Gbit/s', 'Гбит/с');
 
   Explainer.demo('sata-wall', (d) => {
-    const flash = d.slider({ id: 'flash', label: tr('What the flash inside can deliver, MB/s', 'Сколько может отдать флеш-память внутри, МБ/с'), min: 100, max: 5000, step: 100, value: 3000, format: (v) => num(v) });
+    const flash = d.slider({ id: 'flash', label: tr('What the flash inside can deliver, MB/s', 'Скорость флеш-памяти, МБ/с'), min: 100, max: 5000, step: 100, value: 3000, format: (v) => num(v) });
     const link = d.select({ id: 'link', label: tr('Link', 'Соединение'), value: '600', options: SATA_LINKS.map((L) => ({ value: L.value, label: sataName(L) })) });
     d.animate(() => {});
 
@@ -16826,7 +16999,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       axisTags(g, d, T.X, ys[2] + T.h - 20, P.tags, p, p + W);
 
       d.note(waste > 0
-        ? tr('The flash is faster than the link, so the rest of its speed waits inside the drive.', 'Флеш-память быстрее соединения, поэтому остаток её скорости ждёт внутри накопителя.')
+        ? tr('The link is full. Faster flash cannot move the lower bar.', 'Соединение загружено полностью. С более быстрой флеш-памятью нижняя полоса останется на месте.')
         : tr('The link carries everything the flash delivers.', 'Соединение пропускает всё, что отдаёт флеш-память.'));
     });
   });
@@ -17399,12 +17572,12 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
   Explainer.demo('depth', (d) => {
     const depth = d.slider({ id: 'depth', label: tr('Reads in flight at once', 'Чтений в работе одновременно'), min: 0, max: 9, step: 1, value: 0, format: (v) => num(DEPTHS[v]) });
     d.animate(() => {});
-    d.note(tr('Reads in flight = reads a second × time per read. A read keeps one plane busy for 45\u00a0µs; for the rest of its time it waits for its die.',
-      'Чтений в работе = чтений в секунду × время одного чтения. Чтение занимает плоскость на 45\u00a0мкс, остальное время оно ждёт свой кристалл.'));
-
     d.draw((g) => {
       const p = kit.pad(d), W = d.w - 2 * p, H = d.h - 2 * p, wide = W >= 560;
       const q = DEPTHS[depth.value], t = readTime(q), rate = readRate(q);
+      const gap = 1e6 / rate;
+      d.note(tr('Mean gap between replies ', 'Средний интервал между ответами ') + kit.qty(gap, gap < 1 ? 4 : 3, 'us') + '. ' + num(q) + ' × ' + kit.qty(gap, gap < 1 ? 4 : 3, 'us') +
+        ' ≈ ' + kit.qty(t, 0, 'us') + tr(' for one request.', ' на один запрос.'));
       const busy = Math.min(64, Math.round((rate * T_ONE) / 1e6)), wait = q - busy;
       const ends = depth.value === 0 || depth.value === DEPTHS.length - 1;
 
@@ -17711,7 +17884,12 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     };
     const step = d.stepper({ id: 'step', count: 13, value: 0, caption });
     hit = d.toggle({ id: 'hit', label: tr('Already in the page cache', 'Уже в страничном кэше'), value: false });
-    hit.onChange(() => step.set(step.value));
+    let at = step.value;
+    step.onChange(i => {
+      if (isHit() && i > 0 && i < 12) step.set(i < at ? 0 : 12);
+      else at = i;
+    });
+    hit.onChange(() => step.set(isHit() && step.value ? 12 : step.value));
 
     const q2 = (v) => kit.qty(v, 2, 'us');
     const bandNames = (short) => [tr('the application', 'приложение'), short ? tr('system call, cache', 'системный вызов, кэш') : tr('system call and page cache', 'системный вызов и страничный кэш'), tr('file system', 'файловая система'), tr('block layer', 'блочный слой'), tr('driver', 'драйвер')];
@@ -18111,20 +18289,30 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
   Explainer.demo('batch-ring', (d) => {
     const batch = d.slider({ id: 'batch', label: tr('Requests per crossing', 'Запросов на один переход'), min: 1, max: 64, step: 1, value: 8 });
     const sqpoll = d.toggle({ id: 'sqpoll', label: tr('A kernel thread watches the ring', 'Кольцо проверяет поток ядра'), value: false });
+    const last = d.toggle({ id: 'last', label: tr('Pause at request 1,000', 'Остановиться на запросе 1 000'), value: false });
     const SLOTS = 64, EVERY = 0.12, CROSS = 0.45, DONE = 0.7, READ = 0.4, PICK = 0.18;
     let clock, nextWrite, sq, cq, crossAt, crossings, sent;
-    const restart = () => { clock = 0; nextWrite = 0.05; sq = []; cq = []; crossAt = -9; crossings = 0; sent = 0; };
+    let tail, ctail;
+    const restart = () => {
+      clock = tail = ctail = crossings = sent = 0;
+      nextWrite = 0.05; sq = []; cq = []; crossAt = -9;
+      if (!last.value) return;
+      const n = sqpoll.value ? 1 : 1 + 999 % batch.value;
+      for (let i = 1000 - n; i < 1000; i++) sq.push({ slot: i % SLOTS, at: -1, taken: null });
+      if (!sqpoll.value) crossAt = -CROSS / 2;
+    };
     restart();
     batch.onChange(restart);
     sqpoll.onChange(restart);
-    let tail = 0, ctail = 0;
+    last.onChange(restart);
 
     d.animate((dt) => {
+      if (last.value) return;
       clock += dt;
       const poll = sqpoll.value;
       while (clock >= nextWrite) {
         nextWrite += EVERY;
-        if (sq.filter((e) => e.taken == null).length >= SLOTS) break;
+        if (sq.length >= SLOTS) break;
         sq.push({ slot: tail++ % SLOTS, at: nextWrite - EVERY, taken: null });
         if (poll) sq[sq.length - 1].taken = nextWrite - EVERY + PICK;
         else if (sq.filter((e) => e.taken == null).length >= batch.value) {
@@ -18238,7 +18426,13 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
         d.note('');
       } else {
         kit.readout(g, d, { x: info.x + 4, y: info.y, w: info.w - 8 }, rspec);
-        d.note(tr('Reads a second from one core: ', 'Чтений в секунду на одном ядре процессора: ') + meters.map((m) => m.label + ' ' + rate(m.v)).join('; ') + '.');
+        d.note(tr('Reads per second on one core · ', 'Чтений в секунду на одном ядре · ') + meters.map((m) => m.label + ' ' + rate(m.v)).join(' · ') + '.');
+      }
+      if (last.value) {
+        const n = sq.length;
+        d.note(poll ? tr('The kernel thread can pick up the last request without a call. It uses CPU time while polling.', 'Поток ядра забирает последний запрос без системного вызова. На опрос уходит время процессора.')
+          : num(per1000 - 1) + ' × ' + num(b) + ' + ' + num(n) + ' = ' + num(1000) + '. ' +
+            tr('The dots are the last batch. Including that call, the total is ', 'Точки показывают последнюю группу. С учётом последнего вызова их всего ') + num(per1000) + '.');
       }
     });
   });
@@ -19926,9 +20120,8 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
   // Z54 (build/z/tail.mjs): the toy drive with 8, 10, 12, 13, 14 blocks shown (8, 6, 4, 3, 2
   // spare), seed 11, 20,000 writes to settle, then 200,000 random overwrites. HIST is that run's
   // wait of every write, as [wait µs, count, …], computed with kit.drive; its quantiles are the
-  // table's. Means are Z47's.
+  // table's.
   const SPARE = [8, 6, 4, 3, 2], SHOWN = [8, 10, 12, 13, 14];
-  const MEAN = [705, 912, 1418, 2034, 3701];
   const P99 = [5600, 6575, 11500, 16100, 34500], P9999 = [6250, 6900, 16100, 25300, 34500];
   const HIST = [
     [300, 183717, 2300, 860, 4950, 1920, 5275, 5513, 5600, 6840, 5925, 993, 6250, 157],
@@ -19938,6 +20131,11 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     [300, 175000, 11500, 7, 16100, 299, 20700, 2998, 25300, 9037, 29900, 9581, 34500, 3078],
   ];
   const SAMPLES = 200000, XMAX = 5;
+  const MEAN = HIST.map(h => {
+    let sum = 0;
+    for (let j = 0; j < h.length; j += 2) sum += h[j] * h[j + 1];
+    return Math.round(sum / SAMPLES);
+  });
   // Position along the sorted curve: the slowest 1 in 10^x of writes lies right of x.
   const qx = (q) => (q >= 1 ? XMAX : Math.min(XMAX, -Math.log10(1 - q)));
   const curvePts = (i) => {
@@ -19979,8 +20177,8 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
         { label: tr('spare blocks', 'запасных блоков'), value: num(SPARE[i]) },
         { label: tr('median', 'медиана'), value: fmtWait(300), role: 'valid' },
         { label: tr('mean', 'среднее'), value: fmtWait(MEAN[i]) },
-        { label: tr('slowest 1 in 100', 'самая медленная из 100'), value: fmtWait(P99[i]), fail: true },
-        { label: tr('slowest 1 in 10,000', 'самая медленная из 10 000'), value: fmtWait(P9999[i]), fail: true },
+        { label: tr('99th percentile', '99-й процентиль'), value: fmtWait(P99[i]), fail: true },
+        { label: tr('99.99th percentile', '99,99-й процентиль'), value: fmtWait(P9999[i]), fail: true },
       ];
       let ro = { layout: 'row', rows, gap: 20 };
       if (kit.readout.measure(g, d, { x: 0, y: 0, w: inner.w }, ro).h > 44) ro = { layout: 'row', rows, gap: 14, size: ST.small, rowH: 19 };
@@ -20028,8 +20226,8 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       const yAxis = C.plot.y + C.plot.h;
       const marks = [
         { x: qx(0.5), v: 300, text: tr('median', 'медиана'), role: 'valid' },
-        { x: qx(0.99), v: P99[i], text: tr('1 in 100', '1 из 100'), role: 'fail' },
-        { x: qx(0.9999), v: P9999[i], text: tr('1 in 10,000', '1 из 10 000'), role: 'fail' },
+        { x: qx(0.99), v: P99[i], text: num(99) + NB + '%', role: 'fail' },
+        { x: qx(0.9999), v: P9999[i], text: num(99.99, 2) + NB + '%', role: 'fail' },
       ];
       for (const m of marks) {
         const mx = C.X(m.x), my = C.Y(m.v);
@@ -20040,8 +20238,39 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       // min keeps the first name clear of the bottom tick label left of the plot.
       kit.labels(g, d, marks.map((m) => ({ text: m.text, x: C.X(m.x) })), { y: yAxis + 17, size: ST.small, min: C.plot.x + 2, max: C.plot.x + C.plot.w + 4, color: 'ink-2' });
 
-      d.note(tr('Of the last ' + num(shown.length) + ' writes, ' + num(spikes) + ' waited for a collection; the longest waited ' + fmtWait(longest) + '.',
-        'Из последних ' + num(shown.length) + ' записей ' + num(spikes) + ' ждали сборку; самая долгая ждала ' + fmtWait(longest) + '.'));
+      d.note(tr('Of the last ' + num(shown.length) + ' writes, ' + num(spikes) + ' waited for a collection. The longest took ' + fmtWait(longest) + '.',
+        'Из последних ' + num(shown.length) + ' записей ждали сборки ' + num(spikes) + '. Самая долгая запись заняла ' + fmtWait(longest) + '.'));
+    });
+  });
+
+  Explainer.demo('fanout', (d) => {
+    const n = d.slider({ id: 'requests', label: tr('Requests in a batch', 'Запросов в группе'), min: 1, max: 100, step: 1, value: 100, format: num });
+    const cutoff = d.slider({ id: 'limit', label: tr('Time allowed', 'Срок ответа'), min: 1, max: 35, step: 1, value: 12, format: v => kit.qty(v, 0, 'ms') });
+    const risk = v => v > 0.9995 && v < 1 ? '>' + num(99.95, 2) + NB + '%' : v > 0 && v < 0.0001 ? '<' + num(0.01, 2) + NB + '%' : num(v * 100, v > 0 && v < 0.01 ? 2 : 1) + NB + '%';
+    d.draw((g) => {
+      const p = kit.pad(d), w = d.w - 2 * p, pitch = (d.h - 2 * p) / 3;
+      const late = i => {
+        const h = HIST[i];
+        let c = 0;
+        for (let j = 0; j < h.length; j += 2) if (h[j] > cutoff.value * 1000) c += h[j + 1];
+        return c / SAMPLES;
+      };
+      [0, 2, 4].forEach((i, row) => {
+        const y = p + pitch * row, one = late(i), batch = 1 - Math.pow(1 - one, n.value);
+        const text = (s, x, y0, align, role) => kit.label(g, d, s, x, y0, { align, size: 13, weight: 600, baseline: 'middle', css: role ? kit.roleText(d, role) : d.color('ink') });
+        text(tr('Spare blocks ', 'Запасных блоков ') + num(SPARE[i]), p, y + 10, 'left');
+        const pair = (title, val, offset, role) => {
+          const rh = Math.max(10, (pitch - 34) / 2), top = y + 23 + offset * (rh + 3), cy = top + rh / 2;
+          const r = { x: p + 64, y: top, w: w - 140, h: rh, r: 3 };
+          text(title, p, cy, 'left', role);
+          text(risk(val), p + w, cy, 'right', role);
+          kit.box(g, d, r, { role: 'ink-2', alpha: 0.05, line: 1 });
+          if (val > 0) kit.box(g, d, { ...r, w: Math.max(1, val * r.w), r: Math.min(3, val * r.w / 2) }, { role, alpha: 0.48, line: 1 });
+        };
+        pair(tr('One', 'Один'), one, 0, 'valid');
+        pair(tr('Batch', 'Группа'), batch, 1, 'fail');
+      });
+      d.note(tr('Chance of missing the deadline. In a batch one late write delays the answer. The model samples the simulated waits independently.', 'Вероятность опоздать. В группе достаточно одной долгой записи, чтобы задержать ответ. Модель выбирает задержки из замеров независимо.'));
     });
   });
 
@@ -20174,8 +20403,8 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
 
       const y0 = WPD[0].tbw / (daily.value * 365), y1 = WPD[1].tbw / (daily.value * 365);
       const big = kit.qty(7.68, 2, 'tb'), small = kit.qty(6.4, 1, 'tb'), load = tb(daily.value);
-      d.note(tr('At ' + load + ' a day the ' + big + ' drive lasts ' + num(y0, 1) + ' years and the ' + small + ' drive ' + num(y1, 1) + ': two and a half times as long.',
-        'При ' + load + ' в день накопителя на ' + big + ' хватит на ' + yearsText(y0) + ', а на ' + small + ' — на ' + num(y1, 1) + ': в два с половиной раза дольше.'));
+      d.note(tr('At ' + load + ' per day, time to the rated write limit is ' + num(y0, 1) + ' years for ' + big + ' and ' + num(y1, 1) + ' years for ' + small + '.',
+        'При ' + load + ' в день лимит записи у модели на ' + big + ' исчерпается через ' + yearsText(y0) + ', у модели на ' + small + ' через ' + yearsText(y1) + '.'));
     });
   });
 
@@ -21682,6 +21911,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
 
   Explainer.demo('big-read', (d) => {
     const flight = d.slider({ id: 'flight', label: tr('Pages in flight at once', 'Страниц в работе одновременно'), min: 1, max: 64, step: 1, value: 1, format: (v) => num(v) });
+    const gen = d.slider({ id: 'gen', label: tr('Four-lane link', 'Четыре линии'), min: 3, max: 5, step: 1, value: 5, format: v => 'PCIe ' + num(v) });
     const T = 1.6, TRAVEL = 1.0;
     const R = kit.rng(29);
     const phase = Array.from({ length: 64 }, () => R());
@@ -21695,12 +21925,13 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     d.draw((g) => {
       const p = kit.pad(d), W = d.w - 2 * p, narrow = kit.narrow(d), n = Math.round(flight.value), v = n * PAGE_GBS;
       const RO = kit.readout(g, d, { x: p, y: p, w: W }, { layout: 'row', rows: [{ label: tr('pages in flight', 'страниц в работе'), value: num(n) }, { label: tr('each page takes', 'каждая страница'), value: kit.qty(45, 0, 'us') }] });
-      const over = v > LINK;
+      const link = [3.938, 7.877, LINK][gen.value - 3];
+      const over = v > link;
       const mSpec = {
         label: tr('the drive delivers', 'накопитель выдаёт'),
-        text: over ? gbs(LINK) + ' · ' + tr('the cells offer ', 'ячейки дают ') + gbs(v) : gbs(v),
-        value: v, min: 0, max: 23, limit: LINK, role: 'valid',
-        marks: [{ value: BOX, label: tr('the box: 14.8 GB/s', 'на коробке: 14,8 ГБ/с') }, { value: LINK, label: tr('the link: 15.75 GB/s', 'соединение: 15,75 ГБ/с') }],
+        text: over ? gbs(link) + ' · ' + tr('the cells offer ', 'ячейки дают ') + gbs(v) : gbs(v),
+        value: v, min: 0, max: 23, limit: link, role: 'valid',
+        marks: [{ value: BOX, label: tr('the box: 14.8 GB/s', 'на коробке: 14,8 ГБ/с') }, { value: link, label: 'PCIe ' + num(gen.value) + ' · ' + kit.qty(link, 2, 'gbs') }],
       };
       const mH = kit.meter.measure(g, d, { x: p, y: 0, w: W }, mSpec);
       const mY = d.h - p - mH;
@@ -21771,13 +22002,14 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
         if (tr0.pts.length > 2) pts.push([tr0.mx, tr0.ty], [tr0.mx, tr0.yc]);
         pts.push([K.x + K.w, tr0.yc], [kc.x, tr0.yc], [kc.x, portY]);
         const inside = path(pts).len, full = path(pts.concat([[B.x, portY], [p, portY]]));
-        const carried = rank < Math.floor(LINK / PAGE_GBS);
+        const capacity = Math.min(n, link / PAGE_GBS);
         const done = t / T + phase[pi];
         for (let c = Math.floor(done); c >= Math.floor(done) - 1; c--) {
           const age = (done - c) * T;
           if (age > TRAVEL) continue;
           const sx = (age / TRAVEL) * full.len;
-          if (!carried && sx > inside) continue;
+          const start = Math.floor(c * capacity), count = Math.floor((c + 1) * capacity) - start;
+          if (sx > inside && (rank - start % n + n) % n >= count) continue;
           const q = full.at(sx);
           kit.ball(g, d, { x: q.x, y: q.y, r: narrow ? 2.6 : 3.2 }, { role: 'valid' });
         }
@@ -21797,7 +22029,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       d.note(n === 1
         ? tr('One page at a time: 16 KB every 45 µs.', 'По одной странице: 16 КБ каждые 45 мкс.')
         : over
-          ? tr('The cells could deliver more than four lanes of PCIe 5 carry. Each page still takes 45 µs.', 'Ячейки могли бы выдать больше, чем несут четыре линии PCIe 5. Каждая страница по-прежнему занимает 45 мкс.')
+          ? tr('This link fills at ', 'Это соединение заполняют уже ') + num(Math.ceil(link / PAGE_GBS)) + tr(' pages in flight. Each page still takes 45 µs.', ' стр. в работе. Каждой странице по-прежнему нужно 45 мкс.')
           : v >= 14.4
             ? tr('About the figure on the box, and each page still takes 45 µs.', 'Примерно цифра с коробки, а каждая страница по-прежнему занимает 45 мкс.')
             : tr('No page comes sooner; more of them overlap.', 'Ни одна страница не приходит раньше; их просто больше одновременно.'));

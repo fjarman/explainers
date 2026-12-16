@@ -537,15 +537,15 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 <main>
 <h1>How cells work</h1>
 <section id="00-intro">
-<p>By the time you finish a slice of toast, cells in your pancreas can already be releasing <span class="role-protein">insulin</span>. Making and packing that protein takes far longer. How do they beat the clock? <a class="act" data-act="hero-cell" data-set="sugar=10,calcium=true,run=true">Raise the glucose</a> around this beta cell and watch its edge.</p>
+<p>By the time you finish a slice of toast, cells in your pancreas can already be releasing <span class="role-protein">insulin</span>. Making and packing that protein takes far longer. How do they beat the clock? <a class="act" data-act="hero-cell" data-set="calcium=true" data-call="meal">Raise the glucose</a> around this beta cell and watch its edge.</p>
 
 <figure class="demo" data-demo="hero-cell" data-ratio="16:9"></figure>
 
-<p>See the little turquoise cores just inside the rim? Those packets were waiting there before breakfast. As <span class="role-sugar">glucose</span>, a sugar, enters the cell, the cell breaks it down and makes more <span class="role-energy">ATP</span>. That molecule supplies energy for work. Here it also helps the cell read how much fuel is coming in.</p>
+<p>See the little turquoise cores just inside the rim? Those packets were waiting there before breakfast. As <span class="role-sugar">glucose</span>, a sugar, enters the cell, the cell breaks it down and makes more <span class="role-energy">ATP</span>. That molecule supplies energy for work. Here it also helps the cell read how much fuel is coming in. The packet itself is a tiny bag of membrane. The turquoise centre is the cargo it can release.</p>
 
 <p>Follow the orange line. When it passes the dotted mark, a change in voltage lets calcium ions enter. That’s the cue for packets to fuse with the cell’s outer membrane. Insulin spills out. Watch the row marked “Ready” empty and the burst slow as packets arrive from farther back.</p>
 
-<p><a class="act" data-act="hero-cell" data-call="rest">Go back to the moment before breakfast</a>. The packets are ready again. Now <a class="act" data-act="hero-cell" data-set="sugar=10,calcium=false,run=true">raise glucose with calcium entry blocked</a>. Which line still climbs?</p>
+<p><a class="act" data-act="hero-cell" data-call="rest">Go back to the moment before breakfast</a>. The packets are ready again. Now <a class="act" data-act="hero-cell" data-set="calcium=false" data-call="meal">raise glucose with calcium entry blocked</a>. Which line still climbs?</p>
 
 <p>You can <a class="act" data-act="beta-voltage" data-set="sugar=5,fixed=false,run=true">look inside the glucose sensor</a> now or follow the making of the packet first. We’ll need both pieces to explain that first burst.</p>
 
@@ -592,13 +592,13 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <figure class="demo" data-demo="spread" data-ratio="16:9"></figure>
 
-<p>At first, many particles can cross the middle going right and very few can cross going left. Later the numbers crossing each way roughly balance. Motion continues, even when the crowd looks evenly spread.</p>
+<p>Imagine the counter on the right stays at 75. Did everyone stop? Once the two halves look equally busy, press <strong>Reset counts</strong>. Let the particles move a little longer, then pause. The two crossing counts can be large even when their difference is tiny. Every crossing to the right adds one particle to that side. A crossing back takes one away.</p>
 
 <p>This spreading by random motion is <strong>diffusion</strong>. How fast can it bring a molecule across a cell? Choose a protein inside a cell, then increase the distance from 1 µm to 10 µm. The times are estimates for motion in three dimensions.</p>
 
 <figure class="demo" data-demo="distance-time" data-ratio="5:2"></figure>
 
-<p>The first trip takes about 17 thousandths of a second. The second takes about 1.7 seconds. The protein has to go ten times as far, yet it takes a hundred times as long. A step towards the destination can be followed by a step straight back.</p>
+<p>The first trip takes about 17 thousandths of a second. The second takes about 1.7 seconds. The protein has to go ten times as far, yet it takes a hundred times as long. A step towards the destination can be followed by a step straight back. The estimate describes how far a crowd typically spreads from its starting point. It can’t tell you when one particular molecule will first hit a target.</p>
 <p>That makes distance a real problem for diffusion. Try <a class="act" data-act="distance-time" data-set="what=Protein inside a cell,distance=4">a centimetre</a>. The estimate jumps to 19 days. At <a class="act" data-act="distance-time" data-set="what=Protein inside a cell,distance=6">a metre</a> it’s 530 years.</p>
 
 <h3>A moving target</h3>
@@ -653,11 +653,11 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <h3>Can sugar get in?</h3>
 
-<p>Pick a molecule and guess how easily it will cross a bare membrane. Release a crowd of them. Compare oxygen with sugar, then try a charged atom.</p>
+<p>Sugar dissolves easily in water. Does that help it enter a membrane? Choose how fast you think it will cross, then release the molecules. Repeat with oxygen and a charged atom. So far the membrane has no proteins to help them across.</p>
 
 <figure class="demo" data-demo="what-crosses" data-ratio="16:9"></figure>
 
-<p>The oily middle makes all the difference. Small, uncharged oxygen crosses readily. Sugar has to shed the water clinging to it. A charged atom holds on to water especially tightly.</p>
+<p>The oily middle makes all the difference. Small, uncharged oxygen crosses readily. Sugar has to shed the water clinging to it. A charged atom holds on to water especially tightly. Those links to water are a handicap in oil. To enter the oily layer, the molecule has to give them up without gaining equally good partners in return.</p>
 
 <p>For a vesicle 1 µm across, the time to even out the concentrations ranges from roughly a millionth of a second for oxygen to a hundredth for water, an hour for sugar and twenty years for a charged sodium atom. Our beta cell will need a faster route for sugar.</p>
 
@@ -677,7 +677,7 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <figure class="demo" data-demo="deep-time" data-ratio="3:1"></figure>
 
-<p>Look at the right edge of the timeline. Animals appeared so recently that they take up only a thin strip. Now go back to the left. One estimate puts the last common ancestor of all living things about 4.2 billion years ago. That ancestor already had complicated machinery. We have very little evidence of the steps that came before it.</p>
+<p>Look at the right edge of the timeline. Animals appeared so recently that they take up only a thin strip. Now go back to the left. One estimate puts the last common ancestor of all living things about 4.2 billion years ago. That ancestor already had complicated machinery. We have very little evidence of the steps that came before it. The last common ancestor is the point where the family trees of living cells meet. Earlier forms of life could have left no descendants alive today.</p>
 
 <p>We can test pieces of the puzzle separately. Could something as simple as a vesicle grow and divide? Could its contents pass from one generation to the next?</p>
 
@@ -725,7 +725,7 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <figure class="demo" data-demo="error-limit" data-ratio="16:9"></figure>
 
-<p>Every extra letter is another chance to spoil a copy. <a class="act" data-act="error-limit" data-set="error=-1.2,length=50">Try fifty letters with about one mistake in sixteen</a>. Even a strong advantage can be overwhelmed. The precise limit depends on the model. Here even one mistake counts against the entire message, and mistakes never reverse.</p>
+<p>A single letter has about a 94% chance of coming out right. For two letters in a row you have to multiply that chance by itself. For <a class="act" data-act="error-limit" data-set="error=-1.2,length=50">fifty letters at about one mistake in sixteen</a>, the chance that every letter is right falls to about 4%. Even making 2.7 times as many copies can’t offset that loss. This model counts any mistake as a failure and never allows a later change to fix it.</p>
 
 <p>Living cells keep long records and make an astonishing variety of tools. They divide most of that work between two other molecules. Let’s meet the tool first.</p>
 </section>
@@ -741,7 +741,7 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <figure class="demo" data-demo="chain-folds" data-ratio="16:9"></figure>
 
-<p>Imagine folding a necklace until two beads touch. Every bead between them has to move too. Here the oily links tend to gather together like the oil droplets did. <a class="act" data-act="chain-folds" data-call="shuffle">Change their positions along the chain</a> and see where the chain bends now.</p>
+<p>Look for two oily links far apart along the chain but touching in the folded shape. The chain has to bend somewhere between them to bring them together. <a class="act" data-act="chain-folds" data-call="shuffle">Change the order</a> and find the bend again. Which links now face the water?</p>
 
 <p>The links are <strong>amino acids</strong>. A chain of them makes a <strong>protein</strong>. Insulin is one. So was Anfinsen’s RNA cutter. The order of amino acids survived the unfolding, and with it the information needed to recover the shape.</p>
 
@@ -759,7 +759,7 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <figure class="demo" data-demo="enzyme-race" data-ratio="16:9"></figure>
 
-<p>On the left, an individual bond of this kind might last centuries in water. On the right, each cutter handles about ten molecules per second in our model. After each cut the pieces leave and the pocket is free again.</p>
+<p>On the left, an individual bond of this kind might last centuries in water. On the right, each cutter handles about ten molecules per second in our model. After each cut the pieces leave and the pocket is free again. Double the number of cutters. Each still has to let go of its products before it can make the next cut. What changes is how many cuts can happen at once.</p>
 
 <p>A protein that speeds up a reaction is an <strong>enzyme</strong>. Look at the hump between the starting and finishing points. It represents the energy barrier to the reaction. The enzyme lowers the hump. The two ends stay at the same heights. That distinction will matter when we come to paying for the cell’s work.</p>
 
@@ -799,7 +799,7 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <figure class="demo" data-demo="read-in-threes" data-ratio="4:3"></figure>
 
-<p>Each three-letter word is a <strong>codon</strong>. Of 64 possibilities, 61 name amino acids and three mean stop. Most amino acids have several spellings. AUG names an amino acid and often marks the start. This table is the genetic code. Nearly all living things use much the same table.</p>
+<p>Each three-letter word is a <strong>codon</strong>. Of 64 possibilities, 61 name amino acids and three mean stop. Most amino acids have several spellings. AUG names an amino acid and often marks the start. This table is the genetic code. Nearly all living things use much the same table. You can check the count without reading the whole table. Each of the four choices for the first letter gives four choices for the second and four for the third. That makes 4 × 4 × 4 = 64.</p>
 
 <h3>One working copy</h3>
 
@@ -813,7 +813,7 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <h3>The two ends of an adaptor</h3>
 
-<p>The connection is a small folded RNA called an <strong>adaptor</strong>. Three exposed letters at one end can pair with a codon. The other end carries an amino acid. Follow one adaptor through the reading machine. Watch which end touches the message and which gives up its cargo.</p>
+<p>A small folded RNA connects the two. It’s called transfer RNA, or tRNA. Think of it as an adaptor. Three letters at one end pair with a codon. Its other end carries an amino acid. Follow one adaptor through the reading machine. Which end touches the message?</p>
 
 <figure class="demo" data-demo="ribosome-steps" data-ratio="16:9"></figure>
 
@@ -825,7 +825,7 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <figure class="demo" data-demo="be-the-ribosome" data-ratio="16:9"></figure>
 
-<p>The letters match. The amino acid is wrong. How did the ribosome miss that? It checked whether the adaptor matched the message. It relied on another enzyme to put the right amino acid on the adaptor in the first place. Each of these enzymes recognises a particular amino acid and the adaptors that carry it.</p>
+<p>The letters match. The amino acid is wrong. How did the ribosome miss that? It checked whether the adaptor matched the message. It relied on another enzyme to put the right amino acid on the adaptor in the first place. Each of these enzymes recognises a particular amino acid and the adaptors that carry it. So there are two chances to get this one link wrong, once when the adaptor is loaded and again when the ribosome chooses it.</p>
 
 <h3>How many can one gene make?</h3>
 
@@ -877,7 +877,7 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <figure class="demo" data-demo="atp-token" data-ratio="16:9"></figure>
 
-<p>The form with three phosphates is <strong>ATP</strong>. With two it’s <strong>ADP</strong>. A bacterium can hold about six million ATP molecules and spend ten million a second. <a class="act" data-act="atp-token" data-set="spend=100,recharge=0">Stop remaking ATP at full demand</a> and the stock is gone in under a second. Raise the second slider and ease off the first to fill it again.</p>
+<p>The form with three phosphates is <strong>ATP</strong>. With two it’s <strong>ADP</strong>. A bacterium can hold about six million ATP molecules and spend ten million a second. <a class="act" data-act="atp-token" data-set="spend=100,recharge=0">Stop remaking ATP at full demand</a> and the stock is gone in under a second. Raise the second slider and ease off the first to fill it again. At full demand the arithmetic is six million divided by ten million per second. That gives just 0.6 seconds. If the two rates match, the stock stays level even while millions of molecules change every second.</p>
 
 <p>How can you use 60 kilograms of ATP in a day if there are only about 100 grams in your body at any moment? You keep making ATP again from ADP. The same molecules can go through that cycle hundreds of times in a day.</p>
 
@@ -889,7 +889,7 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <figure class="demo" data-demo="pump-cycle" data-ratio="16:9"></figure>
 
-<p>Three sodium ions bind on the inside. ATP transfers a phosphate to the protein, which changes shape and releases the sodium outside. Two potassium ions bind there. The phosphate comes off, the protein opens inward and the potassium leaves it.</p>
+<p>Three sodium ions bind on the inside. ATP transfers a phosphate to the protein, which changes shape and releases the sodium outside. Two potassium ions bind there. The phosphate comes off, the protein opens inward and the potassium leaves it. Count the positive charges too. Three go out and only two come back, so each cycle carries one extra positive charge out of the cell.</p>
 
 <p>That protein is a <strong>pump</strong>. The temporary attachment of the phosphate is our cord. In one cycle, one ATP drives three sodium ions out and two potassium ions in, even with sodium already scarce inside and potassium plentiful.</p>
 
@@ -907,7 +907,7 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <figure class="demo" data-demo="split-sugar" data-ratio="16:9"></figure>
 
-<p>Two ATP go in before the split. Each half gives a pair of electrons to an <strong>electron carrier</strong>, a molecule that can take them elsewhere. Each half also supplies two phosphates to remake ATP. Four ATP come out, a net gain of two. This sequence is called <strong>glycolysis</strong>. It can run in the watery interior without oxygen or a membrane.</p>
+<p>Two ATP go in before the split. Each half gives a pair of electrons to an <strong>electron carrier</strong>, a molecule that can take them elsewhere. Each half also supplies two phosphates to remake ATP. Four ATP come out, a net gain of two. This sequence is called <strong>glycolysis</strong>. It can run in the watery interior without oxygen or a membrane. The two halves matter for the count. Each makes two ATP, so together they replace the two we spent and leave two to use elsewhere.</p>
 
 <p>Give the cell just ten carriers. Keep feeding it sugar until it stalls. Then switch on unloading.</p>
 
@@ -963,7 +963,10 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <p><a class="act" data-act="turbine" data-set="voltage=80">Drop to 80 mV</a> and the reaction runs backwards. ATP drives the ring and the ring pumps protons out. Try <a class="act" data-act="turbine" data-set="voltage=170,ring=8">the eight-part ring at 170 mV</a>, then change only the ring to fifteen. More protons per turn let the larger ring make ATP with a weaker push.</p>
 
-<p>Put both machines in one membrane and add holes. Follow the ATP and heat meters.</p>
+<p>Why should the number of parts matter? Each proton gives the ring a push. Holding the voltage steady keeps the energy per proton the same. A ring with more parts takes more protons to go all the way round. Both rings have to pay for three ATP per turn.</p>
+<figure class="demo" data-demo="rotor-budget" data-ratio="16:9"></figure>
+<p>At <a class="act" data-act="rotor-budget" data-set="voltage=170,large=true">170 mV</a> the eight protons at the top supply only about 87% of what the motor needs. Fifteen protons supply about 164%. This comparison assumes the same cost per ATP in both motors. The larger ring works at lower voltage, but it spends more protons per ATP.</p>
+<p>Put the pumps and motor in one membrane. What happens to the energy when protons have a way around the motor? Watch the ATP and heat meters.</p>
 
 <figure class="demo" data-demo="leaky-wall" data-ratio="16:9"></figure>
 
@@ -975,7 +978,7 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <figure class="demo" data-demo="two-yields" data-ratio="16:9"></figure>
 
-<p>Both cells started with one glucose molecule. The cell on the left made two ATP molecules. The one on the right made about thirty, roughly fifteen times as many. Only four came directly from breaking down glucose. The spinning turbine made the rest.</p>
+<p>Both cells started with one glucose molecule. The cell on the left made two ATP molecules. The one on the right made about thirty, roughly fifteen times as many. Only four came directly from breaking down glucose. The spinning turbine made the rest. The two ATP we counted during glycolysis are included in both totals. Adding them once more would count the same work twice.</p>
 
 <p>Now let the cell spend ATP as it makes it. Keep the sugar coming and turn down demand. What happens to the voltage?</p>
 
@@ -1005,7 +1008,7 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <figure class="demo" data-demo="copy-the-loop" data-ratio="16:9"></figure>
 
-<p>The starting point is copied almost immediately. The two places where the strands open, called <strong>forks</strong>, travel in opposite directions. Each can copy about a thousand letters a second. They meet at the bottom after about forty minutes.</p>
+<p>The starting point is copied almost immediately. The two places where the strands open, called <strong>forks</strong>, travel in opposite directions. Each can copy about a thousand letters a second. They meet at the bottom after about forty minutes. Each fork covers half the loop. That’s 2.3 million letters at about a thousand a second, or roughly 2,300 seconds. That’s where the forty minutes come from.</p>
 
 <p><a class="act" data-act="copy-the-loop" data-set="hurry=true,minutes=20">Set the cell to divide every twenty minutes</a>. How can it do that if copying the DNA takes forty? Watch the top of the loop. That part gets copied first, so there are already two starting points while the rest of the loop is still being copied.</p>
 <p>A new pair of forks starts from each of those points. By the time one round finishes, the bacterium has already started copying DNA for its granddaughters.</p>
@@ -1030,7 +1033,7 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <figure class="demo" data-demo="scale-up" data-ratio="16:9"></figure>
 
-<p>Make the cell twenty times as wide. Its surface grows by a factor of 400, but the space inside grows by a factor of 8,000. Suppose the membrane makes ATP at the same rate per unit area and the interior uses it at the same rate per unit volume. The larger cell now gets only a twentieth as much ATP for each unit of volume. Can you close the gap by <a class="act" data-act="scale-up" data-set="width=20,packing=9">putting more turbines on the surface</a>?</p>
+<p>Make the cell twenty times as wide. Its surface grows by a factor of 400, but the space inside grows by a factor of 8,000. Suppose the membrane makes ATP at the same rate per unit area and the interior uses it at the same rate per unit volume. The larger cell now gets only a twentieth as much ATP for each unit of volume. Can you close the gap by <a class="act" data-act="scale-up" data-set="width=20,packing=9">putting more turbines on the surface</a>? You’d need twenty times as much production per patch of membrane just to break even. There’s only so much room on a patch.</p>
 
 <p>Distance matters too. In this model a protein that can wander one micrometre in about a sixtieth of a second takes nearly seven seconds to cover twenty. The geometry is straightforward. How much it constrained bacterial evolution is still debated.</p>
 
@@ -1060,7 +1063,7 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <figure class="demo" data-demo="taken-in" data-ratio="16:9"></figure>
 
-<p>In this account the arms wrap around a bacterium, the <strong>guest</strong>, and it ends up inside the host. At first the guest makes ATP for itself. Once a gate lets ATP out, the surrounding cell can use it too. As genes move to the host and the two depend more on each other, the guest loses the ability to live alone.</p>
+<p>In this account the arms wrap around a bacterium, the <strong>guest</strong>, and it ends up inside the host. At first the guest makes ATP for itself. Once a gate lets ATP out, the surrounding cell can use it too. As genes move to the host and the two depend more on each other, the guest loses the ability to live alone. It’s worth separating two questions here. What evidence do we have that a bacterium became part of another cell? What evidence could tell us how it got inside?</p>
 
 <p>Other proposals start with a host that could already swallow whole cells. No one has seen the living relatives we’ve discussed do that. The steps and their order are uncertain.</p>
 
@@ -1082,7 +1085,7 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <figure class="demo" data-demo="fold-inward" data-ratio="16:9"></figure>
 
-<p>The inner membrane doubles back deep into the interior. In a mammal its area can be about five times that of the outer membrane. Along those folds sit the same respiratory chains and turbines we saw in the bacterium. A single liver-cell mitochondrion can hold more than ten thousand turbines.</p>
+<p>The inner membrane doubles back deep into the interior. In a mammal its area can be about five times that of the outer membrane. Along those folds sit the same respiratory chains and turbines we saw in the bacterium. A single liver-cell mitochondrion can hold more than ten thousand turbines. Trace the outer membrane with a finger. The folds you see inside all belong to the other membrane.</p>
 
 <p>Now repeat the size experiment. Give the cell on the right more mitochondria as it grows. Raise the width of both cells to twenty micrometres and compare the power available to equal volumes inside.</p>
 
@@ -1129,7 +1132,7 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <figure class="demo" data-demo="gene-in-pieces" data-ratio="5:2"></figure>
 
-<p>What happened to the other 95%? All 27,000 letters are still in the DNA. It’s the copy that gets shorter. The cell cuts eight stretches out of that copy and joins the nine remaining pieces into one message. In this example only 5% of the original text makes it into the finished message. The editing can take five to ten minutes.</p>
+<p>What happened to the other 95%? All 27,000 letters are still in the DNA. It’s the copy that gets shorter. The cell cuts eight stretches out of that copy and joins the nine remaining pieces into one message. In this example only 5% of the original text makes it into the finished message. The editing can take five to ten minutes. Five percent of 27,000 is 1,350 letters. These are typical numbers for the example gene. We’ll return to the much shorter instructions for the insulin chain next.</p>
 
 <h3>A race the ribosome can win</h3>
 
@@ -1150,7 +1153,7 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <p>Small molecules slip between flexible threads in the gate. Large proteins rarely get through unaided. Now try <a class="act" data-act="gate" data-set="size=80,tag=true">a large protein with an address tag</a>. An escort grips the tag and helps the protein work its way through the tangle. A typical mammalian nucleus has around 3,000 to 4,000 such gates.</p>
 
-<p>The escort can go both ways. Step through a round trip and watch which side has the little switches with an orange tip.</p>
+<p>A gate can let a protein cross in either direction. Why doesn’t the escort bring the same protein straight back out? Follow one round trip. Look for the switches with an orange tip on each side.</p>
 
 <figure class="demo" data-demo="one-way" data-ratio="16:9"></figure>
 
@@ -1204,7 +1207,9 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <figure class="demo" data-demo="golgi-sort" data-ratio="16:9"></figure>
 
-<p>A short tag brings the escaped protein home. A special mark on a sugar tree sends digestive enzymes to an acid-filled compartment. Surface proteins go to the outer membrane. The insulin precursor leaves in a young granule, where enzymes remove a connecting piece of 31 amino acids and trim off four more. That leaves the 51 amino acids of mature insulin.</p>
+<p>A short tag brings the escaped protein home. A special mark on a sugar tree sends digestive enzymes to an acid-filled compartment. Surface proteins go to the outer membrane. Follow the insulin precursor into a young granule. It still has 86 amino acids. Where do the other 35 go?</p>
+<figure class="demo" data-demo="insulin-cuts" data-ratio="16:9"></figure>
+<p>Keep an eye on <a class="act" data-act="insulin-cuts" data-set="where=ER,site=65">position 65</a>. It survived the loss of the first 24 amino acids in the ER. In the granule, enzymes cut out a connecting stretch of 31 amino acids and trim two more from each side. Position 65 goes with the connector. The two pieces left behind stay linked by chemical bonds. Together they make mature insulin, 30 + 21 = 51 amino acids. The strips show the order along the chain, with the folds straightened out.</p>
 
 <h3>Timing a delivery</h3>
 
@@ -1234,7 +1239,7 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <h3>How long is the wait?</h3>
 
-<p>Set the distance to 10 µm, roughly the width of a small cell. Switch between a drifting protein and a vesicle a tenth of a micrometre across. Then try increasing the distance tenfold.</p>
+<p>Hold the distance at 10 µm, about the width of a small cell. Compare <a class="act" data-act="stuck-bubble" data-set="what=A protein,distance=1">a drifting protein</a> with <a class="act" data-act="stuck-bubble" data-set="what=A vesicle,distance=1">a vesicle</a> a tenth of a micrometre across. What changes when you make the trip ten times longer?</p>
 
 <figure class="demo" data-demo="stuck-bubble" data-ratio="16:9"></figure>
 
@@ -1265,7 +1270,7 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <figure class="demo" data-demo="walker" data-ratio="16:9"></figure>
 
-<p>The feet take turns passing each other. The one that stays put grips the tube. When ATP binds, a short strap on that foot swings forward and carries the loose foot past it. Knocks from water molecules jostle the loose foot until it catches the next site. The old front foot lets go. One ATP spent.</p>
+<p>The feet take turns passing each other. The one that stays put grips the tube. When ATP binds, a short strap on that foot swings forward and carries the loose foot past it. Knocks from water molecules jostle the loose foot until it catches the next site. The old front foot lets go. One ATP spent. After two steps the body has moved 8 + 8 nanometres. The marked foot has moved 16 + 0. Check their positions now. Both gained the same distance.</p>
 
 <p>This <strong>motor protein</strong> is called kinesin. <a class="act" data-act="walker" data-set="walk=true">Let it walk</a> and watch the mark. A real kinesin can take around a hundred steps a second. At roughly a micrometre a second, ten seconds of steady travel covers the distance that took our drifting vesicle two hours. A single walker often comes off the track well before that.</p>
 
@@ -1291,11 +1296,11 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <h3>What division does to damage</h3>
 
-<p>Give two cells the same rate of protein damage. On the left we follow one daughter each time a bacterium divides. On the right the cell never divides. Watch the share of <span class="role-fail">damaged proteins</span>, then raise the removal rate on the right.</p>
+<p>The cell on the left grows and divides. We follow one daughter after each split. The cell on the right stays the same size. The coloured particles are samples of their proteins. Both cells start with the same rate of damage. Compare the fractions on the meters, then increase removal on the right.</p>
 
 <figure class="demo" data-demo="dilute-or-pile" data-ratio="16:9"></figure>
 
-<p>As the bacterium grows, it makes fresh proteins. When it divides, each daughter gets only part of the old stock. In this model, that keeps the proportion of damaged proteins low.</p>
+<p>Suppose ten proteins out of a hundred are damaged. Splitting them evenly leaves each daughter with five damaged proteins out of fifty. The fraction is still a tenth. It falls when each growing daughter adds fresh protein. Division lets us follow that dilution over many rounds.</p>
 <p>The long-lived cell keeps accumulating damaged proteins. Damage can expose oily patches that were tucked inside a folded protein. When those patches stick to each other, the proteins clump together.</p>
 
 <p>Increasing removal helps. But the machines that would cut up a protein are themselves made of protein. How can the cell keep them from cutting up everything in reach?</p>
@@ -1355,7 +1360,7 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <figure class="demo" data-demo="one-start" data-ratio="5:2"></figure>
 
-<p>From one starting point the job would take about two years. Human copying is about twenty times slower than a bacterium's, and there is over a thousand times more to copy. The answer is to start in many places. With <a class="act" data-act="one-start" data-set="starts=4.6">forty thousand starting points</a> all firing together, the copying itself would take under half an hour. A real cell uses thirty to fifty thousand and fires them in batches, some regions early and some late, so the whole job takes about eight hours.</p>
+<p>One starting point sends out two copying machines. Between them they copy about 100 letters a second. For 6.2 billion letters that works out to 62 million seconds, almost two years. Each machine is about twenty times slower than its bacterial counterpart, and there’s over a thousand times as much DNA to copy.</p><p>Try <a class="act" data-act="one-start" data-set="starts=4.6">40,000 starting points</a>. All starting together, they’d finish in about 26 minutes. In a living cell, 30,000 to 50,000 starting points work in batches. Some regions start early, others much later. The whole job takes about eight hours.</p>
 
 <p>When copying starts at many places at once, how does the cell avoid copying a stretch twice or missing it altogether? Before copying begins, it marks more starting points than it expects to use.</p>
 <p>Only a marked point can start a new copy. As soon as it does, it loses its mark. If copying reaches an unused point first, it passes straight through. The cell can’t add fresh marks during this round.</p>
@@ -1369,7 +1374,7 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 <p>The enzyme that copies DNA is called DNA polymerase. It can add a letter at only one end of a growing strand. The two strands it has to copy run in opposite directions.</p>
 <p>Watch the point where the strands separate. On one side, the enzyme can follow it and keep adding letters. On the other side, it has to work away from that point. Each time more DNA opens up, the enzyme starts another short piece.</p>
 
-<p>The pieces are joined afterwards. Copying one human cell's DNA takes about thirty million of them. This looks like a detail. It has a consequence we'll meet in a moment.</p>
+<p>Each short piece starts with a temporary stretch called a primer. Later the cell removes the primers, fills the gaps and joins the pieces. Copying all the DNA in a human cell takes about thirty million short pieces. Keep an eye on the very last primer when we get to the end of a chromosome.</p>
 
 <h3>Checking</h3>
 
@@ -1395,13 +1400,13 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <figure class="demo" data-demo="clock" data-ratio="16:9"></figure>
 
-<p>One protein, the driver, builds up steadily. When there is enough of it, it switches on a second, which switches on a third, which destroys the driver, and everything starts again. No single part is a clock. The loop is. In the model, each rise and fall of the driver is one division. Our own cells use a series of such drivers, rising and falling in turn, each pushing the cell into its next phase.</p>
+<p>Follow the protein we call the driver. As it builds up, it activates a second protein. That one switches on a third, which destroys the driver. When the driver runs low the other two switch off, so the driver can build up again. Each rise and fall represents one division in this model. Our cells use several such drivers in succession.</p>
 
-<p>The loop also takes orders. <a class="act" data-act="clock" data-set="damage=true">If the DNA is damaged</a>, or not yet fully copied, the clock is held until the fault is mended. These holds are called checkpoints, and a cell that cannot mend the fault destroys itself. <a class="act" data-act="clock" data-set="sharp=1">Blunt the switches</a> and the ticking dies away: the loop keeps time only if each protein switches the next one on sharply: hardly at all until there is enough of the one before, and then fully.</p>
+<p>Try <a class="act" data-act="clock" data-set="damage=true,sharp=8">damaging the DNA</a>. A cell can put division on hold until it finishes copying or repairs a fault. This is a checkpoint. If repair fails, the cell may stop dividing or die.</p><p>Now <a class="act" data-act="clock" data-set="damage=false,sharp=1">clear the damage and make the switches respond gradually</a>. The oscillations fade for a different reason. The proteins start responding to small changes in one another before the driver can build up. <a class="act" data-act="clock" data-set="damage=false,sharp=8">Restore the sharp response</a> and watch for the next peak.</p>
 
 <h3>Pulling the copies apart</h3>
 
-<p>After copying, each chromosome consists of two identical copies joined together, and one of each must go to each daughter cell. A bacterium has one chromosome to deal with. We have 46 pairs of copies, and once the wall of the nucleus has been taken down for the occasion they lie loose in the whole cell. The cell finds them with a tool we have seen before. Run the search below, then switch off the help that the chromosomes give.</p>
+<p>The cell now has 46 duplicated chromosomes. Each daughter needs one copy of each chromosome. As the membrane around the nucleus comes apart, microtubules reach in from opposite ends of the cell. How long would they take to find all the copies if they searched at random? Compare the search with and without help from the chromosomes.</p>
 
 <figure class="demo" data-demo="capture" data-ratio="16:9"></figure>
 
@@ -1409,11 +1414,11 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <p>Blind search alone would take far too long. One thing that helps, at least in some cells, is a signal given off by the chromosomes that keeps nearby tubes from collapsing, so that the tubes that last are the ones pointing the right way. Cells have other ways of helping the search along as well.</p>
 
-<p>Then comes the most careful moment in the cell's life. Detach one chromosome below. Then switch off the wait signal and do it again.</p>
+<p>What if 45 chromosomes are ready and one is still waiting? Detach one, then turn off the wait signal and try again. Count the copies in each daughter.</p>
 
 <figure class="demo" data-demo="wait-for-all" data-ratio="16:9"></figure>
 
-<p>A single unattached chromosome gives off a signal that holds the entire cell. Only when the last one is attached, and after a pause of some twenty minutes, are all the joined copies cut apart at the same instant and drawn to opposite poles. Without that wait, both copies of an unattached chromosome go the same way and the daughters get the wrong number. Even with it, human cells get one chromosome wrong about once in a hundred divisions.</p>
+<p>One missing attachment can delay the separation of every pair. Once the last chromosome attaches, there can still be a wait of roughly twenty minutes before the links between copies break. The spindle then pulls the copies towards opposite ends of the cell.</p><p>In this example, skipping the wait sends both copies of one chromosome to the same daughter. That leaves one daughter with an extra copy and the other one short. Even with this check, errors occur in roughly one in a hundred human cell divisions.</p>
 
 <h3>Two ways to pinch</h3>
 
@@ -1431,11 +1436,11 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <h3>A switch on a gene</h3>
 
-<p>Making a protein that nobody needs is expensive. A bacterium forced to make a set of enzymes for a sugar that is not there grows several percent more slowly, and in a race that the fastest copier wins, that is ruinous. So genes have switches. The bacterium below can live on its usual sugar or, with some extra enzymes, on the sugar in milk. Change what is on offer.</p>
+<p>A bacterium can use the sugar in milk, lactose, if it makes a few extra enzymes. Making them when there’s no lactose can slow growth by several percent. Start with both glucose and lactose present. Which sugar does the cell use first?</p>
 
 <figure class="demo" data-demo="sugar-switch" data-ratio="16:9"></figure>
 
-<p>The gene for the milk-sugar enzymes is normally blocked. A blocker protein, of which the cell keeps about ten copies, sits on the DNA right at the start of the gene, where the message maker would have to begin. When milk sugar is present, a by-product of it sticks to the blocker and makes it let go. Even then the gene is read at full strength only if the usual, better sugar is missing.</p>
+<p>The cell normally keeps about ten copies of a protein that blocks the message maker’s path along the DNA. A product of lactose binds to this protein and makes it let go. Clearing the path helps, but full production also requires a second condition. The usual fuel, glucose, has to run low.</p>
 
 <p>With <a class="act" data-act="sugar-switch" data-set="lactose=true,glucose=false">both conditions met</a>, the gene is read about a thousand times more often, and over the next hour the enzymes build up from a handful to thousands. The decision "milk sugar, and nothing better" is made by a few molecules bumping into a stretch of DNA.</p>
 
@@ -1458,7 +1463,7 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 <p>Look for the protein that spans the membrane. We call it a <strong>receptor</strong>. When the hormone binds to the outer end, the protein changes shape all the way through to its inner end.</p>
 <p>Inside the cell, that change activates a series of relay proteins. They switch on an enzyme that makes small molecules. These spread through the cell, carrying the signal on from the receptor.</p>
 
-<p>Something else happens on the way in. Add relay steps below.</p>
+<p>How many molecules inside a cell can one occupied receptor set to work? Add a relay step and check how many copies the new layer activates.</p>
 
 <figure class="demo" data-demo="multiply" data-ratio="16:9"></figure>
 
@@ -1494,7 +1499,7 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <figure class="demo" data-demo="insulin-doors" data-ratio="16:9"></figure>
 
-<p>A muscle cell also keeps packets near its surface. Look at what happens when one fuses. The beta cell let the contents of its packet go. Here the useful part is the packet’s own membrane, studded with glucose transporters. Insulin binds to a receptor and a chain of enzymes helps bring these transporters to the surface. Glucose can enter faster. When the signal fades, the cell takes many of the transporters back inside.</p>
+<p>Look for the glucose transporters in the packet’s membrane. When the packet fuses with the muscle cell’s surface, those transporters become part of the surface. Now glucose has more ways in. Insulin stays outside, bound to a receptor. A series of enzymes inside helps move the packets.</p>
 
 <p>Try switching insulin off. The number of transporters at the surface falls gradually. The cell needs time to bring them back inside.</p>
 
@@ -1529,7 +1534,7 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <figure class="demo" data-demo="census" data-ratio="16:9"></figure>
 
-<p>An adult man is about 36 trillion cells. By number, most of them are red blood cells. <a class="act" data-act="census" data-set="view=By weight">By weight</a>, most is muscle and fat. And the cluster is not fixed: about four million cells are replaced every second, mostly blood cells and the lining of the gut, while nerve cells are hardly replaced at all.</p>
+<p>One estimate for an adult man puts the count at 36 trillion cells. Red blood cells make up most of that count. Switch to <a class="act" data-act="census" data-set="view=By weight">weight</a> and muscle and fat take the lead. Why? One large cell still counts as one, however much it weighs.</p><p>The totals hide constant turnover. About four million cells are replaced every second, mostly in the blood and gut lining. Many nerve cells last a lifetime.</p>
 
 <h3>One text, many readings</h3>
 
@@ -1547,7 +1552,7 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <figure class="demo" data-demo="where-am-i" data-ratio="5:2"></figure>
 
-<p>The signal spreads from its source and is steadily destroyed, so its level falls with distance. Each cell reads the level where it sits and switches on one set of genes if the level is high, another if it is middling, a third if it is low. One source and two thresholds give three stripes. Strengthen the source and the stripes shift. This is a deliberately simple model. How real embryos set up and read such signals is still argued over.</p>
+<p>Pick one cell near the edge of a stripe. It stays put as you strengthen the source, but it can change colour. The signal spreads and breaks down along the way. The stronger source now supplies enough signal at that same spot to cross a threshold. On either side of each of the two thresholds the cells use different genes. That gives us three stripes in this simple model. Real embryos have more ways to refine these boundaries.</p>
 
 <h3>Shuffling</h3>
 
@@ -1590,7 +1595,7 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 
 <figure class="demo" data-demo="two-clocks" data-ratio="16:9"></figure>
 
-<p>In either case, no insulin comes out in this first burst. Look inside, though, and you can tell the cases apart. In one the calcium arrives at an empty patch of membrane. In the other a full packet waits at the edge.</p>
+<p>Suppose all you measured was the insulin outside. You’d see the same result both times, no burst. Look at the membrane instead. A calcium signal at an empty site tells you to check the supply of packets. A full packet waiting beside a closed channel points to a problem with the signal.</p>
 
 <p><a class="act" data-act="two-clocks" data-set="stock=true,meal=true,calcium=true,run=true">Bring the two together</a>. A small opening connects the inside of the packet to the outside world. A protein the cell began making long before breakfast is on its way to a muscle.</p>
 
@@ -1598,7 +1603,7 @@ figure[data-demo="beta-voltage"] .stage { min-height: 312px; }
 </section>
 <section id="17-further-reading">
 <h2>Further reading</h2>
-<p>For another look at breakfast, start with the two reviews of insulin. For the scale of a cell or the history of its parts, try the books and papers below.</p>
+<p>For the breakfast puzzle, start with the first review. Follow a packet from the ER to the cell surface, then look up the signals that let it open. The other readings cover the sizes and history of the parts we met along the way.</p>
 
 <ul>
 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4324607/">Insulin Granule Biogenesis, Trafficking and Exocytosis</a> follows the packet through the cell. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8869698/">Nutrient Regulation of Pancreatic Islet β-Cell Secretory Capacity and Insulin Production</a> explains the trigger and the prolonged response that follows.</li>
@@ -6851,7 +6856,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     const calcium=d.toggle({id:'calcium',label:tr('Calcium entry','Вход кальция'),value:true});
     const run=d.toggle({id:'run',label:tr('Run','Пуск'),value:true});
     run.onChange(v=>d.play(v));
-    d.button({id:'rest',label:tr('Before breakfast','До завтрака')},()=>{
+    function restart(){
       sugar.set(5);
       calcium.set(true);
       labels.set(false);
@@ -6863,6 +6868,13 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       pulse.fill(0);
       started=false;
       run.set(true);
+    }
+    d.button({id:'rest',label:tr('Before breakfast','До завтрака')},restart);
+    d.button({id:'meal',label:tr('Replay meal','Повторить завтрак')},()=>{
+      const allowed=calcium.value;
+      restart();
+      calcium.set(allowed);
+      sugar.set(10);
     });
     const history=[];
     let elapsed=0,sample=0;
@@ -7881,6 +7893,11 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     const STEP = 0.14, TICK = 0.2;
     const count = d.slider({ id: 'n', label: tr('Particles', 'Частицы'), min: 20, max: 400, value: 150, step: 10 });
     let E = null, lay = null, share = 1, even = false;
+    let west=0,east=0,initial=0;
+    function recount(){
+      west=east=0;
+      initial=E?E.parts.filter(p=>p.x>=E.box.x+E.box.w/2).length:0;
+    }
 
     function release() {
       if (!E) return;
@@ -7889,11 +7906,15 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       for (let i = 0; i < count.value; i++) {
         E.add({ x: b.x + r + E.rand() * b.w * 0.06, y: b.y + r + E.rand() * (b.h - 2 * r), r, vx: 0, vy: 0, clk: E.rand() * TICK });
       }
+      recount();
       share = 1;
       even = false;
     }
     d.button({ id: 'release', label: tr('Release again', 'Выпустить снова') }, release);
     count.onChange(release);
+    d.button({id:'zero',label:tr('Reset counts','Обнулить счётчики')},recount);
+    const run=d.toggle({id:'run',label:tr('Run','Пуск'),value:true});
+    run.onChange(v=>d.play(v));
 
     function meters(g, x, y, w, left, right) {
       const n = count.value, mw = (w - 24) / 2, widest = num(400);
@@ -7911,8 +7932,13 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
 
     d.animate((dt) => {
       if (!E) return;
-      E.step(dt, { each: turner(E, TICK, () => (STEP * E.box.w) / TICK) });
       const mid = E.box.x + E.box.w / 2;
+      for(const p of E.parts)p.onRight=p.x>=mid;
+      E.step(dt, { each: turner(E, TICK, () => (STEP * E.box.w) / TICK) });
+      for(const p of E.parts){
+        if(p.x>=mid&&!p.onRight)east++;
+        if(p.x<mid&&p.onRight)west++;
+      }
       let left = 0;
       for (const p of E.parts) if (p.x < mid) left++;
       share = K.approach(share, left / E.parts.length, dt, 0.5);
@@ -7961,8 +7987,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       for (const p of E.parts) if (p.x < mid) left++;
       const right = E.parts.length - left;
       meters(g, b.x, lay.my, b.w, left, right);
-      d.note(tr(num(left) + ' left, ' + num(right) + ' right' + (even ? ': even, give or take chance.' : '.'),
-        num(left) + ' слева, ' + num(right) + ' справа' + (even ? ': поровну, с точностью до случайности.' : '.')));
+      d.note(tr('Crossings to the right '+num(east)+', to the left '+num(west)+'. Right side now ', 'Переходов вправо '+num(east)+', влево '+num(west)+'. Сейчас справа ')+num(initial)+' + '+num(east)+' − '+num(west)+' = '+num(right)+'.');
     });
   });
 
@@ -16656,6 +16681,45 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
 
   // ---- leaky-wall -----------------------------------------------------------------------------------
 
+  Explainer.demo('rotor-budget',d=>{
+    const voltage=d.slider({id:'voltage',label:tr('Push per proton','На один протон'),min:0,max:220,step:5,value:170,format:v=>num(v)+mV()});
+    const large=d.toggle({id:'large',label:tr('Compare with 15','Сравнить с 15'),value:true});
+    d.draw(g=>{
+      const {w,h}=d,V=voltage.value;
+      const p=K.pad(d),R=Math.min(h*.145,w*.109),x=p+R+3;
+      const l=x+R+Math.max(14,w*.05),r=w-p;
+      const text=(x,y,str,color='ink',align='left',size=w<500?12:15)=>K.text(g,d,{x,y},{text:str,color,align,size,weight:550});
+      const at=f=>l+(r-l)*f/2.2;
+      const threshold=at(1);
+      for(const [i,n] of [8,large.value?15:10].entries()){
+        const y=h*(.30+.46*i),share=V/thresholdMV(n),ok=share>1;
+        const step=TAU/n;
+        g.lineWidth=R*.26;
+        for(let j=0;j<n;j++){
+          const a=-TAU/4+j*step;
+          g.strokeStyle=d.color('energy',V?.86:.22);
+          g.beginPath();g.arc(x,y,R*.81,a+.045,a+step-.045);g.stroke();
+        }
+        text(x,y,num(n)+' H⁺','ink','center');
+        text(l,y-.127*h,num(share*100,0)+'%','energy');
+        text(r,y-.127*h,ok?tr('Makes ATP','Синтез АТФ'):tr('Uses ATP','Расход АТФ'),ok?'protein':'fail','right');
+        const ht=Math.min(22,h*.067);
+        g.fillStyle=d.color('ink',.08);g.fillRect(l,y-ht/2,r-l,ht);
+        g.fillStyle=d.color('energy',.8);
+        for(let j=0;j<n;j++){
+          const start=at(j*share/n),end=at((j+1)*share/n);
+          g.fillRect(start,y-ht/2,Math.max(0,end-start-1),ht);
+        }
+        g.fillStyle=d.color('ink');g.fillRect(threshold-1,y-ht/2-5,2,ht+10);
+        text(threshold,y+h*.112,tr('Cost of 3 ATP','Цена 3 АТФ'),'ink-2','center',w<500?12:14);
+      }
+      const n=large.value?15:10;
+      d.note(tr('One segment per proton. At '+V+' mV the upper ring gets '+num(V/thresholdMV(8)*100,1)+'% of the energy needed for one turn. The lower ring gets '+num(V/thresholdMV(n)*100,1)+'%.',
+        'Один отрезок на протон. При '+V+' мВ верхнее кольцо получает '+num(V/thresholdMV(8)*100,1)+'% энергии, нужной для оборота. Нижнее получает '+num(V/thresholdMV(n)*100,1)+'%.'));
+    });
+  });
+
+
   Explainer.demo('leaky-wall', (d) => {
     const holes = d.slider({ id: 'holes', label: tr('Holes in the membrane', 'Отверстия в мембране'), min: 0, max: 10, value: 0, step: 1, format: (v) => num(v) });
 
@@ -22649,6 +22713,54 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
 
   // ---- protein-journey ----------------------------------------------------------------------
 
+  Explainer.demo('insulin-cuts',d=>{
+    const where=d.select({id:'where',label:tr('Stage','Этап'),options:['Ribosome','ER','Granule'].map((value,i)=>({value,label:tr(value,['Рибосома','ЭПС','Гранула'][i])})),value:'Ribosome'});
+    const site=d.slider({id:'site',label:tr('Follow position','Позиция в цепи'),min:1,max:110,step:1,value:65});
+    const pick=p=>site.set(1+Math.floor(110*clamp((p.x-K.pad(d))/(d.w-2*K.pad(d)),0,.999)));
+    d.pointer({axis:'x',down:pick,drag:pick});
+    const segments=[[24,1,'energy'],[30,3,'protein'],[2,2,'oil'],[31,2,'info'],[2,2,'oil'],[21,3,'protein']];
+    d.draw(g=>{
+      const {w,h}=d,step=['Ribosome','ER','Granule'].indexOf(where.value);
+      const pad=K.pad(d),unit=(w-2*pad)/110,slot=site.value;
+      const label=(x,y,text,color='ink',align='center')=>K.text(g,d,{x,y:h*y},{text,color,align,size:w<480?12:15,weight:550});
+      const total=[110,86,51][step],x=pad+unit*(slot-.5),box=Math.min(32,h*.115);
+      const y1=h*.30,y2=h*.704;
+      label(pad,.088,tr('Original chain','Исходная цепь'),'ink','left');
+      label(w-pad,.088,'110','ink','right');
+      let i=0,j=0,chosen,position;
+      for(const [index,[size,cut,color]] of segments.entries()){
+        const start=pad+unit*i,end=start+unit*size,dest=pad+unit*j,stays=step<cut;
+        const selected=slot>i&&slot<=i+size;
+        if(selected){chosen=index;position=stays?slot-i+j:null}
+        if(stays){
+          g.fillStyle=d.color(color,selected?.23:.09);g.beginPath();
+          g.moveTo(start,y1);g.lineTo(end,y1);g.lineTo(dest+size*unit,y2);g.lineTo(dest,y2);g.fill();
+        }
+        for(const [left,y] of [[start,y1],...(stays?[[dest,y2]]:[])]){
+          g.fillStyle=d.color(color,.87);
+          g.fillRect(left+.45,y-box/2,unit*size-.9,box);
+          g.fillStyle=d.color('bg',.48);
+          for(let q=1;q<size;q++)g.fillRect(left+q*unit,y-box/2,1,box*.35);
+          if(size>10)label(left+size*unit/2,(y-box/2-11)/h,num(size),color);
+        }
+        if(!stays){
+          g.strokeStyle=d.color('fail');g.lineWidth=1.8;g.beginPath();
+          g.moveTo(start,y1+box*.74);g.lineTo(end,y1+box*.74);g.stroke();
+        }
+        if(stays)j+=size;
+        i+=size;
+      }
+      g.strokeStyle=d.color('ink');g.lineWidth=2;
+      for(const [cx,y] of [[x,y1],...(position?[[pad+unit*(position-.5),y2]]:[])])g.strokeRect(cx-Math.max(2,unit*.43),y-box*.62,Math.max(4,unit*.86),box*1.24);
+      label(pad,.91,tr('Still in the protein','Осталось в белке'),'ink','left');
+      label(w-pad,.91,['110','110 − 24 = 86','86 − 31 − 4 = 51'][step],'protein','right');
+      const names=[tr('Address tag','Адресная метка'),tr('B chain','Цепь B'),tr('Trimmed end','Край соединителя'),tr('Connecting piece','Соединитель'),tr('Trimmed end','Край соединителя'),tr('A chain','Цепь A')];
+      d.note(names[chosen]+' · '+num(slot)+'. '+(position?tr('This amino acid stays in the protein at this stage.','На этом этапе эта аминокислота ещё в составе белка.'):
+        chosen===0?tr('The tag came off in the ER.','Метка отделилась в ЭПС.'):tr('This part was removed inside the granule.','Этот участок отделился в грануле.')));
+    });
+  });
+
+
   Explainer.demo('protein-journey', (d) => {
     const minutes = d.slider({ id: 'minutes', label: tr('Minutes after marking', 'Минут после мечения'), min: 0, max: 120, value: 0, step: 1, format: (v) => num(v) + tr(' min', ' мин') });
     // E30, E72: Palade's digestive enzyme, marked for 3 minutes in pancreas slices and followed from the
@@ -24605,7 +24717,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
   function dot(g, x, y, r) { g.moveTo(x + r, y); g.arc(x, y, r, 0, TAU); }
 
   // ---- dilute-or-pile ----------------------------------------------------------------------------
-  // F63: a cell dividing every half hour halves its damaged share at each division.
+  // Growth dilutes old protein continuously. Equal partition leaves the fraction unchanged.
   // Right: change per hour = damage x (1 - share) - removal x share; clumps past 30% (F30).
   Explainer.demo('dilute-or-pile', (d) => {
     const damage = d.slider({
@@ -24642,10 +24754,11 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       hours += h;
       phase += h;
       since += dt;
-      sL += D * (1 - sL) * h;
+      const turnover=D+Math.LN2/PERIOD;
+      const leftLimit=D/turnover;
+      sL=leftLimit+(sL-leftLimit)*Math.exp(-turnover*h);
       if (phase >= PERIOD) {
         phase -= PERIOD;
-        sL /= 2;
         divisions++;
         since = 0;
         seedL++;
@@ -24674,12 +24787,13 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       }
       const nClumps = Math.min(3, c.clumped);
       const hrs = num(Math.floor(hours));
+      const trend=Math.abs(sR-inf)<.0001?tr('The right fraction is steady.','Справа доля почти не меняется.'):sR<inf?tr('The right fraction is growing.','Справа доля растёт.'):tr('The right fraction is falling.','Справа доля снижается.');
       if (RU()) {
         d.note('Час ' + hrs + '. Левая клетка поделилась ' + num(divisions) + ' ' + ruForm(divisions, ['раз', 'раза', 'раз'])
-          + ', и её повреждённая доля почти не растёт. ' + (nClumps ? 'В правой повреждённые белки слиплись в комки.' : 'В правой повреждённых белков всё больше.'));
+          + ', и её повреждённая доля почти не растёт. ' + (nClumps ? 'В правой повреждённые белки слиплись в комки.' : trend));
       } else {
         d.note('Hour ' + hrs + '. The left cell has divided ' + num(divisions) + (divisions === 1 ? ' time' : ' times')
-          + ' and its damaged share stays small. ' + (nClumps ? 'In the right cell, damaged proteins have stuck together in clumps.' : 'The right cell keeps more and more damaged proteins.'));
+          + ' and its damaged share stays small. ' + (nClumps ? 'In the right cell, damaged proteins have stuck together in clumps.' : trend));
       }
     });
 
@@ -25914,6 +26028,8 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     const starts = d.slider({ id: 'starts', label: tr('Starting points', 'Точки старта'), min: 0, max: 4.7, value: 0, step: 0.05, role: 'info', format: (v) => num(count(v)) });
     let run = 0;
     starts.onChange(() => { run = 0; });
+    d.button({id:'one',label:tr('One start','Одна точка')},()=>starts.set(0));
+    d.button({id:'many',label:tr('40,000 starts','40 000 точек')},()=>starts.set(4.6));
     d.animate((dt) => { run += dt; if (run > RUN + HOLD) run = 0; });
 
     const pointsWord = (n) => plural(n, ' starting point', ' starting points', ' точка старта', ' точки старта', ' точек старта');

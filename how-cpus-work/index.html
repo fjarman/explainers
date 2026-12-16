@@ -472,8 +472,8 @@ figure.demo{position:relative;margin:2.6em calc(50% - min(430px,50vw - 16px));bo
 .demo .control.toggle input::after{height:17px;width:17px;border-radius:2px;background:linear-gradient(90deg,#fff 40%,#ced3ce 40% 55%,#fff 55%)}
 .demo input[type="range"]::-webkit-slider-thumb{height:23px;width:15px;border-radius:3px;border:1px solid color-mix(in srgb,var(--accent) 75%,#111);margin-top:-9px;background:linear-gradient(0deg,var(--accent) 44%,var(--hi) 44% 56%,var(--accent) 56%)}
 .demo[data-demo="hero-machine"]{margin:27px var(--bleed) 2.2em}
-.demo[data-demo="hero-machine"],.demo[data-demo="finish-line"]{padding-top:0}
-.demo[data-demo="hero-machine"] .stage,.demo[data-demo="finish-line"] .stage{border-radius:8px 8px 0 0;overflow:hidden}
+.demo[data-demo="hero-machine"],.demo[data-demo="chip-pass"],.demo[data-demo="pipe-interlock"],.demo[data-demo="finish-line"]{padding-top:0}
+.demo[data-demo="hero-machine"] .stage,.demo[data-demo="chip-pass"] .stage,.demo[data-demo="pipe-interlock"] .stage,.demo[data-demo="finish-line"] .stage{border-radius:8px 8px 0 0;overflow:hidden}
 .demo[data-demo="hero-machine"] .stage{min-height:526px}
 .demo[data-demo="finish-line"] .stage{min-height:463px}
 .demo[data-demo="hero-machine"] .note{min-height:1.55em}
@@ -523,11 +523,12 @@ figure.demo{position:relative;margin:2.6em calc(50% - min(430px,50vw - 16px));bo
 <section id="00-intro">
 <p><a class="act" data-act="hero-machine" data-call="again">Run this little processor.</a> It takes 323 ticks of its clock to add eight numbers. Where does all that time go?</p>
 <figure class="demo" data-demo="hero-machine" data-ratio="16:9"></figure>
+<p>A tick advances the machine by one step. The top counter counts every step since the start. The strip at the bottom starts over for each number. Find the two marks on that strip, ADD and SAVE.</p>
 <p><a class="act" data-act="hero-machine" data-call="add">Stop at tick 9.</a> The first number is 3. The arithmetic circuit has just added it to zero. A small storage circuit called <strong>register A</strong> holds the answer. Why does the blue display still read 00?</p>
+<p>This board models a <strong>central processing unit</strong>, or CPU, running a program. At tick 9, look at the eight lights on A. The two on the right spell 3 in binary. Each light represents one bit of a byte. Blue marks a <span class="role-data">number</span> for arithmetic, orange an <span class="role-instr">instruction</span> and green an <span class="role-addr">address</span>, the number of a memory cell.</p>
 <p>Press <strong>One tick</strong> four times or <a class="act" data-act="hero-machine" data-call="save">jump to tick 13</a>. The processor copies 3 from A into memory cell 16. That’s the cell wired to the display. Now <a class="act" data-act="hero-machine" data-call="second">stop at the second save</a>. The total has gone from 3 to 4. What did the processor spend those 40 ticks doing?</p>
-<p>This board models a <strong>central processing unit</strong>, or CPU, as it runs a program. Watch the same eight lights on a component as you step the clock. Each light represents one bit of a byte. The colour tells you how to read that byte. Blue means a <span class="role-data">number</span> to use in a calculation. Orange means an <span class="role-instr">instruction</span> telling the processor what to do. Green means an <span class="role-addr">address</span> telling it where to look in memory.</p>
 <p><a class="act" data-act="hero-machine" data-call="finish">Run to the end.</a> Eight passes of 40 ticks, then three more to stop. The answer is 31. Only eight of those 323 ticks actually added a list item to the total.</p>
-<p>We’ll build the board from one switch, then look for ways to get those ticks back. You’ll need binary numbers and a little programming. All the machine code comes later.</p>
+<p>We can make a program faster by doing the work in fewer ticks, or by making each tick shorter. We’ll try both, starting with a single switch. You’ll need binary numbers and a little programming. We’ll work out the machine code together.</p>
 </section>
 <section id="01-switch">
 <h2>A switch that electricity can flip</h2>
@@ -537,16 +538,16 @@ figure.demo{position:relative;margin:2.6em calc(50% - min(430px,50vw - 16px));bo
 <h3>Can one circuit switch another?</h3>
 <p>Wind a wire around an iron core. While current flows, the core becomes a magnet. It pulls a hinged arm down until two contacts meet. That’s a <strong>relay</strong>. Switch off the <span class="role-ctrl">current in the coil</span> and watch the spring.</p>
 <figure class="demo" data-demo="sw-relay" data-ratio="16:9"></figure>
-<p>The lamp gets its current from a separate supply. Follow the wire from the lamp and you’ll get back to that supply without ever passing through the coil. The coil controls the lamp by moving the contacts. When its magnetic field dies away, the spring pulls the contacts apart.</p>
-<p>The arm takes about ten milliseconds to move, shown here in slow motion. Replace the lamp with another relay’s coil. If each one has to wait for the previous one, how soon will the last contact close?</p>
+<p>The lamp gets its current from a separate supply. Follow the wire from the lamp and you’ll get back to that supply without ever passing through the coil. The coil controls the lamp by moving the contacts. When its magnetic field dies away, the spring pulls the contacts apart. In the next circuit those same contacts complete a loop through the coil of the next relay.</p>
+<p>Each arm takes about ten milliseconds to move. We’ve slowed the motion down so you can see it. If the first coil gets current now, when does the second coil get it?</p>
 <figure class="demo" data-demo="sw-chain" data-ratio="5:2"></figure>
-<p>Try <a class="act" data-act="sw-chain" data-set="count=8" data-call="flip">eight relays in a row</a>. Each adds its own delay. In 1941, Konrad Zuse’s Z3 used a few thousand relays and took about 0.8 seconds for one addition. Imagine how much faster a switch could be if a piece of iron didn’t have to travel.</p>
+<p>The second coil has to wait ten milliseconds. Only then can its own arm start moving. Put <a class="act" data-act="sw-chain" data-set="count=8" data-call="flip">eight relays in a row</a> and the last contact closes after about 80 milliseconds. In 1941 Konrad Zuse’s Z3 used a few thousand relays and took about 0.8 seconds for one addition. Could we switch a current without moving a piece of iron?</p>
 <h3>A switch inside glass</h3>
 <p>In a <strong>vacuum tube</strong>, a heater gets a piece of metal called the cathode hot enough to release electrons. A plate at a positive voltage attracts them. Voltage is the electrical push that drives a current. Between the two sits a wire grid. Make its voltage more negative, then switch the heater off.</p>
 <figure class="demo" data-demo="sw-tube" data-ratio="16:9"></figure>
-<p>At <a class="act" data-act="sw-tube" data-set="grid=-12">−12 volts</a> the grid repels the electrons. Near zero, it lets them through. The heater still has to run even when the grid blocks the flow. A common tube used nearly 4 watts just to stay hot.</p>
+<p>At <a class="act" data-act="sw-tube" data-set="grid=-12,heater=true">−12 volts</a> the grid repels the electrons. Near zero, it lets them through. The heater still has to run even when the grid blocks the flow. A common tube used nearly 4 watts just to stay hot.</p>
 <p>A tube could switch in microseconds. ENIAC, a decimal computer completed in 1945, did about 5,000 additions a second. Its roughly 18,000 tubes brought a new problem. Even a reliable part can fail, and the machine needs all of them working at once.</p>
-<p>Here each second stands for ten hours. We’ve given every tube the same independent chance of failing, about 0.5% per thousand hours, based on one type IBM studied in 1952. How long would you expect to go between repairs?</p>
+<p>Here each second stands for ten hours. We’ve given every tube the same independent chance of failing, about 0.5% per thousand hours, based on one type IBM studied in 1952. How long would you expect to go between repairs? One failed tube stops the whole machine. The longer row gives a failure more places to happen.</p>
 <figure class="demo" data-demo="sw-burnout" data-ratio="16:9"></figure>
 <p>With <a class="act" data-act="sw-burnout" data-set="tubes=100">100 tubes</a>, expect nearly three months between failures. With 18,000 the average falls to about eleven hours. Those are predictions of the model. Reports from ENIAC itself vary considerably with the year.</p>
 <h3>A channel that appears and disappears</h3>
@@ -554,7 +555,7 @@ figure.demo{position:relative;margin:2.6em calc(50% - min(430px,50vw - 16px));bo
 <figure class="demo" data-demo="sw-transistor" data-ratio="16:9"></figure>
 <p>Look just below the insulator. In this nMOS model the higher the gate voltage, the more electrons the electric field draws to the surface. Above 0.45 volts there are enough to form a conducting channel between source and drain.</p>
 <p>The field acts through the insulator. The electrons that carry the current move sideways along the channel. It takes energy to charge the gate, but in an ideal transistor no steady current flows across the insulator.</p>
-<p>Set the voltage high and <a class="act" data-act="sw-transistor" data-set="kind=pMOS">switch to pMOS</a>. Which way do you have to move the slider to close this one? Keep that opposite behaviour in mind.</p>
+<p><a class="act" data-act="sw-transistor" data-set="kind=pMOS,control=1">Switch to pMOS at 1 volt.</a> The path disappears. Lower the voltage below 0.55 volts and it opens up again. At our two endpoints, 0 and 1 volt, exactly one of the two kinds conducts. We can use that to choose which of two wires to connect.</p>
 <p>The first transistor, made at Bell Labs in 1947, used a different design. A prototype of the insulated-gate kind followed in 1959. Compare switching times below. Each step along the scale changes the time by a factor of ten.</p>
 <figure class="demo" data-demo="sw-scale" data-ratio="2:1"></figure>
 <p>A relay took milliseconds. A small logic gate on a chip of the late 2000s could respond in about 20 picoseconds, or 20 trillionths of a second. Faster switches can shorten a tick. We still need a way to make them add.</p>
@@ -564,10 +565,10 @@ figure.demo{position:relative;margin:2.6em calc(50% - min(430px,50vw - 16px));bo
 <h2>Gates from switches</h2>
 <p>Leave A closed and B open. Can you light the lamp without touching either switch? Change the wiring.</p>
 <figure class="demo" data-demo="gate-series" data-ratio="5:2"></figure>
-<p>With two switches in a row, the only route goes through both. You’ve built an AND gate. Wire them <a class="act" data-act="gate-series" data-set="wiring=side">side by side</a> and either route is enough. That’s OR. The truth table describes a physical choice of paths.</p>
+<p>With two switches in a row, the only route goes through both. You’ve built an AND gate. Wire them <a class="act" data-act="gate-series" data-set="a=true,b=false,wiring=side">side by side</a> and either route is enough. That’s OR. The truth table describes a physical choice of paths.</p>
 <h3>Who supplies the zero?</h3>
 <p>Disconnect a lamp and the light goes out. Now disconnect a wire from a transistor’s gate just after you’ve charged it. The charge can stay on the gate and keep the transistor switched on. If we want the next gate to see a definite 0, we have to give that charge a way out.</p>
-<p>Put a pMOS switch above the output and an nMOS switch below. One leads up to the power rail, the other down to ground, our zero volts. Flip input A and follow the path that closes. Watch the current trace too.</p>
+<p>Put a pMOS switch above the output and an nMOS switch below. One leads up to the power rail, the other down to ground, our zero volts. Flip input A and follow the path that closes. Watch the current trace too. Both control terminals are tied to A. At 0 volts, which transistor has a channel?</p>
 <figure class="demo" data-demo="gate-not" data-ratio="16:9"></figure>
 <p>At A = 0 the upper switch charges the output to 1. At A = 1 the lower switch drains it to 0. That’s NOT. The narrow pulse of <span class="role-data">current</span> tells you when charge moved. The output keeps its voltage long after the pulse ends.</p>
 <p>This pairing is called <strong>CMOS</strong>. Once the input settles at either level, one switch is open, so there’s no direct path from supply to ground. Real transistors leak a little. We’ll come back to the energy cost of switching when we try to speed up the clock.</p>
@@ -576,14 +577,16 @@ figure.demo{position:relative;margin:2.6em calc(50% - min(430px,50vw - 16px));bo
 <figure class="demo" data-demo="gate-nand" data-ratio="16:9"></figure>
 <p>Follow the lower path to ground. Both switches on that path close only when both inputs are 1. For every other input pair, at least one of the upper paths connects the output to the supply. The output is low exactly when AND would be high. That gives us <strong>NAND</strong>.</p>
 <p><a class="act" data-act="gate-nand" data-set="gate=NOR">Exchange the two layouts</a>. The two lower switches are now in parallel. A single 1 on either input gives the output a path to ground. That’s NOR.</p>
+<p>Keep <a class="act" data-act="gate-nand" data-set="gate=NAND,a=true,b=false">A high and B low</a>. B breaks the series path to ground. Now <a class="act" data-act="gate-nand" data-set="gate=NOR,a=true,b=false">change only the wiring</a>. A has a path to ground all to itself, so the same two inputs give the opposite answer.</p>
 <p>Now give yourself an absurd constraint. The only gate in your parts bin is NAND. Can you build a NOT? What if both inputs share one wire? Check the table, then try XOR, which gives 1 when exactly one input is 1.</p>
 <figure class="demo" data-demo="gate-build" data-ratio="16:9"></figure>
+<p>With both inputs tied together, NAND can only see 00 or 11. Its answers are 1 and 0. That gives us the inverter we need to turn a second NAND’s output back into AND.</p>
 <p>In these layouts NOT takes one NAND, AND takes two, OR three and XOR four. A direct CMOS inverter would use fewer transistors than a NAND. What we’ve gained is a way to build all the logic ahead from one reproducible part.</p>
 <h3>How soon is the answer valid?</h3>
 <p>Flip the input to this chain of NOT gates. An even number of inversions should return the original bit. For a moment, the two ends disagree. Why?</p>
 <figure class="demo" data-demo="gate-delay" data-ratio="5:2"></figure>
 <p>Each gate needs time to charge or discharge its output. We’ll call that interval one <strong>gate delay</strong>. <a class="act" data-act="gate-delay" data-set="gates=16" data-call="flip">Send a change through sixteen gates</a>. The far end still shows the <span class="role-waste">old answer</span> until the last gate responds.</p>
-<p>Flip the input back before the first change gets there. For a moment both ends agree again. Now watch the middle of the chain. What will happen when the first change finally reaches the end?</p>
+<p>Flip the input back before the first change gets there. For a moment both ends agree again. Now watch the middle of the chain. What will happen when the first change finally reaches the end? The output flips twice, just as the input did. Even after the input has returned to its old value there can be a pulse halfway along the chain.</p>
 <p>Our adder is about to run into exactly this problem. Its slowest case is a sum you can do in your head.</p>
 </section>
 <section id="03-adding">
@@ -598,13 +601,15 @@ figure.demo{position:relative;margin:2.6em calc(50% - min(430px,50vw - 16px));bo
 <h3>Where the time goes</h3>
 <p>Connect eight full adders, one for each bit of a byte. <a class="act" data-act="add-ripple" data-set="a=3,b=1">Run 3 + 1</a>. Follow the two carries left until the third column lights up. The answer is 100 in binary, or 4.</p>
 <figure class="demo" data-demo="add-ripple" data-ratio="16:9"></figure>
+<p><a class="act" data-act="add-ripple" data-set="a=3,b=1,elapsed=2">Pause after two gate delays.</a> The sum reads 10 in binary, or 2. The second column has already added 1 and 0. The carry from the right has only just reached it. Advance one delay to see that 1 turn into 0. By delay five the next column has received its carry and the sum reads 100.</p>
 <p>Try <a class="act" data-act="add-ripple" data-set="a=255,b=1">255 + 1</a>. The first number fills all eight bits with ones. The rightmost column turns its 1 into a 0 and passes a carry to the left. That carry turns the next one into a zero and produces another carry. The same thing happens all the way across the byte.</p>
-<p>All the columns start computing at once. The <span class="role-waste">red bits</span> show where the early results still have to change. In this model the carry takes two gate delays to cross each column, so the final carry takes sixteen.</p>
+<p>All the columns start computing at once. The <span class="role-waste">red bits</span> show where the early results still have to change. In this model the carry takes two gate delays to cross each column, so the final carry takes sixteen. In the first column the carry passes through AND and OR. In the next, the XOR of the two inputs is ready by the time the carry arrives. That leaves just AND and OR on its way to the next column.</p>
 <p>This is a <strong>ripple-carry adder</strong>. Making it wider makes the worst wait longer. Faster adders spend more gates to work out in parallel whether whole groups of columns will pass a carry along.</p>
 <h3>Where did 256 go?</h3>
 <p>The full result needs a ninth bit. Keep only the eight bits that fit in a byte and all that remains is zero. Drag the pointer across the top of the wheel in both directions.</p>
 <figure class="demo" data-demo="add-wheel" data-ratio="4:3"></figure>
 <p>One step back from zero lands on 255. What if we gave that position the name −1? <a class="act" data-act="add-wheel" data-set="n=255,signed=true">Read the same eight bits as signed</a>. The upper half of the unsigned range now means −128 through −1. This convention is called <strong>two’s complement</strong>.</p>
+<p>At the top of the wheel the same step can read 255 + 1 = 0 or −1 + 1 = 0. For a different boundary, try <a class="act" data-act="add-wheel" data-set="n=127,signed=true">127</a> and advance one position. The bits now mean −128. The mathematical answer fell outside the signed range.</p>
 <p>We’ll need to count down from eight as we read the list. Can we use the same adder to subtract?</p>
 <p>Flip every bit of B, then add the result to the original B. In each column one of the two numbers has a 1 and the other has a zero. The sum is a byte full of ones, or 255. Add one more and the wheel wraps around to zero. So to find the value that cancels B on this wheel, flip its bits and add one. That gives us −B.</p>
 <p>XOR can flip all the bits when a single control wire goes high. Connect that same wire to the rightmost carry input to supply the extra 1. Toggle subtraction and watch both changes.</p>
@@ -614,16 +619,17 @@ figure.demo{position:relative;margin:2.6em calc(50% - min(430px,50vw - 16px));bo
 </section>
 <section id="04-memory">
 <h2>A circuit that remembers</h2>
-<p>Our first sum is 4. To keep it around, we need a circuit whose output depends on something that happened earlier. Take an OR gate and feed the output back to one of its own inputs. Turn the other input on, wait for the signal to go around, then turn it off.</p>
+<p>When we added 3 and 1 we got 4. To keep that result we need a circuit whose output depends on something that happened earlier. Feed the output of an OR gate back to one of its inputs. Turn the other input on, wait for the signal to go around, then turn it off.</p>
 <figure class="demo" data-demo="mem-loop" data-ratio="5:2"></figure>
 <p>The output stays high. The gate now supplies its own 1. You’ve made a memory of one bit, with the awkward property that you have to <a class="act" data-act="mem-loop" data-set="in=false" data-call="power">cut the power to clear it</a>.</p>
 <p>Give two NOR gates a shared job. Each feeds the other. Each also has a spare input, Set or Reset. Pulse Set and release it. Then pulse Reset and release it. Compare the outputs when both switches are off.</p>
 <figure class="demo" data-demo="mem-latch" data-ratio="16:9"></figure>
 <p>Look at the inputs after you release each switch. They’re identical both times, yet the output remembers which switch you pressed last. Set leaves a 1 and Reset leaves a 0. This is a <strong>latch</strong>.</p>
+<p>Follow the zero that Set forces out of the lower NOR. With Reset also low, the upper NOR now has two zero inputs, so it outputs 1. That 1 comes back around and keeps the lower gate low even after you release Set.</p>
 <p>If you turn both switches on, both NOR gates drive their outputs low. Release both at once and each gate can turn on first. Even a tiny difference in delay can decide which state the latch settles into.</p>
 <p>It would be easier to supply the bit we want and a signal that says when to copy it. A few extra gates turn those two wires into Set and Reset. Turn Enable on, vary Data, then turn Enable off. Can you still change the stored bit?</p>
 <figure class="demo" data-demo="mem-dlatch" data-ratio="16:9"></figure>
-<p>While Enable is high, the latch passes every change straight through. When Enable goes low, it holds the last value. Now try using that behaviour to count.</p>
+<p>While Enable is high, the latch passes every change straight through. When Enable goes low, it holds the last value. With Enable low, both Set and Reset are zero. With Enable high, Data selects Set and its inverse selects Reset.</p>
 <h3>One pulse, five additions</h3>
 <p>Eight latches hold a byte. Send that byte through an adder that adds 1, then feed the sum back into the latches. How far will the counter get on <a class="act" data-act="mem-runaway" data-set="pulse=100" data-call="send">one pulse lasting 100 gate delays</a>?</p>
 <figure class="demo" data-demo="mem-runaway" data-ratio="16:9"></figure>
@@ -640,33 +646,37 @@ figure.demo{position:relative;margin:2.6em calc(50% - min(430px,50vw - 16px));bo
 <h3>How short can a tick be?</h3>
 <p>Go back to 255 + 1. The register starts at 255. Which answer will it capture if the next edge arrives while the carry is still travelling?</p>
 <figure class="demo" data-demo="mem-toofast" data-ratio="16:9"></figure>
-<p><a class="act" data-act="mem-toofast" data-set="tick=10">Try ten delays</a>. The register captures a <span class="role-waste">half-finished sum</span>. Our model budgets sixteen delays for the adder and three for the register. A reliable tick has to cover all nineteen, even when the particular sum needs less time. The slowest path sets the pace.</p>
+<p>This counter adds one by setting the incoming carry to 1, with zero on the other input of the adder. Allow sixteen delays for the last sum bit and three for the register. We can ignore the carry beyond the byte. The circuit is already counting when we join it, so the old sum on the wires is 254 + 1 = 255.</p>
+<p><a class="act" data-act="mem-toofast" data-set="tick=10,freeze=true">Hold the first sample with a ten-delay tick.</a> That leaves only seven delays for the adder. Three bits have fallen to zero. The other five still read 1, so the register takes <span class="role-waste">11111000</span>, or 248. Try <a class="act" data-act="mem-toofast" data-set="tick=19,freeze=true">nineteen delays</a>. All eight bits are ready. The slowest path sets the pace even when a particular sum settles sooner.</p>
 <p>At ten nanoseconds per gate, typical of some 1970s logic, that means 190 nanoseconds per tick, or about five million ticks per second. One cycle per second is one hertz. Five million is 5 MHz. A thousand MHz is 1 GHz.</p>
 <p>A register holds the number we’re working on. The list needs a larger store, <strong>memory</strong>. Picture 32 numbered cells, one byte each in our machine. A cell’s number is its <strong>address</strong>. Our first 3 lives at address 24. How do we get it into a register?</p>
 </section>
 <section id="05-alu-datapath">
 <h2>A machine that calculates</h2>
-<p>The first time we write the running total into a register, we want to copy the 3 straight from memory. On the next tick we want the same register to take the adder’s output. How do we connect both sources and let only one of them through?</p>
+<p>On the opening board we added the first 3 to zero. Here we can take a shortcut and copy 3 straight into the register. On the next tick we want that same register to take 3 + 1 from the adder. How do we connect both sources and let only one through?</p>
 <p>Start with two bits, A and B. Keep them different and flip only the <span class="role-ctrl">select wire</span>. Which gate blocks the unwanted input?</p>
 <figure class="demo" data-demo="alu-mux" data-ratio="5:2"></figure>
 <p>With the select wire at 0, the inverter supplies a high signal to the AND gate on A’s side. That gate passes A through. The other AND gate outputs zero, so the OR gate simply reproduces A. Set the wire to 1 and the two sides trade jobs.</p>
 <p>This circuit is a <strong>multiplexer</strong>. To choose between two bytes, give each pair of bits its own copy of the circuit and connect all eight copies to the same select wire.</p>
 <p>Give the multiplexer four candidate answers instead. Change A or B. Now change only the selected operation. Which parts of the circuit respond each time?</p>
 <figure class="demo" data-demo="alu-ops" data-ratio="16:9"></figure>
-<p>All four circuits calculate in parallel here. The <span class="role-ctrl">select wires</span> decide which result gets out. This is an <strong>arithmetic logic unit</strong>, or ALU. The 74181, sold in 1970, offered 32 functions on four bits in a single chip.</p>
+<p>All four circuits calculate in parallel here. The <span class="role-ctrl">select wires</span> decide which result gets out. This is an <strong>arithmetic logic unit</strong>, or ALU. The 74181, sold in 1970, offered 32 functions on four bits in a single chip. Two select wires suffice because their four patterns, 00, 01, 10 and 11, can each pick a different result.</p>
 <h3>One shared route</h3>
 <p>A dedicated route between every pair of registers would take a lot of wires. Our machine shares eight wires, one per bit. Together they make a <strong>bus</strong>. Choose a sender, choose a receiver, then tick the clock.</p>
 <figure class="demo" data-demo="dp-bus" data-ratio="16:9"></figure>
 <p>A register can drive a bus wire high, drive it low, or disconnect from it. That third option frees the wire for another register.</p>
-<p>Start with the original values and <a class="act" data-act="dp-bus" data-set="from=xy,to=z" data-call="tick">let X and Y send together</a>. Write 3 and 1 in binary. On which wire will the two registers <span class="role-waste">clash</span>, with one trying to drive the voltage high and the other trying to pull it low?</p>
+<p>Start with the original values and <a class="act" data-act="dp-bus" data-call="clash">let X and Y send together</a>. Write 3 and 1 in binary. On which wire will the two registers <span class="role-waste">clash</span>, with one trying to drive the voltage high and the other trying to pull it low?</p>
+<p>The last two bits are 11 and 01. Both registers drive the rightmost wire high. One wire to the left, X drives high and Y drives low. Press Tick and check whether Z changes.</p>
 <p>Our model refuses to store a conflicting value. We’ll allow one sender per transfer. Signals that tell a register when to send or receive and tell the ALU which answer to pass on are <strong>control signals</strong>.</p>
 <h3>Run the machine by hand</h3>
 <p>The list occupies cells 24 through 31. One register holds the address. Another, A, holds the running total. Here A stands for <strong>accumulator</strong>. We’re going to use three controls.</p>
 <p><code>MEM out</code> puts the addressed byte on the bus. <code>A in</code> copies the bus into A. <code>ALU in</code> stores A plus the bus in A. Can you reach 31 using exactly eight ticks?</p>
 <figure class="demo" data-demo="dp-manual" data-ratio="16:9"></figure>
-<p><a class="act" data-act="dp-manual" data-set="address=24,memout=true,ain=true,aluin=false" data-call="tick">Copy cell 24</a>. A holds 3. <a class="act" data-act="dp-manual" data-set="address=25,memout=true,ain=false,aluin=true" data-call="tick">Add cell 25</a>. Now A holds 4. Leave the switches alone and advance the address one cell per tick through 31. What happens if you leave <code>A in</code> on instead?</p>
+<p><a class="act" data-act="dp-manual" data-call="copy">Copy cell 24</a>. A holds 3. <a class="act" data-act="dp-manual" data-call="add">Add cell 25</a>. Now A holds 4. Leave the switches alone and advance the address one cell per tick through 31. What happens if you leave <code>A in</code> on instead?</p>
+<p>On this board <code>A in</code> wins if you select both. Each new number overwrites the total. For the last six additions keep only <code>MEM out</code> and <code>ALU in</code> on.</p>
 <p>You’ve made a plan for eight ticks. We can record that plan on a <strong>plugboard</strong>, with one column per tick. <a class="act" data-act="dp-plug" data-call="go">Run it</a>, then try changing the sockets to sum just the first four numbers.</p>
 <figure class="demo" data-demo="dp-plug" data-ratio="16:9"></figure>
+<p><a class="act" data-act="dp-plug" data-call="four">Unplug ALU in for ticks 5 through 8.</a> Memory still puts the last four numbers on the bus. Nobody takes them, so A stays at 9.</p>
 <p>An early electronic computer such as ENIAC could spend days waiting for people to set cables and switches for a new problem. We have a similar problem in miniature. If each column is just a pattern of bits, why can’t we keep the plan in memory alongside the list?</p>
 </section>
 <section id="06-stored-program">
@@ -676,11 +686,13 @@ figure.demo{position:relative;margin:2.6em calc(50% - min(430px,50vw - 16px));bo
 <p>How much can we fit into one byte? Three bits let us choose among eight operations. The remaining five can identify any of our 32 memory cells. Flip a bit on each side of the gap and see which part of the instruction changes.</p>
 <figure class="demo" data-demo="sp-encode" data-ratio="5:2"></figure>
 <p>Set the byte to <a class="act" data-act="sp-encode" data-set="byte=115">115</a>. Its bits read <code>011 10011</code>. The first three, the <strong>opcode</strong>, say ADD. The remaining five say 19. As an <span class="role-instr">instruction</span>, this means “add the contents of cell 19 to A”. As <span class="role-data">data</span>, the very same byte can simply mean 115.</p>
+<p>Writing the opcode on the left leaves room for 32 different addresses on the right. ADD has code 3, so its first byte value is 3 × 32 = 96. Adding the address gives 96 + 19 = 115. Where does the number 1 come from when we run that instruction?</p>
 <h3>What happens in four ticks?</h3>
 <p>The <strong>program counter</strong>, PC, holds the <span class="role-addr">address</span> of the next instruction. The <strong>instruction register</strong>, IR, holds the instruction we’re working on. Cell 4 contains <code>ADD 19</code>. Step through it. Why does the address register first hold 4 and later 19?</p>
 <figure class="demo" data-demo="sp-ticks" data-ratio="16:9"></figure>
 <p>The first two ticks <strong>fetch</strong> the instruction. PC sends 4 to the address register. Memory sends the byte from cell 4 to IR, and PC advances to 5. The machine <strong>decodes</strong> the opcode to choose its next moves.</p>
 <p>The machine uses the last two ticks to <strong>execute</strong> the addition. It copies 19 from the instruction into the address register. Memory now supplies the contents of that cell, and the ALU adds them to A. The first visit to memory told the processor what to do. This visit gives it the number to add.</p>
+<p>Stop on <a class="act" data-act="sp-ticks" data-set="step=4">the fourth tick</a>. Cell 19 contains 1. A held the address of the first item, 24, so it now holds 25. The instruction at address 4 has advanced us from the first list item to the second.</p>
 <p>A <strong>program</strong> is a sequence of instructions. LOAD copies a cell into A. STORE copies A into a cell. ADD and SUB add and subtract. HALT stops the machine. Can you predict what this five-instruction program writes to cell 16?</p>
 <figure class="demo" data-demo="sp-straight" data-ratio="16:9"></figure>
 <p><code>LOAD 24</code>, <code>ADD 25</code> and <code>ADD 26</code> give 3 + 1 + 4. STORE writes 8. Four instructions at four ticks each, plus three for HALT, come to 19 ticks. To change the job we can now edit bytes in memory.</p>
@@ -701,11 +713,12 @@ if count != 0, repeat</pre>
 <p>A compiler normally translates high-level code into instructions. Here we’ve done it by hand. Watch the pointer change while the instruction stays the same.</p>
 <figure class="demo" data-demo="sp-list" data-ratio="16:9"></figure>
 <p><a class="act" data-act="sp-list" data-call="first">Stop at tick 8.</a> We’ve just read 24 from cell 17. Press <strong>One tick</strong>. Now we read 3 from cell 24. That extra trip through memory is why ADDP takes five ticks where ADD takes four.</p>
+<p>We need A again to advance the pointer, so first we save the total in cell 16. Then LOAD 17 puts 24 in A. The ADD 19 we just traced makes it 25, and STORE 17 puts 25 back in the pointer cell. The loop uses the same trick on the remaining count in cell 18, this time subtracting 1.</p>
 <p><a class="act" data-act="sp-list" data-call="second">Stop at tick 48.</a> Same instruction, same cell 17. Its contents have changed to 25. This time the next tick adds 1 to the 3 already in A. <a class="act" data-act="sp-list" data-call="save">At tick 53</a> the 4 reaches cell 16. That’s the second change on our blue display.</p>
 <p>One pass through the loop is an <strong>iteration</strong>. Count its ten instructions. Only one adds a list item. For each of the three values we keep in memory, the total, the pointer and the remaining count, we need a load and a store. That accounts for six more instructions. The remaining three jobs are advancing the pointer, decreasing the count and testing whether to repeat.</p>
 <p>The six loads and stores cost 24 ticks. ADDP takes five. ADD and SUB take four each. The branch takes three. That’s <strong>40 ticks per number</strong> on machine 1. Eight trips plus HALT give us 8 × 40 + 3 = <strong>323 ticks</strong>. The plugboard already knew every address. Now the program works them out as it goes.</p>
 <h3>What does a byte mean?</h3>
-<p>Aim the pointer at cell 0 and count eleven bytes. You’ve just asked the machine to sum its own program. Predict what happens if you reverse the experiment and ask it to run the list.</p>
+<p>Start both PC and the pointer at cell 0. Set the count to eleven, one for each instruction byte including HALT. The pointer now visits the same cells as PC. What happens if we <a class="act" data-act="sp-confuse" data-call="sumcode">sum the program itself</a>?</p>
 <figure class="demo" data-demo="sp-confuse" data-ratio="16:9"></figure>
 <p>The instruction bytes add up to 1,053. After four turns around the wheel, the total is 29. <a class="act" data-act="sp-confuse" data-set="pointer=list,pc=list,run=true">Start PC at the list</a>. The first 3 begins with three zero bits, the opcode for HALT. The machine stops.</p>
 <p>We’ve accounted for every tick. One part is still a mystery. What turns <code>011</code> into the right control signals at exactly the right time?</p>
@@ -718,12 +731,13 @@ if count != 0, repeat</pre>
 <p>The new pattern is <code>111</code>, which means BNZ. Each AND gate checks for one particular pattern. If a position in that pattern calls for a zero, we put an inverter on that input. The zero then reaches the AND gate as a one. Only the gate whose pattern matches in every position receives three ones. Together these gates form a <strong>decoder</strong>.</p>
 <p>We now have a wire that lights up for ADD. We also have a counter that tells us how far along we are in the instruction. Follow the ADD wire to the point where it crosses the wire for the fourth tick. Which <span class="role-ctrl">control signals</span> does the circuit turn on when both wires are high?</p>
 <figure class="demo" data-demo="cu-steps" data-ratio="16:9"></figure>
-<p>Memory puts its number on the bus. The ALU accepts it. Try a different instruction and rewind to tick one. The first two ticks always fetch the instruction, even before the machine knows what it says.</p>
-<p>On <a class="act" data-act="cu-steps" data-set="instr=BNZ,step=2">the third tick of BNZ</a>, toggle the wire marked “A is zero”. If A holds zero, the gate keeps “PC in” off. The program counter keeps the address of the instruction after BNZ, so this loop ends. One extra input on a gate lets the value in A decide where the program goes next.</p>
+<p>At <a class="act" data-act="cu-steps" data-set="instr=ADD,step=3">tick four of ADD</a>, <code>MEM out</code> puts the 1 from cell 19 on the bus. <code>ALU in</code> writes the sum into A. Go back to tick one and choose any instruction. The machine has to fetch it before it can decode it, so the first two ticks always use the same signals.</p>
+<p>On <a class="act" data-act="cu-steps" data-call="branch">the third tick of BNZ</a>, toggle the wire marked “A is zero”. If A holds zero, the gate keeps “PC in” off. The program counter keeps the address of the instruction after BNZ, so this loop ends. One extra input on a gate lets the value in A decide where the program goes next.</p>
 <h3>Change what ADD means</h3>
 <p>Together the decoder, counter and gates form the <strong>control unit</strong>. You can draw its decisions as a table. Each row is a tick. Each column leads to one signal. A filled square connects the two. Try editing the table while the machine adds the first three numbers, 3 + 1 + 4.</p>
 <figure class="demo" data-demo="cu-table" data-ratio="16:9"></figure>
-<p>Switch on SUB in the fourth row of ADD. The program bytes stay put, yet the machine computes 3 − 1 − 4. Cell 16 holds 254, the eight-bit representation of −2. Now <a class="act" data-act="cu-table" data-call="reset">restore the table</a> and switch off “PC +1” in row two. Which instruction keeps coming back?</p>
+<p><a class="act" data-act="cu-table" data-call="subtract">Switch on SUB in the fourth row of ADD.</a> The same ADD runs twice. Both times that extra wire tells the ALU to subtract, so the unchanged program computes 3 − 1 − 4. Cell 16 holds 254, the eight-bit representation of −2.</p>
+<p><a class="act" data-act="cu-table" data-call="reset">Restore the table</a>, then <a class="act" data-act="cu-table" data-call="repeat">disconnect PC +1 in row two</a>. Which instruction keeps coming back?</p>
 <p>Every instruction shares those fetch rows. The PC never advances past the first LOAD. In 1951 Maurice Wilkes proposed storing control decisions like these in a memory. The contents are called <strong>microcode</strong>. A designer could change a sequence of signals by editing the table.</p>
 <p>That separation helped IBM offer the System/360 family in 1964. Machines at very different prices could run the same program. Watch two ways to implement one 32-bit addition.</p>
 <figure class="demo" data-demo="cu-family" data-ratio="16:9"></figure>
@@ -731,7 +745,7 @@ if count != 0, repeat</pre>
 <h3>Find the tick that adds 3</h3>
 <p>Here is a recording of our first trip around the loop. A raised trace marks what the machine does on each tick. Drag the probe to <a class="act" data-act="cu-where" data-set="tick=9">tick 9</a>. Then look at the next 31 ticks. Why does it take so long to start on the 1?</p>
 <figure class="demo" data-demo="cu-where" data-ratio="5:2"></figure>
-<p>Of the 40 ticks, 20 fetch instructions and nine copy addresses. Seven read memory, including the read that adds 3. Three write back the total, pointer and count. The last tick decides the branch.</p>
+<p>Group the ticks by job. The two fetch ticks of each instruction account for 20. That includes the ten reads of the instructions themselves. Nine more ticks copy an address. Seven read data, including the read that adds 3. Three write the total, pointer and count back to memory. The last tick decides the branch.</p>
 <p>Eight trips at 40 ticks each, plus three for HALT, explain all <strong>323 ticks</strong>. Keep an eye on those three writes. With enough switches we could make all of them disappear from the loop.</p>
 </section>
 <section id="08-chip">
@@ -748,13 +762,17 @@ if count != 0, repeat</pre>
 <figure class="demo" data-demo="chip-moore" data-ratio="2:1"></figure>
 <p>By 1985 the 80386 had about 275,000 transistors, roughly 120 times the 4004’s count. Let’s spend a few on our loop. Give the total its own register r0, the latest number r1, the pointer r2 and the count r3. Can you spot the three writes we saved?</p>
 <figure class="demo" data-demo="chip-registers" data-ratio="16:9"></figure>
-<p>The total, pointer and count now stay inside the CPU. Their loads go away too. We’ll call this <strong>machine 2</strong>. Its instructions need more bits to name the registers, so from here on we’ll write them out.</p>
+<p>The total, pointer and count now stay inside the CPU. Their loads go away too. We’ll call this <strong>machine 2</strong>. Naming registers takes more bits. Each instruction now occupies two bytes, drawn as one cell so we can still read an entire instruction in one memory access.</p>
+<p>Read the brackets in <code>[r2]</code> as “the contents of the cell whose address is in r2”. In <code>ADD r2, 1</code> there are no brackets. That 1 is part of the instruction. We’ve saved the trip to cell 19.</p>
 <pre class="code">loop: LOAD r1, [r2]    read the cell at the address in r2
       ADD  r0, r1      add that number to the total
       ADD  r2, 1       point to the next cell
       SUB  r3, 1       one fewer to go
       BNZ  r3, loop    repeat if r3 is nonzero</pre>
-<p>Five instructions. LOAD takes four ticks. The others take three each. That gives <strong>16 ticks per number</strong>. Eight numbers and HALT take 131 ticks. Both machines give 31.</p>
+<p>Compare the two loops at the same point in the calculation. Each strip starts at the first tick of the job you choose. The two orange ticks under each command fetch it. Blue ticks carry it out.</p>
+<figure class="demo" data-demo="chip-pass" data-ratio="16:9"></figure>
+<p>On the second pass the total goes from 3 to 4. Machine 1 spends 13 ticks on that job. Machine 2 takes four for LOAD and three for ADD, saving six. Now trace the <a class="act" data-act="chip-pass" data-set="pass=2,job=pointer">pointer</a>. A single ADD replaces a load, an addition and a store. That saves nine ticks. Updating the count saves another nine. Even at <a class="act" data-act="chip-pass" data-set="pass=8,job=branch">the last branch</a> neither design has an advantage on the test itself.</p>
+<p>That accounts for the whole saving. We’re left with 40 − 6 − 9 − 9 = <strong>16 ticks per number</strong>, five instructions in all. Eight passes and the three ticks for HALT take 131 ticks. Both machines give 31.</p>
 <p>Another use for more transistors is to make each register wider. Our total fits into eight bits. What if we had to add two 32-bit numbers?</p>
 <figure class="demo" data-demo="chip-wide" data-ratio="16:9"></figure>
 <p>With a narrow adder we have to add the numbers a byte at a time, saving the carry from each byte for the next pass. A wider adder can handle several bytes in one pass.</p>
@@ -782,18 +800,20 @@ if count != 0, repeat</pre>
 <figure class="demo" data-demo="cache-return" data-ratio="5:2"></figure>
 <p><a class="act" data-act="cache-return" data-set="read=6">Fetch instruction 4.</a> In the smaller cache, 0 just fell out. Now the loop <a class="act" data-act="cache-return" data-set="read=7">jumps back to 0</a>. Loading it again pushes out 64. That sounds harmless. We’re done with 64 anyway.</p>
 <p>But <a class="act" data-act="cache-return" data-set="read=8">read 65</a>. Which instruction did we just lose? It’s 1, the very next one we need. Each fetch evicts another instruction before we can use it. <a class="act" data-act="cache-return" data-set="read=12">After two passes</a> the smaller cache has cost us 108 ticks of waiting. The larger one has cost us 63.</p>
-<p>Add one place and the five instructions can stay in the cache. Each new number replaces the previous number. Over 64 iterations that gives us five misses for instructions and 64 for numbers. The average drops from 70 to 25.7 ticks per number.</p>
+<p>Add one place and the five instructions can stay in the cache. Each new number replaces the previous number. Over 64 iterations that gives us five misses for instructions and 64 for numbers. The average drops from 70 to 25.7 ticks per number. To check the average, take the 16 regular ticks and add the waiting time per number, 69 × 9 ÷ 64.</p>
 <p>Can a cache help with a number we’ve never seen? Ask for cell 64 and bring back its neighbours too. The group that travels together is called a <strong>cache line</strong>.</p>
 <figure class="demo" data-demo="cache-line" data-ratio="16:9"></figure>
-<p>With four cells per line we miss on 64, hit on 65, 66 and 67, then miss on 68. The score falls to 18.5 ticks per number. <a class="act" data-act="cache-line" data-set="line=4,ahead=true">Fetch the next line ahead of time</a> and the score approaches 16. This works because our walk is so regular. Many current processors fetch 64 bytes in a line.</p>
+<p>Choose <a class="act" data-act="cache-line" data-set="line=4,ahead=false">four cells per line</a>. We miss on 64, hit on 65, 66 and 67, then miss on 68. The 64 numbers use 16 lines. The five instructions occupy two more. With one miss per line we get 16 + 18 × 9 ÷ 64, or about 18.5 ticks per number.</p>
+<p><a class="act" data-act="cache-line" data-set="line=4,ahead=true">Fetch the next line ahead of time</a> and the score approaches 16. Our model assumes this extra read can finish while we use the current line. The regular order tells us which line to request. Many current processors fetch 64 bytes in a line.</p>
 <h3>One address, three questions</h3>
 <p>How can the cache find a number in a single tick? Here each line has exactly one possible home. Split <a class="act" data-act="cache-lookup" data-set="address=70,step=1">address 70</a> into three fields. Read the bits from the right.</p>
 <figure class="demo" data-demo="cache-lookup" data-ratio="16:9"></figure>
 <p>Read from the right. Two bits tell us which of four cells to pick within a line. The next three tell us which of eight cache rows to check. That still leaves a question. Of all the lines that could occupy this row, which one is here now?</p>
 <p>The cache saves the top three bits of the address, the <strong>tag</strong>, alongside the line. Try <a class="act" data-act="cache-lookup" data-set="address=102,step=4">address 102</a>. The row and the position within it are the same, but the tag we need differs from the one stored there. We have to fetch a new line.</p>
+<p>Write the two addresses as <code>010 001 10</code> and <code>011 001 10</code>. Row 1, offset 2 in both. Only the tag changes. Without that comparison we could silently return the number from cell 70 when the CPU asked for 102.</p>
 <p>Alternate between two lists starting at 64 and 96. Before you look at the score, predict what’s left in the first row after reading 64, 96 and 65.</p>
 <figure class="demo" data-demo="cache-clash" data-ratio="16:9"></figure>
-<p>The line starting at 64 comes back almost as soon as 96 evicts it. All 64 reads miss. Now give each row <a class="act" data-act="cache-clash" data-set="ways=2">two places</a>. The same eight lines are organised as four pairs. Now the two lines can stay together. Only 16 misses remain.</p>
+<p>The line starting at 64 comes back almost as soon as 96 evicts it. All 64 reads miss. Now give each row <a class="act" data-act="cache-clash" data-set="ways=2">two places</a>. The same eight lines are organised as four pairs. Now the two lines can stay together. Only 16 misses remain. We still pay for the first read of each group of four. The new layout gets rid of the repeated misses on the same groups.</p>
 <h3>Same additions, different time</h3>
 <p>Here are 256 numbers stored row by row. Pick a winner and start the race. The arrow shows the next read. The outline spans one cache line. A slash marks a miss and a dash marks a hit.</p>
 <figure class="demo" data-demo="cache-order" data-ratio="16:9"></figure>
@@ -817,8 +837,12 @@ if count != 0, repeat</pre>
 <p>The first number is 3. We left an old 9 in <code>r1</code>. Stop at <a class="act" data-act="pipe-hazard" data-set="step=3">the read</a> and compare it with <a class="act" data-act="pipe-hazard" data-set="step=5">the write</a>. Which value will ADD use?</p>
 <figure class="demo" data-demo="pipe-hazard" data-ratio="16:9"></figure>
 <p>ADD reads 9 from the register. Two ticks later LOAD finally writes 3 there. By then ADD has already taken a copy of the <span class="role-waste">wrong value</span> to the next stage.</p>
-<p>Hold ADD at the decode stage until LOAD writes the register. During this <strong>stall</strong> the next stage has no instruction to take. Follow that empty slot, or bubble, as it moves down the pipeline.</p>
-<p>Or take the number straight from the memory output to the ALU input. Watch the return wires in the lower machine. This shortcut is called <strong>forwarding</strong>. For now assume we always know where the branch goes.</p>
+<p>Hold ADD in decode until LOAD writes the register. During this <strong>stall</strong> the next stage has no new instruction to take. That empty slot is a bubble. In the next diagram a dot marks each tick we wait before completing decode (D). The adder needs the number at the start of execute (E).</p>
+<p>Or take the number straight from the memory output to the adder. This shortcut is called <strong>forwarding</strong>. How many ticks can you save with that wire?</p>
+<figure class="demo" data-demo="pipe-interlock" data-ratio="16:9"></figure>
+<p>With <a class="act" data-act="pipe-interlock" data-set="pass=1,wait=0,bypass=true">the wire alone</a> we still get 9. LOAD receives 3 at the end of tick 4, too late for the start of that same tick. <a class="act" data-act="pipe-interlock" data-set="pass=1,wait=1,bypass=true">Hold ADD for one tick</a>. Now the ALU needs the number at the start of tick 5, just as it becomes available.</p>
+<p><a class="act" data-act="pipe-interlock" data-set="pass=1,wait=2,bypass=false">Disconnect the wire and wait two ticks.</a> This machine writes r1 early in tick 5 and reads it later in the same tick. Try the second pass. Now an old 3 can stand in for the new 1. Each test starts with the correct total from the preceding pass.</p>
+<p>Follow the bubble through the two pipelines below. For now assume we always know where the branch goes.</p>
 <figure class="demo" data-demo="pipe-forward" data-ratio="16:9"></figure>
 <p>Without the shortcut, ADD waits two ticks for LOAD and BNZ waits two ticks for SUB to write the new count. Five instructions plus those waits take 5 + 2 + 2 = 9 ticks.</p>
 <p>With forwarding, BNZ can test the count as soon as the ALU computes it. That saves both ticks after SUB. The number from LOAD arrives one stage later, when memory answers, so ADD still waits one tick. We’re down to <strong>six</strong> ticks per number.</p>
@@ -826,12 +850,12 @@ if count != 0, repeat</pre>
 <p>Fetch keeps going in address order. Watch what’s behind BNZ when it finally tests <code>r3</code> in execute.</p>
 <figure class="demo" data-demo="pipe-branch" data-ratio="16:9"></figure>
 <p>Seven times out of eight BNZ sends us back to the start of the loop. By then the processor has fetched two instructions from the addresses just after BNZ. They belong to the code after the loop, so the processor <span class="role-waste">discards them</span> before either can write a result.</p>
-<p>Each jump costs us those two ticks. The first seven numbers take eight ticks each. On the last number we leave the loop, so the two instructions are the ones we wanted and we finish that number in six ticks.</p>
+<p>Each jump costs us those two ticks. The first seven numbers take eight ticks each. On the last number we leave the loop, so the two instructions are the ones we wanted and we finish that number in six ticks. We’re counting how often the loop can start another pass. Filling and draining the pipeline cost extra ticks at the ends of a run.</p>
 <p>Fixed instruction lengths and separate load and store instructions make the stages easier to organise. These were common choices in early RISC chips. Later Intel chips break x86 instructions into simpler operations internally.</p>
 <h3>Cut one tick into five</h3>
 <p>A tick must cover the slowest stage. Split 30 nanoseconds of work evenly into <a class="act" data-act="pipe-clock" data-set="stages=5">five stages</a>. Will we finish instructions five times as fast?</p>
 <figure class="demo" data-demo="pipe-clock" data-ratio="16:9"></figure>
-<p>Each stage takes 6 ns plus 2 ns for its register. Throughput rises by 30 ÷ 8 = 3.75 times. The register delay stays even as stages shrink. Intel’s 486 had five stages in 1989. The 2004 Prescott Pentium 4 reached <a class="act" data-act="pipe-clock" data-set="stages=31">thirty-one</a>.</p>
+<p>Each stage takes 6 ns plus 2 ns for its register. Throughput rises by 30 ÷ 8 = 3.75 times. The register delay stays even as stages shrink. Intel’s 486 had five stages in 1989. The 2004 Prescott Pentium 4 reached <a class="act" data-act="pipe-clock" data-set="stages=31">thirty-one</a>. An individual instruction actually takes longer here, 5 × 8 = 40 ns. The gain comes from starting the next instruction after just 8 ns.</p>
 <p>Suppose every fifth instruction is a branch and every branch costs us the work behind it. Count ticks per <strong>instruction</strong> now.</p>
 <figure class="demo" data-demo="pipe-depth" data-ratio="16:9"></figure>
 <p>Lose two ticks and five instructions take seven ticks, or 1.4 each. Lose <a class="act" data-act="pipe-depth" data-set="lost=20">twenty ticks</a> and the average jumps to five. How can fetch pick the right address before BNZ sees the count?</p>
@@ -851,17 +875,18 @@ if count != 0, repeat</pre>
 <p>Give each branch a two-bit counter. It can hold a number from 0 to 3. Every time the branch jumps, add one. Every time the processor continues to the next instruction in order, subtract one. If the counter is already at the limit in that direction, leave it there.</p>
 <p>The upper half of the trace, states 2 and 3, predicts a jump. The lower half predicts that execution will continue in order.</p>
 <figure class="demo" data-demo="bp-counter" data-ratio="16:9"></figure>
-<p><a class="act" data-act="bp-counter" data-call="loop">Run the loop</a> twice. On the last step the trace drops from 3 to 2. The next prediction survives intact. Now <a class="act" data-act="bp-counter" data-call="not">feed in one more exit</a>. That second surprise takes us across the threshold. Intel’s 1993 Pentium used counters like these.</p>
+<p>Return to our eight numbers. <a class="act" data-act="bp-counter" data-call="twice">Run the loop twice.</a> Each exit takes the counter from 3 to 2. Both states predict a jump, so we get the next entry right. Now try <a class="act" data-act="bp-counter" data-call="exit">two exits in a row</a>. The second one takes us from 2 to 1 and changes the prediction. Intel’s 1993 Pentium used counters like these.</p>
 <h3>A pattern hiding in the misses</h3>
 <p>Suppose a branch alternates every time. There’s a perfect rule here. Why can’t a single counter learn it?</p>
 <figure class="demo" data-demo="bp-history" data-ratio="16:9"></figure>
 <p>A jump increments the counter and the next outcome immediately undoes that change. Instead, remember <a class="act" data-act="bp-history" data-set="pattern=alt,history=1">what happened last time</a> and give each possible answer its own counter.</p>
-<p>If the last branch jumped, consult the first counter. In this alternating pattern it always sees execution continue in order. After a branch that went straight ahead, consult the other counter. It always sees a jump. Give each counter a few turns to learn.</p>
+<p>After a jump, the selected counter always sees the next branch go straight ahead. After a step straight ahead, the other counter always sees a jump. The last outcome chooses a row. The number in that row makes the prediction.</p>
 <p>Try <a class="act" data-act="bp-history" data-set="pattern=two,history=2">two jumps followed by an exit</a>. Now a jump can mean either another jump or an exit. Two history bits tell the cases apart. Using recent outcomes to select a counter is a method of <strong>branch prediction</strong> developed in 1991.</p>
 <h3>Same numbers, different predictions</h3>
 <p>Take <code>if (number >= 128) total += number</code>. Assume the compiler uses a branch for the test. Below, both loops read the same 32 numbers and add the same 15. One gets its input already sorted. Pick the faster loop, then race them.</p>
 <figure class="demo" data-demo="bp-sorted" data-ratio="16:9"></figure>
 <p>Both totals are 2,803. In the original order the test crosses the threshold unpredictably. The counter misses 16 times. In sorted order a long run of low bars gives way to a long run of high bars. Just three misses. The gap is 13 × 2 = 26 ticks, from 224 down to 198.</p>
+<p>Where did those three misses come from? The counter starts at 2 and expects a jump, so the first low number fools it. The run of low values drives it down to 0. The first two high values lift it to 1 and then 2. Both arrive before the prediction changes.</p>
 <p>Sorting itself would cost time. A compiler can also generate code with no branch here. In that case this particular advantage disappears.</p>
 <p>How much is one more correct prediction worth? Return to one branch every five instructions.</p>
 <figure class="demo" data-demo="bp-accuracy" data-ratio="16:9"></figure>
@@ -874,18 +899,20 @@ if count != 0, repeat</pre>
 <p>The loop takes six ticks per number. If one lane can finish an instruction every tick, could two lanes cut the time in half? Start with eight hand-picked instructions. The two that enter together always have their inputs ready.</p>
 <figure class="demo" data-demo="ss-two" data-ratio="16:9"></figure>
 <p>Once the pipelines fill, two instructions finish per tick. A processor that can start several instructions in a tick is <strong>superscalar</strong>. Intel’s 1993 Pentium had two pipelines, with restrictions on which instructions could pair up.</p>
+<p>Up to now we counted every stage from reading the instruction to writing the answer. For the next few experiments put the probe at the entrance to the execution units. A start means a unit has accepted an instruction with its inputs. Earlier stages have already fetched and decoded it.</p>
 <p>Now try our five-instruction loop. Each square marks the tick when an instruction starts. To see when the next instruction can use its result, count forward one tick for ADD or SUB and two ticks for a LOAD that hits in the cache. We’ll assume each branch prediction is correct. Once a branch starts, the processor can’t start any more instructions in that tick.</p>
 <figure class="demo" data-demo="ss-pairs" data-ratio="16:9"></figure>
 <p>Look at the <span class="role-waste">empty slots</span> in tick two. The first LOAD is still fetching the 3. The next instruction needs that 3 to update the total. This machine starts instructions in order, so everyone behind that ADD waits too.</p>
 <p>In tick three the number is ready. One ADD adds it to the total while the other advances the pointer. SUB starts on the next tick, and BNZ has to wait another tick for the new count. That’s five ticks per number. Doubling the number of instructions we can start at once saved just one tick. What stopped us from starting SUB earlier?</p>
 <h3>Can you fill the gap?</h3>
-<p>The loop counter already has everything it needs. Drag SUB up beside LOAD. Try moving the other instructions too. The arrows tell you which pairs have to stay in order.</p>
+<p>SUB only needs the old count. It can move up beside LOAD. Drag SUB there, then try moving the pointer update above LOAD. Which address would LOAD see if the pointer changed first? The arrows show which pairs have to stay in order.</p>
 <figure class="demo" data-demo="ss-reorder" data-ratio="16:9"></figure>
-<p><a class="act" data-act="ss-reorder" data-call="best">Try a three-tick schedule.</a> Start LOAD and SUB together. SUB only needs the count, so it can run while memory is fetching the number. On the next tick advance the pointer. On the last tick add the number and test the count together.</p>
+<p><a class="act" data-act="ss-reorder" data-call="best">Try a three-tick schedule.</a> Start LOAD and SUB together. SUB only needs the count, so it can run while memory is fetching the number. On the next tick advance the pointer. On the last tick add the number and test the count together. LOAD must still use address 24 on the first pass. Incrementing the pointer first would skip the 3.</p>
 <p>Two lanes can start at most four instructions in two ticks. Our loop has five instructions, so three ticks is the best we can do.</p>
 <p>Would eight lanes beat that? Compare both orders. Count how many slots go unused.</p>
 <figure class="demo" data-demo="ss-wider" data-ratio="16:9"></figure>
 <p><a class="act" data-act="ss-wider" data-set="lanes=8,order=written">Eight lanes in the original order</a> take four ticks. <a class="act" data-act="ss-wider" data-set="lanes=2,order=best">Two with the rearranged loop</a> take three. Even an unlimited supply of lanes can’t make the first number arrive before tick three.</p>
+<p>In the original order, even eight lanes can’t start SUB while the earlier ADD waits. Both ADDs and SUB can finally start together on tick three. BNZ needs the result of SUB, so the fourth tick still belongs to the branch.</p>
 <h3>One long wait</h3>
 <p>Keep the three-tick schedule. Now let every eighth LOAD miss the cache. Try to spot the moment that happens before you look at the meter.</p>
 <figure class="demo" data-demo="ss-stuck" data-ratio="16:9"></figure>
@@ -895,13 +922,14 @@ if count != 0, repeat</pre>
 <h2>Out of order</h2>
 <p>Imagine drawing a wire between two instructions only when one needs the other’s result. Add an iteration to the diagram. Which wires cross from one iteration to the next?</p>
 <figure class="demo" data-demo="ooo-graph" data-ratio="16:9"></figure>
-<p>Follow the pointer, the total and the count. Each has its own chain of results. To read the next number, 1, the machine needs the new pointer. It can read that 1 before the first number, 3, has even reached the adder.</p>
+<p>Follow 24 into the first LOAD and into the ADD that computes 25. Both can start at once. The next LOAD needs 25 and can start one tick later. Its own number can arrive before the first LOAD returns if the first one misses in the cache. The total, pointer and count each have a separate chain of results.</p>
 <p>Each chain can advance one link per tick. With enough work in flight that lets us begin an iteration every tick. Five instructions per iteration demand at least five starts per tick on average. We’ll give this machine eight lanes.</p>
 <h3>Who can start now?</h3>
 <p>Give the processor room to hold several instructions until their inputs are ready. This waiting area is the <strong>instruction window</strong>. Instructions enter in program order, following the branch predictor’s choice.</p>
 <p>On each tick the processor looks through the window for instructions with all their inputs ready. Of those, it starts the oldest first. The first LOAD takes twelve ticks here. Watch what instruction 6 can do in the meantime.</p>
 <figure class="demo" data-demo="ooo-window" data-ratio="16:9"></figure>
 <p>Instruction 6 already has the second number while instruction 1 still waits for the first. This is <strong>out-of-order execution</strong>. To make it work we quietly gave each number a separate place to land. Why?</p>
+<p>Compare <a class="act" data-act="ooo-window" data-set="step=3">tick 4</a> with <a class="act" data-act="ooo-window" data-set="step=9">tick 13</a>. Instruction 6 could read the 1 early, but instruction 7 still needs the total from instruction 2. Reading the numbers out of order leaves the additions in order.</p>
 <p>Both loads write to r1. Suppose 3 has arrived but the ADD hasn’t read it yet. Can we put 1 in the same register?</p>
 <figure class="demo" data-demo="ooo-names" data-ratio="16:9"></figure>
 <p>The second LOAD would overwrite the 3 before ADD could use it. Even though the two loads read different numbers, the second has to wait because both use the same register name. The <span class="role-waste">dashed arrows</span> mark these waits. They push the starts of consecutive iterations two ticks apart.</p>
@@ -909,19 +937,19 @@ if count != 0, repeat</pre>
 <p>The program still refers to four registers, r0 to r3. Inside the processor we’ll provide more physical registers and keep a table that says which one each name refers to right now.</p>
 <p>When an instruction enters the window, it looks up the physical registers for its inputs and remembers them. For its result it gets a fresh physical register. The processor updates the table so later instructions can find that result. Trace two writes to r1. Which physical register does the first ADD read?</p>
 <figure class="demo" data-demo="ooo-rename" data-ratio="16:9"></figure>
-<p>The first LOAD writes p4. Its ADD still reads p4 even after the next LOAD claims p8. This is <strong>register renaming</strong>. The total still depends on the previous total, but the loads can overlap again.</p>
+<p>The first LOAD gets p4. Its ADD records p4 as an input. <a class="act" data-act="ooo-rename" data-set="step=6">Let the second LOAD claim p8.</a> The table now sends new readers of r1 to p8. The first ADD keeps the p4 it recorded earlier. This is <strong>register renaming</strong>. It removes the conflict over a name. The next addition still needs the actual value of the previous sum.</p>
 <h3>When does a result count?</h3>
-<p>Suppose instruction 7 faults and instructions 9 and 10 have already finished. The program must be able to stop with exactly the first six instructions applied. Watch the registers on the right as more instructions <span class="role-ok">finish</span>.</p>
+<p>Imagine instruction 7 causes an error. We’d want to stop with exactly the first six instructions applied, even if 9 and 10 had finished. The run below has no error. Watch how the processor keeps that option open. Which registers change as instructions <span class="role-ok">finish</span>?</p>
 <figure class="demo" data-demo="ooo-retire" data-ratio="16:9"></figure>
 <p>An instruction can finish its calculation and still have to wait before the program sees the result. The processor makes results visible in program order, starting at the front of the queue. This step is called <strong>retirement</strong>.</p>
-<p>Look at the slow LOAD. Until it finishes, the eight instructions behind it can have their answers ready while the program’s registers still show the old values.</p>
+<p>At the end of <a class="act" data-act="ooo-retire" data-set="step=4">tick 12</a> eight results are ready behind the slow LOAD. Advance one step. The LOAD can leave, so r1 finally shows 3. Now instruction 2 is at the front. All eight still have to wait for it.</p>
 <p>Now watch the final branch of our eight-number loop. The predictor expects another iteration. How many instructions enter before the count reaches zero?</p>
 <figure class="demo" data-demo="ooo-undo" data-ratio="16:9"></figure>
 <p>Eight enter on the wrong path. Five have already run. The processor <span class="role-waste">discards</span> those instructions, recovers the register mapping at the branch and releases the spare registers. The program sees 31. Work done on a guess is called <strong>speculation</strong>. We’ll come back to what else it can leave behind.</p>
 <h3>How far ahead can the core look?</h3>
 <p>Bring back the 40-tick miss every eighth load. A full window blocks new instructions. How many places do you need before there’s always something useful to start?</p>
 <figure class="demo" data-demo="ooo-size" data-ratio="16:9"></figure>
-<p><a class="act" data-act="ooo-size" data-set="window=3">Eight places</a> give 6.25 ticks per number. <a class="act" data-act="ooo-size" data-set="window=6">With 64</a> the average falls to 2.75. <a class="act" data-act="ooo-size" data-set="window=8">With 256</a> it settles at one. These numbers describe this loop with eight lanes and our particular pattern of misses.</p>
+<p><a class="act" data-act="ooo-size" data-set="window=3">Eight places</a> give 6.25 ticks per number. <a class="act" data-act="ooo-size" data-set="window=6">With 64</a> the average falls to 2.75. <a class="act" data-act="ooo-size" data-set="window=8">With 256</a> it settles at one. These numbers describe this loop with eight lanes and our particular pattern of misses. When the oldest instruction waits, even finished instructions keep their places. With five instructions per pass, eight places don’t even hold two complete passes. A larger window can reach future loads before they’re needed.</p>
 <p>Intel’s Pentium Pro in 1995 tracked 40 micro-operations, the smaller steps it made from instructions. Some 2024 designs track hundreds. Give two machines the same eight lanes and the same misses. Where do the blank ticks go?</p>
 <figure class="demo" data-demo="ooo-race" data-ratio="16:9"></figure>
 <p>The upper machine spends 7.75 ticks per number. The lower one keeps finding independent work and averages one. A missed load still takes 40 ticks. Its wait now overlaps useful work.</p>
@@ -931,21 +959,22 @@ if count != 0, repeat</pre>
 <h2>The tick stops getting shorter</h2>
 <p>A tick at 4 GHz takes half as long as one at 2 GHz. For years, engineers could speed up the same program just by raising the clock frequency. Drag the cursor past 2004. How far apart do the two lines get?</p>
 <figure class="demo" data-demo="pw-clock" data-ratio="2:1"></figure>
+<p>The dashed line continues the average growth rate between 1971 and 2004. The solid line joins selected clock speeds. Its 2004 point, 3,652 MHz, is a sample from the chart data. A particular chip that year could run faster.</p>
 <p>Intel had planned for 10 GHz. Its Pentium 4 reached 3.8 GHz in 2004, and Intel cancelled a 4 GHz model that year. Even twenty years later, the high end of this chart is still around 6 GHz. To see why, take the lid off a single gate.</p>
 <h3>What does a switch cost?</h3>
 <p>The output of our NOT gate connects to wires and to other gates. A high voltage requires charge on that connection. Each time the gate charges or discharges it, some energy turns into <span class="role-waste">heat</span>. Double the clock, then restore it and double the voltage. Which change costs more?</p>
 <figure class="demo" data-demo="pw-switch" data-ratio="16:9"></figure>
 <p>At <a class="act" data-act="pw-switch" data-set="volts=1,clock=2">twice the frequency</a>, this circuit switches twice as often, spending the same energy on each switch. At <a class="act" data-act="pw-switch" data-set="volts=2,clock=1">twice the voltage</a>, a single switch takes four times as much energy. Why four? The connection must hold twice as much charge, and moving each unit of charge costs twice as much energy.</p>
-<p>The amount of charge stored per volt is the capacitance. To see how switching power changes, multiply the capacitance by the square of the voltage and by the switching frequency.</p>
+<p>Power measures energy per second. The amount of charge stored per volt is the capacitance C. Count one complete charge and discharge as a cycle. At voltage V the cycle costs C × V² in energy. Multiply by the number of such cycles per second to get switching power. A wire that keeps the same value can sit out many clock ticks.</p>
 <p>In 1974 Robert Dennard and his colleagues described a way to fit twice as many transistors in the same area. Shrink lengths, capacitance and voltage to about 70% each. Raise the frequency by about 40%. Guess what happens to the heat per square millimetre.</p>
 <figure class="demo" data-demo="pw-dennard" data-ratio="16:9"></figure>
 <p>Substitute the new capacitance, voltage and frequency in that order. The power each transistor uses falls to roughly 0.7 × 0.7² × 1.4 of its old value, or about half. A square millimetre now holds twice as many transistors. At half the power each, they give off the same amount of heat per second as before. That’s the promise of <strong>Dennard scaling</strong>.</p>
-<p>Around the mid-2000s, leakage made it harder to keep lowering voltage. <a class="act" data-act="pw-dennard" data-set="rule=stuck">Freeze the voltage</a> and heat per area doubles at each shrink. <a class="act" data-act="pw-dennard" data-set="rule=held">Freeze the clock too</a> and it still grows by about 40% each time.</p>
+<p>Around the mid-2000s, leakage made it harder to keep lowering voltage. <a class="act" data-act="pw-dennard" data-set="shrinks=1,rule=stuck">Freeze the voltage</a> and heat per area doubles at each shrink. <a class="act" data-act="pw-dennard" data-set="shrinks=1,rule=held">Freeze the clock too</a> and it still grows by about 40% each time. With voltage and clock fixed, only the smaller capacitance saves power per switch. Twice as many switches at about 70% each give 1.4 times the original power per area.</p>
 <p>Suppose that to switch reliably at a higher frequency we have to raise the voltage in the same proportion. Frequency enters the power calculation once on its own and twice more because we square the voltage. Under that assumption power grows with the cube of frequency.</p>
 <p>Start with a Pentium 4 rated at 115 watts at 3.8 GHz. How much power would the same circuit need at 10 GHz under this rule?</p>
 <figure class="demo" data-demo="pw-hot" data-ratio="16:9"></figure>
 <p><a class="act" data-act="pw-hot" data-set="clock=10">About 2,100 watts.</a> That’s an extrapolation from a simple rule. The real engineering constraint is how much heat the package and its cooler can remove. This limit became known as the <strong>power wall</strong>.</p>
-<h3>Spend the same watts twice</h3>
+<h3>How much work will the same cooler allow?</h3>
 <p>Try running two copies of our processor on one chip. Each copy is a <strong>core</strong>. At what fraction of the original clock do two cores together just fit under the dashed power limit?</p>
 <figure class="demo" data-demo="pw-two" data-ratio="16:9"></figure>
 <p>At 79%, two cores use about 2 × 0.79³ = 0.99 of the budget. Together they can do 1.58 times the work per second. <a class="act" data-act="pw-two" data-set="cores=4,share=63">Four cores at 63%</a> reach 2.52 times. The calculation assumes we can keep every core busy. Can we?</p>
@@ -956,7 +985,8 @@ if count != 0, repeat</pre>
 <p>Repeat our eight numbers eight times. Each core adds a slice of this 64-number list at one number per tick. Then one core combines the partial sums. Before you run it, pick a winner between eight cores and sixteen.</p>
 <figure class="demo" data-demo="mc-split" data-ratio="16:9"></figure>
 <p><a class="act" data-act="mc-split" data-set="cores=8" data-call="go">Eight cores</a> take eight ticks for the slices and seven more to combine them. <a class="act" data-act="mc-split" data-set="cores=16" data-call="go">Sixteen</a> need four plus fifteen. We saved four ticks on the slices and lost eight at the end. Both runs give 248.</p>
-<p>Now consider a program where the <span class="role-waste">serial part</span> takes a fixed tenth of the original running time. Divide the <span class="role-data">remaining 90%</span> evenly across the cores. Can any number of cores give a tenfold speedup?</p>
+<p>The list stayed the same length, but every extra core gave the last core another total to add. Now hold the amount of serial work fixed instead.</p>
+<p>Suppose the <span class="role-waste">serial part</span> takes one tenth of the time on one core. Divide the <span class="role-data">remaining 90%</span> evenly across the cores. Can any number of cores give a tenfold speedup?</p>
 <figure class="demo" data-demo="mc-amdahl" data-ratio="16:9"></figure>
 <p>Imagine the parallel work took no time at all. We’d still have to wait for the tenth of the program that runs on one core. That puts a tenfold speedup just out of reach.</p>
 <p>Even 256 cores give about 9.7×. With 16 cores, the serial part still takes 0.1 of the original time and the rest takes 0.9 ÷ 16. Together they give a speedup of 6.4×. This limit is <strong>Amdahl’s law</strong>. It applies even if splitting up the work costs nothing.</p>
@@ -971,7 +1001,8 @@ if count != 0, repeat</pre>
 <h3>Two threads, one core</h3>
 <p>A <strong>thread</strong> is a sequence of instructions with its own program counter and register state. Give one core two threads. Can the second use the ticks that the first spends waiting for memory?</p>
 <figure class="demo" data-demo="mc-smt" data-ratio="16:9"></figure>
-<p><a class="act" data-act="mc-smt" data-set="second=false">Turn off the second thread</a> and find the gaps. <a class="act" data-act="mc-smt" data-set="second=true">Turn it back on.</a> Some gaps remain where both threads wait. The two share execution units and caches, so their combined throughput depends on how well their needs fit together.</p>
+<p>Let thread 1 wait for half the ticks. <a class="act" data-act="mc-smt" data-set="waits=50,second=false,together=false">On its own</a> it uses about 50 out of 100. <a class="act" data-act="mc-smt" data-set="waits=50,second=true,together=false">Add a second thread</a> that also waits half the time. If the waits are independent it can fill about half the gaps, giving 75 busy ticks altogether.</p>
+<p>Now <a class="act" data-act="mc-smt" data-set="waits=50,second=true,together=true">make their waits coincide</a>. Both threads want the same 50 slots. This core can start only one instruction per tick and gives the first thread priority. The other 50 slots stay empty. Real threads also share caches and execution units.</p>
 <p>We’ve tried more cores and more instructions per core. What about more additions per instruction?</p>
 </section>
 <section id="16-simd">
@@ -979,6 +1010,7 @@ if count != 0, repeat</pre>
 <p>Put two rows of sixteen numbers in front of the adder. Each number in the top row needs to meet the one directly below it. How many ADD instructions does it take if the hardware can add four pairs side by side?</p>
 <figure class="demo" data-demo="vec-add" data-ratio="16:9"></figure>
 <p>Four instructions. <a class="act" data-act="vec-add" data-set="per=16" data-call="next">Try sixteen pairs at once.</a> A <strong>vector register</strong> holds several numbers side by side. Each position has its own adder, and one instruction tells them all to add. This is SIMD, short for single instruction, multiple data.</p>
+<p>A lane meant a place to start an instruction in the two-lane CPU. Here a lane means one position inside a vector. All positions obey the same instruction, and a carry stays within its own number.</p>
 <p>Our original task has one list and one answer. Fold the eight numbers into two rows of four. Which two digits now feed the first adder?</p>
 <figure class="demo" data-demo="vec-sum" data-ratio="16:9"></figure>
 <p>Trace one position at a time. The first adder gets 3 from the top row and 5 from the bottom. The second gets 1 and 9. <a class="act" data-act="vec-sum" data-set="step=2">After two instructions</a> the four positions hold separate totals of 8, 10, 6 and 7.</p>
@@ -986,9 +1018,10 @@ if count != 0, repeat</pre>
 <p>Try changing the size of a number while keeping the register width fixed. The years below mark introductions of Intel instruction sets.</p>
 <figure class="demo" data-demo="vec-wide" data-ratio="2:1"></figure>
 <p><a class="act" data-act="vec-wide" data-set="width=512,size=32">A 512-bit register</a> holds sixteen 32-bit numbers or sixty-four bytes. That tells us how many values fit. How much time would a wide register save on a list of nineteen?</p>
+<p><a class="act" data-act="vec-score" data-set="length=4,per=16">Start with just four numbers and sixteen positions.</a> No full group fits. We use the ordinary adder four times, so there are no vector totals to combine. Now make room for a full group and watch the cost of combining appear.</p>
 <figure class="demo" data-demo="vec-score" data-ratio="16:9"></figure>
 <p><a class="act" data-act="vec-score" data-set="length=19,per=8">Take eight numbers at a time.</a> Two full groups take two ticks. The three <span class="role-waste">leftover numbers</span> take one tick each. Combining the eight running totals one by one takes seven more ticks, for twelve in all.</p>
-<p><a class="act" data-act="vec-score" data-set="length=19,per=16">Take sixteen at a time.</a> Now one tick handles the full group, and the same three numbers are left over. But we have sixteen totals to combine, so that last step takes fifteen ticks. The wider register has made this short job slower.</p>
+<p><a class="act" data-act="vec-score" data-set="length=19,per=16">Take sixteen at a time.</a> Now one tick handles the full group, and the same three numbers are left over. But we have sixteen totals to combine, so that last step takes fifteen ticks. The wider register has made this short job slower. At sixteen per instruction the full count is 1 + 3 + 15 = 19 ticks, exactly the time of the scalar loop.</p>
 <p><a class="act" data-act="vec-score" data-set="length=256,per=16">Now try 256 numbers.</a> We still spend fifteen ticks combining the totals, but we’ve saved time on many more full groups. Our model processes one full group per tick, handles leftover numbers one at a time and then combines the totals in sequence. Real programs can handle both the leftovers and the final sum in other ways.</p>
 <p>We can now account for the useful work. What about the work the processor threw away after a wrong guess?</p>
 </section>
@@ -996,15 +1029,17 @@ if count != 0, repeat</pre>
 <h2>What survives a wrong guess?</h2>
 <p>Suppose the program ends with 31 in a register. Could two runs agree on that answer yet leave the processor in different states? Start with an ordinary read. <a class="act" data-act="leak-timing" data-set="hot=true">Put a copy in the cache</a> and compare the time with <a class="act" data-act="leak-timing" data-set="hot=false">a trip to memory</a>. The one and twelve ticks here are illustrative.</p>
 <figure class="demo" data-demo="leak-timing" data-ratio="16:9"></figure>
-<p>To the program, the result of either read is 31. To the hardware, having a copy close by makes a difference. Now let the processor guess which way a branch will go. Follow the temporary 32.</p>
+<p>Both reads deliver 31. The time is different because one read can use a nearby copy. Suppose we branch after the loop with 31 in the register. Watch what happens if the processor starts an extra addition on a guess.</p>
 <figure class="demo" data-demo="leak-check" data-ratio="16:9"></figure>
 <p>When the processor discovers a wrong guess, it discards the results from that path. This preserves the <strong>architectural state</strong>, including the register values the program should see.</p>
+<p>At <a class="act" data-act="leak-check" data-set="step=2">the decision</a>, ask whether the temporary 32 ever reached retirement. A result still waiting behind the branch can be discarded without first writing it into the program’s register.</p>
 <p>Some of that work can still affect the processor internally. In the next two runs only one starts a memory read before the branch is settled. Step forward until both registers show the same value again. What else can you see in the diagram?</p>
 <figure class="demo" data-demo="leak-trace" data-ratio="16:9"></figure>
 <p>The extra read has left a copy in the cache. In this example, cancelling the instruction leaves the copy alone. A later operation can take less time as a result. When an observable difference like that reveals something meant to be private, it’s called a <strong>side channel</strong>.</p>
 <p>This distinction helps explain <strong>Spectre</strong>, a family of security problems disclosed in 2018. Even when all the results a program sees are correct, the time a processor spends producing them can reveal information. The examples here use public numbers to illustrate that distinction.</p>
 <p>What would it cost to wait before starting a sensitive operation? The decision takes three ticks here and the useful work takes four. Try <a class="act" data-act="leak-fix" data-set="wait=false,correct=true">a correct guess</a>, then <a class="act" data-act="leak-fix" data-set="wait=true,correct=true">make the operation wait</a>.</p>
 <figure class="demo" data-demo="leak-fix" data-ratio="16:9"></figure>
+<p><a class="act" data-act="leak-fix" data-set="wait=false,correct=false">Make a wrong guess.</a> This run also takes seven ticks. Compare the middle rows. One run did nothing during the check, the other spent those same three ticks doing work it had to discard.</p>
 <p>If the guess is correct, the processor can do useful work during all three ticks it takes to check the guess. Making the work wait adds those three ticks to the running time. The chart illustrates one cost of waiting. Actual protections depend on both the processor and the software. How do these choices fit together on a modern chip?</p>
 </section>
 <section id="18-today">
@@ -1012,18 +1047,20 @@ if count != 0, repeat</pre>
 <p>Say you’re typing while your computer indexes files. You’ll notice a delay before a letter appears. Will you notice if the index finishes a moment later?</p>
 <p>Some chips have a mix of large, fast cores and smaller, more economical ones. Our model gives a small core half the speed of a large one at a quarter of the power. Change the share of background work. Watch the energy meter and the wait for urgent tasks.</p>
 <figure class="demo" data-demo="now-mixed" data-ratio="16:9"></figure>
-<p><a class="act" data-act="now-mixed" data-set="small=false">Switch off the small cores.</a> The background jobs and your keystrokes now compete for time on the same cores. Why might we want a slower core even if a fast one is free?</p>
+<p><a class="act" data-act="now-mixed" data-set="background=60,small=false,batch=false">Switch off the small cores.</a> The background jobs and your keystrokes now compete for time on the same cores. Why might we want a slower core even if a fast one is free?</p>
 <p>In this model a small core draws a quarter of the power for twice as long. Multiply power by time and you get half the energy for the same task. That saving may be worth the extra wait for the file index.</p>
+<p>Energy keeps accumulating as each core works. One machine may simply have finished fewer jobs. <a class="act" data-act="now-mixed" data-set="background=60,small=true,batch=true">Give both the same batch and wait for every job.</a> Each strip is one core. The blue jobs run longer on small cores. The last job finishes at tick 138 instead of 127, yet the energy used falls from 412 units to 292. One unit runs a big core for one tick.</p>
+<p>Look at the urgent jobs separately. Their average wait fell from 1.1 ticks to zero. The fast cores can start them at once because the file index no longer occupies any of those cores.</p>
 <h3>Rebuild one core</h3>
 <p>Start with the four-register machine. Before adding each component, name the delay you expect it to remove. Which parts let the CPU make progress while it waits for memory?</p>
 <figure class="demo" data-demo="now-core" data-ratio="16:9"></figure>
 <p>A cache can shorten the wait. An instruction window lets unrelated work overlap it. A predictor keeps fetching instructions for that window. The diagram combines examples from several designs. For a sense of scale, AMD lists <a href="https://www.amd.com/en/products/specifications/server-processor.html">256 cores for its EPYC 9996</a>.</p>
 <h3>Seven runs of one loop</h3>
-<p>Stretch the list to 64 numbers. Race all seven versions at the same clock speed. We’re comparing steady rates, leaving out startup, the final HALT and cache misses. Watch the extra segment on the last track.</p>
+<p>Stretch the list to 64 numbers. Race all seven versions at the same clock speed. We’re comparing steady rates, leaving out startup, the final HALT and cache misses. Watch the extra segment on the last track. The first track extrapolates the small board’s rate. Its original 32 cells couldn’t hold this longer list. We also assume a correct prediction on every pass for the predicted rate.</p>
 <figure class="demo" data-demo="now-race" data-ratio="16:9"></figure>
 <p>The first machine spends 40 ticks per number. That’s where our opening 323 ticks came from, eight passes of 40 ticks and three ticks to halt. For the longer list, the same rate gives 2,560 ticks of work.</p>
 <p>With four registers the loop needs 16 ticks per number. Overlapping instructions cuts that to eight, and predicting branches to six. Two lanes with the right instruction order get us down to three ticks. Out-of-order execution lets us start work on a new number every tick.</p>
-<p>Watch the vector machine at the end of the race. It reads the whole list in four ticks, then spends fifteen combining the partial sums. The part that takes the longest is now the work we have to do after we reach the end of the list.</p>
+<p>Watch the vector machine at the end of the race. It reads the whole list in four ticks, then spends fifteen combining the partial sums. The part that takes the longest is now the work we have to do after we reach the end of the list. Its strip ends at 4 + 15 = 19 ticks. If we shorten the list, those same fifteen additions will take a larger share of the time.</p>
 <h3>What the silicon bought</h3>
 <p>Compare those changes with the hardware record. Move the cursor past 2004. Which curves keep climbing?</p>
 <figure class="demo" data-demo="now-trends" data-ratio="16:9"></figure>
@@ -1036,12 +1073,14 @@ if count != 0, repeat</pre>
 <h2>Eight numbers, one last choice</h2>
 <p>One last job for <code>total += x</code>. Same eight numbers. Same answer, 31. You can choose one, two, four or eight lanes. Each lane keeps a running total. Which width will finish first?</p>
 <figure class="demo" data-demo="finish-line" data-ratio="16:9"></figure>
-<p>The <span class="role-data">blue</span> part counts full groups. Each costs one tick. <span class="role-addr">Green</span> counts the work of combining the totals. <span class="role-instr">Orange</span> counts leftover numbers, one tick each. The shortest strip wins. A light marks each winner.</p>
-<p><a class="act" data-act="finish-line" data-set="length=8,lanes=8,tree=false,pad=false">Use eight lanes.</a> All eight numbers fit in one group, so the first part takes one tick. We’re left with eight separate totals, and adding them together one by one takes seven more ticks.</p>
-<p><a class="act" data-act="finish-line" data-set="length=8,lanes=4,tree=false,pad=false">Try four lanes.</a> The first group fills the four lanes. The second adds one more number to each lane. Now we have only four partial sums to combine. Two ticks for the groups and three for the final additions make five.</p>
-<p>Now <a class="act" data-act="finish-line" data-set="length=8,lanes=8,tree=true,pad=false">combine independent pairs at once</a>. Eight totals become four, then two, then one. Three rounds bring the whole job down to four ticks.</p>
-<p><a class="act" data-act="finish-line" data-set="length=19,lanes=8,tree=true,pad=false">Try 19 numbers.</a> We repeat the list and give the registers enough bits for the sum. Two groups of eight give us 62. The last three numbers are 3, 1 and 4. Adding them one by one takes three more ticks, for eight in all.</p>
-<p>Could you do the same job in six ticks? <a class="act" data-act="finish-line" data-set="length=19,lanes=8,tree=true,pad=true">Fill the spare lanes with zeros.</a> Now we process three groups, then combine the totals in three rounds. Both routes give 70. This comparison assumes all the numbers are ready, including the zeros. If preparing the last group costs two ticks, the saving disappears.</p>
+<p>The <span class="role-data">blue</span> part counts full groups. Each costs one tick. <span class="role-addr">Green</span> counts the work of combining the totals. <span class="role-instr">Orange</span> counts leftover numbers, one tick each. The shortest strip wins. A light marks each winner. A pale segment appears if it takes time to prepare a group with zeros.</p>
+<p><a class="act" data-act="finish-line" data-set="length=8,lanes=8,tree=false,pad=false,prep=0">Use eight lanes.</a> All eight numbers fit in one group, so the first part takes one tick. We’re left with eight separate totals, and adding them together one by one takes seven more ticks.</p>
+<p><a class="act" data-act="finish-line" data-set="length=8,lanes=4,tree=false,pad=false,prep=0">Try four lanes.</a> The first group fills the four lanes. The second adds one more number to each lane. Now we have only four partial sums to combine. Two ticks for the groups and three for the final additions make five.</p>
+<p>Now <a class="act" data-act="finish-line" data-set="length=8,lanes=8,tree=true,pad=false,prep=0">combine independent pairs at once</a>. Eight totals become four, then two, then one. Three rounds bring the whole job down to four ticks.</p>
+<p><a class="act" data-act="finish-line" data-set="length=19,lanes=8,tree=true,pad=false,prep=0">Try 19 numbers.</a> We repeat the list and give the registers enough bits for the sum. Two groups of eight give us 62. The last three numbers are 3, 1 and 4. Adding them one by one takes three more ticks, for eight in all.</p>
+<p>Could you do the same job in six ticks? <a class="act" data-act="finish-line" data-set="length=19,lanes=8,tree=true,pad=true,prep=0">Fill the spare lanes with zeros.</a> Now we process three groups, then combine the totals in three rounds. Both routes give 70. So far we’ve assumed all the numbers are ready, including the zeros.</p>
+<p><a class="act" data-act="finish-line" data-set="length=19,lanes=8,tree=true,pad=true,prep=2">Charge two ticks for preparing the last group.</a> We’re back to eight ticks. Three ordinary additions cost just as much as preparing and running the padded group. Try <a class="act" data-act="finish-line" data-set="length=16,lanes=8,tree=true,pad=true,prep=2">sixteen numbers</a>. Why has the pale segment vanished even though the price is still two ticks?</p>
+<p>Both groups are full. There’s nothing to prepare. We spend two ticks on the numbers and three combining the totals.</p>
 <p>You might want to divide the <a class="act" data-act="hero-machine" data-call="again">original 323 ticks</a> by the winning time. That would count the cost of fetching instructions, moving addresses, keeping count and stopping on only one side of the comparison. To measure the speedup we’d have to include the same work on both sides.</p>
 <p>So when a loop feels slow, ask which two operations could have happened together, and what made one of them wait. That question takes you all the way from a wire to a modern processor.</p>
 </section>
@@ -1050,13 +1089,13 @@ if count != 0, repeat</pre>
 <p>The board on this page is a teaching machine. Here are three ways to check its ideas against real hardware.</p>
 <h3>Follow a wire</h3>
 <ul>
-<li>In <a href="https://eater.net/8bit">Ben Eater’s 8-bit computer</a>, each control signal travels along a wire you can point to. Find the wires that let a register take a value from the bus.</li>
+<li>In <a href="https://eater.net/8bit">Ben Eater’s 8-bit computer</a>, each control signal travels along a wire you can point to. When a LOAD copies a byte, find the wire that lets memory send and the one that lets the register receive.</li>
 <li>Ken Shirriff <a href="https://www.righto.com/2013/01/a-small-part-of-6502-chip-explained.html">traces a circuit on the 6502</a>. Look for familiar gates hidden in the silicon.</li>
 <li>The Computer History Museum’s <a href="https://www.computerhistory.org/siliconengine/">Silicon Engine</a> follows the devices from early transistors to microprocessors. The <a href="https://curation.cs.manchester.ac.uk/computer50/www.computer50.org/mark1/prog98/ssemref.html">Manchester Baby reference</a> shows how few instructions a stored-program machine can get by with.</li>
 </ul>
 <h3>Account for the ticks</h3>
 <ul>
-<li><a href="https://www.cs.cornell.edu/courses/cs3410/2025fa/notes/pipelining.html">Cornell’s pipeline notes</a> separate the time for one instruction from the rate at which instructions finish.</li>
+<li><a href="https://www.cs.cornell.edu/courses/cs3410/2025fa/notes/pipelining.html">Cornell’s pipeline notes</a> separate the time for one instruction from the rate at which instructions finish. Compare the timing rule with our LOAD followed by ADD. When can the next instruction first use the value?</li>
 <li>Compare Ulrich Drepper’s <a href="https://lwn.net/Articles/250967/">memory measurements</a> with Dan Luu’s <a href="https://danluu.com/branch-prediction/">branch prediction models</a>. Both ask how much time a wrong assumption can cost.</li>
 <li>Agner Fog’s <a href="https://www.agner.org/optimize/microarchitecture.pdf">microarchitecture guide</a> compares actual processors. Intel’s <a href="https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/technical-documentation/analysis-speculative-execution-side-channels.html">security guidance</a> explains why the effects of speculation deserve separate attention.</li>
 </ul>
@@ -6973,15 +7012,33 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     const DELAY = 0.12;
     const A = d.slider({ id: 'a', label: 'A', min: 0, max: 255, value: 255, step: 1, format: (v) => num(v) });
     const B = d.slider({ id: 'b', label: 'B', min: 0, max: 255, value: 1, step: 1, format: (v) => num(v) });
-    let run, tau;
-    // every change is timed from an adder at rest, so the delay shown belongs to the sum itself
-    const restart = () => { run = rippleRun(A.value, B.value); tau = 0; };
+    const elapsed = d.slider({ id: 'elapsed', label: tr('Elapsed gate delays', 'Прошло задержек вентиля'), min: 0, max: 16, step: 1, value: 0 });
+    let run, tau, playing, syncing;
+    const show = k => {
+      syncing = true;
+      elapsed.set(k);
+      syncing = false;
+    };
+    elapsed.onChange(() => {
+      if (syncing) return;
+      playing = false;
+      tau = elapsed.value;
+    });
+    const restart = () => {
+      run = rippleRun(A.value, B.value);
+      tau = 0;
+      playing = true;
+      show(0);
+    };
     restart();
     A.onChange(restart);
     B.onChange(restart);
-
-    d.animate((dt) => {
-      if (tau < run.H.length) tau += dt / DELAY;
+    d.button({ id: 'replay', label: tr('Run again', 'Повторить') }, restart);
+    d.animate(dt => {
+      if (!playing) return;
+      tau = Math.min(run.settled, tau + dt / DELAY);
+      if (Math.floor(tau) !== elapsed.value) show(Math.floor(tau));
+      if (tau >= run.settled) playing = false;
     });
 
     d.draw((g) => {
@@ -7078,7 +7135,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       if (coLines.length <= 2 && coLines.every((ln) => kit.measure(g, d, ln, 12) <= coW)) {
         coLines.forEach((ln, i) => kit.label(g, d, ln, coX, yS + cs + 12 + i * 15, { size: 12 }));
       }
-      kit.readout(g, d, { x: C.cx(4) - cs / 2, y: yRead - 8, w: 160, h: readH }, [{ label: tr('gate delays', 'задержки вентиля'), value: num(Math.min(k, run.settled)) }]);
+      kit.readout(g, d, { x: C.cx(4) - cs / 2, y: yRead - 8, w: 160, h: readH }, [{ label: tr('gate delays', 'задержки вентиля'), value: num(Math.floor(tau)) }]);
 
       if (done) {
         const total = a + b;
@@ -7086,7 +7143,11 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
           ? tr(', more than eight bits hold: the sum bits read ', ', больше, чем помещается в восемь бит: биты суммы дают ') + num(total - 256) + tr(' and the carry out is 1. ', ', выходной перенос 1. ')
           : '. ') + tr('Settled after ', 'Установилось через ') + delays(run.settled) + '.');
       } else {
-        d.note(tr('The carry is on its way: sum bits in red are not right yet.', 'Перенос в пути: биты суммы, отмеченные красным, пока неверны.'));
+        const live = sumNow + st.c[N] * 256;
+        const changes = run.H.slice(k + 1).some(later => later.c[N] !== st.c[N] || later.s.some((v, j) => v !== st.s[j]));
+        d.note(tr('The nine outputs read ' + live + ' now. ', 'Сейчас девять выходов дают ' + live + '. ') +
+          (live !== a + b ? tr('The red bits still differ from the answer ' + (a + b) + '.', 'Красные биты пока отличаются от ответа ' + (a + b) + '.') :
+            changes ? tr('That happens to match the answer, but the bits will still change.', 'Сейчас это верный ответ, но биты ещё изменятся.') : ''));
       }
     });
   });
@@ -8106,6 +8167,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     const GD = 0.05, SUM = 16, REG = 3, NEED = SUM + REG;
     let reg, st, k, acc, sample, hist;
     const tick = d.slider({ id: 'tick', label: tr('Length of a tick, in gate delays', 'Длина такта, в задержках вентиля'), min: 6, max: 40, value: 30, step: 1, role: 'ctrl', format: (v) => num(v) });
+    const freeze = d.toggle({ id: 'freeze', label: tr('Hold at the first sample', 'Остановиться в момент считывания'), value: false });
     const restart = () => {
       reg = 255;
       st = ripple(254);
@@ -8113,13 +8175,19 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       acc = 0;
       sample = null;
       hist = [{ v: 255, right: 255, wrong: false }];
+      if (freeze.value) {
+        for (; k < tick.value - REG; k++) st = rippleStep(st, reg);
+        sample = sumOf(st);
+      }
     };
     restart();
     tick.onChange(restart);
+    freeze.onChange(() => { if (freeze.value) restart(); });
     d.button({ id: 'reset', label: tr('Back to ', 'Вернуть ') + num(255) }, restart);
 
     // Z20: the register stores each sum bit as it stands T - 3 gate delays after the last rise
     d.animate((dt) => {
+      if (freeze.value) return;
       acc += dt / GD;
       const T = tick.value;
       while (acc >= 1) {
@@ -8219,7 +8287,11 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       g.lineWidth = 1.5;
       g.strokeStyle = d.color('ink-2');
       g.beginPath();
-      g.moveTo(nowX, ty - 6);
+      g.moveTo(nowX, ty - 9);
+      g.lineTo(nowX, ty + 1);
+      g.moveTo(nowX, ty + bh);
+      g.lineTo(nowX, ty + bh + 6);
+      g.moveTo(nowX, ty + 2 * bh + 6);
       g.lineTo(nowX, ty + 2 * bh + 12);
       g.stroke();
       g.restore();
@@ -8253,7 +8325,14 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       }
       if (shown.some((h) => h.wrong)) kit.label(g, d, tr('right', 'верно'), left, hy + 22, { size: 12, color: 'muted' });
 
-      if (lastH.wrong) d.note(tr('Wrong: the register stored ', 'Ошибка: регистр записал ') + num(lastH.v) + tr(' instead of ', ' вместо ') + num(lastH.right) + tr('. The tick ended before the carry had finished.', '. Такт кончился раньше, чем дошёл перенос.'));
+      if (freeze.value) {
+        const bits = st.s.slice().reverse().join('');
+        const calc = num(T) + ' − ' + num(REG) + ' = ' + num(k);
+        d.note(tr('After ' + calc + ' gate delays the register samples ' + bits + ' (' + sample + '). ',
+          'После ' + calc + ' задержек вентиля регистр считывает ' + bits + ' (' + sample + '). ') +
+          (sample ? tr('The red ones still have to fall to zero.', 'Красные единицы ещё не успели смениться нулями.') :
+            tr('All eight bits have reached zero. The ninth bit is discarded.', 'Все восемь бит уже обнулились. Девятый бит отбрасываем.')));
+      } else if (lastH.wrong) d.note(tr('Wrong: the register stored ', 'Ошибка: регистр записал ') + num(lastH.v) + tr(' instead of ', ' вместо ') + num(lastH.right) + tr('. The tick ended before the carry had finished.', '. Такт кончился раньше, чем дошёл перенос.'));
       else {
         const bad = hist.filter((h) => h.wrong).length;
         d.note(tr('A tick of ', 'Такт в ') + delays(T) + tr(': the register holds ', ': в регистре ') + num(reg) + tr(', and the adder is working out ', ', а сумматор вычисляет ') + num(final) + '.'
@@ -8615,6 +8694,13 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       options: [{ value: 'x', label: 'X' }, { value: 'y', label: 'Y' }, { value: 'xy', label: tr('X and Y', 'X и Y') }],
     });
     const to = d.select({ id: 'to', label: tr('Takes', 'Принимает'), value: 'z', options: [{ value: 'y', label: 'Y' }, { value: 'z', label: 'Z' }] });
+    d.action('clash', () => {
+      regs = Object.assign({}, START);
+      anim = null;
+      said = '';
+      from.set('xy');
+      to.set('z');
+    });
     const sendersOf = (f) => (f === 'xy' ? ['x', 'y'] : [f]);
     d.button({ id: 'tick', label: tr('Tick', 'Такт') }, () => {
       const senders = sendersOf(from.value);
@@ -9025,6 +9111,27 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     const memout = d.toggle({ id: 'memout', label: 'MEM out', value: true });
     const ain = d.toggle({ id: 'ain', label: 'A in', value: true });
     const aluin = d.toggle({ id: 'aluin', label: 'ALU in', value: false });
+    const setup = (second) => {
+      st = fresh();
+      log = [];
+      anim = null;
+      memout.set(true);
+      ain.set(true);
+      aluin.set(false);
+      addr.set(24);
+      for (let i = 0; i <= (second ? 1 : 0); i++) {
+        if (i) {
+          addr.set(25);
+          ain.set(false);
+          aluin.set(true);
+        }
+        const set = settings();
+        log.push(set);
+        st = step(st, set);
+      }
+    };
+    d.action('copy', () => setup(false));
+    d.action('add', () => setup(true));
     const settings = () => ({ addr: addr.value, memout: memout.value, ain: ain.value, aluin: aluin.value });
     d.button({ id: 'tick', label: tr('Tick', 'Такт') }, () => {
       const set = settings();
@@ -9113,6 +9220,11 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       const base = anim ? anim.prev : st;
       const v = LIST[s.addr - 24], cellNo = num(s.addr);
       const dest = destOf(s);
+      if (s.ain && s.aluin && s.memout) {
+        d.note(tr('Both inputs are on. This machine gives A in priority, so it copies ' + num(v) + ' instead of adding it.',
+          'Включены оба входа. На этой машине у A in приоритет, поэтому в A копируется число ' + num(v) + ' без сложения.'));
+        return;
+      }
       const sum = num(base.a) + ' + ' + num(v) + ' = ' + num((base.a + v) & 255);
       if (anim) {
         if (!dest) d.note(tr('MEM out was off: the bus stayed empty and nothing changed.', 'MEM out был выключен: шина пуста, ничего не изменилось.'));
@@ -9142,6 +9254,10 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       run = { k: 0, t: 0, prev, set: Object.assign({}, board[0]) };
       st = step(prev, run.set);
     };
+    d.action('four', () => {
+      board = ORIGINAL.map((c, i) => ({ ...c, aluin: c.aluin && i < 4 }));
+      start();
+    });
     d.button({ id: 'go', label: tr('Run', 'Пуск') }, start);
     d.button({ id: 'reset', label: tr('Plug it as it was', 'Вернуть как было') }, () => {
       board = ORIGINAL.map((c) => Object.assign({}, c));
@@ -9835,10 +9951,24 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     });
     pointer.onChange(r.restart);
     pc.onChange(r.restart);
+    d.action('sumcode', () => {
+      pointer.set('program');
+      pc.set('program');
+      r.run.set(false);
+      r.restart();
+      while (!r.cur.halted && r.cur.ticks < 450) r.advance();
+    });
 
     d.draw((g) => {
       const f = frame(d, 0, 24);
       const v = r.view(K);
+      if (!f.band) {
+        const slot = kit.machineLayout(g, d, f.box, v).spare;
+        if (slot.h < 130 || slot.w < 116) {
+          f.box.h -= 30;
+          f.band = { x: f.box.x, y: f.box.y + f.box.h + 6, w: f.box.w, h: 24 };
+        }
+      }
       const done = r.done();
       if (done) v.hotCells = [16];
       const lay = kit.machine(g, d, f.box, v);
@@ -10082,6 +10212,11 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     const step = d.stepper({ id: 'step', count: 5, value: 3, caption });
     step.onChange(() => { phase = 0; });
     instr.onChange(() => step.set(step.value));
+    d.action('branch', () => {
+      zero = false;
+      instr.set('BNZ');
+      step.set(2);
+    });
     const goTo = (i) => { if (i !== step.value) step.set(i); };
 
     d.pointer({
@@ -10303,6 +10438,15 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     const over = () => cur.halted || cur.ticks >= LIMIT;
 
     const instr = d.select({ id: 'instr', label: tr('Rows shown', 'Строки таблицы'), options: ['ADD', 'LOAD', 'STORE'], value: 'ADD' });
+    const example = subtract => {
+      table = freshTable();
+      instr.set('ADD');
+      if (subtract) rowSet(table, OPN.ADD, 4).add('SUB');
+      else table.head[1].delete('PC +1');
+      restart();
+    };
+    d.action('subtract', () => example(true));
+    d.action('repeat', () => example(false));
     d.button({ id: 'go', label: tr('Run the program', 'Запустить программу') }, restart);
     d.button({ id: 'reset', label: tr('Restore the table', 'Вернуть таблицу') }, () => { table = freshTable(); restart(); });
     d.pointer({
@@ -12012,6 +12156,85 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
         d.note(head + tr('; memory needs 250 ns, so each access takes ', '; памяти нужно 250 нс, поэтому каждое обращение занимает ') + tickCount(M)
           + ': ' + tickCount(tpn) + tr(' per number, ', ' на число, из них ') + num(waiting) + tr(' of them waiting.', ' — ожидание.'));
       }
+    });
+  });
+
+  Explainer.demo('chip-pass', (d) => {
+    const pass = d.slider({ id: 'pass', label: tr('Pass', 'Проход'), min: 1, max: 8, step: 1, value: 2 });
+    const jobs = ['sum', 'pointer', 'count', 'branch'];
+    const names = [tr('Total', 'Сумма'), tr('Pointer', 'Указатель'), tr('Count', 'Остаток'), tr('Branch', 'Переход')];
+    const job = d.select({ id: 'job', label: tr('Trace', 'Проследить'), value: jobs[0],
+      options: jobs.map((value, i) => ({ value, label: names[i] })) });
+    const old = [M1.start()], recent = m2trace(1);
+    while (!old.at(-1).halted) old.push(M1.step(old.at(-1)));
+    const groups = [[0, 0, 0, 1, 1, 1, 2, 2, 2, 3], [0, 0, 1, 2, 3]];
+    d.draw((g) => {
+      const { rect, label, line, ramp } = kit.bench(g, d);
+      const w = d.w, h = d.h, small = w < 600, p = small ? 11 : 24, span = w - 2 * p;
+      const which = jobs.indexOf(job.value), i = pass.value - 1;
+      const frames = [old.slice(40 * i + 1, 40 * (i + 1) + 1), recent.slice(16 * i + 1, 16 * (i + 1) + 1)];
+      const r = recent[16 * i].r, after = recent[16 * (i + 1)].r;
+      const result = [
+        r[0] + ' + ' + after[1] + ' = ' + after[0], r[2] + ' + 1 = ' + after[2],
+        r[3] + ' − 1 = ' + after[3], after[3] ? '↶ 0' : '→ HALT'
+      ];
+      const trace = frames.map((list, m) => jobs.map((_, j) => list.filter(f => groups[m][f.at] === j)));
+      const labels = [MACHINE1(), MACHINE2()];
+      const write = (t, x, y, role, max, align = 'center', size = 14) =>
+        label(t, x, y, small ? Math.min(size, 13) : size, role, align, max, 630, true);
+      g.save();
+      rect(0, 0, w, h, ramp(0, h, 'board', 'bed', 'screen'));
+      const step = span / 4, cap = h * .23;
+      trace[0].forEach((_, j) => {
+        const x = p + j * step, hot = which === j;
+        rect(x + 2, 10, step - 4, cap - 14, hot ? 'screen' : 'bed', 3, 1, hot ? 'mint' : 'track');
+        label(names[j], x + step / 2, cap * .32 + 5, small ? 12 : 14, hot ? 'mint' : 'hint', 'center', step - 9);
+        write(result[j], x + step / 2, cap * .68, hot ? 'legend' : 'hint', step - 9, 'center', 18);
+      });
+      const area = h * .31, pitch = span / 13;
+      const count = n => kit.count(n, ['tick', 'ticks'], ['такт', 'такта', 'тактов']);
+      const costs = [];
+      trace.forEach((all, m) => {
+        const ticks = all[which], y = cap + area * m, bar = y + area * .68;
+        const high = Math.min(30, area * .29);
+        costs.push(ticks.length);
+        write(labels[m], p, y + area * .2, 'legend', span * .48, 'left', 16);
+        write(count(ticks.length), w - p, y + area * .2, 'mint', span * .48, 'right', 16);
+        for (let a = 0; a < 13; a++) {
+          const f = ticks[a], x = p + a * pitch, gap = small ? 2 : 4;
+          if (!f) {
+            rect(x + 1, bar, pitch - gap, high, 'track', 2, .22);
+            continue;
+          }
+          const block = ticks.filter(t => t.at === f.at);
+          if (f === block[0]) {
+            const name = m ? PROG[f.at].text : M1.decode(f.mem[f.at]).text, width = pitch * block.length - gap;
+            write(name, x + width / 2, y + area * .47, 'legend', width - 3, 'center', 16);
+            line([[x + 1, bar - 4], [x + width, bar - 4]], 'tin', 1);
+          }
+          const idx = block.indexOf(f);
+          const role = idx < 2 ? 'amber' : 'bus';
+          rect(x + 1, bar, pitch - gap, high, role, 2, .22, role);
+          write(String(a + 1), x + (pitch - gap) / 2 + 1, bar + high / 2, role, pitch - gap - 1);
+        }
+      });
+      const sy = h * .93;
+      line([[p, h * .87], [w - p, h * .87]], 'track', 1);
+      write(tr('Saved', 'Выигрыш') + '  ' + costs[0] + ' − ' + costs[1] + ' = ' + count(costs[0] - costs[1]), w / 2, sy, 'mint', span, 'center', 18);
+      g.restore();
+      const message = [
+        tr('ADDP reads ' + r[2] + ' from cell 17 before it can read ' + after[1] + '. Machine 2 already has ' + r[2] + ' in r2. LOAD reads ' + after[1] + ' into r1, then ADD updates r0.',
+          'Сначала ADDP читает адрес ' + r[2] + ' из ячейки 17 и только потом число ' + after[1] + '. У второй машины адрес ' + r[2] + ' уже в r2. LOAD записывает ' + after[1] + ' в r1, а ADD обновляет r0.'),
+        tr('The pointer travels from cell 17 to A and back. Machine 2 adds the 1 in the instruction directly to r2. Both pointers now hold ' + after[2] + '.',
+          'Указатель проходит из ячейки 17 в A и обратно. Вторая машина прибавляет единицу из команды прямо к r2. В обоих указателях теперь ' + after[2] + '.'),
+        tr('Machine 1 reads cells 18 and 19 and writes back to 18. Machine 2 subtracts 1 from r3 in place. Both counts fall to ' + after[3] + '.',
+          'Первая машина читает ячейки 18 и 19 и записывает результат в 18. Вторая вычитает единицу прямо в r3. В обоих счётчиках остаётся ' + after[3] + '.'),
+        tr('BNZ tests A on machine 1 and r3 on machine 2. ', 'BNZ проверяет A на первой машине и r3 на второй. ') +
+          (after[3] ? tr('Both hold ' + after[3] + ', so both jump to 0.', 'В обоих регистрах ' + after[3] + ', поэтому обе машины переходят к адресу 0.') :
+            tr('Both hold zero. Next comes HALT on each machine.', 'В обоих регистрах ноль. Дальше у каждой машины команда HALT.'))
+      ][which];
+      d.note(message);
+      g.canvas.setAttribute('aria-label', names[which] + ' ' + result[which] + '. ' + costs.join(' → ') + '. ' + message);
     });
   });
 })();
@@ -14432,6 +14655,81 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       kit.ball(g, d, { x: X(L), y: axY, r: 5.5 }, { role: 'waste', rim: true });
     });
   });
+
+  Explainer.demo('pipe-interlock', (d) => {
+    const wait = d.slider({ id: 'wait', label: tr('Ticks to hold ADD', 'На сколько тактов задержать ADD'), min: 0, max: 2, step: 1, value: 0 });
+    const bypass = d.toggle({ id: 'bypass', label: tr('Forward the memory result', 'Передать результат из памяти напрямую'), value: false });
+    const pass = d.slider({ id: 'pass', label: tr('Pass', 'Проход'), min: 1, max: 8, step: 1, value: 1 });
+    const list = kit.m1.image().slice(24);
+    d.draw((g) => {
+      const i = pass.value - 1, n = list[i], old = i ? list[i - 1] : 9;
+      const base = list.slice(0, i).reduce((a, b) => a + b, 0);
+      const read = 3 + wait.value, use = read + 1;
+      const operand = read >= 5 ? n : old, direct = bypass.value && use === 5;
+      const value = direct ? n : operand, safe = direct || read >= 5;
+      const w = d.w, h = d.h, small = w < 560, p = small ? 9 : 22, width = w - 2 * p;
+      const { rect, label, line, dot, ramp } = kit.bench(g, d);
+      const left = p + (small ? 44 : 72), pitch = (w - p - left) / 8;
+      const x = t => left + (t - .5) * pitch;
+      const write = (t, x0, y, c, max, align = 'center', size = 15) =>
+        label(t, x0, y, small ? Math.min(size, 13) : size, c, align, max, 620, true);
+      const y1 = h * .26, y2 = h * .55, box = Math.min(h * .104, 40);
+      const source = safe ? 'mint' : 'amber';
+      g.save();
+      rect(0, 0, w, h, ramp(0, h, 'board', 'bed', 'screen'));
+      write('r1 = ' + old, p, h * .068, 'hint', width * .34, 'left');
+      write('LOAD  [' + (24 + i) + '] → ' + n, w - p, h * .068, 'bus', width * .62, 'right');
+      write(tr('tick', 'такт'), p, h * .16, 'hint', left - p - 3, 'left');
+      for (let t = 1; t <= 8; t++) {
+        write(String(t), x(t), h * .16, 'hint', pitch);
+        line([[x(t - .5), h * .199], [x(t - .5), h * .627]], 'tin', 1, .22);
+      }
+      const band = (op, y, start, phases) => {
+        write(op, p, y, 'legend', left - p - 5, 'left');
+        phases.forEach((phase, j) => {
+          const t = j + start;
+          const active = y === y1 ? t === 4 || t === 5 : t === read || t === use;
+          const role = phase === '·' ? 'tin' : active ? (y === y1 ? 'bus' : source) : 'hint';
+          rect(x(t) - pitch / 2 + 2, y - box / 2, pitch - 4, box, role, 3, active ? .26 : .07, role);
+          write(phase, x(t), y + .5, role, pitch - 7, 'center', 17);
+        });
+      };
+      band('LOAD', y1, 1, ['F', 'D', 'E', 'M', 'W']);
+      band('ADD', y2, 2, ['F', ...Array(wait.value).fill('·'), 'D', 'E', 'M', 'W']);
+      const from = direct ? 4.5 : read, to = direct ? use : read;
+      const startY = y1 + box / 2;
+      const mid = (y1 + y2) / 2, endY = y2 - box / 2 - 3;
+      const cx = direct ? x(from) - 14 : x(to);
+      if (safe) {
+        line([[x(from), startY], [x(from), mid], [x(to), mid], [x(to), endY]], source, 2);
+        dot(x(from), startY, 3, source);
+      } else {
+        write('r1', left - 5, mid, source, left - p - 5, 'right');
+        line([[left, mid], [x(to), mid], [x(to), endY]], source, 2);
+      }
+      line([[x(to) - 4, endY - 5], [x(to), endY], [x(to) + 4, endY - 5]], source, 2);
+      rect(cx - 15, mid - 10, 30, 20, 'screen', 4, 1, source);
+      write(String(value), cx, mid, source, 26);
+      const stages = [tr('F read code', 'F команда'), tr('D decode', 'D разбор'), tr('E execute', 'E расчёт'), tr('M memory', 'M память'), tr('W write', 'W запись')];
+      stages.forEach((s, j) => label(s, p + (j + .5) * width / 5, h * .68, small ? 12 : 14, 'hint', 'center', width / 5 - 3));
+      line([[p, h * .754], [w - p, h * .754]], 'track', 1);
+      label(tr('ADD uses', 'Для ADD'), p, h * .823, 13, 'hint', 'left', width * .48);
+      label(tr('Expected', 'Должно быть'), w - p, h * .823, 13, 'hint', 'right', width * .48);
+      write(base + ' + ' + value + ' = ' + (base + value), p, h * .922, source, width * .48, 'left', 21);
+      write(base + ' + ' + n + ' = ' + (base + n), w - p, h * .922, 'legend', width * .48, 'right', 21);
+      g.restore();
+      const msg = direct ? tr('Decode still reads ' + old + '. At the start of tick 5 the ALU takes ' + n + ' directly from the memory stage instead.',
+        'При разборе команды в r1 ещё ' + old + '. В начале такта 5 АЛУ получает ' + n + ' прямо со ступени памяти.') :
+        read === 5 ? tr('LOAD writes ' + n + ' to r1 early in tick 5. ADD can read it later that same tick and use it in tick 6.',
+          'В начале такта 5 LOAD записывает в r1 число ' + n + '. ADD читает его в этом же такте и использует в такте 6.') :
+        read === 4 ? tr('ADD reads the old ' + old + ' in tick 4. Memory returns ' + n + ' by the end of that tick. Can you get it to the ALU without waiting for r1?',
+          'В такте 4 ADD читает прежнее число ' + old + '. К концу такта из памяти приходит ' + n + '. Как доставить его в АЛУ, пока r1 не обновился?') :
+        tr('ADD needs its input at the start of tick 4. Memory supplies ' + n + ' at the end of that tick. Even the direct wire arrives too late.',
+          'Число нужно для ADD в начале такта 4. Память отдаёт ' + n + ' в конце этого такта. Даже по прямому проводу сигнал опоздает.');
+      d.note(msg);
+      g.canvas.setAttribute('aria-label', 'ADD ' + base + ' + ' + value + ' = ' + (base + value) + '. ' + msg);
+    });
+  });
 })();
 
 </script>
@@ -14974,6 +15272,14 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       right += ok ? 1 : 0;
       total++;
     };
+    const replay = extra => {
+      reset();
+      RUN.forEach(apply);
+      if (!extra) RUN.forEach(apply);
+      else apply(0);
+    };
+    d.action('twice', () => replay(false));
+    d.action('exit', () => replay(true));
     d.animate((dt) => {
       clock = Math.min(1, clock + dt / STEP);
       if (clock >= 1 && queue.length) { apply(queue.shift()); clock = 0; }
@@ -15039,10 +15345,11 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
 
       if (!last) d.note(tr('The counter starts in "weakly taken". Feed it outcomes with the buttons.', 'Счётчик начинает с «скорее: переход есть». Подавайте исходы кнопками.'));
       else {
-        const moved = from === state ? tr(' The counter stays where it is.', ' Счётчик остаётся на месте.')
-          : last.o ? tr(' The counter moves one step right.', ' Счётчик сдвигается на шаг вправо.') : tr(' The counter moves one step left.', ' Счётчик сдвигается на шаг влево.');
-        d.note(tr('Guess: ', 'Догадка: ') + word(!!last.g) + tr('. The branch was ', '. На деле ') + word(!!last.o)
-          + (last.ok ? tr(': right.', ': верно.') : tr(': wrong.', ': неверно.')) + moved);
+        const motion = from + ' → ' + state;
+        const result = last.ok ? tr('Correct.', 'Верно.') : tr('Miss.', 'Ошибка.');
+        d.note(result + tr(' Counter ', ' Счётчик ') + motion + '. ' +
+          (state >= 2 ? tr('Next prediction is taken.', 'Следующий прогноз — переход есть.') :
+            tr('Next prediction is not taken.', 'Следующий прогноз — перехода нет.')));
       }
     });
   });
@@ -17394,7 +17701,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
   }
 
   // ---------------------------------------------------------------------------------------------
-  // pw-clock: the fastest clock on sale, 1971 to 2024 (G90, Rupp, CC BY 4.0; 2024 from G8)
+  // pw-clock: the clock samples, 1971 to 2024 (G90, Rupp, CC BY 4.0; 2024 from G8)
 
   const CLOCKS = [
     [1971, 0.7], [1974, 2.0], [1982, 6.1], [1985, 16], [1988, 40], [1992, 101], [1995, 297], [2000, 1000],
@@ -17473,7 +17780,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
 
       // legend, in the empty upper left: the line never gets there and the old rise only late
       const legend = [
-        { text: tr('fastest clock on sale', 'самый быстрый процессор в продаже'), short: tr('fastest on sale', 'быстрейший в продаже'), role: 'ctrl', dash: [] },
+        { text: tr('clock samples', 'частота на графике'), short: tr('clock samples', 'частота на графике'), role: 'ctrl', dash: [] },
         { text: tr('the 1971–2004 rise, continued', 'рост 1971–2004 гг., продолженный'), short: tr('old rise, continued', 'прежний рост дальше'), role: 'waste', dash: [6, 5] },
       ];
       legend.forEach((l, i) => {
@@ -17496,7 +17803,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       kit.ball(g, d, { x: cx, y: cy, r: 6 }, { role: 'ctrl', rim: 'ink' });
 
       let say = c.exact
-        ? tr(yr + ': the fastest clock on sale was ' + mhz(c.v) + '.', yr + ': самый быстрый процессор в продаже — ' + mhz(c.v) + '.')
+        ? tr(yr + '. The chart shows ' + mhz(c.v) + '.', yr + '. На графике ' + mhz(c.v) + '.')
         : tr(yr + ': about ' + sig(c.v) + ' MHz, on the line between ' + c.y0 + ' and ' + c.y1 + '.',
           yr + ': около ' + sig(c.v) + ' МГц, на линии между ' + c.y0 + ' и ' + c.y1 + ' гг.');
       if (yr > 2004) {
@@ -18840,7 +19147,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
   const MISS = 9;
   const T1 = ['LOAD', 'ADD', 'ADD', 'SUB', 'BNZ'];
 
-  function smtStreams(w) {
+  function smtStreams(w, together) {
     const r1 = rng(15), r2 = rng(29);
     const one = [], ready2 = [];
     const m = w > 0 ? (5 * w) / (1 - w) / MISS : 0;
@@ -18858,6 +19165,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       // spread thread 2's own waits evenly over thread 1's waiting ticks, with a little jitter
       while (ready2.length < one.length) {
         const i = ready2.length;
+        if (together) { ready2.push(one[i] >= 0); continue; }
         if (one[i] >= 0) { ready2.push(r2() >= w); continue; }
         acc2 += w;
         const waits = acc2 >= 0.5 + (r2() - 0.5) * 0.8;
@@ -18882,8 +19190,15 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     let t = 40;
     const waits = d.slider({ id: 'waits', label: tr('Share of ticks the first program waits', 'Доля тактов, в которые первая программа ждёт'), min: 0, max: 60, value: 30, step: 1, role: 'waste', format: pct });
     const second = d.toggle({ id: 'second', label: tr('Second thread', 'Второй поток'), value: true });
-    let Z = smtStreams(waits.value / 100);
-    waits.onChange(() => { Z = smtStreams(waits.value / 100); });
+    const together = d.toggle({ id: 'together', label: tr('Wait at the same time', 'Ждать одновременно'), value: false });
+    let Z;
+    const restart = () => {
+      t = 40;
+      Z = smtStreams(waits.value / 100, together.value);
+    };
+    restart();
+    waits.onChange(restart);
+    together.onChange(restart);
     d.animate((dt) => { t += dt * RATE; });
 
     // who starts an instruction in tick i: 1, 2 or 0 (nobody)
@@ -18948,7 +19263,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
         if (s === 1 && Z.one[i] === 0 && Z.one[i + 1] < 0) kit.label(g, d, 'L', r.x + r.w / 2, r.y + r.h / 2 + 0.5, { size: 12, color: 'ink', align: 'center' });
       }
       g.restore();
-      kit.label(g, d, tr('one slot per tick; L: a LOAD that misses', 'одно место на такт; L: LOAD с промахом'), sx, sy - 10, { size: 12 });
+      kit.label(g, d, tr('One slot per tick. L marks a miss.', 'Одно место на такт. L означает промах.'), sx, sy - 10, { size: 12 });
 
       // the core: what each thread has to itself, then what they share
       const pin = 9;
@@ -19000,11 +19315,10 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       });
 
       const per = (v) => num(Math.round(v * 100));
-      d.note(two
-        ? tr('Of every 100 ticks thread 1 uses ' + per(Z.busy) + ', thread 2 fills ' + per(Z.fill) + ' of the rest, and ' + per(Z.empty) + ' stay empty.',
-          'Из каждых 100 тактов поток 1 занимает ' + per(Z.busy) + ', поток 2 заполняет ' + per(Z.fill) + ' из остальных, и ' + per(Z.empty) + ' остаются пустыми.')
-        : tr('Of every 100 ticks thread 1 uses ' + per(Z.busy) + '; the other ' + per(1 - Z.busy) + ' the core starts nothing.',
-          'Из каждых 100 тактов поток 1 занимает ' + per(Z.busy) + '; в остальные ' + per(1 - Z.busy) + ' ядро ничего не начинает.'));
+      const idle = 100 - Number(per(Z.busy)) - (two ? Number(per(Z.fill)) : 0);
+      d.note(tr('Per 100 ticks on average, thread 1 uses ' + per(Z.busy) + ', thread 2 uses ' + (two ? per(Z.fill) : 0) + '. Idle ticks left over — ' + num(idle) + '.',
+        'В среднем на 100 тактов первый поток занимает ' + per(Z.busy) + ', второй — ' + (two ? per(Z.fill) : 0) + '. Свободных тактов — ' + num(idle) + '.') +
+        (two && together.value ? tr(' Both threads need the same slots.', ' Обоим потокам нужны одни и те же такты.') : ''));
     });
   });
 })();
@@ -19413,6 +19727,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
 
   // vec-score: ticks = floor(n ÷ L) + (n mod L) + (L − 1) (Z33); one at a time, n ticks (Z13).
   Explainer.demo('vec-score', (d) => {
+    const LIST = kit.m1.image().slice(24);
     const len = d.slider({ id: 'length', label: tr('Numbers in the list', 'Чисел в списке'), min: 4, max: 256, value: 19, step: 1, format: (v) => num(v) });
     const per = d.select({ id: 'per', label: tr('Numbers per instruction', 'Чисел на команду'), options: ['4', '8', '16'], value: '8' });
     const RACE = 5, HOLD = 1.5;
@@ -19422,7 +19737,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       if (clock > RACE + HOLD) clock = 0;
     });
     const model = (n, L) => {
-      const F = Math.floor(n / L), T = n % L, R = L - 1;
+      const F = Math.floor(n / L), T = n % L, R = F ? L - 1 : 0;
       return { F, T, R, ticks: F + T + R };
     };
     const tpn = (v) => kit.plural(v, ['tick per number', 'ticks per number'], ['такт на число', 'такта на число', 'тактов на число']);
@@ -19441,7 +19756,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       const legend = [
         { role: 'data', text: tr('full groups: ', 'полные группы: ') + num(m.F) },
         { role: 'waste', text: tr('left over: ', 'хвост: ') + num(m.T) },
-        { role: 'instr', text: tr('adding the ', 'сложение ') + num(L) + tr(' totals: ', ' сумм: ') + num(m.R) },
+        { role: 'instr', text: m.F ? tr('adding the ', 'сложение ') + num(L) + tr(' totals: ', ' сумм: ') + num(m.R) : tr('no totals to combine', 'отдельных сумм нет') },
       ];
       const barLabels = [tr('one at a time', 'по одному'), tr('vectors', 'векторами')];
       const LWb = widest(g, d, barLabels, 13) + 10;
@@ -19481,14 +19796,14 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
         const x = pad + j * (L * u + gp);
         vreg(g, d, { x, y: yS, w: L * u, h: SH }, {
           n: L, hot: vt === j, size: 13,
-          values: u >= 13 ? Array.from({ length: L }, (_, k) => PI[(j * L + k) % PI.length]) : null,
+          values: u >= 13 ? Array.from({ length: L }, (_, k) => LIST[(j * L + k) % LIST.length]) : null,
         });
       }
       for (let t = 0; t < m.T; t++) {
         const x = pad + m.F * (L * u + gp) + t * (u + gp);
         const hot = vt === m.F + t;
         kit.box(g, d, { x, y: yS, w: u, h: SH, r: Math.min(4, u / 2) }, { role: 'waste', alpha: hot ? S.hot : 0.22, line: hot ? S.hotLine : u >= 6 ? S.line : S.hair });
-        if (u >= 14) kit.label(g, d, num(PI[(m.F * L + t) % PI.length]), x + u / 2, yS + SH / 2 + 0.5, { size: 13, weight: 600, color: 'ink', align: 'center' });
+        if (u >= 14) kit.label(g, d, num(LIST[(m.F * L + t) % LIST.length]), x + u / 2, yS + SH / 2 + 0.5, { size: 13, weight: 600, color: 'ink', align: 'center' });
       }
 
       // the ticks, one at a time and with vectors, on one scale
@@ -19535,6 +19850,11 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       ];
       kit.meters(g, d, { x: pad, y: yMt, w: SW }, { rows, max: Math.max(1, m.ticks / n) });
 
+      if (!m.F) {
+        d.note(tr('No full group fits. Add the ' + n + ' numbers one by one. There are no lane totals to combine.',
+          'Нет ни одной полной группы. Складываем по одному все числа (' + n + '). Отдельных сумм по дорожкам нет.'));
+        return;
+      }
       d.note(numbers(n) + tr(', ', ', по ') + num(L) + tr(' per instruction: ', ' на команду: ')
         + num(m.F) + ' + ' + num(m.T) + ' + ' + num(m.R) + ' = ' + ticks(m.ticks)
         + tr(', against ', ', по одному — ') + ticks(n) + tr(' one at a time.', '.'));
@@ -19709,10 +20029,13 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     const bg = d.slider({ id: 'background', label: tr('Share of work that is background', 'Доля фоновой работы'), min: 0, max: 100, value: 60, step: 5, format: (v) => num(v) + ' %' });
     const small = d.toggle({ id: 'small', label: tr('Use the small cores', 'Включить малые ядра'), value: true });
 
+    const batch = d.toggle({ id: 'batch', label: tr('Finish the same jobs', 'Завершить одни и те же задачи'), value: false });
+    const limit = 120;
     let arrivals, rand, q, p, now, frac, sims, nextId;
-    const sim = () => ({ big: new Array(BIG).fill(null), small: new Array(SMALL).fill(null), qU: [], qB: [], E: 0, waitSum: 0, waitN: 0, done: 0 });
+    const sim = () => ({ big: new Array(BIG).fill(null), small: new Array(SMALL).fill(null), qU: [], qB: [], E: 0, waitSum: 0, waitN: 0, done: 0, spans: [] });
 
     function arrivalAt(t) {
+      if (batch.value && t >= limit) return null;
       while (arrivals.length <= t) {
         const u = rand(), k = rand();
         arrivals.push(u < p ? { id: nextId++, bg: k < q } : null);
@@ -19731,9 +20054,12 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
         if (!task) continue;
         task.start = t;
         if (!task.bg) { m.waitSum += t - task.arr; m.waitN++; }
+        if (batch.value) m.spans.push({ lane: i, t, duration: task.size, bg: task.bg });
         m.big[i] = task;
       }
-      if (smallOn) for (let j = 0; j < SMALL; j++) if (!m.small[j] && m.qB.length) { m.small[j] = m.qB.shift(); m.small[j].start = t; }
+      if (smallOn) for (let j = 0; j < SMALL; j++) if (!m.small[j] && m.qB.length) { m.small[j] = m.qB.shift(); m.small[j].start = t;
+        if (batch.value) m.spans.push({ lane: BIG + j, t, duration: WB * 2, bg: true });
+      }
       for (let i = 0; i < BIG; i++) {
         const k = m.big[i];
         if (!k) continue;
@@ -19759,6 +20085,16 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       arrivals = [];
       nextId = 0;
       sims = { on: sim(), off: sim() };
+      if (batch.value) {
+        for (const [mode, m] of Object.entries(sims)) {
+          let t = 0;
+          while (t < limit || m.done < nextId) step(m, t++, mode === 'on');
+          m.time = Math.max(1, ...m.spans.map(s => s.t + s.duration));
+        }
+        now = Math.max(sims.on.time, sims.off.time);
+        frac = 0;
+        return;
+      }
       for (let t = 0; t < PRE; t++) { step(sims.on, t, true); step(sims.off, t, false); }
       for (const m of [sims.on, sims.off]) { m.E = 0; m.waitSum = 0; m.waitN = 0; m.done = 0; }
       now = PRE;
@@ -19766,8 +20102,10 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     }
     reset();
     bg.onChange(reset);
+    batch.onChange(reset);
 
     d.animate((dt) => {
+      if (batch.value) return;
       frac += dt * RATE;
       while (frac >= 1) {
         step(sims.on, now, true);
@@ -19788,7 +20126,10 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       const ly = pad + chipH / 2;
       const legend = [['running', tr('urgent', 'срочная')], ['waiting', tr('background', 'фоновая')]];
       for (const [mode, t] of legend) {
-        kit.instr(g, d, { x: lx, y: ly - chipH / 2, w: 22, h: chipH }, { mode });
+        if (batch.value) {
+          g.fillStyle = d.color(mode === 'running' ? 'instr' : 'data');
+          g.fillRect(lx, ly - 5, 21, 10);
+        } else kit.instr(g, d, { x: lx, y: ly - chipH / 2, w: 22, h: chipH }, { mode });
         lx += 28 + kit.label(g, d, t, lx + 28, ly, { size: 12 }) + 14;
       }
       const toy = narrow ? tr('Toy: a small core runs at half speed on a quarter of the power.', 'Условно: малое ядро вдвое медленнее при четверти мощности.')
@@ -19806,84 +20147,110 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
 
       // energy so far, both arrangements on the same arrivals
       const meterRows = [
-        { label: tr('with small cores', 'с малыми ядрами'), value: sims.on.E, role: 'waste', dim: !on, text: num(Math.round(sims.on.E)) },
-        { label: tr('big cores only', 'только большие ядра'), value: sims.off.E, role: 'waste', dim: on, text: num(Math.round(sims.off.E)) },
+        { label: tr('with small cores', 'с малыми ядрами'), value: sims.on.E, role: 'waste', dim: !on && !batch.value, text: num(Math.round(sims.on.E)) },
+        { label: tr('big cores only', 'только большие ядра'), value: sims.off.E, role: 'waste', dim: on && !batch.value, text: num(Math.round(sims.off.E)) },
       ];
       const meterH = 2 * 20 + 6;
       const meterY = H - pad - meterH;
-      const head = tr('energy used so far (toy units)', 'потрачено энергии (условные единицы)');
+      const head = batch.value ? tr('energy for all jobs (model units)', 'энергия на все задачи (усл. ед.)') : tr('energy used so far (toy units)', 'потрачено энергии (условные единицы)');
       kit.label(g, d, head, pad, meterY - 10, { size: 12 });
       kit.meters(g, d, { x: pad, y: meterY, w: W - 2 * pad }, { rows: meterRows, max: Math.max(1, sims.on.E, sims.off.E) * 1.04, unit: false });
 
-      // the chip, with the lanes leading into it from the left
-      const sideW = narrow ? 0 : clamp(W * 0.2, 130, 180);
-      const laneW = narrow ? clamp(W * 0.2, 64, 90) : clamp(W * 0.2, 120, 190);
-      const availH = meterY - 26 - top;
-      const availW = W - 2 * pad - laneW - sideW - (narrow ? 0 : 16);
-      const cw = Math.min(availW, availH * 1.55);
-      const ch = Math.min(availH, cw / 1.3);
-      const cx = pad + laneW + (availW - cw) / 2;
-      const cy = top + (availH - ch) / 2;
-      const chip = hybridChip(g, d, { x: cx, y: cy, w: cw, h: ch }, { cacheName: tr('shared cache', 'общий кэш'), pins: narrow ? 6 : 10 });
-      const b0 = chip.big(0), s0 = chip.small(0);
-      const yU = b0.y + b0.h * 0.32, yU2 = b0.y + b0.h * 0.74, yB = s0.y + s0.h / 2;
-      const x0 = pad, xe = cx - 2, bend = cx - clamp(laneW * 0.22, 14, 30);
-      const laneU = [{ x: x0, y: yU }, { x: xe, y: yU }];
-      const laneB = on ? [{ x: x0, y: yB }, { x: xe, y: yB }] : [{ x: x0, y: yB }, { x: bend, y: yB }, { x: bend, y: yU2 }, { x: xe, y: yU2 }];
-      kit.ribbon(g, d, [{ pts: laneU, width: 8 }, { pts: laneB, width: 8 }], {});
-
-      // cores: a red tint for the power each one draws, the task it works on, and how far it is
-      const tcH = narrow ? 14 : 18;
-      const drawCore = (r, task, power, name) => {
-        const inner = { x: r.x + 3, y: r.y + 3, w: r.w - 6, h: r.h - 6, r: 4 };
-        if (task) kit.box(g, d, inner, { role: 'waste', alpha: power > 0.5 ? 0.4 : 0.12, line: 0 });
-        if (name && kit.fits(g, d, name, inner.w - 6, 12) && inner.h >= 44) kit.label(g, d, name, inner.x + inner.w / 2, inner.y + 10, { size: 12, align: 'center' });
-        if (!task) return;
-        const w = clamp(inner.w * 0.62, Math.min(inner.w - 4, 14), 60), h = clamp(inner.h * 0.3, Math.min(inner.h - 6, 12), 24);
-        const tx = inner.x + (inner.w - w) / 2, ty = inner.y + inner.h - h - (inner.h >= h + 30 ? 10 : (inner.h - h) / 2);
-        kit.instr(g, d, { x: tx, y: ty, w, h }, { mode: task.bg ? 'waiting' : 'running' });
-        const f = clamp(1 - (task.left - (frac * (power > 0.5 ? 1 : 0.5))) / task.size, 0, 1);
-        if (inner.h >= h + 30) kit.box(g, d, { x: tx, y: ty + h + 3, w: Math.max(3, w * f), h: 3, r: 1.5 }, { role: 'ok', alpha: 0.9, line: 0 });
-      };
-      for (let i = 0; i < BIG; i++) drawCore(chip.big(i), m.big[i], 1, tr('big core', 'большое ядро'));
-      for (let j = 0; j < SMALL; j++) drawCore(chip.small(j), on ? m.small[j] : null, 0.25, tr('small', 'малое'));
-
-      // tasks on the lanes: arriving ones ride in, waiting ones queue at the end
-      const slot = narrow ? 20 : 30, tw = narrow ? 17 : 24;
-      const ride = (pts, queue, kind) => {
-        const L = kit.pathLen(pts);
-        const items = [];
-        queue.forEach((t, k) => items.push({ s: (k + 0.5) * slot, t }));
-        let j = queue.length;
-        for (let a = now; a < now + LOOK; a++) {
-          const x = arrivalAt(a);
-          if (!x || x.bg !== kind) continue;
-          const travel = (a - now + 1 - frac) * (L / LOOK) + slot / 2;
-          items.push({ s: Math.max(travel, (j + 0.5) * slot), t: x });
-          j++;
+      const wait = x => x.waitN ? x.waitSum / x.waitN : 0;
+      if (batch.value) {
+        const pitch = (meterY - 30 - top - 42) / (2 * BIG + SMALL);
+        const dx = (W - pad * 2) / now;
+        let y = top;
+        for (const [idx, test] of [sims.on, sims.off].entries()) {
+          const active = m === test;
+          kit.label(g, d, meterRows[idx].label, pad, y + 8, { size: 13, weight: active ? 650 : 450, color: 'ink' });
+          kit.label(g, d, kit.count(test.time, ['tick', 'ticks'], ['такт', 'такта', 'тактов']), W - pad, y + 8, { align: 'right', size: 13, color: 'ink' });
+          y += 18;
+          const n = idx ? BIG : BIG + SMALL;
+          g.fillStyle = d.color('axis', .2);
+          for (let k = 0; k < n; k++) g.fillRect(pad, y + k * pitch, W - pad * 2, pitch - 1);
+          for (const job of test.spans) {
+            g.fillStyle = d.color(job.bg ? 'data' : 'instr', active ? .98 : .68);
+            g.fillRect(pad + job.t * dx, y + job.lane * pitch, job.duration * dx - 1, pitch - 1);
+          }
+          g.fillStyle = d.color('ink');
+          g.fillRect(pad + test.time * dx - 1, y - 1, 1.5, n * pitch + 2);
+          y += n * pitch + 3;
         }
-        for (const it of items) {
-          if (it.s > L - tw / 2) continue;
-          const at = kit.along(pts, 1 - it.s / L);
-          kit.instr(g, d, { x: at.x - tw / 2, y: at.y - tcH / 2, w: tw, h: tcH }, { mode: kind ? 'waiting' : 'running' });
-        }
-      };
-      ride(laneU, m.qU, false);
-      ride(laneB, m.qB, true);
+      } else {
+        // the chip, with the lanes leading into it from the left
+        const sideW = narrow ? 0 : clamp(W * 0.2, 130, 180);
+        const laneW = narrow ? clamp(W * 0.2, 64, 90) : clamp(W * 0.2, 120, 190);
+        const availH = meterY - 26 - top;
+        const availW = W - 2 * pad - laneW - sideW - (narrow ? 0 : 16);
+        const cw = Math.min(availW, availH * 1.55);
+        const ch = Math.min(availH, cw / 1.3);
+        const cx = pad + laneW + (availW - cw) / 2;
+        const cy = top + (availH - ch) / 2;
+        const chip = hybridChip(g, d, { x: cx, y: cy, w: cw, h: ch }, { cacheName: tr('shared cache', 'общий кэш'), pins: narrow ? 6 : 10 });
+        const b0 = chip.big(0), s0 = chip.small(0);
+        const yU = b0.y + b0.h * 0.32, yU2 = b0.y + b0.h * 0.74, yB = s0.y + s0.h / 2;
+        const x0 = pad, xe = cx - 2, bend = cx - clamp(laneW * 0.22, 14, 30);
+        const laneU = [{ x: x0, y: yU }, { x: xe, y: yU }];
+        const laneB = on ? [{ x: x0, y: yB }, { x: xe, y: yB }] : [{ x: x0, y: yB }, { x: bend, y: yB }, { x: bend, y: yU2 }, { x: xe, y: yU2 }];
+        kit.ribbon(g, d, [{ pts: laneU, width: 8 }, { pts: laneB, width: 8 }], {});
 
-      // the wait urgent tasks see, on the right where there is room
-      const wait = (x) => (x.waitN ? x.waitSum / x.waitN : 0);
-      if (!narrow) {
-        const rx = W - pad - sideW + 8;
-        kit.label(g, d, tr('urgent tasks waited,', 'срочные задачи ждали'), rx, cy + 12, { size: 12 });
-        kit.readout(g, d, { x: rx, y: cy + 19, w: sideW - 8, h: 90 }, [
-          { label: tr('on average', 'в среднем'), value: ticks(wait(m), 1) },
-          { label: tr('tasks finished', 'задач выполнено'), value: num(m.done) },
-        ]);
+        // cores: a red tint for the power each one draws, the task it works on, and how far it is
+        const tcH = narrow ? 14 : 18;
+        const drawCore = (r, task, power, name) => {
+          const inner = { x: r.x + 3, y: r.y + 3, w: r.w - 6, h: r.h - 6, r: 4 };
+          if (task) kit.box(g, d, inner, { role: 'waste', alpha: power > 0.5 ? 0.4 : 0.12, line: 0 });
+          if (name && kit.fits(g, d, name, inner.w - 6, 12) && inner.h >= 44) kit.label(g, d, name, inner.x + inner.w / 2, inner.y + 10, { size: 12, align: 'center' });
+          if (!task) return;
+          const w = clamp(inner.w * 0.62, Math.min(inner.w - 4, 14), 60), h = clamp(inner.h * 0.3, Math.min(inner.h - 6, 12), 24);
+          const tx = inner.x + (inner.w - w) / 2, ty = inner.y + inner.h - h - (inner.h >= h + 30 ? 10 : (inner.h - h) / 2);
+          kit.instr(g, d, { x: tx, y: ty, w, h }, { mode: task.bg ? 'waiting' : 'running' });
+          const f = clamp(1 - (task.left - (frac * (power > 0.5 ? 1 : 0.5))) / task.size, 0, 1);
+          if (inner.h >= h + 30) kit.box(g, d, { x: tx, y: ty + h + 3, w: Math.max(3, w * f), h: 3, r: 1.5 }, { role: 'ok', alpha: 0.9, line: 0 });
+        };
+        for (let i = 0; i < BIG; i++) drawCore(chip.big(i), m.big[i], 1, tr('big core', 'большое ядро'));
+        for (let j = 0; j < SMALL; j++) drawCore(chip.small(j), on ? m.small[j] : null, 0.25, tr('small', 'малое'));
+
+        // tasks on the lanes: arriving ones ride in, waiting ones queue at the end
+        const slot = narrow ? 20 : 30, tw = narrow ? 17 : 24;
+        const ride = (pts, queue, kind) => {
+          const L = kit.pathLen(pts);
+          const items = [];
+          queue.forEach((t, k) => items.push({ s: (k + 0.5) * slot, t }));
+          let j = queue.length;
+          for (let a = now; a < now + LOOK; a++) {
+            const x = arrivalAt(a);
+            if (!x || x.bg !== kind) continue;
+            const travel = (a - now + 1 - frac) * (L / LOOK) + slot / 2;
+            items.push({ s: Math.max(travel, (j + 0.5) * slot), t: x });
+            j++;
+          }
+          for (const it of items) {
+            if (it.s > L - tw / 2) continue;
+            const at = kit.along(pts, 1 - it.s / L);
+            kit.instr(g, d, { x: at.x - tw / 2, y: at.y - tcH / 2, w: tw, h: tcH }, { mode: kind ? 'waiting' : 'running' });
+          }
+        };
+        ride(laneU, m.qU, false);
+        ride(laneB, m.qB, true);
+
+        // the wait urgent tasks see, on the right where there is room
+        if (!narrow) {
+          const rx = W - pad - sideW + 8;
+          kit.label(g, d, tr('urgent tasks waited,', 'срочные задачи ждали'), rx, cy + 12, { size: 12 });
+          kit.readout(g, d, { x: rx, y: cy + 19, w: sideW - 8, h: 90 }, [
+            { label: tr('on average', 'в среднем'), value: m.waitN ? ticks(wait(m), 1) : '—' },
+            { label: tr('tasks finished', 'задач выполнено'), value: num(m.done) },
+          ]);
+        }
       }
-      const wOn = wait(sims.on), wOff = wait(sims.off);
-      d.note(tr('With small cores: energy ' + num(Math.round(sims.on.E)) + ', urgent tasks waited ' + ticks(wOn, 1) + ' on average. Big cores only: energy ' + num(Math.round(sims.off.E)) + ', waited ' + ticks(wOff, 1) + '.',
-        'С малыми ядрами: энергия ' + num(Math.round(sims.on.E)) + ', срочные задачи ждали в среднем ' + ticks(wOn, 1) + '. Только большие ядра: энергия ' + num(Math.round(sims.off.E)) + ', ждали ' + ticks(wOff, 1) + '.'));
+      const { on: a, off: b } = sims;
+      const status = batch.value ? tr('Both runs finished the same jobs (' + num(a.done) + '). Each row is one core. ', 'В обоих случаях выполнены одни и те же задачи (' + num(a.done) + '). Каждая строка — одно ядро. ') : '';
+      const delay = s => s.waitN ? num(wait(s), 1) : '—';
+      const info = a.waitN || b.waitN ? tr('Mean wait for urgent jobs in ticks, with small cores and without them — ' + delay(a) + ' and ' + delay(b) + '.',
+        'Среднее ожидание срочной задачи в тактах с малыми ядрами и без них — ' + delay(a) + ' и ' + delay(b) + '.') :
+        tr('No urgent jobs started in this interval.', 'За это время ни одна срочная задача не началась.');
+      d.note(status + info);
     });
   });
 
@@ -20531,6 +20898,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     const lanes=d.select({id:'lanes',label:tr('Lanes','Дорожки'),options:['1','2','4','8'],value:'8'});
     const tree=d.toggle({id:'tree',label:tr('Combine in pairs','Складывать парами'),value:false});
     const pad=d.toggle({id:'pad',label:tr('Fill spare lanes with zeros','Заполнить пустые дорожки нулями'),value:false});
+    const prep=d.slider({id:'prep',label:tr('Ticks to prepare a padded group','Такты на подготовку группы с нулями'),min:0,max:5,step:1,value:0});
     const widths=[1,2,4,8];
     d.draw(g=>{
       const w=d.w,h=d.h,n=w<600,p=n?15:29,bw=w-2*p;
@@ -20540,9 +20908,10 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       const values=Array.from({length:N},(_,i)=>pattern[i%8]);
       const time=k=>{
         const bulk=pad.value?Math.ceil(N/k):Math.floor(N/k),rest=pad.value?0:N%k,add=tree.value?Math.log2(k):k-1;
-        return {bulk,rest,add,total:bulk+rest+add};
+        const setup=pad.value && N%k ? prep.value : 0;
+        return {bulk,rest,add,setup,total:bulk+rest+add+setup};
       };
-      const {bulk,rest,add,total}=time(l);
+      const {bulk,rest,add,setup,total}=time(l);
       const counts=widths.map(time),fast=Math.min(...counts.map(r=>r.total));
       let acc=Array(l).fill(0);
       for(let i=0;i<bulk*l;i++)acc[i%l]+=values[i]??0;
@@ -20592,18 +20961,18 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       const equation=rest?[subtotal,...tail].join(' + ')+' = '+sum:tr('Sum ','Сумма ')+sum;
       write(equation,w/2,ty,rest?'amber':'legend',rest&&n?15:n?20:23);
       line([[p,ty+22],[w-p,ty+22]],'tin',1,.46);
-      const keys=[tr('Groups','Группы'),tr('Combine','Сведение'),tr('Tail','Остаток')];
-      const colors=['bus','mint','amber'];
-      keys.forEach((k,i)=>write(k+' '+num([bulk,add,rest][i]),p+bw*(i+.5)/3,ty+46,colors[i],13,bw/3-4));
+      const keys=[tr('Groups','Группы'),tr('Combine','Сведение'),tr('Tail','Остаток'),tr('Prep','Подгот.')];
+      const colors=['bus','mint','amber','legend'];
+      keys.forEach((k,i)=>write(k+' '+num([bulk,add,rest,setup][i]),p+bw*(i+.5)/4,ty+46,colors[i],13,bw/4-4));
       const max=Math.max(...counts.map(v=>v.total));
       const left=p+39,right=w-p-51;
-      counts.forEach(({total:t,bulk:b,rest:r,add:a},i)=>{
+      counts.forEach(({total:t,bulk:b,rest:r,add:a,setup:s},i)=>{
         const y=ty+79+29*i;
         if(l===widths[i])rect(p-5,y-12,bw+10,24,'tin',3,.21,'track');
         write(num(widths[i])+'×',p+3,y,l===widths[i]?'legend':'hint',14,33,'left');
         rect(left,y-5,right-left,10,'track',1,.36);
         let x=left;
-        [b,a,r].forEach((v,k)=>{
+        [b,a,r,s].forEach((v,k)=>{
           const span=(right-left)*v/max;
           if(v)rect(x,y-5,span,10,colors[k],.5);x+=span;
         });
@@ -20611,9 +20980,9 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
         write(num(t),w-p-1,y,t===fast?'mint':'legend',14,35,'right');
       });
       g.restore();
-      const message=num(bulk)+' + '+num(add)+' + '+num(rest)+' = '+K.count(total,['tick','ticks'],['такт','такта','тактов'])+'. '+
+      const message=num(bulk)+' + '+num(add)+' + '+num(rest)+(setup?' + '+num(setup):'')+' = '+K.count(total,['tick','ticks'],['такт','такта','тактов'])+'. '+
         (total===fast?tr('No other width finishes sooner.','Это один из лучших результатов.'):tr('The best time is ','Лучшее время — ')+num(fast)+'.');
-      d.note(message+(zeros?tr(' Last group',' Последняя группа')+' ['+values.slice((bulk-1)*l).concat(Array(zeros).fill(0)).join(', ')+'].':''));
+      d.note(message+(zeros?tr(' Last group',' Последняя группа')+' ['+values.slice((bulk-1)*l).concat(Array(zeros).fill(0)).join(', ')+'].':prep.value?tr(' Preparation only costs time if the final group needs zeros.', ' Подготовка занимает время, только если в последнюю группу нужно добавить нули.'):''));
       g.canvas.setAttribute('aria-label',tr('Sum ','Сумма ')+sum+'. '+message);
     });
   });

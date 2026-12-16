@@ -512,13 +512,13 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 <main>
 <h1>How money, markets and derivatives work</h1>
 <section id="00-intro">
-<p>Six people put $1,000 each into different deals on one ship. The company’s <span class="role-price">share price</span> falls from $100 to $88 by noon. By sunset it’s <a class="act" data-act="one-price" data-call="deep">back at $100</a>. Who’s lost money for good?</p>
+<p>Six people have $1,000 each. One buys ten shares in the Harbour Company. The other five make different deals tied to those same shares. By noon the <span class="role-price">share price</span> has fallen from $100 to $88. By sunset it’s <a class="act" data-act="one-price" data-call="deep">back at $100</a>. Who’s lost money for good?</p>
 
 <figure class="demo" data-demo="one-price" aria-label="The Harbour Company share price and the amounts left in six accounts" data-ratio="16:9"></figure>
 
 <p><a class="act" data-act="one-price" data-call="reset-drop">Replay the fall</a>, then try <a class="act" data-act="one-price" data-call="recover">Back to $100</a>. Five accounts recover. The last stays at zero. Now try <a class="act" data-act="one-price" data-call="shallow">a dip to $92 and back</a>. What changed on the last line?</p>
 
-<p>Follow the dashed line near $91.14. Below it the venue <span class="role-fail">closes</span> the last trade. Its owner misses the rebound. For this first experiment we assume the entire $1,000 is lost on closure. Later we’ll see how much could be left if the venue finds a buyer in time.</p>
+<p>At noon the first owner still has ten shares, worth $880. At sunset those same ten shares are worth $1,000 again. Check the last line. Once the price crosses the dashed line near $91.14 the exchange <span class="role-fail">closes</span> that trade. There’s nothing left to rise with the price. For now we count the whole $1,000 as lost on closure. Later we’ll see how much could be left if the exchange finds a buyer in time.</p>
 
 <p><a class="act" data-act="one-price" data-call="reset">Start fresh</a> and try your own price path. We’ll bring your statement back in the last chapter. You can ignore the unfamiliar names for now.</p>
 
@@ -536,7 +536,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="swap-or-not" data-ratio="16:9"></figure>
 
-<p>Suppose Cleo has fish and wants grain. Of the ten goods in this market, just one is grain. Even if Cleo finds a grain seller, that seller could want any of the nine other goods. Only fish will do for this swap. That gives a random pair about one chance in ninety of a match. <a class="act" data-act="swap-or-not" data-set="goods=20">With twenty goods</a> the chance falls to one in 380. In this market there are no matches at all.</p>
+<p>Cleo has fish and wants grain. Pick another trader at random. With ten kinds of goods the chance that trader has grain is one in ten. Now look at the dotted ticket. Only one of the nine possible requests says fish. Put those tests together and you get one chance in 90. <a class="act" data-act="swap-or-not" data-set="goods=20,people=20">With twenty goods</a> it’s one in 380. Shuffle the stalls. The number of matches changes from market to market even when the odds stay the same.</p>
 
 <p>More traders give Cleo more people to ask. Adding kinds of goods makes each match less likely. In 1875 the economist William Jevons called the requirement a “double coincidence”, one “which will rarely happen”.</p>
 
@@ -550,13 +550,15 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <p>Cleo can wait for grain. Ada can’t wait for supper. The slip lets them trade anyway. In summer Ada receives a fish and owes Cleo. In autumn she hands over grain and the diagram records a second slip in the opposite direction.</p>
 
-<p>Ada sees a <strong>debt</strong> at the orange end of the first slip. Cleo extended her <strong>credit</strong> and holds the blue end. The column beside the circle shows how much each person would have left after subtracting what they owe from what others owe them.</p>
+<p>On the first slip Ada has a <strong>debt</strong>. Cleo has given her <strong>credit</strong>. In autumn the ends switch places. Ada owes one sack and is owed one sack. Subtract the two. Her net position is zero, even while both slips are still on the page.</p>
 
 <p>Start with three neighbours who each owe the next one the same amount. How many sacks actually have to change hands? Try the same calculation for the whole village.</p>
 
 <figure class="demo" data-demo="netting" data-ratio="16:9"></figure>
 
-<p>Ada owed Ben, Ben owed Cleo, Cleo owed Ada, and nothing had to be paid at all. In the fuller village 45 sacks were promised and 7 changed hands at harvest. What matters is each person's net position. Remember this cancelling. It returns several times in this article, with larger numbers each time.</p>
+<p>Ada can’t simply tear up the slip she gave to Ben. The person who owes her grain is Cleo. But if all three agree to settle together, each can give up a claim of ten sacks in exchange for cancelling a debt of ten. Nobody has to deliver anything.</p>
+
+<p>In the larger village <a class="act" data-act="netting" data-set="step=4">start with Ada and Ben</a>. She owes him 12 and he owes her 4, leaving 8 in his favour. Repeat the subtraction across the whole village. Of 45 sacks promised, only 7 have to move at harvest.</p>
 
 <h3>Counting</h3>
 
@@ -564,13 +566,15 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="one-unit" data-ratio="2:1"></figure>
 
-<p>A hundred goods have 4,950 ratios between them. Price them all in one chosen good and 99 prices do the job. Our village counts in sacks of grain. The real list comes from the laws of Eshnunna, a city of Mesopotamia, which some scholars date to about 1930 BC and others to about 1770 BC, and it prices everything against one shekel of <span class="role-money">silver</span>. A shekel was not a coin. It was a weight of silver.</p>
+<p>Each good could be paired with 99 others. That counts fish against cloth and cloth against fish separately, so divide 100 × 99 by two. A hundred goods have 4,950 ratios between them. Price them all in one chosen good and 99 prices do the job. Our village counts in sacks of grain. The real list comes from the laws of Eshnunna, a city of Mesopotamia, which some scholars date to about 1930 BC and others to about 1770 BC, and it prices everything against one shekel of <span class="role-money">silver</span>. A shekel was not a coin. It was a weight of silver.</p>
 
 <p>The temples and palaces of Mesopotamia kept their accounts in such units, and lent in them. A loan of silver grew by one sixtieth each month. Below, Ada borrows 60 shekels from the temple. (The strip along the top of the figure says where in history we are; it returns whenever a figure has a date.) Move the months on, then <a class="act" data-act="temple-loan" data-set="harvest=bad,months=30">give her a bad harvest</a>:</p>
 
 <figure class="demo" data-demo="temple-loan" data-ratio="16:9"></figure>
 
-<p>After a year she owes 72 shekels; left unpaid for five years, the debt would be 120. The extra is <strong>interest</strong>, the price of borrowing, which gets a section of its own later. A good harvest pays the debt off in barley. A bad one does not, and the borrower, or someone of her family, enters service until it is paid. Now and then a king wiped such debts out by decree: about thirty of these clean slates are recorded between 2400 and 1400 BC. All of this ran without a single coin. Lending at interest is more than a thousand years older than coins are.</p>
+<p>She borrowed 60 shekels. Each month costs her one sixtieth of that original amount, or one shekel. In a year she owes 60 + 12 = 72 shekels. After five years without a payment she would owe 120. The extra amount she pays to borrow is called <strong>interest</strong>. We’ll return to how it works.</p>
+
+<p>A good harvest lets her pay in barley. If the crop fails, she or a member of her family may have to work for the lender until the debt is paid. Kings sometimes cancelled debts like these. We know of about thirty such decrees between 2400 and 1400 BC. People were lending at interest more than a thousand years before they started using coins.</p>
 
 <h3>Strangers</h3>
 
@@ -598,7 +602,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="weigh-it" data-ratio="16:9"></figure>
 
-<p>The display still reads 5 shekels. But each weight on the seller’s scale is heavier than it should be. To balance the scale you handed over 5.5 shekels of silver. You can accept any stranger’s silver, provided you can trust the weights.</p>
+<p>The scale balances in both cases. Read the two quantities separately. The seller asks for five units. Under the heavy weights each unit takes 1.1 standard shekels to balance. Five times 1.1 is 5.5 shekels of real silver. Which part of that calculation can the stranger check just by watching the beam?</p>
 
 <p>Around 1750 BC King Hammurabi’s law cancelled a lender’s claim if the lender used light weights to pay out a loan and heavy ones to collect it.</p>
 
@@ -614,7 +618,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="stone-money" data-ratio="16:9"></figure>
 
-<p>The stone never moves. What changes is what everyone remembers about whose it is. A stone that went down at sea went on changing owners, because all agreed it was still there. Money, here, is a shared record about a thing. We'll meet that idea again.</p>
+<p>The stone never moves. What changes is what everyone remembers about whose it is. A stone that went down at sea went on changing owners, because all agreed it was still there. Money, here, is a shared record about a thing. We'll meet that idea again. The seller can give the next buyer the same right she received, provided everyone agrees whose turn it is to spend it. A lost stone could serve that purpose. A lost coin could hardly be handed to a stranger.</p>
 
 <h3>Cheating</h3>
 
@@ -622,13 +626,13 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="debase" data-ratio="16:9"></figure>
 
-<p>Less silver per coin means more coins from the same bar, all with the same stamp, and the extra coins belong to the issuer. This is <strong>debasement</strong>. In AD 64 the emperor Nero cut the silver in a Roman denarius from about 3.8 grams to 3.2, which gave him nearly 19% more coins. Two centuries later the coin was about 2 to 5% silver.</p>
+<p>Keep the bar fixed. If each coin needs half as much silver, the mint can make roughly twice as many by adding other metal to bring them up to weight. Less silver per coin means more coins from the same bar, all with the same stamp, and the extra coins belong to the issuer. This is <strong>debasement</strong>. In AD 64 the emperor Nero cut the silver in a Roman denarius from about 3.8 grams to 3.2, which gave him nearly 19% more coins. Two centuries later the coin was about 2 to 5% silver.</p>
 
 <p>You would expect prices to climb in step as the silver drained out. Scrub through three centuries of the denarius and of the <span class="role-price">price</span> of wheat in Roman Egypt (the silver figures are approximate):</p>
 
 <figure class="demo" data-demo="trust-break" data-ratio="2:1"></figure>
 
-<p>They did not. Wheat doubled once, after the 160s, and then held near 17 drachmai a measure for a century while the silver in the coin fell from about four fifths to a twentieth. People went on taking coins by count. Then, about 274, after a reform of the coinage broke that habit, prices rose tenfold. A coin buys what people believe it will buy, until they stop believing.</p>
+<p>Compare the two lines between the 160s and the 270s. After doubling, wheat held near 17 drachmai a measure for about a century while the silver content fell from about four fifths to a twentieth. Buyers kept counting coins. Around the reform of 274 prices rose tenfold. The long flat stretch rules out a simple rule tying the price of wheat to the metal in each coin. The chart alone can’t tell us why people changed what they would accept.</p>
 
 <p>Issuers were not the only cheats. Hand-struck coins have ragged edges, and a holder can shave a little silver off and pass the coin on at full value. Below, coins circulate and some payers shave them first. <a class="act" data-act="clip" data-set="clip=40">Turn the shaving up</a>:</p>
 
@@ -646,7 +650,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="heavy-money" data-ratio="5:2"></figure>
 
-<p>Ten thousand Chinese bronze coins weigh 32.5 kilograms. Ten thousand Athenian owls weigh 172. A merchant paying for a cargo needed a cart, and the roads were not safe. In the Chinese province of Sichuan the coin was iron, worth a tenth of a bronze coin piece for piece, and it was there, in the early eleventh century, that merchants did something about it.</p>
+<p>For this comparison we’re counting the same number of coins. Their buying power could be quite different. Ten thousand Chinese bronze coins weigh 32.5 kilograms. Ten thousand Athenian owls weigh 172. A merchant paying for a cargo needed a cart, and the roads were not safe. In the Chinese province of Sichuan the coin was iron, worth a tenth of a bronze coin piece for piece, and it was there, in the early eleventh century, that merchants did something about it.</p>
 
 <h3>A receipt that pays</h3>
 
@@ -670,15 +674,17 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <p>Every note Dov lends is spent in the town like any other, so the town now holds more money than there is coin. Dov made it by writing promises, and he earns interest on each one. With <a class="act" data-act="lend-notes" data-set="lent=2000">2,000 lent</a> there is one coin in the vault for every three notes outside it, about the proportion the Bank of England kept in the years before 1844. The coin a bank keeps to meet its promises is its <strong>reserves</strong>.</p>
 
-<p>To see why this is not simply fraud we need the bank's <strong>books</strong>: two columns, what it has and what it owes. The block that makes the columns equal is the bank's own stake, the owner's own money in the business. (The usual name for this picture is a balance sheet.) Step through a loan, a payment, a repayment and a bad debt. The numbers are toy numbers:</p>
+<p>What stands behind those extra notes? Open Dov’s balance sheet. On the left are the coins he holds and the loans he expects to collect. On the right are his debts to customers and the owners’ stake, whatever is left after subtracting those debts. Follow a loan, a payment to another bank and two other borrowers in this simplified example.</p>
 
 <figure class="demo" data-demo="books" data-ratio="16:9"></figure>
 
 <p>When the bank lends Ben 20, it records two promises. Ben owes the bank 20. The bank owes Ben 20, available to spend immediately from his account. Customers’ balances now add up to 20 more than before. Check the other accounts. Nobody’s balance fell.</p>
 
-<p>When Ben repays the principal, the bank cancels both entries. If he defaults instead, the bank loses the value of his promise but still owes its depositors. The bank’s owners absorb the loss as long as their stake covers it.</p>
+<p>Ben pays someone at another bank. Follow the 20 out of Dov’s vault and into the other bank. Ben’s new deposit has moved to another customer. His debt stays with Dov.</p>
 
-<p>Nothing in these books is hidden, which is why this is not fraud: every note and every deposit is matched by something the bank has, a coin or a borrower's promise to repay. The danger is of another kind.</p>
+<p>Now a different borrower uses 20 in an account at Dov’s to repay a loan. Dov crosses out both the deposit and the debt. This time there’s no matching deposit at another bank. Those 20 have disappeared from circulation.</p>
+
+<p>In the last frame a third borrower fails to repay 15. Dov can write off the loan but still owes every depositor in full. The owners’ stake shrinks from 20 to 5. Now look back at the coins in the vault. What if borrowers pay in full, but depositors want their coins too soon?</p>
 
 <h3>The run</h3>
 
@@ -690,13 +696,17 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="run" data-ratio="16:9"></figure>
 
-<p>With 25 withdrawing, everyone gets what was promised. Each withdrawal beyond that makes the bank call in good loans at a loss, which leaves less for those who wait. Past 56, waiting pays less than withdrawing, so the sensible thing for a patient depositor is to join the queue, which makes it longer. After 78 full payments there is too little for the next one. In this model <span class="role-fail">the rest get nothing</span>. This is a <strong>bank run</strong>. Nothing was wrong with the bank's loans. A belief was enough.</p>
+<p>Stop at <a class="act" data-act="run" data-set="early=56">56 withdrawals</a>. Each person who waits can still collect about 1.287, a little more than 1.28. Let <a class="act" data-act="run" data-set="early=57">one more withdraw</a>. Loans worth 27.04 today will pay 54.08 later. Split that between 43 people and each gets about 1.258. Now it pays to join the queue. Everyone who joins makes waiting even less attractive.</p>
+
+<p>After 78 payments the bank has spent 99.84. The remaining 0.16 cannot cover the next 1.28. We allow only whole payments here, so <span class="role-fail">the rest get nothing</span>. This is a <strong>bank run</strong>. The borrowers could all have paid on time. The bank had to call their loans in too early.</p>
 
 <p>Three cures have been tried. Start the rumour again under each:</p>
 
 <figure class="demo" data-demo="three-fixes" data-ratio="16:9"></figure>
 
-<p>Closing the doors after the first 25 keeps the loans whole, at the price of locking people out. Insuring deposits means a patient depositor is paid whatever happens, so nobody queues and the insurer pays out nothing; the United States has insured deposits since 1934. Lending to the bank against its good loans means they need not be called in; the English writer Walter Bagehot argued in 1873 for "very large loans at very high rates". All three work by changing what the patient depositor expects.</p>
+<p>After 25 withdrawals the bank can shut its doors. Everyone still inside gets the agreed amount later, including those who wanted cash today. With deposit insurance the 25 who need cash still come. The others know they’ll get at least 1.28 by waiting, so in this model they stay home and the insurer pays nothing. The US has insured bank deposits since 1934.</p>
+
+<p>Or the bank can borrow against the loans and meet withdrawals without calling in the loans. The English writer Walter Bagehot argued in 1873 for “very large loans at very high rates”.</p>
 
 <p>Who could insure the deposits or lend Dov the money? So far his is the only bank in town. Imagine several more open and each prints its own notes. Pick a note from your pocket. Which bank issued it? Does that bank have the coins to pay you?</p>
 <p>In Stockholm in 1661, a bank issued Europe’s first banknotes. Three years later, in 1664, the notes were withdrawn when holders asked for coins the bank didn’t have.</p>
@@ -713,7 +723,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="bankers-bank" data-ratio="16:9"></figure>
 
-<p>The payment is final at the fourth step, when the bank in the middle lowers one bank's balance and raises the other's. That bank is the <strong>central bank</strong>. The balances that banks keep with it are today's reserves, in place of coin in a vault. Ada and Ben never see them.</p>
+<p>Watch the middle book at <a class="act" data-act="bankers-bank" data-set="step=3">step four</a>. Two banks began with 300 each. Ada’s bank now has 200 and Ben’s has 400. Between them they still have 600. Those balances are <strong>reserves</strong> at the <strong>central bank</strong>. Once they move, the banks have settled with each other. The last step shows Ben’s bank crediting his deposit. Only the banks used reserves. Ben can spend his deposit.</p>
 
 <p>Two more jobs followed from the first. A bank at which every other bank has an account is the natural lender to a bank caught in a run: the last cure of the previous section. And in time such banks were given the sole right to issue notes. In England no new issuer was allowed after 1844.</p>
 
@@ -733,7 +743,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="gold-peg" data-ratio="16:9"></figure>
 
-<p>While gold costs $20.67 in the market too, nobody bothers to redeem a note. Issue more, and there are more notes chasing the same goods, so everything costs more in notes, gold included: an ounce fetches more than $20.67. Now it pays to bring notes to the issuer, take gold at the promised price and sell it for more. Notes come back and gold goes out until the extra notes are gone. The promise caps the notes, and every attempt to pass the cap costs gold.</p>
+<p>At a market price of $20.67 you gain nothing by exchanging notes for an ounce and selling it again. Here we assume that people spend the extra notes on the same amount of goods. The price of gold in notes rises too. But the issuer still hands over an ounce for $20.67. Buy there, sell at the higher market price and keep the difference. Each redemption takes notes out of circulation and gold out of the vault. Watch which one runs out first.</p>
 
 <p>Once the gold runs low there are two ways out, and both break the promise: stop paying, or change the price. Britain stopped paying in 1797. The United States did both. Scrub through the dollar's last decades on gold:</p>
 
@@ -759,13 +769,13 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <p>The bank types it in. It is tempting to think a bank lends out its savers' money, but nobody's savings fell. This is Dov lending notes again, without the paper: a loan adds a deposit, and a deposit is money. In the Bank of England's own words, "the act of lending creates deposits", and "the repayment of bank loans destroys money".</p>
 
-<p>So what stops a bank from typing in loans without end? A new deposit is soon spent, and when the money lands at another bank, the lending bank must hand over reserves, as Ada's bank did. A bank that runs short of reserves has to borrow them, and the central bank sets the interest rate on that borrowing. A loan is worth making only if the borrower will pay more than that rate. Raise it, and fewer loans are worth making. That rate is the main brake on new money.</p>
+<p>When Ben spends the new deposit at another bank, his bank has to find reserves for the transfer. It may have to borrow them. The central bank influences that cost through its interest rate. A higher cost can make a loan unprofitable even if Ben will pay it back in full. And the bank still bears the risk that he won’t. Creating the deposit is the easy part.</p>
 
 <p>So what is a modern country's money made of? Here is the United States in September 2026, one square for each $100 billion:</p>
 
 <figure class="demo" data-demo="money-today" data-ratio="5:2"></figure>
 
-<p>About a tenth, $2.4 trillion, is <span class="role-money">notes and coin</span>. Most of the rest, $19.5 trillion, exists only as <span class="role-owed">deposits</span>: what banks owe us, kept as lines in their books like the lines in the Bank of Amsterdam's; another $1.5 trillion sits in money funds, which savers use much like deposits. Your tap at the café moved one of them. From here on I'll count in dollars, because the real figures are in dollars.</p>
+<p>About a tenth, $2.4 trillion, is <span class="role-money">notes and coin</span>. Most of the rest, $19.5 trillion, exists only as <span class="role-owed">deposits</span>: what banks owe us, kept as lines in their books like the lines in the Bank of Amsterdam's; another $1.5 trillion sits in money funds, which savers use much like deposits. Your tap at the café moved one of them. From here on I'll count in dollars, because the real figures are in dollars. The reserves shown under the squares belong to the banks. Adding them to customers’ deposits would mix two different sets of accounts.</p>
 
 <p>Look at the two entries for Ben’s loan again. Ben can spend the new deposit today. The bank must wait for repayment. How much is that wait worth? Dov is about to get an offer that puts a price on it.</p>
 </section>
@@ -779,7 +789,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="simple-compound" data-ratio="16:9"></figure>
 
-<p>On the straight line you earn 10 every year. After ten years you have 200. On the curved line you leave each year’s interest in the account, so next year you earn interest on that money too. You end up with 259 after ten years and <a class="act" data-act="simple-compound" data-set="years=30">1,745 after thirty</a>, compared with 400 on the straight line.</p>
+<p>On the straight line you earn 10 every year. After ten years you have 200. On the curved line you leave each year’s interest in the account, so next year you earn interest on that money too. You end up with 259 after ten years and <a class="act" data-act="simple-compound" data-set="rate=10,years=30">1,745 after thirty</a>, compared with 400 on the straight line.</p>
 
 <p>That extra growth comes from <strong>compound interest</strong>. It’s common on both savings and debts. At 10% the balance doubles in a little over seven years. To estimate the doubling time in years, divide 72 by the annual rate expressed as a percentage.</p>
 
@@ -789,7 +799,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="worth-today" data-ratio="16:9"></figure>
 
-<p>At 5% a year, 100 due in ten years is worth 61.39 today, because 61.39 lent at 5% grows into exactly 100 by then. The further off the payment, or the higher the rate, the less it is worth now. This one sum prices almost everything in the rest of the article.</p>
+<p>Start one year before payment. To find what grows to 100 at 5%, divide 100 by 1.05. For <a class="act" data-act="worth-today" data-set="years=10,rate=5">ten years</a>, divide by 1.05 ten times. You get 61.39 to the nearest cent. This is the <strong>present value</strong> of the promise. Try <a class="act" data-act="worth-today" data-set="years=10,rate=0">zero interest</a>. Without interest, moving that payment further into the future no longer changes the result.</p>
 
 <h3>A bond</h3>
 
@@ -797,7 +807,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="bond" data-ratio="16:9"></figure>
 
-<p>The paper is a <strong>bond</strong>, and each yearly 50 is a <strong>coupon</strong>. Each promise is worth less the later it falls due: the first 50 is worth 47.62 today, the tenth 30.70, and the final 1,000 is worth 613.91. Together they come to 1,000. That is no accident. A bond that pays the rate lenders are asking at the moment, the market's rate, is worth exactly what was lent.</p>
+<p>The paper is a <strong>bond</strong>, and each yearly 50 is a <strong>coupon</strong>. Each promise is worth less the later it falls due: the first 50 is worth 47.62 today, the tenth 30.70, and the final 1,000 is worth 613.91. Together they come to 1,000. That is no accident. A bond that pays the rate lenders are asking at the moment, the market's rate, is worth exactly what was lent. The last date carries two payments. The town pays that year’s interest and returns the original loan. Discount each of those payments for all ten years.</p>
 
 <p>Dov has a buyer for the bond. Before they shake hands, the market rate changes. Drag across the price curve. Can you make Dov’s bond worth less than he lent without changing a single coupon? Try giving the bond more years to run.</p>
 
@@ -819,7 +829,11 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="default-risk" data-ratio="16:9"></figure>
 
-<p>AAA is the top grade: between 1981 and 2008 no borrower holding it defaulted within the year. At BBB it was 0.28% a year, at B 7.28%, at CCC and below 22.67%. Each step down thins the payments a buyer can count on, so the price falls and the yield rises. (I have assumed that a default leaves the holder with nothing; in practice something is usually recovered.) Grades from BBB upward are called investment grade and those below it junk. Remember the letters AAA. They come back.</p>
+<p>AAA is the highest rating. In this study, which covers 1981 to 2008, the average one-year default rate for companies rated AAA was zero. That tells us what happened in this sample. It can’t guarantee the next payment. The annual default rate was 0.28% for BBB, 7.28% for B and 22.67% for CCC and below.</p>
+
+<p>Why does the quoted yield rise as the rating falls? A buyer who fears missing a payment will pay less for the bond. The yield calculation uses that lower price and still assumes every promised payment arrives. Missing even one can wipe out the advantage. This model assumes a default leaves the holder with nothing. In practice, holders usually recover something.</p>
+
+<p>Bonds rated BBB or above are called investment grade. You’ll hear lower grades called junk. Keep AAA in mind when we get to mortgages.</p>
 
 <p>Dov can pencil the council’s payments into his calendar. The town can collect taxes, and a miller can charge for grinding grain. Then Cleo walks in with a chart of the sea. She can name the day her ships will sail. She can’t say whether they will come back.</p>
 </section>
@@ -833,7 +847,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="debt-or-share" data-ratio="16:9"></figure>
 
-<p>The <span class="role-owed">lender</span> is paid first and never gets more than 108. The backer is paid last: nothing if the voyage brings back less than 108, and everything above it, without limit, if it brings back more. These are the two basic shapes a promise about money can take, one flat on top and one with no top. You'll see both shapes again and again.</p>
+<p>The <span class="role-owed">lender</span> is paid first and never gets more than 108. The backer is paid last: nothing if the voyage brings back less than 108, and everything above it, without limit, if it brings back more. These are the two basic shapes a promise about money can take, one flat on top and one with no top. You'll see both shapes again and again. The first 108 includes 100 of principal and 8 of interest. The next coin is the shareholder’s first receipt. To get back the original 100 the shareholder needs the voyage to bring back 208.</p>
 
 <h3>A line in a book</h3>
 
@@ -849,7 +863,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="first-sale-only" data-ratio="16:9"></figure>
 
-<p>None of it. The company raised its 6.4 million guilders once, from its first subscribers. Every sale after that moved a name in the book and paid the previous holder. When people talk of money "going into the stock market" (stock is another word for shares), nearly all of it is passing between investors, not into companies.</p>
+<p>None of it. The company raised its 6.4 million guilders once, from its first subscribers. Every sale after that moved a name in the book and paid the previous holder. When people talk of money "going into the stock market" (stock is another word for shares), nearly all of it is passing between investors, not into companies. The entry tells you how much of the venture belongs to the buyer. The sale price tells you how much the buyer paid the previous owner for it. Those two numbers needn’t match.</p>
 
 <h3>Losing no more than you put in</h3>
 
@@ -867,7 +881,9 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <p>If buyers want to earn 10% a year on their money (more than the 5% of a safe bond, since nothing here is promised) and expect the dividend to grow 5% a year, the share is worth $100: the $5 divided by the gap between the two rates, 10% less 5%. Each year's dividend is larger than the last, but it is also further off, and the further years count for less and less, so the sum has an end. That is the Harbour share used in the rest of this article.</p>
 
-<p>But <a class="act" data-act="worth" data-set="growth=7">raise the expected growth to 7%</a> and it is worth $167, and at 3% it is worth $71. Nothing about the company changed, only a guess about its future. A share's worth is that sensitive, and a guess is all anyone has.</p>
+<p>Follow two successive bars. Each dividend grows by a factor of 1.05, but bringing the next payment back one extra year divides it by 1.10. So the present values shrink in the ratio 1.05 to 1.10. The formula needs growth to stay below the required return. Otherwise even distant payments would count at least as much as today’s and the sum would never settle.</p>
+
+<p>But <a class="act" data-act="worth" data-set="growth=7,ask=10">raise the expected growth to 7%</a> and it is worth $167, and at 3% it is worth $71. Nothing about the company changed, only a guess about its future. A share's worth is that sensitive, and a guess is all anyone has.</p>
 
 <p>Suppose someone at the docks tells you that the market is up. The mill, forge, bank and Harbour Company each have a different share price. What does that one number for the market, the <strong>index</strong>, actually measure? Tap the mill, then the bank. Give both the same percentage rise and compare the two readings below.</p>
 
@@ -897,13 +913,17 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="the-book" data-ratio="16:9"></figure>
 
-<p>On one side are the <strong>bids</strong>: prices at which someone will buy, the best on top. On the other are the <strong>asks</strong>: prices at which someone will sell, the cheapest at the bottom. The gap between the best bid and the best ask is the <strong>spread</strong>. And "the <span class="role-price">price</span> of the share" that you read in the news is nothing more than the last trade: here 100.01, because one buyer took 100 shares from the best ask.</p>
+<p>The <strong>bids</strong> show how much people will pay for a share. Look for the highest bid at the top of that list. The <strong>asks</strong> show how much sellers want. The cheapest offer is at the bottom of their list. The gap between those two prices is the <strong>spread</strong>.</p>
 
-<p>Take the buyer’s side with a fresh book. You need 600 shares now. The cheapest seller wants $100.01. Before you send the order, multiply that quote by 600. Then compare your estimate with the receipt.</p>
+<p>Which number will someone report as the latest <span class="role-price">share price</span>? Here a buyer took 100 shares at the best ask, so the last trade was at $100.01.</p>
+
+<p>Look back at the two people bidding $99.99. Both still have their places in line. The buyer traded with a seller on the other side of the book. If a seller now accepts $99.99, the earlier bid goes first.</p>
+
+<p>Take the buyer’s side with a fresh book. You need 600 shares now. The cheapest seller wants $100.01, so you might expect to pay $60,006. <a class="act" data-act="place-order" data-set="side=buy,now=true,size=600" data-call="fresh">Send the order to a fresh book</a>. Which two lines on the receipt explain the extra $5?</p>
 
 <figure class="demo" data-demo="place-order" data-ratio="16:9"></figure>
 
-<p>The receipt comes to $60,011. Only 200 shares were available at $100.01. You bought another 300 at $100.02 and the last 100 at $100.03. A <strong>market order</strong> takes what’s available, best price first. Now <a class="act" data-act="place-order" data-set="now=false,limit=99.98,size=200" data-call="send">send a buy with a limit of 99.98</a>. Your <strong>limit order</strong> caps the price. Since no seller accepts it, it waits behind the buyers who offered $99.98 before you.</p>
+<p>The second seller charges a cent more on 300 shares, adding $3. The third charges two cents more on 100, adding $2. The receipt comes to $60,011. Only 200 shares were available at $100.01. You bought another 300 at $100.02 and the last 100 at $100.03. A <strong>market order</strong> takes what’s available, best price first. Now <a class="act" data-act="place-order" data-set="side=buy,now=false,limit=99.98,size=200" data-call="fresh">send a buy with a limit of 99.98</a>. Your <strong>limit order</strong> caps the price. Since no seller accepts it, it waits behind the buyers who offered $99.98 before you.</p>
 
 <p>Pick a price level to buy every share up to it, or move the size slider. Which changes faster, the price of the last share or the average across the whole order?</p>
 
@@ -913,7 +933,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <h3>Who buys when you need cash?</h3>
 
-<p>Back to your one Harbour share. You find Eve at a desk by the door. She’s given up weaving. She’ll buy your share now, and she has a slightly higher price ready for the next person who wants to buy from her. Watch her earnings, then <a class="act" data-act="market-maker" data-set="informed=30">let some of her customers know more than she does</a>.</p>
+<p>Back to your one Harbour share. You find Eve at a desk by the door. She’s given up weaving. She’ll buy your share now, and she has a slightly higher price ready for the next person who wants to buy from her. Watch her earnings, then <a class="act" data-act="market-maker" data-set="gap=2,informed=30">let some of her customers know more than she does</a>.</p>
 
 <figure class="demo" data-demo="market-maker" data-ratio="16:9"></figure>
 
@@ -949,15 +969,15 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <p>Read the gap between the <span class="role-price">mean trade price</span> and the expected payments. The gap can grow even as the remaining payments shrink. In the original experiment prices rose above that value and fell near the end in 14 of 22 markets.</p>
 
-<p>These simulated traders sometimes make wild offers. They also take the last round’s price as a guide. Reduce its weight and run another market. A long stretch of prices far above the value of the payments is one way a <strong>bubble</strong> can look.</p>
+<p>Drag to a completed round and change only the weight. The traders draw the same random offers and dividends, so you can isolate what copying does. “Run again” gives them a new draw. At 100% there’s a catch. The model starts the first round with a previous price of zero. If everyone copies it exactly, the whole market trades at zero.</p>
 
 <h3>Chasing the trend</h3>
 
-<p>Now put the two customers in charge of the market. A rise makes one customer buy more. A price above $100 makes the other sell. The first follows the trend, the second judges value. Give the price a push. At the top, add the two customers’ effects to predict the direction of the next move.</p>
+<p>Now put the two customers in charge of the market. A rise makes one customer buy more. A price above $100 makes the other sell. The first follows the trend, the second judges value. Give the price a push. At the top, add the two customers’ effects to predict the direction of the next move. Drag back to the first step and hold the chart there. A rise from $100 to $102 with both controls at 0.5 adds $1 from the trend and subtracts $1 from value. The next price stays at $102. Now the previous rise has disappeared. Which force acts alone?</p>
 
 <figure class="demo" data-demo="trend-vs-value" data-ratio="16:9"></figure>
 
-<p>While the trend-chasers are weak, a push dies away and the price settles back at 100. <a class="act" data-act="trend-vs-value" data-set="trend=1.2">Make the trend-chasers strong enough</a> and each swing is bigger than the last: the price <span class="role-fail">runs away</span>. This small model has no ending built into it. It shows how a move feeds itself, not what stops it. In the histories, what stops it is usually that the new buyers, or the credit that pays for them, run out.</p>
+<p>While the trend-chasers are weak, a push dies away and the price settles back at 100. <a class="act" data-act="trend-vs-value" data-set="trend=1.2,value=0.5">Make the trend-chasers strong enough</a> and each swing is bigger than the last: the price <span class="role-fail">runs away</span>. This small model has no ending built into it. It shows how a move feeds itself, not what stops it. In the histories, what stops it is usually that the new buyers, or the credit that pays for them, run out.</p>
 
 <h3>London, 1720. Who keeps the change?</h3>
 
@@ -1003,7 +1023,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="leverage-dial" data-ratio="16:9"></figure>
 
-<p>At 5 times, a fall of 20% takes the whole stake. <a class="act" data-act="leverage-dial" data-set="times=10,move=-10">At 10 times</a>, a fall of 10% does. The rule is one divided by the leverage. The buyers of 1929 who put down a tenth were at 10 times.</p>
+<p>At 5 times, a fall of 20% takes the whole stake. <a class="act" data-act="leverage-dial" data-set="times=10,move=-10">At 10 times</a>, a fall of 10% does. The rule is one divided by the leverage. The buyers of 1929 who put down a tenth were at 10 times. This shortcut assumes the debt stays fixed while you keep every share. A lender may intervene well before you lose the last dollar.</p>
 
 <h3>Why sell $4,000 to cover $1,000?</h3>
 
@@ -1014,6 +1034,8 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 <figure class="demo" data-demo="margin-call" data-ratio="16:9"></figure>
 
 <p>At $60 you have $2,000 of your own in $12,000 of shares. The lender wants $3,000. A demand for the missing $1,000 is a margin call. Advance one step. The lender sells $4,000 of shares and uses the proceeds to cut the loan by $4,000. Your $2,000 stays put. It now covers a quarter of $8,000. The lender can make this forced sale, or <strong>liquidation</strong>, without asking first.</p>
+
+<p>Try selling only $1,000 in your head. You’d have $11,000 of shares and a $9,000 loan. Your stake would still be $2,000, short of the required $2,750. Each dollar sold reduces the requirement by just a quarter of a dollar. That’s why it takes four dollars of sales to close a one-dollar gap.</p>
 
 <p>For one buyer that is a private misfortune. Now picture a whole market of borrowers. Below are forty of them. Give the price a knock, then <a class="act" data-act="forced-sales" data-set="down=10" data-call="shock">try again with only a tenth put down</a>:</p>
 
@@ -1041,7 +1063,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="squeeze" data-ratio="16:9"></figure>
 
-<p>A higher price makes it more expensive to replace the shares each short seller owes. Once a seller’s margin falls below the broker’s minimum, the seller has to buy shares back. There are few willing sellers, so that purchase pushes the price up again. Now the next short seller is below the minimum and has to buy too. This is a <strong>short squeeze</strong>.</p>
+<p>A higher price makes it more expensive to replace the shares each short seller owes. Once a seller’s margin falls below the broker’s minimum, the seller has to buy shares back. There are few willing sellers, so that purchase pushes the price up again. Now the next short seller is below the minimum and has to buy too. This is a <strong>short squeeze</strong>. Compare this with forced sales. The borrower who bought shares has to sell to repay money. The borrower who sold shares has to buy to return shares. In both cases the forced trade pushes the price further against the next borrower.</p>
 
 <p>In October 2008 about 12% of Volkswagen's shares had been sold short when it emerged that under 6% were available to buy. The price went from €210.85 to €1,005 in two trading days, and for a moment it was the most valuable company in the world. In January 2021 the same happened to GameStop, an American chain of shops, where more shares had been sold short than were freely traded at all. That is possible because a share that was lent and sold can be lent again by its new owner.</p>
 
@@ -1071,11 +1093,19 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <p>First, the contracts are made identical: the same quantity, the same quality of grain, the same delivery month for everyone. One contract is then as good as another, so contracts can be bought and sold on an exchange all day like shares. The price agreed in the latest trade is the price of grain-for-autumn that day, and it moves. Whoever bought yesterday at $4.50 has gained if today's price is $4.55 and lost if it is $4.46.</p>
 
-<p>Second, each side deposits $1,500 of margin. Settle one evening at a time. On day two, watch Ben’s balance fall and then rise without any change in the price. Did he make money when it rose?</p>
+<p>Second, Ada and Ben each put up $1,500 as margin. The evening price decides who pays whom that day. Below $1,200 the losing trader has to bring the balance all the way back to $1,500. Step through day two. Why does Ben’s balance rise even though the price hasn’t moved?</p>
 
 <figure class="demo" data-demo="daily-margin" data-ratio="16:9"></figure>
 
 <p>The first two losses leave Ben with $1,100. The extra $400 comes out of his pocket to restore his margin. At the end he holds $2,150, but he put in $1,900. His gain is $250. Ada lost the same amount. This standard contract with daily settlement is a <strong>future</strong>. There’s leverage here too. A five-cent move on 5,000 sacks is a sixth of the original margin.</p>
+
+<p>Ben has only $350 to spare. Keep the last price at $4.55 and change what he can pay on the second evening. Will he still get the $250?</p>
+
+<figure class="demo" data-demo="ben-at-close" data-ratio="16:9"></figure>
+
+<p>At $4.42 the account is only $100 below the minimum, yet Ben needs $400 to restore it. If he’s short even $50, we close his position immediately at that evening’s price. He gets $1,100 back from his $1,500 deposit and misses the recovery. <a class="act" data-act="ben-at-close" data-set="close=4.42,cash=400">Give him the full $400</a>. Now he can wait.</p>
+
+<p>Try the same path with <a class="act" data-act="ben-at-close" data-set="close=4.44,cash=0">no spare cash and a second close of $4.44</a>. Six cents on 5,000 sacks costs $300. That leaves exactly $1,200, enough to stay in. The trade ends with the same $250 gain.</p>
 
 <p>Third, find the name in the middle of the two contracts. Who holds the deposits and makes sure the other side gets paid?</p>
 
@@ -1083,7 +1113,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <p>After a trade, the <strong>clearing house</strong> buys from the seller and sells the same contract to the buyer. The two sides balance. The clearing house holds the margin and calculates a net position for each member firm by cancelling purchases against sales. You saw the same calculation in the village.</p>
 
-<p>If a member can’t pay, the clearing house first uses that firm’s margin to cover the loss. If that runs out, it draws on a fund that all the members pay into.</p>
+<p>If a member can’t pay, follow the stack from the bottom. First go the firm’s margin and its own contribution to the guarantee fund. In this example the clearing house then puts in its own money. Only after that do the other members’ contributions cover any remaining loss.</p>
 
 <p>Ben no longer needs to know Ada or trust her. And if he wants out in July he sells a future to anyone at all, and the house cancels his two positions against each other.</p>
 
@@ -1097,7 +1127,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <p>Here the net cost is 7% a year. Grain worth $4.50 today costs $4.66 for delivery in six months. Run the calculation backwards. When Ada agreed to $4.50 for autumn delivery, grain for immediate delivery cost about $4.35.</p>
 
-<p>If it traded higher, anyone could buy grain, store it and sell the future for a certain profit, and that selling would bring it down. As the date nears there is less to carry, and on the last day the future and the spot price are one and the same.</p>
+<p>Suppose the future costs more than buying and carrying the grain to the delivery date. A trader who can borrow, store the grain and deliver it on those terms can lock in the difference by selling the future. Those sales put pressure on its price. On delivery day there’s no storage time left. The two prices meet for the same grain at the same place.</p>
 
 <p>Who takes the other side of Ada's sale, if no miller happens to want it? Run twenty harvests with and without her future:</p>
 
@@ -1129,7 +1159,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="the-right" data-ratio="16:9"></figure>
 
-<p>Below $4.50 Ada hands in the ticket. She clears $4.30 after the fee. Above $4.50 she sells on the quay, keeping $5.80 at a market price of $6. The old forward would have paid $4.50 either way. This new contract is an <strong>option</strong>. Once Ada pays the fee, called the <strong>premium</strong>, only the <span class="role-owes">seller</span> has an obligation.</p>
+<p>Below $4.50 Ada hands in the ticket. She clears $4.30 after the fee. Above $4.50 she sells on the quay, keeping $5.80 at a market price of $6. The old forward would have paid $4.50 either way. This new contract is an <strong>option</strong>. Once Ada pays the fee, called the <strong>premium</strong>, only the <span class="role-owes">seller</span> has an obligation. Exactly at $4.50 both buyers offer her the same price. The 20 cents are gone whichever buyer she picks. That’s why the decision to use the ticket and the calculation of what she earned have different cutoffs.</p>
 
 <p>Options are old. Aristotle tells how the philosopher Thales paid small deposits one winter for the use of every olive press around at the next harvest, though he tells it as a story about monopoly. Joseph de la Vega, writing in Amsterdam in 1688, called options on the Dutch company's shares "sails for a happy voyage" and "an anchor of security in a storm".</p>
 
@@ -1143,7 +1173,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="call-payoff" data-ratio="16:9"></figure>
 
-<p>Using the ticket, or <strong>exercising</strong> the call, saves $1 on each of 100 shares. Take the $100. You still finish <span class="role-fail">$149 down</span> because the ticket cost $249. The strike of $100 tells you when the ticket becomes useful. The break-even price of $102.49 tells you when you’ve recovered its cost. At $100 or below, your entire loss is the premium.</p>
+<p>Using the ticket, or <strong>exercising</strong> the call, saves $1 on each of 100 shares. Take the $100. You still finish <span class="role-fail">$149 down</span> because the ticket cost $249. The strike of $100 tells you when the ticket becomes useful. The break-even price of $102.49 tells you when you’ve recovered its cost. At $100 or below, your entire loss is the premium. Let the ticket expire unused at $101 and you lose $249. Exercise it and the loss shrinks to $149. The choice today is between those two losses.</p>
 
 <p>Every option has two sides, and each kind can be bought or sold. Flip through all four:</p>
 
@@ -1161,7 +1191,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <h3>Leverage with a floor</h3>
 
-<p>Suppose you are sure Harbour will rise. Compare putting $10,000 into 100 shares with putting $249 into one call on the same 100 shares:</p>
+<p>Suppose you are sure Harbour will rise. Compare putting $10,000 into 100 shares with putting $249 into one call on the same 100 shares: The percentages below use different starting sums. Read the dollar gains first and then divide each by what its owner paid.</p>
 
 <figure class="demo" data-demo="option-leverage" data-ratio="16:9"></figure>
 
@@ -1169,7 +1199,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <h3>Bending the payoff</h3>
 
-<p>Because calls and puts bend at the strike, combining them with each other and with shares can draw almost any shape. Try four well-known ones:</p>
+<p>Because calls and puts bend at the strike, combining them with each other and with shares can draw almost any shape. Try four well-known ones: The thin lines show the separate trades. At one closing price, add their signed gains to get the thick line. In <a class="act" data-act="build-a-payoff" data-set="combo=spread,price=110">the two-call trade at $110</a>, which piece takes away the next dollar of gain?</p>
 
 <figure class="demo" data-demo="build-a-payoff" data-ratio="16:9"></figure>
 
@@ -1177,7 +1207,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <p>Selling a call at $105 brings in $73 now but gives up any gain on the shares above $105. Buy the $100 call instead of the shares and sell that same $105 call. The pair costs $176. At most it pays out $500, leaving a profit of $324.</p>
 
-<p>And <a class="act" data-act="build-a-payoff" data-set="combo=straddle">a call and a put bought together</a> lose what was paid for them, $457, if the share stays where it is, and gain if it moves far in either direction. That is a bet on movement itself. Hold that thought.</p>
+<p>And <a class="act" data-act="build-a-payoff" data-set="combo=straddle,price=100">a call and a put bought together</a> lose what was paid for them, $457, if the share stays where it is, and gain if it moves far in either direction. That is a bet on movement itself. Hold that thought.</p>
 
 <p>The pieces are also tied to one another. Compare two bundles: a call with enough cash in the bank to grow to $100, and a put with one share. Move the price at expiry, then <a class="act" data-act="parity" data-set="put=2.6">mis-price the put</a>:</p>
 
@@ -1185,11 +1215,11 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <p>Above $100 the first bundle lets you spend the cash to buy the share through the call. The second bundle already contains that share. Below $100 you keep the cash in the first bundle. In the second you use the put to sell the share for $100. Either way the bundles agree at expiry.</p>
 
-<p>In this model they must cost the same today. A $2.49 call implies a $2.08 put. If the put costs $2.60, selling the second bundle and buying the first leaves 52 cents per share today. Their future payments cancel. Such trades push the prices back into line.</p>
+<p>Look at the prices today. The bank needs $99.59 now to pay $100 at expiry. Add $2.49 for the call and you have $102.08. The share in the second bundle costs $100. That leaves $2.08 for the put. If the put instead costs $2.60, selling the second bundle and buying the first leaves 52 cents per share today. The future payments cancel at every closing price. This equality is called <strong>put–call parity</strong>.</p>
 
 <h3>Behind the counter</h3>
 
-<p>Somebody sold each of these options. Why would they? Because in most months it is easy money. Watch a seller of calls over ten years:</p>
+<p>Somebody sold each of those calls. A seller can collect the premium month after month. How many of those months would one bad sale undo? Follow the account for ten years, then find its worst month.</p>
 
 <figure class="demo" data-demo="writers-risk" data-ratio="16:9"></figure>
 
@@ -1207,7 +1237,11 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="fair-bet" data-ratio="16:9"></figure>
 
-<p>Add the six payouts and divide by six. That gives $3.50, a number you can never roll. It’s the <strong>expected value</strong> of a payout. At $2.50 you have a dollar’s advantage per play on average. <a class="act" data-act="fair-bet" data-set="price=4.5" data-call="many">At $4.50</a> the seller has that advantage. At $3.50 neither side has it. Your total can still wander far from zero while the mean payout settles close to $3.50. The mathematics behind this bargain goes back to letters exchanged by two French mathematicians in 1654.</p>
+<p>Add the six possible payouts and divide by six. You get $3.50, even though no single roll pays that amount. It’s the <strong>expected value</strong> of a payout. At $2.50 per ticket you have a dollar’s advantage on average. <a class="act" data-act="fair-bet" data-set="price=4.5" data-call="many">At $4.50</a> the seller has that advantage. At $3.50 neither side has it.</p>
+
+<p>Keep the same thousand rolls. Cutting the price of every ticket by $1 leaves you exactly $1,000 better off. You know that before you look at any of the dice. The mean payout depends only on the rolls, so it stays put.</p>
+
+<p>Even at the fair price, your running profit can wander far from zero while the average payout settles close to $3.50. Two French mathematicians explored how to value games of chance in a series of letters in 1654.</p>
 
 <h3>Many small steps</h3>
 
@@ -1215,13 +1249,13 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="coin-walk" data-ratio="16:9"></figure>
 
-<p>After an odd number of flips the wins and losses can’t cancel exactly. After many flips there are far more ways to finish near the centre than at the edges. The bars count those finishes. Together they begin to trace the <strong>bell curve</strong>.</p>
+<p>Try <a class="act" data-act="coin-walk" data-set="flips=2">two flips</a>. Heads then tails and tails then heads both bring you home. Only two heads can take you up two dollars. Only two tails can take you down two. After an odd number of flips the wins and losses can’t cancel exactly. After many flips there are far more ways to finish near the centre than at the edges. The bars count those finishes. Together they begin to trace the <strong>bell curve</strong>.</p>
 
 <p>How fast does the crowd widen? A guess:</p>
 
 <figure class="demo" data-demo="four-times" data-ratio="16:9"></figure>
 
-<p>Twice as wide, not four times. The width of the crowd grows with the square root of the number of steps: four times the steps give twice the width, and a hundred times the steps give ten times. Keep this in mind. It decides how the price of an option depends on time.</p>
+<p>Look at the brackets under the two charts. They measure the distance from the centre that contains roughly two walkers in three. The extreme ends can move much farther. Here the width grows with the square root of the number of independent steps. Four times the steps give twice the width, a hundred times the steps give ten times the width. This is the distance an option buyer cares about when the deadline changes.</p>
 
 <h3>A price that walks</h3>
 
@@ -1239,7 +1273,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="fat-tails" data-ratio="16:9"></figure>
 
-<p>Count the days when the Dow moved more than 3.4% in either direction between 1916 and 2003. A bell curve predicts 58 such days. The record shows 1,001. Raise the threshold to 4.5%. The prediction falls to six days, the actual count to 366.</p>
+<p>The strips are simulations. To compare the model with history, read the counts beside them. A tall mark on the lower strip is a simulated shock and carries no historical date. Count the days when the Dow moved more than 3.4% in either direction between 1916 and 2003. A bell curve predicts 58 such days. The record shows 1,001. Raise the threshold to 4.5%. The prediction falls to six days, the actual count to 366.</p>
 
 <p>A move beyond 7% should occur once in 300,000 years under this model. There were 48. On 19 October 1987 alone the Dow <span class="role-fail">fell 22.6%</span>, about twenty times its typical daily move. Keep that gap between the model and the record in mind when we consider how much an option seller might lose.</p>
 
@@ -1255,19 +1289,23 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="one-step" data-ratio="16:9"></figure>
 
-<p><a class="act" data-act="one-step" data-set="delta=0.25">Holding a quarter of a share</a>, you end with 4.50 whichever way the share goes. If it rises, your quarter is worth 5.50 and you pay out 1. If it falls, your quarter is worth 4.50 and you pay nothing.</p>
+<p>You can find the fraction without guessing. The share outcomes differ by 4, while the two call payouts differ by 1. Holding one quarter of a share makes that $4 gap exactly large enough to cover the $1 difference. <a class="act" data-act="one-step" data-set="delta=0.25">Holding a quarter of a share</a>, you end with 4.50 whichever way the share goes. If it rises, your quarter is worth 5.50 and you pay out 1. If it falls, your quarter is worth 4.50 and you pay nothing.</p>
 
-<p>Work backwards from that certain 4.50. At 12% a year, it’s worth 4.37 today. The quarter-share costs 5. The premium has to close the gap, so it must be 0.63. Quote more and someone can sell calls this way for a sure profit. Quote less and someone can reverse the trade.</p>
+<p>For this three-month example use simple interest. A quarter of 12% is 3%. Borrow 4.50 ÷ 1.03, about 4.37, and you can repay the loan with the 4.50 you’ll have in either case. The quarter-share costs 5 today. Borrowing supplies 4.37 and the call premium must supply the remaining 0.63. Quote more and a seller can keep the difference. Quote less and someone can reverse the trade.</p>
 
 <p>Keep the quarter-share and <a class="act" data-act="one-step" data-set="delta=0.25,chance=90">give the rise a 90% chance</a>. The odds change. Both bars still end at 4.50. With a die, changing the odds changes the value of the ticket. Here the share itself offsets the risk, and we already know its price. The fraction that balances the two outcomes is the option’s <strong>delta</strong>.</p>
 
-<p>We can use the same averaging trick as with the die if we choose the weights carefully. Start with the 20 you could put in the bank. After three months it would be 20.60. What weights on the two possible share prices give that same average? Take 65% of 22 and 35% of 18. They add up to 20.60.</p>
+<p>Look at the three figures below the bars. At a 90% chance of a rise the mean share price is 21.60. The same 20 left in the bank would become only 20.60. We want a weight that makes those two numbers equal. Lower the chance to <a class="act" data-act="one-step" data-set="delta=0.25,chance=65">65%</a>. Now 65% of 22 plus 35% of 18 gives exactly 20.60.</p>
 
 <p>Now use those weights for the call. It pays 1 in the first case and zero in the second, so its weighted average payout is 0.65. That future payment is worth 0.63 today, the same price we found by hedging. The 65% came from the interest rate and the two share prices. We never had to predict how often the share would rise.</p>
 
 <h3>Working back from expiry</h3>
 
-<p>A share has more than two possible outcomes. But chain many small up-or-down steps together, as the coin walkers did, and you get a tree of prices whose far edge spreads out the way the crowd of walkers did. The one-step argument applies at every fork, so the tree can be worked backwards from its edge to today. Add steps:</p>
+<p>A share can end the year at many prices. To model that, give it a choice of moving up or down many times in a row. The final prices spread out just as the crowd of coin walkers did.</p>
+
+<p>Start at the last fork of the tree. You already know what the option pays at both ends. Choose the same weights as before, the ones that make the share earn the bank rate on average. Use them to average the two option payouts. Discount that average for one step to get the option price at the fork.</p>
+
+<p>Repeat this at every fork in the last row. Now the row before it has two known prices at each fork, so you can work all the way back to today. Add steps to the tree. Here we use 5% annual interest compounded continuously and 20% annual volatility.</p>
 
 <figure class="demo" data-demo="tree" data-ratio="16:9"></figure>
 
@@ -1287,11 +1325,11 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="five-inputs" data-ratio="16:9"></figure>
 
-<p>The share price, the strike, the days left and the interest rate can all be looked up. Only volatility has to be guessed, and it matters most: double it, and an option at the strike roughly doubles in price. More volatility makes calls and puts both dearer, because the buyer gains from large moves one way and is shielded from them the other way. More time does the same.</p>
+<p>The five inputs are share price, strike, time left, interest rate and volatility. The strike here stays at $100 and interest at 5%. With the share at $100, compare <a class="act" data-act="five-inputs" data-set="share=100,days=30,vol=20">20% volatility</a> with <a class="act" data-act="five-inputs" data-set="share=100,days=30,vol=40">40%</a>. A larger rise can earn the buyer much more. A larger fall still leaves the call paying zero. That asymmetry makes the call dearer. For puts reverse the two directions.</p>
 
-<p>The shaded gap measures the value of being able to wait. Subtract what you’d get by exercising the option right now from its market price. <a class="act" data-act="five-inputs" data-set="days=1">With one day left</a> the gap is almost gone.</p>
+<p>The shaded gap measures the value of being able to wait. Subtract what you’d get by exercising the option right now from its market price. <a class="act" data-act="five-inputs" data-set="share=100,vol=20,days=1">With one day left</a> the gap is almost gone.</p>
 
-<p>The option is worth 2.49 with 30 days left, 1.15 with a week left and 0.42 on its last day. See how much value disappears in that final week. Here again the size of a typical move depends on the square root of the time left.</p>
+<p>The option is worth 2.49 with 30 days left, 1.15 with a week left and 0.42 on its last day. See how much value disappears in that final week. Here again the size of a typical move depends on the square root of the time left. At expiry itself a call struck at $100 on a $100 share pays zero. The $0.42 still buys one last day in which the price could rise.</p>
 
 <p>Traders name these sensitivities with Greek letters, or near enough. Delta, the hedging fraction, is also how far the option's price moves when the share moves a dollar. <strong>Vega</strong> is the same for volatility, <strong>theta</strong> for the passing of a day, and <strong>gamma</strong> says how fast delta itself changes.</p>
 
@@ -1303,7 +1341,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <p>The dealer buys after rises and sells after falls. The premium allowed for 20% volatility. Quieter trading tends to leave some of it over. <a class="act" data-act="delta-hedge" data-set="happened=40">Double the volatility</a> and buying high and selling low can <span class="role-fail">consume more than the premium</span>. Try a few paths. A daily hedge leaves room for surprises between trades.</p>
 
-<p>That means the formula can be run backwards. Put in the premium the market is paying and solve for the volatility:</p>
+<p>Now imagine you can see a dealer’s quote but don’t know how much movement they’ve allowed for. Keep the other four inputs fixed. Raise the trial volatility until the formula gives the quoted premium.</p>
 
 <figure class="demo" data-demo="implied" data-ratio="2:1"></figure>
 
@@ -1337,7 +1375,11 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="after-the-match" data-ratio="16:9"></figure>
 
-<p>The exchange matched your order almost instantly. During clearing, the clearing house offsets each broker’s purchases against sales. About 98.6% of the obligations cancel out. The remaining cash and shares move by entries in the books. That last step is <strong>settlement</strong>. Since May 2024 the usual US timetable for this trade is the next business day. Follow the names in the last frame. The company sees a nominee, the vault’s ledger names the broker, and the broker records your holding.</p>
+<p>Stop when your screen first shows ten shares. The exchange has already found a seller. You know how many shares you’ll receive and how much you’ll pay, but the brokers still have to deliver. What happens if one of them fails in the meantime?</p>
+
+<p>During clearing, the clearing house offsets each broker’s purchases against sales. About 98.6% of the obligations cancel out. Entries in the ledgers transfer the remaining cash and shares. This last step is <strong>settlement</strong>. Since May 2024 the usual US settlement date for this trade has been the next business day.</p>
+
+<p>Follow the names in the last frame. The company sees a nominee, the vault’s ledger names the broker, and the broker records your holding. The clearing house needs a way to cover a broker that fails before settlement.</p>
 
 <p>A broker whose clients buy and sell in equal amounts has little left to settle. What if almost every ticket coming through the door says “buy”? Raise the share of buy orders. Then raise the daily price swing. Watch the clearing house’s margin demand catch up with the broker’s cash.</p>
 
@@ -1355,6 +1397,8 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <p>Those sales quickly bring the fund price down. A small gap can persist because closing it would cost more than the trader could earn. <a class="act" data-act="etf-arb" data-set="arb=false,push=0.6">Remove these traders and move the price again</a>. What brings the prices back together now?</p>
 
+<p>Try <a class="act" data-act="etf-arb" data-set="arb=true,push=-0.3">a discount of 30 cents</a>. Now the trader buys cheap fund shares and turns them in for a basket to sell. The buying pushes the fund price up. Both directions of trade depend on that right of exchange.</p>
+
 <h3>Two messages racing for one quote</h3>
 
 <p>Eve offers 1,000 shares at $100 in New Jersey. An index future jumps in Chicago. The shares often follow, and her offer is suddenly cheap. Two messages leave Chicago together. Eve asks to cancel. Another trader wants to buy. Give Eve the cable and her rival the microwave towers. Then swap the connections. Who gets the old price?</p>
@@ -1365,13 +1409,13 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <p>A straight cable laid in 2010 for $300 million was beaten by microwave towers within two years and sold in 2017 for $127 million. Trading by machines at such speeds is <strong>high-frequency trading</strong>. A study of the London exchange found a race of this kind about once a minute in each large share, usually settled by five to ten millionths of a second.</p>
 
-<p>Machines trading with machines can also go wrong together. Run the afternoon of 6 May 2010, then <a class="act" data-act="flash-crash" data-set="pause=false" data-call="run">run it without the pause</a>:</p>
+<p>Machines trading with machines can also go wrong together. Run the afternoon of 6 May 2010, then <a class="act" data-act="flash-crash" data-set="share=9,pause=false" data-call="run">run it without the pause</a>:</p>
 
 <figure class="demo" data-demo="flash-crash" data-ratio="16:9"></figure>
 
 <p>The program had to sell 75,000 index futures. It set its pace by looking at the previous minute’s trading volume and selling 9% of that amount, regardless of price.</p>
 
-<p>Fast traders bought the contracts and quickly resold them to one another. In fourteen seconds they traded 27,000 contracts, yet together they ended up holding only about 200 more than before. Every resale counted towards the volume the program measured. It took all that activity as a signal to sell faster.</p>
+<p>A single contract can change hands several times. Every sale adds one to volume. After buying and reselling it, a trader holds exactly as many contracts as before. Fast traders bought the contracts and quickly resold them to one another. In fourteen seconds they traded 27,000 contracts, yet together they ended up holding only about 200 more than before. Every resale counted towards the volume the program measured. It took all that activity as a signal to sell faster.</p>
 
 <p>The Chicago exchange paused trading for five seconds. Two minutes later the Dow index of shares touched its low, nearly 1,000 points or about 9% down, and within twenty minutes most of the fall had been made up. (In the toy version above the pause is what lets buyers return. For the real day, only the order of events is certain.)</p>
 
@@ -1389,11 +1433,13 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <h3>Two contracts, one fixed cost</h3>
 
-<p>She adds a second sheet of paper. Every six months the firm will pay a second bank 5% a year on $100 million and receive the floating rate on the same sum. Move the rate. Before you look at the arrow, decide who should send the difference when the rate passes 5%.</p>
+<p>She adds a second sheet of paper. Every six months the firm will pay a second bank 5% a year on $100 million and receive the floating rate on the same sum. Move the rate. Before you look at the arrow, decide who should send the difference when the rate passes 5%. Select a half-year to hold the payment still. The rate slider adds percentage points to all six rates. Keep your eye on the same pair of bars as you move it.</p>
 
 <figure class="demo" data-demo="rate-swap" data-ratio="16:9"></figure>
 
-<p>Each side owes the other on the same days, so only the difference is paid. When the floating rate is 5.9% the bank pays the firm $0.45 million for the half-year. When it is 4.2% the firm pays the bank $0.4 million. Add this to the original loan and the firm's cost is 6% a year whatever rates do.</p>
+<p>At <a class="act" data-act="rate-swap" data-set="shift=0,period=1">4.2% in the first half-year</a>, the loan costs 5.2% a year, or $2.6 million for six months. On the swap the firm owes $2.5 million and the bank owes $2.1 million. The firm sends the difference, $400,000. Total cost for six months comes to $3 million.</p>
+
+<p>At <a class="act" data-act="rate-swap" data-set="shift=0,period=6">5.9% in the sixth half-year</a>, the loan costs $3.45 million. This time the bank sends $450,000 back. The firm still pays $3 million in all, or 6% a year. The floating rate enters the two contracts with opposite signs.</p>
 
 <p>An exchange of two streams of payments is a <strong>swap</strong>. The $100 million never changes hands. It is only the figure the payments are worked out on, and it is called the <strong>notional</strong>. An early and much-cited swap was arranged in 1981 between the computer maker IBM and the World Bank; that one exchanged payments in two currencies.</p>
 
@@ -1401,11 +1447,11 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="notional" data-ratio="16:9"></figure>
 
-<p>The $846 trillion in the mid-2025 headline adds up the notionals. Our second sheet would contribute its full $100 million. The gross market value of all the contracts was $21.8 trillion, about a fortieth of the headline. Allow pairs of parties to offset what they owe each other and the figure drops to about $3 trillion. Keep the large square in mind. It tells you how much a small move in price can matter.</p>
+<p>To replace the swap, the treasurer needs another contract with the same remaining payments. The value of that stream can change with rates even while the $100 million used to calculate it stays fixed. The $846 trillion in the mid-2025 headline adds up the notionals. Our second sheet would contribute its full $100 million. The gross market value of all the contracts was $21.8 trillion, about a fortieth of the headline. Allow pairs of parties to offset what they owe each other and the figure drops to about $3 trillion. Keep the large square in mind. It tells you how much a small move in price can matter.</p>
 
 <h3>Who gets the return on the shares?</h3>
 
-<p>The same trick works on shares. A fund wants the gains and losses on $100 million of shares without buying them. A bank buys the shares. The fund pays the bank interest, and any fall in their price; the bank pays the fund any rise. The fund hands over $20 million as margin. Move the shares:</p>
+<p>The same trick works on shares. A fund wants the gains and losses on $100 million of shares without buying them. A bank buys the shares. The fund pays the bank interest, and any fall in their price; the bank pays the fund any rise. The fund hands over $20 million as margin. Move the shares: Assume no dividends this quarter. The financing rate is 5% a year, so a quarter costs 1.25% of the full $100 million.</p>
 
 <figure class="demo" data-demo="total-return" data-ratio="16:9"></figure>
 
@@ -1421,7 +1467,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="cds-flows" data-ratio="16:9"></figure>
 
-<p>Every tick is a $50,000 premium paid by the <span class="role-owed">buyer of protection</span>. That’s 2% a year. Each little square below is worth the same $50,000. Five years of premiums fill just one row, $1 million. If the bonds fall to 40 cents on the dollar at default, the <span class="role-owes">seller</span> must pay six rows, $6 million. Try <a class="act" data-act="cds-flows" data-set="quarter=9,worth=8.625">8.625 cents</a>, the price set for Lehman Brothers bonds in October 2008. The payout climbs to about $9.1 million.</p>
+<p>Every tick is a $50,000 premium paid by the <span class="role-owed">buyer of protection</span>. That’s 2% a year. Each little square below is worth the same $50,000. Five years of premiums fill just one row, $1 million. If the bonds fall to 40 cents on the dollar at default, the <span class="role-owes">seller</span> must pay six rows, $6 million. Try <a class="act" data-act="cds-flows" data-set="quarter=9,worth=8.625">8.625 cents</a>, the price set for Lehman Brothers bonds in October 2008. The payout climbs to about $9.1 million. At 40 cents on the dollar the bonds still fetch $4 million. The protection covers the missing $6 million, equal to 120 quarterly premiums. This five-year contract has only twenty payment dates.</p>
 
 <p>This is a <strong>credit default swap</strong>, or CDS: premiums go one way, and the loss, if there is one, comes back the other. It has the option seller's shape, a small steady income and a rare, very large payout.</p>
 
@@ -1443,13 +1489,13 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <h3>The bill in month 25</h3>
 
-<p>Drag through the first few years. How much of the first payment actually pays down the debt? Now <a class="act" data-act="mortgage" data-set="reset=true,rate=11">let the rate reset after two years</a> and compare month 24 with month 25.</p>
+<p>Start with <a class="act" data-act="mortgage" data-set="reset=false,rate=6,month=1">the first bill</a>. Read the stacked bands against the scale on the left and the outstanding debt against the scale on the right. Now try the loan with a rate reset. Compare <a class="act" data-act="mortgage" data-set="reset=true,rate=11,month=24">month 24</a> with <a class="act" data-act="mortgage" data-set="reset=true,rate=11,month=25">month 25</a>. Which part of the bill gets bigger?</p>
 
 <figure class="demo" data-demo="mortgage" data-ratio="16:9"></figure>
 
-<p>At 6% the payment is $1,199.10 every month for 360 months. In the early years most of it is <span class="role-owes">interest</span>, $1,000 of the first payment, and the amount owed hardly moves.</p>
+<p>At 6% the payment is $1,199.10 every month for 360 months. In the early years most of it is <span class="role-owes">interest</span>, $1,000 of the first payment, and the amount owed hardly moves. Divide 6% by twelve. The first month costs 0.5% of $200,000, so only $199.10 goes towards the debt. The next month starts with a smaller debt. Interest falls a little and more of the same bill goes towards repayment.</p>
 
-<p>In the 2000s many American borrowers with weaker credit took out mortgages like the second one. This was known as subprime lending. For two years our borrower pays 8%. Then the rate resets to 11%. From one month to the next the payment jumps from $1,467.53 to $1,889.50.</p>
+<p>In the 2000s many American borrowers with weaker credit took out mortgages like the second one. This was known as subprime lending. For two years our borrower pays 8%. Then the rate resets to 11%. From one month to the next the payment jumps from $1,467.53 to $1,889.50. At the reset the family still owes about $196,520. The new rate applies to that whole balance for the remaining 336 months. That’s why waiting two years did so little to soften the jump.</p>
 
 <p>A family that could barely afford the first payment has to find a new loan or sell the house for enough to repay the old one. From 2000 to 2006 annual subprime lending rose from $100 billion to $600 billion, nearly a quarter of all new home loans.</p>
 
@@ -1471,13 +1517,13 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <p>The unrated slice absorbs the first 1.41% of pool losses. By 2.56%, BB is gone too. Now every additional dollar lost comes out of BB+ until that slice is gone at 4.01%. Try <a class="act" data-act="waterfall" data-set="loss=12">a 12% loss</a>. You’ve reached AA−, yet the huge AAA block is untouched. It holds almost 78% of the deal and takes its first loss only above 22.11%.</p>
 
-<p>How could loans to risky borrowers produce so much debt with the highest rating? Think of how tightly the marks clustered in the first neighbourhood. Now imagine that house prices fall on every street at once. Keep each family’s chance of default the same and turn up the tendency to fail together.</p>
+<p>How could loans to risky borrowers produce so much debt with the highest rating? Think of how tightly the marks clustered in the first neighbourhood. Now imagine that house prices fall on every street at once. Keep each family’s chance of default the same and turn up the tendency to fail together. For this comparison return to a hundred equal loans and use just three layers. The top one now starts at 12% loss. That’s a different cutoff from the 22.11% in the real deal.</p>
 
 <figure class="demo" data-demo="correlation" data-ratio="16:9"></figure>
 
 <p>At zero, families default independently. In these runs even the worst losses leave the top layer untouched. Move the slider up. A bad year in the housing market now makes it more likely that several families will default at once.</p>
 
-<p>The average loss stays near 2.5%. What changes is how often a single run ends in disaster. A few runs now lose enough to reach the middle layer and even the top one. Those runs form the long tail of the histogram. To rate the upper layers, someone must estimate how strongly defaults are linked. The average alone can’t tell us.</p>
+<p>The average loss stays near 2.5%. What changes is how often a single run ends in disaster. A few runs now lose enough to reach the middle layer and even the top one. Those runs form the long tail of the histogram. To rate the upper layers, someone must estimate how strongly defaults are linked. The average alone can’t tell us. Look at the bar at zero as well as the far end. When families tend to fail together, more runs escape with no defaults at all. Those uneventful years can coexist with much worse losses in a bad year.</p>
 
 <p>How many bonds earned the top grade this way? Here is one agency's count:</p>
 
@@ -1499,7 +1545,17 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <p>This was a collateralised debt obligation, or <strong>CDO</strong>. Between 2002 and 2006 CDOs bought about nine tenths of the BBB layers backed by subprime loans. The lower layers of those CDOs could in turn go into another CDO.</p>
 
-<p>A small change in total losses can erase an entire middle layer. In the real deal you saw the BBB group disappear as losses rose from roughly 4% to 7%. The study below uses a wider middle layer, from 6% to 12%. Each of forty pools contributes one such strip to the new stack on the right. Red shows how often a layer takes a hit. Raise the default chance, then <a class="act" data-act="small-error" data-set="chance=10,one=true">give all forty pools the same housing market</a>.</p>
+<p>In the real deal the BBB group disappeared as losses went from roughly 4% to 7%. For the next two experiments we’ll use the wider middle layer from a published study. It covers losses between 6% and 12% of a pool. Each of forty pools contains a hundred equal loans. Each default costs half a loan. The first twelve defaults therefore use up the bottom 6%.</p>
+
+<p>Keep the number of defaults at 180. Spread them across <a class="act" data-act="same-defaults" data-set="pools=40">all forty pools</a>. Then drag left to concentrate them in <a class="act" data-act="same-defaults" data-set="pools=10">just ten</a>. The dashed line marks where losses start eating into each middle layer. Follow those layers into the new pool.</p>
+
+<figure class="demo" data-demo="same-defaults" data-ratio="16:9"></figure>
+
+<p>Spread evenly, four or five defaults per pool never reach the dashed line. Concentrated in ten pools, eighteen defaults apiece cost each of those pools 9%. The bottom layer takes 6%. The next 3% eats half of a layer that’s only 6% thick.</p>
+
+<p>Ten half-layers lost out of forty whole ones makes 12.5% of the new pool. Its top layer starts at 12%, so it takes a loss. Every original top layer is still intact. In both cases exactly 180 loans defaulted.</p>
+
+<p>How often might that happen? Now let chance decide which loans fail. Red shows how often a layer takes any loss, however small. Raise the default chance, then <a class="act" data-act="small-error" data-set="chance=10,one=true">give all forty pools the same housing market</a>.</p>
 
 <figure class="demo" data-demo="small-error" data-ratio="16:9"></figure>
 
@@ -1509,7 +1565,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <p>To turn those frequencies into ratings I followed the study’s rule. If a layer takes a loss once in six runs, for example, it gets the grade of a bond that defaults once in six runs. My results differ in places from the published table. The biggest discrepancy concerns that last layer. The authors give it AAA at 10% and B− at 12.5%. I couldn’t reproduce those two entries.</p>
 
-<p>With one housing market, the same bad year affects borrowers in all forty pools. Individual families still face their own risks. At a 10% default chance the top slice on the right now takes a hit in about a quarter of the runs. One agency’s model assumed a correlation of 0.3 between mortgage bonds of the same kind, the figure it used for companies in one industry.</p>
+<p>With one housing market, the same bad year affects borrowers in all forty pools. Individual families still face their own risks. At a 10% default chance the top slice on the right now takes a hit in about a quarter of the runs. One agency’s model assumed a correlation of 0.3 between mortgage bonds of the same kind, the figure it used for companies in one industry. The faded ratings still describe the separate markets. Only the measured frequencies update when you link the markets.</p>
 
 <h3>Five claims on one loss</h3>
 
@@ -1533,7 +1589,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="repo-run" data-ratio="16:9"></figure>
 
-<p>Overnight lenders advanced 97.50 for every 100 of bonds. The bank put up the remaining 2.50. Let the lenders <a class="act" data-act="repo-run" data-set="haircut=5">keep back another 5</a>. By morning the bank needs twice its own stake in cash. It sells bonds, pushing prices down. Lenders demand a bigger cushion. Now you can see a bank run without a queue outside the door. Lenders went from holding back almost nothing in early 2007 to nearly half in late 2008.</p>
+<p>To renew the loan the bank has to repay last night’s lender with the money the next lender advances. Overnight lenders advanced 97.50 for every 100 of bonds. The bank put up the remaining 2.50. Let the lenders <a class="act" data-act="repo-run" data-set="times=40,haircut=5">keep back another 5</a>. By morning the bank needs twice its own stake in cash. It sells bonds, pushing prices down. Lenders demand a bigger cushion. Now you can see a bank run without a queue outside the door. Lenders went from holding back almost nothing in early 2007 to nearly half in late 2008.</p>
 
 <h3>Two days in September</h3>
 
@@ -1559,7 +1615,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="double-spend" data-ratio="16:9"></figure>
 
-<p>The bank sees both payments and rejects the second one. With separate copies, Ben and Cleo can each check Eve’s signature. Neither can see what she signed for the other. This is the <strong>double-spending problem</strong>. How can they agree on which payment counts while Dov is away?</p>
+<p>The bank sees both payments and rejects the second one. With separate copies, Ben and Cleo can each check Eve’s signature. Neither can see what she signed for the other. This is the <strong>double-spending problem</strong>. How can they agree on which payment counts while Dov is away? Both signatures can be genuine. They answer “Did Eve authorise this?” Each shop still needs the answer to “Had she already spent coin 7?”</p>
 
 <h3>Making the ledger costly to write</h3>
 
@@ -1567,13 +1623,17 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="mine" data-ratio="16:9"></figure>
 
-<p>Each extra bit of difficulty here doubles the expected number of guesses. Checking a winner takes one try. The miner who finds a valid block can earn new coins and transaction fees if the network adopts it. That search is called <strong>mining</strong>. Each block includes the fingerprint of the previous block, forming a <strong>blockchain</strong>. Bitcoin adjusts difficulty to aim for one block every ten minutes across the network.</p>
+<p>A random first bit is zero half the time. Two zeros in a row occur about once in four tries. Each extra zero doubles the average number of guesses you need. The counter shows how many guesses this particular search took. Sometimes an easy block takes longer than a hard one.</p>
+
+<p>That search is called <strong>mining</strong>. Anyone can check a winning guess in one try. The miner can earn new coins and transaction fees if the network adopts the block.</p>
+
+<p>Each block includes the fingerprint of the previous one. The resulting chain is called a <strong>blockchain</strong>. Bitcoin adjusts the difficulty to aim for one block every ten minutes across the network.</p>
 
 <p>Now Eve wants to erase the payment to Ben. Changing that page changes its fingerprint, so she has to rebuild every page after it too. Computers follow the valid chain with the most accumulated work. Here all blocks have equal difficulty, so the longer chain wins. Give Ben a head start by making him wait for more blocks before he hands over the goods.</p>
 
 <figure class="demo" data-demo="longest-chain" data-ratio="16:9"></figure>
 
-<p>In this experiment Eve starts behind and gives up if she falls twelve blocks behind. <a class="act" data-act="longest-chain" data-set="power=20,wait=1" data-call="many">Give her a fifth of the computing power</a> and one block to catch up. She wins 15 of the first 200 races. <a class="act" data-act="longest-chain" data-set="power=20,wait=4" data-call="many">Make Ben wait four blocks</a> and she wins none of the first 200. Run another batch. Zero wins in one batch still leaves a chance of losing the next sale.</p>
+<p>A tie still leaves two competing records here. From one block behind, Eve needs to draw level and then get ahead. Watch which payment is in the winning branch. In this experiment Eve starts behind and gives up if she falls twelve blocks behind. <a class="act" data-act="longest-chain" data-set="power=20,wait=1" data-call="many">Give her a fifth of the computing power</a> and one block to catch up. She wins 15 of the first 200 races. <a class="act" data-act="longest-chain" data-set="power=20,wait=4" data-call="many">Make Ben wait four blocks</a> and she wins none of the first 200. Run another batch. Zero wins in one batch still leaves a chance of losing the next sale.</p>
 
 <h3>Is it money?</h3>
 
@@ -1597,7 +1657,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <p>Like Dov's receipts they are only as good as the vault. In March 2023 one issuer had 8% of its reserves in a bank that failed, and its token fell below 90 cents; it was back at $1 four days later.</p>
 
-<p>The clever kind was not backed by dollars in a vault. It promised that one stablecoin could always be exchanged for $1 worth of a second token, which the system printed as needed. Start a rush for the exit:</p>
+<p>Consider a different design. Instead of holding a dollar for every token, the system lets a holder redeem one stablecoin for $1 worth of a second token. It issues that second token on demand. Start a rush for the exit. Watch how many new tokens each dollar requires.</p>
 
 <figure class="demo" data-demo="death-spiral" data-ratio="16:9"></figure>
 
@@ -1611,7 +1671,11 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="pool-xyk" data-ratio="16:9"></figure>
 
-<p>The dashed outline is where you started. Of your $10,000, the pool sets aside a 0.3% fee of $30. The remaining $9,970 widens the rectangle. To keep width times height unchanged, the top drops by 4.7483 coins. Those are yours, at an average cost of $2,106 each. The fee stays in the pool, so its actual dollar balance is $210,000 and its new price is about $2,205 per coin.</p>
+<p>The dashed rectangle shows the original balances. Its area is 200,000 × 100. The pool sets aside 0.3% of your $10,000 as a fee, or $30. The remaining $9,970 increases the width to 209,970. How far does the top edge have to drop to keep the same area?</p>
+
+<p>Divide 20,000,000 by 209,970. That leaves 95.2517 coins in the pool. You get the other 4.7483 coins at an average price of about $2,106 each.</p>
+
+<p>Now count the $30 fee too. The pool holds $210,000 in all. Divide that by the remaining coins and the new price is about $2,205 per coin, before fees. That price describes the next tiny trade. Your first coins cost less, so your average is lower.</p>
 
 <p>What if the port exchange quotes a different price? Start again with the original pool and leave out fees. Change the price on the exchange and watch which way Eve trades.</p>
 
@@ -1643,9 +1707,11 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <figure class="demo" data-demo="funding-rule" data-ratio="16:9"></figure>
 
-<p><a class="act" data-act="funding-rule" data-set="gap=0">When the two prices are close</a>, longs pay shorts 0.01% every eight hours. At that rate the payments add up to 10.95% a year. Once the premium over spot exceeds roughly 0.05%, the funding rate in this example follows the premium minus 0.05 percentage points.</p>
+<p><a class="act" data-act="funding-rule" data-set="gap=0">At the spot price</a> longs pay shorts 0.01% every eight hours. Three payments a day for 365 days add up to 10.95% at a constant rate without compounding. In this example the rate stays flat from 0.04% below spot to 0.06% above it. Above that range subtract 0.05 percentage points from the premium. Below the range add 0.05 percentage points to the signed gap.</p>
 
 <p>If the perpetual trades 0.5% above spot, the next eight-hour payment is 0.45%. On a long position of one bitcoin that comes to about $452. Follow the payment to its destination. The short sellers receive it all. The exchange keeps none of it.</p>
+
+<p>Try a <a class="act" data-act="funding-rule" data-set="gap=-0.05">0.05% discount</a>. The payment disappears. Go to <a class="act" data-act="funding-rule" data-set="gap=-0.06">0.06% below spot</a>. Now the shorts pay the longs.</p>
 
 <p>The traders who do most to hold the two prices together want no bet on bitcoin at all:</p>
 
@@ -1653,7 +1719,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <p>Consider a trader who owns one bitcoin and has a short position of the same size in the perpetual. When the two prices move together, the gain on one side offsets the loss on the other. The trader still collects funding, about $11,000 a year at the standing rate. A larger premium can attract more traders to this position. Their sales of the perpetual help bring its price back towards spot.</p>
 
-<p>The grain merchant did much the same thing by storing grain and selling a future. What can go wrong here? Funding can turn negative, and in a crisis the exchange can close a short position. We’ll see how.</p>
+<p>The grain merchant did much the same thing by storing grain and selling a future. What can go wrong here? Funding can turn negative, and in a crisis the exchange can close a short position. We’ll see how. Suppose the coin rises. The extra value sits in the coin, while the loss on the short comes due at the exchange. Unless the trader can move money between those accounts in time, the short can be closed even when the combined price gain is zero.</p>
 
 <h3>Liquidation</h3>
 
@@ -1671,11 +1737,13 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
 <p>At $90,000 the $10,000 margin would just cover the loss. At $88,500 the sale leaves a $1,500 hole. In this example an insurance fund pays. If losses drain it, the venue can <span class="role-fail">close positions</span> on the winning side by force. This model picks shorts by profit and leverage. Venues differ in how they handle a shortfall and who keeps any <a href="https://hyperliquid.gitbook.io/hyperliquid-docs/trading/liquidations">margin left after a sale</a>.</p>
 
-<p>Each of the four rows holds fifty traders who borrowed to go long. Give the market a single shove. Watch how many positions close after the initial shock has passed.</p>
+<p>Each square is one leveraged long. The four rows hold fifty traders each, ordered by the price that closes their position. Give the market a single shove. Watch the counter of liquidations after the initial shock.</p>
 
 <figure class="demo" data-demo="cascade" data-ratio="16:9"></figure>
 
-<p>A fall of 3% liquidates the most leveraged. Their forced sales push the price down, which liquidates the next rung of the ladder, and so on down. <a class="act" data-act="cascade" data-set="times=20,depth=2" data-call="shock">With high leverage and a thin book</a>, one with few orders waiting in it, one shock runs a long way: all two hundred are liquidated, the insurance fund is emptied, and the 3% knock ends as a fall of about 20%.</p>
+<p>A fall of 3% liquidates the most leveraged. Their forced sales push the price down, which liquidates the next rung of the ladder, and so on down. <a class="act" data-act="cascade" data-set="times=20,depth=2" data-call="trial">With high leverage and a thin book</a>, one with few orders waiting in it, one shock runs a long way: all two hundred are liquidated, the insurance fund is emptied, and the 3% knock ends as a fall of about 20%.</p>
+
+<p>Keep leverage at 20× and <a class="act" data-act="cascade" data-set="times=20,depth=10" data-call="trial">repeat with a deeper book</a>. More buyers stand ready at each price. How many positions survive the same initial fall?</p>
 
 <p>On 10 and 11 October 2025 about $19 billion of positions were liquidated in a day, nearly nine tenths of them longs. The books thinned by more than nine tenths, insurance funds paid out, and winning shorts were closed by force on three large venues.</p>
 
@@ -1701,11 +1769,13 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 <h2>Who could wait until the close?</h2>
 <p>At <a class="act" data-act="all-promises" data-set="step=11,noon=88">$88 at noon</a> the trader has lost the full $1,000. Our example leaves the extra $200 to the insurance fund. You could never reconstruct either loss from two prices of $100 at the open and close.</p>
 
-<p>When you read a deal, ask who owes what to whom and when. Then check what could force either side to settle early. Who can afford to wait until sunset?</p>
+<p>The owner of ten shares also lost money on paper at noon. At $88 those ten shares were worth $880. That owner could wait. Ben faced the same question on the second evening at the mill. A profitable last day meant nothing to him if he couldn’t put up the $400 when it was due.</p>
+
+<p>When you read a contract, mark the dates when either side can demand cash. Then ask who owes what on those dates, and who can afford to wait until sunset.</p>
 </section>
 <section id="20-further-reading">
 <h2>Further reading</h2>
-<p>Each of these was used in writing this article, and each is free to read.</p>
+<p>For the two entries behind a new bank loan, start with the Bank of England’s balance sheets. For the gap between a sound loan and cash available today, follow Diamond’s bank run. To retrace a mortgage all the way into a derivative, read the crisis inquiry alongside the study of structured finance.</p>
 
 <ul>
 <li><a href="https://www.econlib.org/library/YPDBooks/Jevons/jvnMME.html">W. S. Jevons, <em>Money and the Mechanism of Exchange</em></a> (1875). The first five chapters are the source of the textbook account of money, double coincidence and all, and are still a pleasure to read.</li>
@@ -4891,15 +4961,16 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
       owe[i][j] += n;
     }
 
-    function reset() {
+    function reset(example=false) {
       owe = FOLK.map(() => FOLK.map(() => 0));
       order = [];
       season = 1;
       pick = -1;
       flight = null;
-      addDebt(1, 2, 1);
-      addDebt(3, 2, 1);
-      giftNote(2, 3);
+      if (!example) {
+        addDebt(0, 2, 1);
+        giftNote(2, 0);
+      }
     }
 
     function giftNote(gi, ri) {
@@ -4921,8 +4992,13 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
     function land() {
       if (!flight) return;
-      addDebt(flight.to, flight.from, FOLK[flight.from].price);
+      const {from,to}=flight;
+      addDebt(to, from, FOLK[from].price);
       flight = null;
+      if (owe[from][to] === owe[to][from]) {
+        const pair = nameOf(FOLK[from]) + tr(' and ', ' и ') + nameOf(FOLK[to]);
+        d.note(pair + tr(' have equal claims on one another. These two slips cancel.', ' должны друг другу поровну. Эти две расписки можно зачесть.'));
+      }
     }
 
     function give(i, j) {
@@ -4943,9 +5019,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
     // For the prose: Cleo's fish in summer, then Ada's grain back to Cleo in autumn.
     d.action('example', () => {
-      land();
-      season = 1;
-      pick = -1;
+      reset(true);
       script = { t: 0, steps: [[0.1, () => give(2, 0)], [1.3, nextSeason], [2.2, () => give(0, 2)]] };
     });
     d.button({ id: 'clear', label: tr('Clear the slips', 'Убрать расписки') }, () => {
@@ -7617,8 +7691,8 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
   const R1 = 1.28, R2 = (2 * (1 - R1 * 0.25)) / 0.75, NEED = 25;
   // With n of 100 withdrawing early, each waiter gets 2(1 − 1.28 f) ÷ (1 − f), f = n / 100.
   const waitPays = (n) => (R1 * n >= 100 ? 0 : (2 * (1 - (R1 * n) / 100)) / (1 - n / 100));
-  // First come, first served: 78 × 1.28 = 99.84, so the 79th finds the vault empty.
-  const PAID = 78;
+  // The model pays whole claims only.
+  const PAID = Math.floor(100 / R1);
   const xsCurve = (() => {
     const xs = [];
     for (let x = 25; x <= 100; x += 0.5) xs.push(x);
@@ -7750,7 +7824,13 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
     }
 
     function say() {
-      if (n > PAID) d.note(tr('The vault is empty after 78 withdrawals: the rest get nothing.', 'После 78 выплат хранилище пусто: остальные не получают ничего.'));
+      if (n > PAID) d.note(tr('78 payments use 99.84. The remaining 0.16 cannot fund another full payment. This model discards the remainder.', 'После 78 выплат израсходовано 99,84. Остатка 0,16 на полную выплату не хватит. В модели мы его отбрасываем.'));
+      else if (mode === 'idle') {
+        const rest = num(100 - n * R1, 2), payout = num(waitPays(n), 3);
+        const arithmetic = rest + ' × 2 ÷ ' + num(100-n) + ' ≈ ' + payout;
+        d.note(tr('Loans left × 2 ÷ people waiting', 'Остаток кредитов × 2 ÷ число ждущих') + ' · ' + arithmetic + (waitPays(n) < R1 ?
+          tr('. Withdrawing pays more.', '. Выгоднее забрать сейчас.') : tr('. Waiting pays more.', '. Выгоднее ждать.')));
+      }
       else if (mode === 'run') d.note(tr('The queue grows: each depositor who joins leaves less for those who wait.', 'Очередь растёт: каждый, кто встаёт в неё, оставляет меньше тем, кто ждёт.'));
       else if (mode === 'calm') d.note(tr('A rumour spreads, but waiting still pays more than withdrawing: nobody joins the queue.', 'Слух пошёл, но ждать всё ещё выгоднее, чем забрать: в очередь никто не встаёт.'));
       else if (waitPays(n) < R1) d.note(tr('Waiting now pays less than withdrawing: a patient depositor does better to join the queue.', 'Теперь ждать менее выгодно, чем забрать: терпеливому вкладчику лучше встать в очередь.'));
@@ -7836,7 +7916,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
       const f = fix.value, done = mode === 'done';
       let s;
       if (f === 'none') {
-        if (n > PAID) s = tr('No fix: the vault is empty after 78 withdrawals, and the rest get nothing.', 'Без средства: после 78 выплат хранилище пусто, остальные не получают ничего.');
+        if (n > PAID) s = tr('After 78 payments the bank has only 0.16. Nobody else gets a full payment.', 'После 78 выплат в банке всего 0,16. На полную выплату больше никому не хватит.');
         else if (mode === 'run') s = tr('No fix: waiting pays less than withdrawing, so the queue grows.', 'Без средства: ждать менее выгодно, чем забрать, и очередь растёт.');
         else s = tr('60 at the door. With no fix, waiting pays less than withdrawing.', 'У дверей 60. Без средства ждать менее выгодно, чем забрать.');
       } else if (f === 'close') {
@@ -10901,6 +10981,11 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
       say();
     });
 
+    d.action('fresh', () => {
+      m = fullBook();
+      mineId = null;
+      send();
+    });
     function send() {
       anim=null;
       const before = { buy: m.orders('buy'), sell: m.orders('sell') }, lastBefore = m.last;
@@ -11785,14 +11870,14 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
             'Рынок закрыт. Трейдеры, которые лишь копируют цену прошлого раунда, а перед первым раундом цены не было, так и не предлагают больше $0.'));
           return;
         }
-        d.note(tr('Market over. The price was furthest from the worth in round ', 'Рынок закрыт. Дальше всего от стоимости цена была в раунде ') + num(peak.t)
+        d.note(tr('Highest price relative to remaining payments in round ', 'Наибольшее отношение цены к будущим выплатам в раунде ') + num(peak.t)
           + ': ' + ratio(peak) + tr(' it.', ' неё.'));
         return;
       }
       const head = tr('Round ', 'Раунд ') + num(r + 1) + tr(' of 15', ' из 15');
       const last = r > 0 ? market.rounds[r - 1] : null;
       if (!last || last.mean == null) d.note(head);
-      else if (last.mean <= 0) d.note(head + tr(': last round traded at nothing', ': в прошлом раунде торговали по нулевой цене'));
+      else if (last.mean <= 0) d.note(head + tr('. Traders copy the starting quote of $0.', '. Все повторяют начальную цену $0.'));
       else d.note(head + tr(': last round traded ', ': в прошлом раунде цена была на ') + ratio(last) + tr(' the worth', ' стоимости'));
     }
 
@@ -11817,7 +11902,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
       const selected=market.rounds[Math.max(0,r-1)];
       const gap=selected.mean==null?null:selected.mean-selected.worth;
       const cols=kit.cols({x:box.x,y:box.y-37,w:box.w,h:32},3,3);
-      [tr('Value','Стоимость'),tr('Mean price','Ср. цена'),tr('Difference','Разница')].forEach((label,i)=>{
+      [tr('Value','Стоимость'),r && !selected.trades.length ? tr('Midpoint','Середина') : tr('Mean price','Ср. цена'),tr('Difference','Разница')].forEach((label,i)=>{
         const col=cols[i],v=[selected.worth,r?selected.mean:null,r?gap:null][i];
         g.fillStyle=d.color(['ink','price',gap>0?'owes':'owed'][i],.085);
         g.fillRect(col.x,col.y,col.w,31);
@@ -11935,13 +12020,21 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
   // C43 with no band (h = 0): price ← price + b(price − price before) + c(100 − price).
   Explainer.demo('trend-vs-value', (d) => {
     const STEPS = 80, SLOW = 5, RATE = 12, WORTH = 100, LO = 90, HI = 110;
-    let shown = 1;
+    let shown = 1, held = false, plot;
 
     const trend = d.slider({ id: 'trend', label: tr('Trend-chasers', 'Охотники за трендом'), min: 0, max: 1.5, value: 0.5, step: 0.05, format: (v) => num(v, 2) });
     const value = d.slider({ id: 'value', label: tr('Value-buyers', 'Покупатели по стоимости'), min: 0, max: 1.5, value: 0.5, step: 0.1, format: (v) => num(v, 1) });
-    d.button({ id: 'again', label: tr('Push again', 'Толкнуть ещё раз') }, () => { shown = 1; say(); });
-    trend.onChange(()=>{shown=1;say()});
-    value.onChange(()=>{shown=1;say()});
+    d.button({ id: 'again', label: tr('Push again', 'Толкнуть ещё раз') }, () => { shown = 1; held=false; say(); });
+    const scrub = p => {
+      if (!plot) return;
+      held = true;
+      shown = clamp(Math.round(plot.xv(p.x)),1,STEPS);
+      say();
+    };
+    d.pointer({axis:'x',down:scrub,drag:scrub});
+    const restart = () => { shown = 1; held = false; say(); };
+    trend.onChange(restart);
+    value.onChange(restart);
 
     function path() {
       const b = trend.value, c = value.value, p = [WORTH, WORTH + 2];
@@ -11965,12 +12058,12 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
       const o = outcome();
       d.note(o === 'settles' ? tr('The swings fade and the price settles at its worth.', 'Колебания затухают, и цена возвращается к стоимости.')
         : o === 'swings' ? tr('Each swing is as big as the one before: the price swings on and on.', 'Каждый размах такой же, как предыдущий: цена качается без конца.')
-        : o === 'stops' ? tr('With no value-buyers, the price stops wherever the push left it, not at its worth.', 'Без покупателей по стоимости цена останавливается там, куда её толкнули, а не на стоимости.')
+        : o === 'stops' ? tr('With no pull towards $100, the price settles above it.', 'Без притяжения к $100 цена остановится выше этой отметки.')
         : tr('The pushes build up and the price leaves the chart.', 'Толчки накапливаются, и цена выходит за пределы графика.'));
     }
 
     // Slow while the push plays out, so the two pulls can be watched, then faster.
-    d.animate((dt) => { if (shown < STEPS) shown = Math.min(STEPS, shown + dt * (shown < 15 ? SLOW : RATE)); });
+    d.animate((dt) => { if (!held && shown < STEPS) shown = Math.min(STEPS, shown + dt * (shown < 15 ? SLOW : RATE)); });
 
     d.draw((g) => {
       const narrow = kit.narrow(d);
@@ -11981,6 +12074,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
         x: [0, STEPS], y: [LO, HI], yTicks: narrow ? [90, 100, 110] : [90, 95, 100, 105, 110], xTicks: narrow ? [0, 40, 80] : [0, 20, 40, 60, 80],
         yFormat: (v) => kit.money(v), xLabel: tr('step', 'шаг'),
       });
+      plot = c;
       c.hline(WORTH, { role: 'ink-2', label: tr('worth', 'стоимость'), below: true });
 
       // The price moves a whole step at a time; the line stops where it leaves the chart.
@@ -11996,10 +12090,10 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
         }
         pts.push([t, p[t]]);
       }
-      const idx=Math.min(STEPS-1,Math.max(1,pts.length-1-(out?1:0)));
+      const idx=Math.min(STEPS,Math.max(1,pts.length-1-(out?1:0)));
       const a=trend.value*(p[idx]-p[idx-1]),b=value.value*(WORTH-p[idx]);
       const width=d.w-2*pad, cell=width/3;
-      const labels=[tr('Trend','Тренд'),tr('Value','Стоимость'),tr('Next move','Итог')];
+      const labels=[tr('Trend','Тренд'),tr('Value','Стоимость'),tr('Next move','Сдвиг')];
       [a,b,a+b].forEach((v,j)=>{
         const tx=pad+cell*(j+.5);
         const col=['price','ink-2','ink'][j];
@@ -13605,6 +13699,89 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
         kit.text(g, d, tr('Ben pays in ', 'Бен вносит ') + money(st.topUp.amt), pad + W, yc + bh / 2 + 32, { weight: 600, color: 'ink', align: 'right', knock: true });
         if (prog < 1) { const q = kit.along(geo, e); kit.coin(g, d, { x: q.x, y: q.y, r: 7 }, {}); }
       }
+    });
+  });
+
+  Explainer.demo('ben-at-close', d => {
+    const second = d.slider({
+      id: 'close', label: tr('Day 2 price per sack', 'Цена мешка во второй день'),
+      min: 4.34, max: 4.50, step: 0.01, value: 4.42, format: perSack, role: 'price'
+    });
+    const spare = d.slider({
+      id: 'cash', label: tr('Cash Ben can add', 'Сколько Бен может довнести'),
+      min: 0, max: 800, step: 50, value: 350, format: v => money(v), role: 'money'
+    });
+    const state = () => {
+      const prices = [K, 4.46, second.value, 4.47, 4.55];
+      const changes = prices.map(p => Math.round(Q * (p - K)));
+      const balance = 1500 + changes[2];
+      const call = balance < 1200 ? 1500 - balance : 0;
+      const closed = spare.value < call;
+      return {prices, changes, balance, call, closed};
+    };
+    function say() {
+      const {balance, call, closed} = state();
+      if (closed) {
+        const short = money(call - spare.value);
+        d.note(tr('Ben is short by ' + short + '. His trade closes at ' + perSack(second.value) + '. He gets ' + money(balance) + ' back and keeps his spare cash.',
+          'Бену не хватает ' + short + '. Его позицию закрывают по ' + perSack(second.value) + '. Ему возвращают ' + money(balance) + '. Запас денег остаётся у него.'));
+      } else if (call) {
+        const paid = 1500 + call;
+        d.note(tr('Ben meets the call. Day 4 balance less his deposits', 'Бен пополнил счёт. Из остатка на четвёртый день вычтем оба взноса') + ' · ' + money(paid + 250) + ' − ' + money(paid) + ' = +$250.');
+      } else d.note(tr('At or above $1,200 Ben can wait without adding any cash. His final balance is $1,750.',
+        'Пока на счёте есть хотя бы $1 200, Бен может ждать и ничего не доплачивать. В конце у него $1 750.'));
+    }
+    second.onChange(say);
+    spare.onChange(say);
+    say();
+    let drag;
+    d.pointer({axis:'y',down:p=>{if (drag) drag(p);},drag:p=>{if(drag) drag(p);}});
+    d.draw(g => {
+      const {w,h} = d, small = w < 530, pad = small ? 12 : 24;
+      const {prices, changes, balance, call, closed} = state();
+      const wide = w - 2*pad, dx = (wide - 54)/4, x = i => pad + 27 + i*dx;
+      const y = p => 40 + (4.55-p)/.21*(h*.42-42);
+      drag = p => {
+        if (Math.abs(p.x-x(2)) <= dx*.6) second.set(clamp(Math.round((4.55-(p.y-40)*.21/(h*.42-42))*100)/100,4.34,4.50));
+      };
+      const print = (s,xx,yy,role='ink',align='left',size=small?12:15,weight=500) =>
+        kit.text(g,d,s,xx,yy,{color:role,align,size,weight,knock:true});
+      const rule = (x0,y0,x1,y1,o) => kit.line(g,d,x0,y0,x1,y1,o);
+      g.fillStyle=d.color('price',.07);
+      g.fillRect(x(2)-dx*.46,4,.92*dx,h*.51);
+      prices.forEach((p,i)=>{
+        print(tr('Day ','День ')+num(i),x(i),15,i===2?'price':'ink-2','center');
+        const later = i>2 && closed;
+        const role = later ? 'muted' : i===2 && closed ? 'fail' : 'price';
+        if (i) rule(x(i-1),y(prices[i-1]),x(i),y(p),{color:role,width:2.3,dash:later?[4,4]:[]});
+        kit.ball(g,d,{x:x(i),y:y(p),r:i===2?6:4},{role});
+        print(perSack(p),x(i),y(p)+(i===2?16:i===0||i===4?17:-16),role,'center',small?12:16,650);
+      });
+      const a = h*.565, step = h*.106;
+      rule(pad,a-step*.42,w-pad,a-step*.42,{color:'axis'});
+      const lines = [
+        [tr('After two days','После двух дней'), money(1500)+' − '+money(1500-balance)+' = '+money(balance)],
+        [tr('Top-up required', 'Нужно внести'), money(call)],
+        [tr('Cash available','Есть у Бена'),money(spare.value)]
+      ];
+      lines.forEach(([label,val],i) => {
+        const yy = a+step*i;
+        print(label,pad,yy);
+        if (i) {
+          const x0 = pad + wide*.46, unit = wide*.30/800;
+          g.fillStyle = d.color('axis',.24);
+          g.fillRect(x0,yy-6,800*unit,12);
+          g.fillStyle = d.color(i===1?'owes':'money',.88);
+          g.fillRect(x0,yy-6,(i===1?call:spare.value)*unit,12);
+          if(call) rule(x0+call*unit,yy-8,x0+call*unit,yy+8,{color:'ink'});
+        }
+        print(val,w-pad,yy,i===2 && closed?'fail':'ink','right',small?12:16,620);
+      });
+      const tone = closed?'fail':'money';
+      g.fillStyle=d.color(tone,.10);
+      g.fillRect(pad-4,h*.84,wide+8,h*.145);
+      print(closed?tr('Closed on day 2','Закрыли во 2-й день'):tr('Held to day 4','Дождался 4-го дня'),pad+4,h*.91,tone);
+      print(money(changes[closed?2:4],0,true),w-pad-4,h*.91,tone,'right',small?17:23,650);
     });
   });
 
@@ -15446,7 +15623,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
   Explainer.demo('coin-walk', (d) => {
     // F31, F2. 500 walkers, up to 100 flips; after n flips they average 0 with a typical distance of √n.
-    const N = 500, STEPS = 100, Y = 36, RATE = 24, W = 2 * STEPS + 1;
+    const N = 500, STEPS = 100, RATE = 24, W = 2 * STEPS + 1;
     let seed = 32, C, up, down, k = 0, xMax = 30;
 
     let focus=0, readY=()=>0;
@@ -15479,10 +15656,12 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
     d.animate((dt) => {
       const target = flips.value;
       k = k < target ? Math.min(target, k + RATE * dt) : Math.max(target, k - RATE * 3 * dt);
-      xMax = kit.approach(xMax, Math.max(target, k, 4), dt, 6);
+      xMax = kit.approach(xMax, Math.max(target, k, 1), dt, 6);
       const K = Math.floor(k);
-      d.note(tr('Flips so far: ', 'Бросков сделано: ') + num(K) + '. '
-        + tr('Two walkers in three are within ', 'Две точки из трёх — в пределах ') + pm(C.within(K)) + tr(' of the start.', ' от старта.'));
+      const selected=C.pos[focus*C.stride+K], counts=C.tally(K);
+      d.note(tr('Flips ', 'Бросков ') + num(K) + ' · ' + tr('Back at zero ', 'Снова в нуле ') + num(counts[STEPS]) + ' / '+num(N)
+        + tr(' · At ', ' · На отметке ')+ signed(selected)+' · '+num(counts[STEPS+selected])+' / '+num(N)
+        + tr(' · At least two thirds within ', ' · Не меньше двух третей в пределах ') + pm(C.within(K)));
     });
 
     d.draw((g) => {
@@ -15496,8 +15675,11 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
       const lh = kit.chips(g, d, { x: pad, y: pad - 6, w: d.w - 2 * pad }, legend, { align: 'right' });
       const histW = Math.round(clamp(d.w * 0.22, 74, 170));
       const box = { x: pad, y: pad + lh, w: d.w - 2 * pad - histW - 14, h: d.h - 2 * pad - lh + 4 };
+      const Y = xMax<4.01?4:xMax<10.01?12:36;
+      const xt = kit.ticks(0,xMax,narrow?4:7).filter(v=>Number.isInteger(v));
+      const yt = Y===4?[-2,0,2]:Y===12?[-10,-5,0,5,10]:narrow?[-30,-15,0,15,30]:[-30,-20,-10,0,10,20,30];
       const c = kit.chart(g, d, box, {
-        x: [0, xMax], y: [-Y, Y], yTicks: narrow ? [-30, -15, 0, 15, 30] : [-30, -20, -10, 0, 10, 20, 30],
+        x: [0, xMax], xTicks: xt, y: [-Y, Y], yTicks: yt,
         yFormat: (v) => (v === 0 ? tr('start', 'старт') : signed(v)), xLabel: tr('flips', 'броски'), xFormat: (v) => num(v),
       });
       const K = Math.floor(k), f = k - K;
@@ -15534,7 +15716,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
       // Where they are now, on the same vertical scale.
       const hx = box.x + box.w + 14, hw = histW, counts = C.tally(K);
-      let most = K >= 2 ? bell(N, K, K % 2) : 0;
+      let most = K >= 2 ? bell(N, K, 0) : 0;
       for (const v of counts) most = Math.max(most, v);
       const len = (v) => (v / most) * hw * 0.92;
       const unit = Math.abs(c.y(1) - c.y(0));
@@ -15966,13 +16148,13 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
   Explainer.demo('one-step', (d) => {
     // F36: 20 becomes 22 or 18 in three months; the call at 21 pays 1 or 0; interest 12% a year.
-    const S0 = 20, STRIKE = 21, RATE = 0.12, DISC = Math.exp(-RATE * 0.25);
+    const S0 = 20, STRIKE = 21, RATE = 0.12, DISC = 1 / (1 + RATE * 0.25);
     const frac = d.slider({
       id: 'delta', label: tr('Fraction of a share held', 'Доля акции у вас'), min: 0, max: 1, value: 0.5, step: 0.05,
       role: 'money', format: (v) => num(v, 2),
     });
     const chance = d.slider({
-      id: 'chance', label: tr('Chance the share rises (%)', 'Вероятность роста акции (%)'), min: 10, max: 90, value: 50, step: 10,
+      id: 'chance', label: tr('Chance the share rises (%)', 'Вероятность роста акции (%)'), min: 10, max: 90, value: 50, step: 5,
       format: (v) => num(v) + '%',
     });
 
@@ -16002,7 +16184,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
       const top=kit.era(g,d,{x:pad,y:3,w:w-2*pad},{year:1973,place:tr('Chicago','Чикаго')})+6;
       const f=frac.value, outcomes=ends(f), level=Math.abs(outcomes[0].net-outcomes[1].net)<1e-9;
       const left=w*.06,right=w*.94,cell=(right-left)/20;
-      const rowH=(h-top-4)/3,bh=clamp(rowH*.28,12,32);
+      const rowH=(h-top-46)/3,bh=clamp(rowH*.28,12,32);
       const strip=top+rowH*.57;
       const label=(s,x,y,role='ink',align='left',size=narrow?12:14,weight=550)=>
         kit.text(g,d,s,x,y,{color:role,size,weight,align});
@@ -16045,7 +16227,20 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
       }
       const x1=X(outcomes[0].net),x2=X(outcomes[1].net),ym=(rowY(0)+rowY(1))/2-rowH*.14;
       kit.line(g,d,x1,rowY(0)+bh/2+2,x2,rowY(1)-bh/2-2,{color:mark,width:level?2:1.5,dash:level?[]:[3,3]});
-      if(!narrow)label(tr('3 months · 12% a year','3 месяца · 12% в год'),right,h-16,'ink-2','right',12);
+      const p=chance.value/100, stock=p*22+(1-p)*18;
+      const fit=Math.abs(stock-S0/DISC)<1e-8;
+      const fields=[
+        [tr('Mean price','Ср. цена'),two(stock)],
+        [tr('20 in bank','20 в банке'),two(S0/DISC)],
+        [tr('Mean payout','Ср. выплата'),two(p)]
+      ];
+      fields.forEach(([s,v],i)=>{
+        const cx=(i+.5)*w/3, color=i===2?'owes':fit?'money':'ink';
+        g.fillStyle=d.color(color,.08);
+        g.fillRect(i*w/3+2,h-43,w/3-4,42);
+        label(s,cx,h-32,color,'center',12,500);
+        label(v,cx,h-13,color,'center',narrow?14:17,650);
+      });
       if(level){
         const text=tr('Equal','Поровну');
         kit.text(g,d,text,x1+9,ym,{size:narrow?12:15,weight:650,color:'money',knock:true});
@@ -18062,36 +18257,34 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
     // The firm borrows at floating + 1% and pays the fixed 5% into the swap: 6% in all.
     const BASE = [4.2, 4.8, 5.3, 5.5, 5.6, 5.9], FIXED = 5, NOTIONAL = 100, PERIOD = 1.6;
     const shift = d.slider({
-      id: 'shift', label: tr('Floating rate, higher or lower by (%)', 'Плавающая ставка: выше или ниже на (%)'),
-      min: -2, max: 3, value: 0, step: 0.25, role: 'price', format: (v) => kit.pct(v, places(v), true),
+      id: 'shift', label: tr('Shift in percentage points', 'Сдвиг ставки в процентных пунктах'),
+      min: -2, max: 3, value: 0, step: 0.25, role: 'price', format: v => (v>0?'+':'')+num(v,places(v)),
     });
-    let clock = 0, said = '', panel, hold=0;
+    const period = d.slider({id:'period',label:tr('Half-year (0 plays all)', 'Полугодие (0 — показать все)'), min:0,max:6,step:1,value:0,format:v=>v?num(v):tr('Play','Пуск')});
+    let clock = 0, said = '', panel;
     const rate = (i) => BASE[i] + shift.value;
     const pay = (f) => (NOTIONAL * f) / 100 / 2;
     // $ million paid to the firm (the side paying fixed) in half-year i; negative: the firm pays.
     const net = (i) => pay(rate(i)) - pay(FIXED);
-    const current = () => Math.floor(clock / PERIOD) % BASE.length;
+    const current = () => period.value ? period.value-1 : Math.floor(clock / PERIOD) % BASE.length;
 
     function say() {
       const i = current(), a = net(i);
-      let s = tr('Half-year ', 'Полугодие ') + num(i + 1) + tr(': the firm owes ', ': компания должна ') + mil(pay(FIXED))
-        + tr(', the bank ', ', банк — ') + mil(pay(rate(i))) + '; ';
-      s += Math.abs(a) < 1e-9 ? tr('nothing changes hands.', 'из рук в руки не переходит ничего.')
-        : tr('only ', 'из рук в руки переходит только ') + mil(Math.abs(a)) + tr(' changes hands.', '.');
-      s += tr(" The firm's cost: ", ' Расходы компании: ') + kit.pct(FIXED + 1) + tr(' a year.', ' в год.');
+      const amount = v => kit.money(Math.round(v*1e6));
+      let s = tr('Half-year ', 'Полугодие ') + num(i + 1) + ' · ' + tr('Loan ', 'По кредиту ') + amount(pay(rate(i)+1));
+      s += a>1e-9 ? tr(' − received from bank ', ' − от банка ') : tr(' + paid on swap ', ' + по свопу ');
+      s += amount(Math.abs(a)) + ' = ' + amount(pay(FIXED+1)) + tr(' (6% per year).',' (6% годовых).');
       if (s !== said) { said = s; d.note(s); }
     }
     shift.onChange(say);
+    period.onChange(()=>{clock=0;say();});
     function choosePeriod(point) {
       if (!panel) return;
-      clock = (clamp(Math.round(panel.xv(point.x)),1,6)-.5)*PERIOD;
-      hold = 3;
-      say();
+      period.set(clamp(Math.round(panel.xv(point.x)),1,6));
     }
     d.pointer({axis:'x',down:choosePeriod,drag:choosePeriod});
     d.animate(dt => {
-      if (hold>0) hold -= dt;
-      else clock += dt;
+      clock += dt;
       say();
     });
 
@@ -18197,7 +18390,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
         kit.text(g, d, kit.pct(f, places(f)), x, top - 9, { size: S.small, align: 'center', color: 'price', weight: cur ? 600 : 400 });
       }
       const unit = narrow ? tr(', $ million', ', $ млн') : '';
-      kit.text(g, d, tr('to the firm', 'компании') + unit + ' ↑', c.box.x + 6, c.y(4.7), { size: S.small, color: 'muted', knock: true });
+      kit.text(g, d, tr('to the firm', 'компании') + unit + ' ↑', c.box.x + 6, c.y(5.0), { size: S.small, color: 'muted', knock: true });
       kit.text(g, d, tr('to the bank', 'банку') + unit + ' ↓', c.box.x + 6, c.y(-3.0), { size: S.small, color: 'muted', knock: true });
     }
 
@@ -18871,7 +19064,9 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
       role: 'owes', format: (v) => pc(v),
     });
     const reset = d.toggle({ id: 'reset', label: tr('Start at 8% and reset to this rate after two years', 'Начать с 8% и через два года перейти на эту ставку'), value: false });
-    let month = 60, chart = null, key = '', rows = null;
+    const pickMonth = d.slider({id:'month',label:tr('Payment month','Месяц платежа'),min:1,max:N,value:1,step:1,format:num});
+    let month = 1, chart = null, key = '', rows = null;
+    pickMonth.onChange(v=>{month=v;say();});
 
     function schedule() {
       const k = rate.value + '|' + reset.value;
@@ -18882,7 +19077,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
       for (let m = 1; m <= N; m++) {
         if (m === 1 || (reset.value && m === FIXED + 1)) {
           r = (reset.value && m <= FIXED ? TEASER : rate.value) / 1200;
-          pay = Math.round(((bal * r) / (1 - Math.pow(1 + r, -(N - m + 1)))) * 100) / 100;
+          pay = (bal * r) / (1 - Math.pow(1 + r, -(N - m + 1)));
         }
         const int = bal * r, prin = Math.min(bal, pay - int);
         bal = Math.max(0, bal - prin);
@@ -18893,17 +19088,17 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
     function say() {
       const r = schedule()[month - 1];
-      d.note(tr('Month ', 'Месяц ') + num(month) + ': ' + tr('interest ', 'проценты ') + cents(r.int) + ', '
-        + tr('repayment ', 'погашение ') + cents(r.prin) + ' · ' + tr('still owed ', 'остаток долга ') + kit.money(r.bal));
+      const principal = (Math.round(100*r.pay)-Math.round(100*r.int))/100;
+      const amount = cents(r.int) + ' + ' + cents(principal) + ' = ' + cents(r.pay);
+      d.note(tr('Month ', 'Месяц ') + num(month) + ' · ' + tr('Interest + principal','Проценты + основной долг') + ' · ' + amount
+        + ' · ' + tr('Remaining debt ', 'Остаток долга ') + cents(r.bal));
     }
 
     function at(p) {
       if (!chart) return;
-      month = clamp(Math.ceil(chart.xv(p.x) * 12), 1, N);
-      say();
-      d.invalidate();
+      pickMonth.set(clamp(Math.ceil(chart.xv(p.x) * 12), 1, N));
     }
-    d.pointer({ axis: 'x', hover: at, down: at, drag: at });
+    d.pointer({ axis: 'x', down: at, drag: at });
     rate.onChange(say);
     reset.onChange(say);
 
@@ -18914,7 +19109,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
       const p1 = rs[0].pay, p2 = rs[FIXED].pay, jump = reset.value && Math.abs(p2 - p1) >= 0.005;
       const hy = y + 11;
-      let hx = pad + kit.text(g, d, tr('Monthly payment ', 'Ежемесячный платёж '), pad, hy);
+      let hx = pad + kit.text(g, d, narrow ? tr('Bill ', 'Платёж ') : tr('Monthly payment ', 'Ежемесячный платёж '), pad, hy);
       hx += kit.text(g, d, jump ? cents(p1) + ' → ' + cents(p2) : cents(p1), hx, hy, { weight: 600, color: 'ink' });
       if (jump) {
         const ch = (p2 / p1 - 1) * 100;
@@ -19716,6 +19911,75 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
       meter(cols[0], AAA_DEAL, lab, false);
       meter(cols[1], v2, narrow ? '' : lab, pos < 0.9);
       meter(cols[2], v3, narrow ? '' : lab, c < 0.6);
+    });
+  });
+
+  Explainer.demo('same-defaults', d => {
+    const reach = d.slider({
+      id:'pools',label:tr('Pools sharing 180 defaults','Сколько пулов делят 180 дефолтов'),
+      min:8,max:40,step:1,value:40,format:v=>num(v),role:'price'
+    });
+    const allocate = () => {
+      const n = reach.value, count = 180;
+      const pools = Array.from({length:40},(_,i) => i<n ? Math.floor(count/n) + (i<count%n ? 1 : 0) : 0);
+      const middle = pools.map(v => clamp(v - 12,0,12));
+      const loss = 100*middle.reduce((a,b)=>a+b,0)/(40*12);
+      return {pools,middle,loss};
+    };
+    function say(){
+      const {pools,loss} = allocate();
+      const hit = Math.max(0,loss-12);
+      const peak = kit.pct(pools[0]/2,1);
+      d.note(tr('Worst original pool lost '+peak+'. Its top slice is intact. ',
+        'Самый пострадавший пул потерял '+peak+'. Его верхний слой цел. ')+
+        (hit>0 ? tr('The new top slice absorbs '+kit.pct(hit,1)+' of the new pool.',
+          'На верхний слой нового пула пришлось '+kit.pct(hit,1)+' от суммы этого пула.') :
+          tr('The new top slice is intact too.','Верхний слой нового пула тоже цел.')));
+    }
+    reach.onChange(say);
+    say();
+    let pick;
+    d.pointer({axis:'x',down:p=>pick?.(p),drag:p=>pick?.(p)});
+    d.draw(g=>{
+      const {w,h} = d, small = w<510, pad = small?12:24;
+      const {pools,middle,loss} = allocate();
+      const label = (s,x,y,color='ink',align='left',size=small?12:15,weight=500) =>
+        kit.text(g,d,s,x,y,{color,align,size,weight});
+      const width = w-2*pad, dx = width/40;
+      const y0=h*.20, y1=h*.505, depth=(y1-y0)/12;
+      const stripY=h*.605, stripH=h*.085;
+      pick = p=>reach.set(clamp(Math.round((p.x-pad)/dx),8,40));
+      const first = num(pools[0])+(pools[0]===pools[reach.value-1]?'':' / '+num(pools[reach.value-1]));
+      label(tr('Defaults in each affected pool','Дефолтов в каждом из пулов'),pad,h*.059);
+      label(first,w-pad,h*.059,'price','right',small?15:20,650);
+      label(tr('First 12% of each pool','Первые 12% каждого пула'),pad,h*.142,'ink-2');
+      label(tr('Loss','Убыток')+' '+kit.pct(2.25,2),w-pad,h*.142,'fail','right');
+      for(let i=0;i<40;i++) {
+        const left = pad+dx*i, wid = dx-(i%5===4?2:1);
+        const paint = (y,ht,role,alpha) => {g.fillStyle=d.color(role,alpha);g.fillRect(left,y,wid,ht);};
+        paint(y0,depth*6,'owed',.35);
+        paint(y0+6*depth,depth*6,'muted',.23);
+        paint(y1-depth*pools[i]/2,depth*pools[i]/2,'fail',.88);
+        paint(stripY,stripH,'owed',.35);
+        paint(stripY+stripH*(1-middle[i]/12),stripH*middle[i]/12,'fail',.95);
+      }
+      kit.line(g,d,pad,y0+6*depth,w-pad,y0+6*depth,{color:'ink',dash:[3,3]});
+      const end = pad+reach.value*dx;
+      kit.line(g,d,end,y0-3,end,y1+3,{color:'price',width:2});
+      kit.ball(g,d,{x:end,y:y1,r:4},{role:'price'});
+      label(tr('Only the 6–12% slices','Только слои от 6 до 12%'),pad,h*.557,'owed');
+      label(tr('Loss','Убыток')+' '+kit.pct(loss,1),w-pad,h*.557,'fail','right',small?12:15,650);
+      const x = v=>pad+width*v/20, yh = h*.857, bh=h*.066;
+      label(tr('First 20% of the new pool','Первые 20% нового пула'),pad,h*.77);
+      label(loss>12?tr('Top hit','Задет верх'):tr('Top intact','Верх цел'),w-pad,h*.77,loss>12?'fail':'money','right');
+      for(const [from,to,role] of [[0,6,'muted'],[6,12,'owed'],[12,20,'money'],[0,loss,'fail']]){
+        g.fillStyle=d.color(role,role==='fail'?.89:.3);
+        g.fillRect(x(from),yh-bh/2,x(to)-x(from),bh);
+      }
+      for (const v of [0,6,12,20]){
+        kit.line(g,d,x(v),yh-bh*.65,x(v),yh+bh*.65,{color:'ink'});
+        label(kit.pct(v),x(v),h*.948,'ink-2',v===0?'left':v===20?'right':'center');
+      }
     });
   });
 
@@ -21845,6 +22109,10 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
 
     const say = () => {
       const F = fundingRate(gap.value);
+      if (Math.abs(F)<1e-9) {
+        d.note(tr('A 0.05% discount cancels the adjustment. Neither side pays.', 'Скидка 0,05% погашает поправку. Никто никому не платит.'));
+        return;
+      }
       d.note((F >= 0 ? tr('Longs pay shorts', 'Лонги платят шортам') : tr('Shorts pay longs', 'Шорты платят лонгам'))
         + tr(' at 00:00, 08:00 and 16:00 on one large venue; another venue pays an eighth of it every hour.',
           ' в 00:00, 08:00 и 16:00 на одной крупной площадке; другая площадка платит восьмую часть каждый час.'));
@@ -21869,8 +22137,10 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
       const ay = gy - ps * 0.12, w = 3 + (narrow ? 14 : 22) * clamp(Math.abs(F) / 0.95, 0, 1);
       const xa = lx + ps * 0.95, xz = sx - ps * 0.95;
       const [x1, x2] = F >= 0 ? [xa, xz] : [xz, xa];
-      const { xb, hw } = fatArrow(g, d, x1, x2, ay, w, 'money');
-      const k = 1 + Math.round(clamp(Math.abs(F) / 0.95, 0, 1) * 4);
+      const zero = Math.abs(F)<1e-9;
+      if(zero) kit.text(g,d,tr('No payment','Нет платежа'),cx,ay,{align:'center',weight:650});
+      const { xb, hw } = zero ? {hw:8} : fatArrow(g, d, x1, x2, ay, w, 'money');
+      const k = zero ? 0 : 1 + Math.round(clamp(Math.abs(F) / 0.95, 0, 1) * 4);
       for (let i = 0; i < k; i++) {
         const t = (phase + i / k) % 1;
         kit.coin(g, d, { x: lerp(x1, xb, t), y: ay, r: narrow ? 4 : 5 }, {});
@@ -21898,7 +22168,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
       });
       c.fn(fundingRate, { role: 'money', kinks: [-0.04, 0.06], n: 120 });
       const flat = { x: c.x(0.01), y: c.y(0.01) };
-      kit.label(g, d, flat, kit.pct(0.01, 2), { dx: 14, dy: 20, size: S.small });
+      if (Math.abs(gap.value) >= 0.15) kit.label(g, d, flat, kit.pct(0.01, 2), { dx: 14, dy: 20, size: S.small });
       c.dot(gap.value, fundingRate(gap.value), { role: 'price', r: 5 });
     }
 
@@ -21908,7 +22178,7 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
       const year = F * 1095;
       const items = [
         { label: tr('Funding per 8 hours', 'Фандинг за 8 часов'), value: kit.pct(F, 2) },
-        { label: F >= 0 ? tr('A long of 1 bitcoin pays', 'Лонг на 1 биткоин платит') : tr('A long of 1 bitcoin receives', 'Лонг на 1 биткоин получает'), value: kit.money(pay) },
+        { label: Math.abs(F)<1e-9 ? tr('Payment','Платёж') : F > 0 ? tr('A long of 1 bitcoin pays', 'Лонг на 1 биткоин платит') : tr('A long of 1 bitcoin receives', 'Лонг на 1 биткоин получает'), value: kit.money(pay) },
         { label: tr('As a yearly rate', 'В пересчёте на год'), value: kit.pct(year, Math.abs(year) < 100 ? 2 : 0) },
       ];
       if (narrow) {
@@ -22267,6 +22537,11 @@ body.explainer {font: 19px/1.67 var(--font); letter-spacing: -.012em;}
     d.button({ id: 'shock', label: tr('Shock: −3%', 'Удар: −3%') }, () => { level *= 0.97; });
     d.button({ id: 'reset', label: tr('Reset', 'Сбросить') }, reset);
     times.onChange(reset);
+    d.action('trial', () => {
+      reset();
+      tick = 0;
+      level *= 0.97;
+    });
 
     let longs = [], level = START, now = 0, tick = 0, round = 0, fund = FUND0, gone = 0, hist = [], yLo = 80000, ladderMin = 80000;
     const wig = kit.walk(77, { start: 1, sd: 0.0005, pull: { lo: 0.999, hi: 1.001, to: 1, k: 0.4 }, min: 0.997, max: 1.003 });

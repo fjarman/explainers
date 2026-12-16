@@ -511,7 +511,7 @@ figure.demo {border-block:1px solid var(--ink);padding:14px 0 15px;background:li
 
 <p><a class="act" data-act="hero-pool" data-call="first-swap">Make Ana’s swap</a>. Follow the pink marker up and to the left. Dollars come in, ether goes out. The curve shows how the reserves trade against one another after setting aside the <span class="role-fee">fee</span>. The totals below include it. Try <a class="act" data-act="hero-pool" data-call="large-swap">ten times the payment</a>. Does Ana get ten times the ether?</p>
 
-<p>Go back to the $10,000 purchase. The <span class="role-fee">fee</span> is $30. At the starting price, the ether Ana gets is worth $9,496.59. The remaining $473.41 measures how much extra she paid as her purchase pushed up the price. Who could sell at that higher price?</p>
+<p>Return to <a class="act" data-act="hero-pool" data-call="first-swap">the $10,000 purchase</a>. The pool keeps all $10,000. It sets aside a <span class="role-fee">fee</span> of $30 and uses $9,970 to work out how much ether to send Ana. At the opening price her ether is worth $9,496.59. The other $473.41 is what it cost her to push the price up as she bought. Who could sell at that higher price?</p>
 
 <p>Ana can. <a class="act" data-act="hero-pool" data-call="round-trip">Buy and sell straight back</a>. She gets $9,942.93. The pool has all 100 ETH again, plus $57.07 more than it started with. How did she recover most of that gap?</p>
 
@@ -523,11 +523,11 @@ figure.demo {border-block:1px solid var(--ink);padding:14px 0 15px;background:li
 <h2>Ana meets Ben</h2>
 <p>Ana has <span class="role-usd">$10,000</span> and wants <span class="role-eth">5 ETH</span>. Suppose there’s no exchange to take her order. She has to find someone who wants to make exactly the opposite trade. How many people might she have to ask?</p>
 
-<p>Read each ticket from left to right, from what the person has to what they want. A letter stands for some other good. Look for a ticket that reads exactly backwards from Ana’s. Then <a class="act" data-act="double-coincidence" data-call="many">let two hundred people pass</a> and count the ticks.</p>
+<p>Read each ticket from left to right, from what the person has to what they want. A letter stands for some other good. Look for a ticket that reads exactly backwards from Ana’s. Then <a class="act" data-act="double-coincidence" data-set="kinds=5" data-call="many">let two hundred people pass</a> and count the ticks.</p>
 
 <figure class="demo" data-demo="double-coincidence" data-ratio="16:9"></figure>
 
-<p>Look for the people who have ether. If one of them wants B in return, Ana still can’t trade with that person. She has dollars. Each person in this experiment starts with one of five goods, chosen at random, and wants one of the other four. That makes five times four possible pairs. Only one of those twenty pairs says “give ether, receive dollars”. With <a class="act" data-act="double-coincidence" data-set="kinds=10" data-call="many">ten goods</a> there are ninety pairs, ten times nine, and still only one match.</p>
+<p>Ana offers dollars for ether. A seller who wants B instead of dollars will walk right past her. With five goods, a stranger has five choices for what to offer and four for what to ask for. Only one of those 20 equally likely pairs works for Ana. In a crowd of 200 she can expect about ten matches. Run it again and the count can change.</p><p>Now try <a class="act" data-act="double-coincidence" data-set="kinds=10" data-call="many">ten goods</a>. There are 10 × 9 possible pairs. With just one match in 90, how many people out of 200 would you expect to stop?</p>
 
 <p>Ben finally walks up with the right ticket. Now they have to write a <span class="role-price">price per ETH</span> on it. The upper ruler shows every price Ana would pay, the lower one every price Ben would accept. Move their limits until the two strips touch, then <a class="act" data-act="agree-price" data-set="anamax=1960,benmin=2020">pull them apart</a>.</p>
 
@@ -571,9 +571,9 @@ figure.demo {border-block:1px solid var(--ink);padding:14px 0 15px;background:li
 
 <p>The $2,001 quote applies to just 0.5 ETH. Ana has to pay $2,008 per ETH for the last two. Add up the dollars in all four rows. Buying 5 ETH costs $10,024.50, an average of $2,004.90 per ETH.</p>
 
-<p>What if she can spend only $10,000? She runs out of money partway through the last row and ends up with 4.9878 ETH. To work out what she can afford, Ana needs to know how much is available at each price.</p>
+<p><a class="act" data-act="walk-book" data-set="size=5,busy=false,cap=true">Limit Ana to $10,000</a>. The first three rows buy her 3 ETH for $6,008.50. That leaves $3,991.50. Divide that by the last seller’s price of $2,008 per ETH. She can afford another 1.9878 ETH. Her receipt now shows 4.9878 ETH in all.</p>
 
-<p>The amount on offer near the best price is the book’s <strong>depth</strong>. <a class="act" data-act="walk-book" data-set="busy=true">Switch to a busy book</a>. With 50 ETH at the first price, Ana’s whole purchase fits on one line.</p>
+<p>The amount on offer near the best price is the book’s <strong>depth</strong>. <a class="act" data-act="walk-book" data-set="size=5,busy=true,cap=false">Switch to a busy book</a>. With 50 ETH at the first price, Ana’s whole purchase fits on one line.</p>
 
 <h3>Who keeps the board full?</h3>
 
@@ -611,11 +611,11 @@ figure.demo {border-block:1px solid var(--ink);padding:14px 0 15px;background:li
 
 <p>The 5 ETH on Ana’s screen tell her what the exchange owes her. To move those coins into her own wallet she needs the exchange to sign a withdrawal. Watch the vault when it does. The ether balance finally drops from 24 ETH to 19 ETH.</p>
 
-<p>Give the exchange a hundred customers with 1 ETH each. Remove some ether from the vault and look for a change on the customers’ side. Then <a class="act" data-act="vault-gap" data-call="run">let everyone ask for their coins</a>.</p>
+<p>Give the exchange a hundred customers with 1 ETH each. Remove some ether from the vault and look for a change on the customers’ side. Then <a class="act" data-act="vault-gap" data-set="missing=36,share=false" data-call="run">let everyone ask for their coins</a>.</p>
 
 <figure class="demo" data-demo="vault-gap" data-ratio="16:9"></figure>
 
-<p>The balances looked fine right up to the first unpaid withdrawal. With 36 ETH missing, the first 64 customers get everything and <span class="role-loss">the last 36 get nothing</span>. Start again and <a class="act" data-act="vault-gap" data-set="share=true">cut every balance equally</a>. Now the same shortage reaches every customer, even the first in line.</p>
+<p>The exchange owes 100 ETH and has 64 ETH. If it pays people in order, the first 64 customers get 1 ETH each and <span class="role-loss">the last 36 get nothing</span>. Now <a class="act" data-act="vault-gap" data-set="missing=36,share=true" data-call="run">divide the same 64 ETH equally</a>. Everyone gets 0.64 ETH. The total loss is still 36 ETH. What changed is who bears it.</p>
 
 <p>Bitfinex chose that second approach in 2016. Compare its record with the other three below. The first two exchanges dealt in bitcoin, another digital coin. Where dates are shown, look for the interval between withdrawals stopping and the bankruptcy filing.</p>
 
@@ -643,7 +643,7 @@ figure.demo {border-block:1px solid var(--ink);padding:14px 0 15px;background:li
 
 <p>The shared history of linked blocks is a <strong>blockchain</strong>. Computers follow that history to work out the balances. On Ethereum there’s an opportunity to add a block every twelve seconds. A slot can pass empty. Our clock assumes none do.</p>
 
-<p>A slot opens every twelve seconds in our clock. Why might Ana still have to wait for several blocks? Other transactions are competing for the same space. Each computer keeps pending transactions in its own <strong>mempool</strong>. Someone else may see Ana’s proposed payment there while the <span class="role-chain">chain</span> still shows her old balance. Remember that interval.</p>
+<p>So why might Ana wait through several blocks? At <a class="act" data-act="blocks" data-set="rate=1.5">1.5 arrivals per second</a>, about 18 transactions arrive while one block takes away eight. Watch the queue after each block.</p><p>Each computer keeps its own set of pending transactions, called a <strong>mempool</strong>. While Ana waits, someone else may see what she plans to pay even though the <span class="role-chain">chain</span> still shows her old balance. We’ll see why that matters when she trades.</p>
 
 <h3>Give a program its own balance</h3>
 
@@ -667,7 +667,7 @@ figure.demo {border-block:1px solid var(--ink);padding:14px 0 15px;background:li
 
 <figure class="demo" data-demo="gas-meter" data-ratio="16:9"></figure>
 
-<p>The bars stay put. A plain ether payment takes 21,000 gas. A swap reads and writes several values, so we’ve allowed about 180,000 gas for it. At 20 gwei that comes to $7.20. At 480 gwei, close to the figure recorded on 3 September 2020, the same work costs $172.80. Both conversions use our $2,000 ether price.</p>
+<p>A plain ether payment uses 21,000 gas. We’ve allowed 180,000 gas for a swap, which reads and updates several balances. At <a class="act" data-act="gas-meter" data-set="gwei=20">20 gwei per unit</a> the swap costs 180,000 × 20 = 3,600,000 gwei. That’s 0.0036 ETH, or $7.20 at $2,000 per ETH.</p><p>At 480 gwei, close to the price recorded on 3 September 2020, the same work costs $172.80. The bars stay the same length because the program still does the same work. Doubling Ana’s payment alone wouldn’t double this bill.</p>
 
 <p>A block can hold only so much work. In our simplified queue the highest offers for gas go first. Try to get Ana into the next block, then <a class="act" data-act="gas-bid" data-set="offer=3,busy=60">offer very little in a full queue</a>.</p>
 
@@ -697,7 +697,7 @@ figure.demo {border-block:1px solid var(--ink);padding:14px 0 15px;background:li
 
 <figure class="demo" data-demo="requote-bill" data-ratio="16:9"></figure>
 
-<p>At 20 gwei Ben pays $8 to cancel one order and submit its replacement. Do that every thirteen seconds for a full day and the bill comes to about $53,000, assuming ether costs $2,000. An exchange using its own private table pays no gas to edit it.</p>
+<p>Each cancellation uses 100,000 gas in our model, and so does each new order. At 20 gwei and $2,000 per ETH that’s $4 twice. Replacing an order <a class="act" data-act="requote-bill" data-set="every=1,gwei=20">every block</a> costs Ben $8 roughly 6,646 times a day, or about $53,000.</p><p>Try <a class="act" data-act="requote-bill" data-set="every=5,gwei=20">once every five blocks</a>. The bill falls to a fifth, but Ben may leave a price on display for 65 seconds. An exchange that keeps its own private table pays no gas to edit it.</p>
 
 <p>Ben could update his price once every five blocks. That would cut the bill, but how much could he lose on trades made at an outdated price?</p>
 
@@ -737,7 +737,7 @@ figure.demo {border-block:1px solid var(--ink);padding:14px 0 15px;background:li
 
 <p>The first ten tickets cost $5.12. The next strip is just as wide because you bought ten again. It’s taller because the dealer raised the price after each sale. The area of the strip tells you the total cost. Sell the second ten back and you retrace the same strip, recovering exactly what you paid for them. A program that sets prices and trades by a rule like this is an <strong>automated market maker</strong>.</p>
 
-<p>Hold the purchase at fifty tickets. Change the dealer’s depth number <a class="act" data-act="lmsr-depth" data-set="b=300">to 300</a> and then <a class="act" data-act="lmsr-depth" data-set="b=20">to 20</a>. Watch the purse beside the chart.</p>
+<p>Hold the purchase at fifty tickets. Change the dealer’s depth number <a class="act" data-act="lmsr-depth" data-set="size=50,b=300">to 300</a> and then <a class="act" data-act="lmsr-depth" data-set="size=50,b=20">to 20</a>. Watch the purse beside the chart.</p>
 
 <figure class="demo" data-demo="lmsr-depth" data-ratio="16:9"></figure>
 
@@ -767,7 +767,7 @@ figure.demo {border-block:1px solid var(--ink);padding:14px 0 15px;background:li
 
 <p>Each pair on this route contains Bancor’s own token, BNT. Ana buys it only to sell it again. Critics Emin Gün Sirer and Phil Daian pointed out in 2017 that ether could play that part.</p>
 
-<p>Both designs also ask Ethereum to work out fractional powers, and Hanson’s needs a logarithm. Its machine has no instruction for either. Could a contract trade the two tokens Ana cares about directly, using just the arithmetic it already knows?</p>
+<p>There’s a cost to running these rules on Ethereum. Bancor’s formula can raise a number to a fractional power. Hanson’s uses exponentials and a logarithm. Ethereum has to build those operations out of simpler instructions. Could a contract trade Ana’s two tokens directly with just multiplication and division to work out the exchange rate?</p>
 </section>
 <section id="07-product">
 <h2>Why multiply the reserves?</h2>
@@ -791,13 +791,13 @@ figure.demo {border-block:1px solid var(--ink);padding:14px 0 15px;background:li
 
 <h3>Trade width for height</h3>
 
-<p>An idea from the prediction-market company Gnosis takes us back to the chart of balances. Draw a rectangle from zero to the pool’s point. Its width is 100 ETH and its height is 200,000 USDC. Drag the corner left until the width is 50 ETH. Watch the two hatched strips.</p>
+<p>The prediction-market company Gnosis suggested a different rule. Go back to the chart of balances. The pool’s 100 ETH give a rectangle its width. Its 200,000 USDC give it height. <a class="act" data-act="rectangle" data-set="eth=50">Take half the ether out</a>. To keep the same area, how tall does the rectangle have to be?</p>
 
 <figure class="demo" data-demo="rectangle" data-ratio="4:3"></figure>
 
 <p>Cut the width in half and the height doubles. The area lost at the right reappears above. Every point on the curve gives the same area, 20,000,000. If either reserve ever reached zero, the area would be zero too. That’s why neither end of the curve meets an axis.</p>
 
-<p>This is the <strong>product rule</strong>, also called <strong>constant product</strong>. In the equation x × y = k, x is the amount of ether, y the amount of USDC and k the fixed area. For a tiny trade before fees, the price in dollars per ETH is y ÷ x.</p>
+<p>This is the <strong>product rule</strong>, also called <strong>constant product</strong>. In x × y = k, x is the ether, y is the USDC and k is the area.</p><p>Why does dividing y by x give us a price? <a class="act" data-act="rectangle" data-set="eth=99">Take out just 1 ETH</a>. The strip you cut off is 1 wide and 200,000 high. The new strip across the top has to replace all that area across a width of 99. Its height is 200,000 ÷ 99, about $2,020.20. That’s what the buyer pays.</p><p>Take a much smaller slice and the remaining width is almost 100. The price per ETH approaches 200,000 ÷ 100, or $2,000. This is where the reserve ratio y ÷ x comes from. We’ve left out fees.</p>
 
 <p>Initially 200,000 divided by 100 gives $2,000. Cut the ether reserve in half. To keep the area fixed, the dollar reserve doubles to 400,000. Now divide 400,000 by 50. The price has quadrupled to $8,000.</p>
 
@@ -855,7 +855,7 @@ figure.demo {border-block:1px solid var(--ink);padding:14px 0 15px;background:li
 
 <figure class="demo" data-demo="two-prices" data-ratio="16:9"></figure>
 
-<p>The opening price of $2,000 is the <strong>spot price</strong>, the reserve ratio before fees. The closing price is $2,204.69. Ana paid an average of $2,106.02 per ETH, including the fee.</p>
+<p>At <a class="act" data-act="two-prices" data-set="pay=10000">the original $10,000</a>, the <strong>spot price</strong> starts at $2,000 per ETH and ends at $2,204.69. Each short line describes a tiny trade at that point, before fees. The long line covers Ana’s entire trade. For every 4.7483 ETH that left the pool, $10,000 went in, fee included. That gives an average of $2,106.02 per ETH using the unrounded amounts.</p>
 
 <p>Where did Ana’s $10,000 go? The fee was $30. At the opening price of $2,000 per ETH, the ether she received was worth $9,496.59. Use the full ETH amount before rounding for this calculation.</p>
 
@@ -895,13 +895,13 @@ figure.demo {border-block:1px solid var(--ink);padding:14px 0 15px;background:li
 
 <h3>The wait after signing</h3>
 
-<p>Ana signs for a minimum amount of ETH. Her transaction waits in the mempool. Let <a class="act" data-act="min-out" data-set="other=4000">another buyer go first</a> and compare the new result with that minimum.</p>
+<p>Ana signs for a minimum amount of ETH. Her transaction waits in the mempool. Let <a class="act" data-act="min-out" data-set="other=4000,tol=0.5">another buyer go first</a> and compare the new result with that minimum.</p>
 
 <figure class="demo" data-demo="min-out" data-ratio="16:9"></figure>
 
-<p>The other buyer moved the price. If the output falls below the minimum, the contract <span class="role-loss">cancels Ana’s swap</span>. She keeps her USDC and pays gas for the attempt.</p>
+<p>The buyer takes ether out of the pool before Ana gets there. The pool can now offer her less than her minimum, so the contract <span class="role-loss">cancels Ana’s swap</span>. She keeps her USDC and pays gas for the attempt.</p><p>What if the first trader <a class="act" data-act="min-out" data-set="other=-4000,tol=0.5">sells 2 ETH instead</a>? There’s now more ether to buy. Ana gets more than she was quoted. Her minimum is a floor. It doesn’t cap what she can receive.</p>
 
-<p>Her original quote already allowed for her own size. The change while she waited is <strong>slippage</strong>. The amount she’s willing to accept is her <strong>tolerance</strong>. Try changing it. A tighter limit leaves less room for the price to move before the transaction fails.</p>
+<p>Ana’s own price impact was already in the quote. The difference between that quote and what she can get when her turn comes is <strong>slippage</strong>. Her <strong>tolerance</strong> is the largest drop she’ll accept. Try tightening it and see which trades still go through.</p>
 
 <p>The pool knows every change in its reserves. How could it know that ether just got more expensive somewhere else?</p>
 </section>
@@ -933,13 +933,13 @@ figure.demo {border-block:1px solid var(--ink);padding:14px 0 15px;background:li
 
 <p>With arbitrage, the pool follows each move a little late. Without it, the pool stays where the last swap left it and <span class="role-loss">the gap</span> can grow. For widely traded tokens, studies often find that large exchanges with order books lead these changes.</p>
 
-<p>Restore the 0.3% fee. Nudge the outside price a few dollars, then <a class="act" data-act="fee-band" data-set="outside=2100">move it to $2,100</a>. Widen the fee and watch the shaded band.</p>
+<p>Restore the 0.3% fee. Nudge the outside price a few dollars, then <a class="act" data-act="fee-band" data-set="outside=2100,fee=0.3">move it to $2,100</a>. Widen the fee and watch the shaded band.</p>
 
 <figure class="demo" data-demo="fee-band" data-ratio="16:9"></figure>
 
 <p>Why does the pool stop short of $2,100? Each purchase costs Dee a fee. Once the price in the pool reaches $2,093.84, the remaining gap no longer pays for another purchase. Dee has earned $107.57 before gas.</p>
 
-<p>The shaded band marks all the outside prices at which trading in either direction would earn nothing after fees. For a pool quoting $2,000 that band runs from $1,994 to about $2,006.02. It moves whenever the pool price changes.</p>
+<p>Bring the <a class="act" data-act="fee-band" data-set="outside=2000,fee=0.3">outside price back to $2,000</a>. Imagine Dee selling a tiny bit of ether to the pool. After the fee she gets the equivalent of $2,000 × 0.997 = $1,994 per ETH. She needs a cheaper source to make money.</p><p>Buying goes the other way. Only 99.7% of her payment buys ether, so she has to spend $2,000 ÷ 0.997, about $2,006.02 per ETH. Between those two prices neither direction pays. The shaded band moves with the pool price.</p>
 
 <h3>The other side of Dee’s receipt</h3>
 
@@ -955,7 +955,7 @@ figure.demo {border-block:1px solid var(--ink);padding:14px 0 15px;background:li
 
 <h3>The first deposit sets a price</h3>
 
-<p>Ben has 100 <span class="role-eth">ETH</span> and 200,000 <span class="role-usd">USDC</span>. Try depositing all of it. Now <a class="act" data-act="first-deposit" data-set="usd=150000">leave $50,000 in his wallet</a> and watch Dee. We’ll omit fees for this experiment.</p>
+<p>Ben has 100 <span class="role-eth">ETH</span> and 200,000 <span class="role-usd">USDC</span>. Try depositing all of it. Now <a class="act" data-act="first-deposit" data-set="eth=100,usd=150000">leave $50,000 in his wallet</a> and watch Dee. We’ll omit fees for this experiment.</p>
 
 <figure class="demo" data-demo="first-deposit" data-ratio="16:9"></figure>
 
@@ -975,7 +975,7 @@ figure.demo {border-block:1px solid var(--ink);padding:14px 0 15px;background:li
 
 <figure class="demo" data-demo="shares" data-ratio="16:9"></figure>
 
-<p>Why does Cal get only a fifth of the pool if he deposited a quarter as much as Ben? In this example we count shares the way Uniswap’s first version did. Ben’s first deposit gave him 100 shares. Cal receives 25 new shares. He owns 25 out of the new total of 125.</p>
+<p>Cal added a quarter as much as Ben. Does he own a quarter of the pool? Here we count shares as Uniswap’s first version did. Ben has 100 shares. The pool issues 25 new shares to Cal. The first fraction, 25 ÷ 100, compares Cal’s deposit with Ben’s. Ownership compares Cal’s 25 with the 125 shares they now hold together. His share is one fifth.</p>
 
 <p>Cal gets a fifth of each reserve as it stands when he leaves. That comes to 23.93 ETH and 52,488 USDC. His fraction stayed steady through every swap even as the quantities behind it changed.</p>
 
@@ -991,7 +991,7 @@ figure.demo {border-block:1px solid var(--ink);padding:14px 0 15px;background:li
 
 <figure class="demo" data-demo="fee-income" data-ratio="16:9"></figure>
 
-<p>Suppose customers trade a tenth of the pool’s value each day. At 0.3% per swap they pay fees worth 0.03% of the pool each day. Repeat that day 365 times and you get about 11% of the pool’s value in gross fees.</p>
+<p>Try <a class="act" data-act="fee-income" data-set="pool=0.4,volume=0.04">a $400,000 pool with $40,000 of daily trades</a>. Traders pay 0.3% of $40,000, or $120 per day. Over 365 identical days that’s $43,800 in fees, about 11% of the starting pool. We still have to work out what happened to the coins Ben deposited.</p>
 
 <p>That estimate assumes prices and trading activity stay the same. It also counts any fees the protocol might keep. We’ll see later how much that leaves for Ben.</p>
 
@@ -1035,13 +1035,17 @@ figure.demo {border-block:1px solid var(--ink);padding:14px 0 15px;background:li
 
 <figure class="demo" data-demo="round-trip" data-ratio="2:1"></figure>
 
-<p>Back at $2,000 the reserves match the original wallet again. This is why the shortfall became known as <strong>impermanent loss</strong>. The price might never return. <a class="act" data-act="round-trip" data-set="t=50" data-call="out">Withdraw at the peak</a> and the chart freezes the comparison at the moment of withdrawal. The coins Ben takes home can still change in value.</p>
+<p>Back at $2,000 the reserves match the original wallet again. This is why the shortfall became known as <strong>impermanent loss</strong>. The price might never return. <a class="act" data-act="round-trip" data-set="fees=false,t=50" data-call="out">Withdraw at the peak</a> and the chart freezes the comparison at the moment of withdrawal. The coins Ben takes home can still change in value.</p>
 
 <p><a class="act" data-act="round-trip" data-call="reset">Start again</a> and <a class="act" data-act="round-trip" data-set="fees=true,t=100">count fees for the whole trip</a>. Here we assume fees add 3% to the pool over the trip, building evenly. That puts Ben ahead at the end.</p>
 
 <p>What about Dee? Take a smaller trip from $2,000 to $2,100 and back, without fees. Arbitrageurs earned about $122 going up and $119 coming down. Ben finished level with the wallet. How can both be true?</p>
 
-<p>Compare Ben with someone who trades exactly the same quantities as the pool at the same times, but always gets the current market price. That trader sells 2.41 ETH at $2,100 and buys it back at $2,000. The $100 difference on each ether earns the trader $241.</p>
+<p>Add a third person to the comparison. Every time the pool trades, this person trades the same quantity at the current market price. The row marked “Market” shows what they own. As the price rises, check that they and the pool have the same ETH balance. Who has more cash?</p>
+
+<figure class="demo" data-demo="same-holdings" data-ratio="16:9"></figure>
+
+<p>At $2,100 both sold about 2.41 ETH. The pool took in $4,939. The other seller got $5,061. Now <a class="act" data-act="same-holdings" data-set="peak=2100,leg=Back">bring the price back to $2,000</a>. The second seller can buy back the same ether for $100 less per ETH than they sold it for. They finish with all 100 ETH and an extra $241.</p>
 
 <p>That’s how much Ben gave up by trading at outdated prices. Every profitable arbitrage adds to that cost. Comparing Ben with a wallet that never traded misses it entirely on this round trip.</p>
 
@@ -1087,7 +1091,7 @@ figure.demo {border-block:1px solid var(--ink);padding:14px 0 15px;background:li
 
 <figure class="demo" data-demo="eth-hub" data-ratio="16:9"></figure>
 
-<p>Ana pays 30 USDC in fees to the first pool. It sends her ether straight to the second pool, which takes another fee of about 0.0142 ETH. Her order also moves the price in each pool. She gets 452.01 TKN. A single swap in a direct pool of the same depth would have given her 474.83 TKN.</p>
+<p>Follow <a class="act" data-act="eth-hub" data-set="pay=10000">the 10,000 USDC payment</a>. The first pool takes a fee of 30 USDC. It sends 4.7483 ETH to the second pool. That pool takes its 0.3% from the ether it receives, about 0.0142 ETH. Ana never needs to hold the ether herself.</p><p>She gets 452.01 TKN. A direct pool of the same depth would give her 474.83 TKN. Could the second fee alone explain a gap of almost 23 tokens? At the opening prices, 0.0142 ETH is worth about $28, or 1.4 TKN. She also pushed the price up twice.</p>
 
 <p>Both swaps fit in one transaction. What would change if the factory could make a USDC–TKN pool too?</p>
 </section>
@@ -1103,7 +1107,11 @@ figure.demo {border-block:1px solid var(--ink);padding:14px 0 15px;background:li
 
 <p>For $1,000, Ana gets 49.69 TKN through ether and 47.48 directly. The two deeper pools barely move in price. That saving more than covers the extra fee. At $20, price impact is tiny even in the small pool, and paying just one fee wins.</p>
 
-<p>The sequence of pools Ana uses is her <strong>route</strong>. A program can ask how much ether the first pool would give her, then work out how many TKN the second would give her for that ether. Each pool handles only its own swap. Before Ana signs, the program can compare the result with a direct quote. We’ve left out gas costs, which can vary by route too.</p>
+<p>The sequence of pools is Ana’s <strong>route</strong>. A program can take the ETH quote from the first pool, put that amount into the second and compare the result with the direct quote. Here the routes have no pools in common. What if Ana spends a little in the small pool while its price is still good, then sends the rest through ether?</p><p>Try a $100 payment. At the left edge all $100 go through ether. At the right edge all $100 go directly to TKN. The dashed line marks the better of those two quotes. Can you beat it somewhere in between?</p>
+
+<figure class="demo" data-demo="split-route" data-ratio="16:9"></figure>
+
+<p><a class="act" data-act="split-route" data-set="budget=100,direct=30">Send $30 directly and $70 through ether</a>. Ana gets 4.97226 TKN, about 0.00229 TKN more than the best single route. At $20 per token that’s less than five cents. Even a small extra gas bill could eat up the saving. Try <a class="act" data-act="split-route" data-set="budget=20" data-call="find">the best split for $20</a>. How much goes through ether now?</p>
 
 <h3>How long was ether worth $4,000?</h3>
 
@@ -1169,13 +1177,13 @@ figure.demo {border-block:1px solid var(--ink);padding:14px 0 15px;background:li
 
 <p>Eve bought first, so the price was higher by the time Ana bought. Eve sold afterwards. The pool applied the same rule to all three trades.</p>
 
-<p>To measure Ana’s loss, take the difference between her quoted and actual ETH amounts and value it at $2,000 per ETH. Ana got <span class="role-loss">about $95 less ether</span> than quoted. To find Eve’s gain, subtract her purchase cost from her sale proceeds. Those trades took place at the pool’s changing prices, giving her $98.15 before gas and the cost of her places in the block.</p>
+<p>Ana expected 4.7483 ETH and got 4.7008. The difference is about 0.0475 ETH. Value it at the original $2,000 per ETH and she received <span class="role-loss">about $95 less ether</span> than quoted.</p><p>Why does Eve’s receipt show $98.15? That figure comes from subtracting what she actually paid from what she actually received, before gas and the cost of her places in the block. We valued Ana’s missing ether at one fixed price. Eve bought and sold along a curve where the price kept changing.</p>
 
 <p>This sequence is called a <strong>sandwich</strong>. The replay uses a case where the result lands exactly on Ana’s minimum. Move her tolerance, then <a class="act" data-act="tolerance" data-set="tol=0.3,drift=0.6">let an ordinary trade move the price first</a>.</p>
 
 <figure class="demo" data-demo="tolerance" data-ratio="16:9"></figure>
 
-<p>Ana can set her minimum closer to the quote. But even an ordinary purchase by another customer can then push what she’d get below her minimum. In that case Ana keeps her USDC and gets no ether. She still pays for the gas it took to check her swap.</p>
+<p>Ana allowed a drop of 0.3%. An ordinary purchase moved the quote by 0.6%, enough to cancel her swap. She keeps her USDC and still pays gas. The receipt tells her that the minimum mattered. To know why the price moved, she’d have to look at the trades around hers.</p>
 
 <p>The two extra trades each pay a fee. Change the size of Ana’s swap, <a class="act" data-act="worth-it" data-set="depth=30">increase the depth</a> and vary the cost of getting a place. Watch where the result crosses zero.</p>
 
@@ -1205,7 +1213,7 @@ figure.demo {border-block:1px solid var(--ink);padding:14px 0 15px;background:li
 
 <figure class="demo" data-demo="range" data-ratio="16:9"></figure>
 
-<p>Between $1,800 and $2,222, Ben’s $400,000 gives the same depth as about $7.8 million spread over all prices. That’s 19.5 times the depth per dollar. Between $1,980 and $2,020 the multiple is nearly 200. It measures how little a swap moves the price inside the range. It says nothing about how long the price will stay there.</p>
+<p>Start with <a class="act" data-act="range" data-set="width=1.111">the range from $1,800 to about $2,222</a>. A full-range pool uses only 5.13 cents of each dollar for trades in that interval. Ben puts the entire dollar there. Divide $1 by $0.0513 and you get about 19.5. His $400,000 can therefore match the depth of roughly $7.8 million spread over all prices.</p><p>That $7.8 million is a comparison. Ben can withdraw only the coins in his position and the fees he earns. Between $1,980 and $2,020 the depth per dollar rises to nearly 200 times the full-range figure. How far can the price move before Ben stops earning fees?</p>
 
 <p>This is <strong>concentrated liquidity</strong>. The deposit and its range form a <strong>position</strong>. To see where the extra depth comes from, start with the large pool. Follow its curve as it slides, then move the price.</p>
 
@@ -1245,7 +1253,11 @@ figure.demo {border-block:1px solid var(--ink);padding:14px 0 15px;background:li
 
 <p>Think of the swap as two purchases. Up to $2,020 both positions sell ether. B supplies four fifths of the depth, so it earns four fifths of the <span class="role-fee">fee</span> on that first purchase.</p>
 
-<p>At $2,020 B runs out of ether. A handles the second purchase alone and earns all of its fee. Only about a quarter of the original payment remains to spend, yet it moves the price further than the first three quarters did.</p>
+<p>At $2,020 B runs out of ether. A handles the rest alone. The last quarter of the payment moves the price further than the first three quarters did. Does B still earn four fifths of the $450 fee?</p><p><a class="act" data-act="fee-by-range" data-call="boundary">Stop when the price hits $2,020</a>. Read B’s earnings, then increase the payment. Watch which strip keeps growing.</p>
+
+<figure class="demo" data-demo="fee-by-range" data-ratio="16:9"></figure>
+
+<p>They share the fee on the first $111,861 or so. B earns 80% of 0.3% of that amount, about $268.47. At <a class="act" data-act="fee-by-range" data-set="amount=150000">$150,000</a>, A has earned $181.53. At <a class="act" data-act="fee-by-range" data-set="amount=200000">$200,000</a>, A gets another $150. B still has $268.47.</p>
 
 <p>Ben can add depth by narrowing his range. What does that cost him? Move the price, then narrow the range and compare both positions with the same wallet. The curves leave fees out.</p>
 
@@ -1315,7 +1327,7 @@ figure.demo {border-block:1px solid var(--ink);padding:14px 0 15px;background:li
 
 <figure class="demo" data-demo="weights" data-ratio="16:9"></figure>
 
-<p>Set the weight of <span class="role-eth">ether</span> to 80%. Both the pool and the comparison wallet now start with 80% of their value in ether. When ether doubles in price, the pool ends up about 3.3% behind that wallet.</p>
+<p>Here 80% means a share of the <em>value</em>. At <a class="act" data-act="weights" data-set="weight=80,move=2">an 80% weight for ether</a>, both the wallet and the pool start with $320,000 in <span class="role-eth">ether</span> and $80,000 in dollars. Double the price and look at the wallet. Its ether is now worth $640,000 out of $720,000, almost 89%.</p><p>As traders buy ether from the pool, they leave dollars behind. When the pool price catches up, ether again accounts for 80% of its value. The pool has sold some of the asset that rose in price. It finishes about 3.3% behind the wallet.</p>
 
 <p>Switch to 50/50 and the gap grows to about 5.7%. Notice that you’ve changed the starting wallet as well as the pool. Leaving more of the pool’s money in ether also means fewer dollars available for swaps.</p>
 
@@ -1339,7 +1351,7 @@ figure.demo {border-block:1px solid var(--ink);padding:14px 0 15px;background:li
 
 <p>In the v3 example the first pool sends 2,000 USDC to the router. The router sends those same 2,000 USDC to the second pool.</p>
 
-<p>In v4 the manager records that the router should receive 2,000 USDC from the first swap and pay 2,000 USDC for the second. The router’s final balance in USDC is zero, so there’s no USDC to transfer. Only the incoming ether and the outgoing DAI have to move. Here we treat wrapped ether like ether and ignore the cost of wrapping it.</p>
+<p>In v4, read the manager’s record from the router’s side. After the first swap it can collect 2,000 USDC. The second swap obliges it to pay 2,000 USDC. Add the entries, +2,000 and −2,000. They cancel. Only the incoming ether and outgoing DAI have to move. We treat wrapped ether like ether and ignore the cost of wrapping it.</p>
 
 <p>This is <strong>flash accounting</strong>. During an operation the manager keeps track of what each participant owes or can claim in each token. Any outstanding balance at the end of the operation causes the transaction to revert.</p>
 
@@ -1369,7 +1381,7 @@ figure.demo {border-block:1px solid var(--ink);padding:14px 0 15px;background:li
 
 <h3>Who gets the $30?</h3>
 
-<p>The first receipt showed the total swap fee. Ben wants to know his share. In v2 compare the protocol fee <a class="act" data-act="fee-switch" data-set="when=before">switched off</a> and <a class="act" data-act="fee-switch" data-set="when=after">switched on</a>. Then change the v3 fee tier.</p>
+<p>The first receipt showed the total swap fee. Ben wants to know his share. In v2 compare the protocol fee <a class="act" data-act="fee-switch" data-set="pool=v2,when=before">switched off</a> and <a class="act" data-act="fee-switch" data-set="pool=v2,when=after">switched on</a>. Then change the v3 fee tier.</p>
 
 <figure class="demo" data-demo="fee-switch" data-ratio="5:2"></figure>
 
@@ -1393,7 +1405,7 @@ figure.demo {border-block:1px solid var(--ink);padding:14px 0 15px;background:li
 
 <figure class="demo" data-demo="receipt-audit" data-ratio="16:9"></figure>
 
-<p>She gets 4.7619 ETH. Her own purchase still raises the price. Now restore the <span class="role-fee">fee</span> and <a class="act" data-act="receipt-audit" data-set="fee=true,depth=100,pay=10000,back=false">multiply both reserves by 100</a>. The pink strip nearly vanishes. Price impact falls from $473.41 to about $4.97. The fee stays at $30.</p>
+<p>She gets 4.7619 ETH. Her own purchase still raises the price. Now restore the <span class="role-fee">fee</span> and <a class="act" data-act="receipt-audit" data-set="fee=true,depth=100,pay=10000,back=false">multiply both reserves by 100</a>. The pink strip nearly vanishes. Price impact falls from $473.41 to about $4.97. The fee stays at $30. We can now express the original gap in ether. At $2,000 per ETH the $30 fee is worth 0.015 ETH and the $473.41 price impact is worth about 0.2367 ETH. Subtract both from the 5 ETH Ana expected. There’s her 4.7483 ETH.</p>
 
 <p>Now <a class="act" data-act="receipt-audit" data-set="fee=true,depth=1,pay=10000,back=true">sell the ether back to the original pool</a>. Compare two copies of that pool just after Ana’s purchase. In the first, Ana sells immediately. In the second, someone else sells exactly as much ether just before her. Ignore gas.</p>
 
@@ -1403,6 +1415,8 @@ figure.demo {border-block:1px solid var(--ink);padding:14px 0 15px;background:li
 </section>
 <section id="19-further-reading">
 <h2>Further reading</h2>
+<p>To check Ana’s quote, start with swaps. To check Ben’s share, read the v3 worked example on concentrated liquidity. The v2 white paper explains how the earlier pool computed prices.</p>
+
 <h3>Check the mechanics</h3>
 
 <ul>
@@ -5259,20 +5273,32 @@ STYLE (follow it to the letter)
   Explainer.demo('walk-book', (d) => {
     const THIN = E.TOY_BOOK.asks;
     const BUSY = [0, 1, 2, 3, 4, 5].map((k) => [2000.5 + 0.5 * k, 50]);
-    const size = d.slider({ id: 'size', label: tr('Ether Ana buys', 'Сколько эфира покупает Ана'), min: 0.1, max: 12, value: 5, step: 0.1, role: 'eth', format: (v) => fmt.eth(v, 1) });
+    const size = d.slider({ id: 'size', label: tr('ETH requested', 'Заявка в ETH'), min: 0.1, max: 12, value: 5, step: 0.1, role: 'eth', format: (v) => fmt.eth(v, 1) });
     const busy = d.toggle({ id: 'busy', label: tr('A busy book', 'Оживлённая книга'), value: false });
 
+    const cap=d.toggle({id:'cap',label:tr('Spend at most $10,000','Потратить до $10 000'),value:false});
     function walk() {
       const lv = busy.value ? BUSY : THIN;
       const b = E.book();
       for (const [p, q] of lv) b.add({ side: 'sell', price: p, qty: q, who: 'book' });
-      const res = b.add({ side: 'buy', price: null, qty: size.value, who: 'ana' });
+      let money=10000,affordable=0;
+      for(const [p,q] of lv){
+        const units=Math.min(q,Math.max(0,money)/p);
+        affordable+=units;
+        money-=units*p;
+      }
+      const qty=cap.value?Math.min(size.value,affordable):size.value;
+      const res = b.add({ side: 'buy', price: null, qty, who: 'ana' });
       return { lv, res, best: lv[0][0] };
     }
 
     function note(w) {
       const { res, best } = w;
       const k = busy.value ? 2 : 0;
+      if(cap.value&&res.filled<size.value-1e-8){
+        const last=res.fills.at(-1);
+        return tr('Last row · ','Последняя строка · ')+usd(last.qty*last.price,2)+' ÷ '+usd(last.price,2)+' = '+fmt.eth(last.qty,4)+tr('. The rest of the order exceeds the budget.', '. На остальную часть заявки денег уже нет.');
+      }
       const extra = res.cost - best * res.filled;
       let s = tr('Best price on show ', 'Лучшая цена в книге ') + usd(best, k) + ' · ' + tr('Ana’s average ', 'средняя цена Аны ') + usd(res.avg, 2) + ' · ';
       if (extra < 0.005) s += tr('every ether at the best price', 'весь эфир по лучшей цене');
@@ -5294,7 +5320,7 @@ STYLE (follow it to the letter)
       const size = d.w < 690 ? 12 : 14;
       const label = (text, x, y, align, color, weight = 400, f = size) =>
         kit.text(g, d, text, x, y, { align, size: f, color, weight, baseline: 'middle' });
-      const left = d.w < 690 ? 0.25 : 0.22, right = narrow ? 0.53 : 0.57;
+      const left = d.w < 690 ? 0.25 : 0.22, right = narrow ? 0.502 : 0.57;
       label(tr('Per ETH', 'За ETH'), x, head - 4, 'left', 'ink-2');
       label(tr('On offer', 'В продаже'), col(left), head - 4, 'left', 'eth');
       label(tr('Bought', 'Взяла'), col(0.715), head - 4, 'right', 'price');
@@ -5306,7 +5332,7 @@ STYLE (follow it to the letter)
         const [p, q] = w.lv[i], n = taken.get(p) || 0;
         const price = usd(p, k), cy = y + step / 2;
         label(price, x, cy, 'left', n ? 'ink' : 'muted', n ? 600 : 400);
-        label(n ? num(n, 1) : '—', col(0.715), cy, 'right', n ? 'price' : 'muted', 600);
+        label(n ? num(n, Math.abs(n*10-Math.round(n*10))>.00001?4:1) : '—', col(0.715), cy, 'right', n ? 'price' : 'muted', 600);
         label(n ? usd(p * n, 2) : '—', end, cy, 'right', n ? 'ink' : 'muted', n ? 600 : 400);
         const bar = col(right) - col(left), max = busy.value ? 50 : 4;
         const bh = Math.min(step * 0.54, 29), by = cy - bh / 2;
@@ -5321,7 +5347,7 @@ STYLE (follow it to the letter)
       }
       const y = foot + (narrow ? 21 : 34);
       label(tr('Total', 'Итого'), x, y, 'left', 'ink', 600, narrow ? 14 : 19);
-      label(fmt.eth(w.res.filled, 1), col(0.6), y, 'right', 'price', 600, narrow ? 15 : 20);
+      label(fmt.eth(w.res.filled, cap.value?4:1), col(0.6), y, 'right', 'price', 600, narrow ? 13 : 20);
       label(usd(total, 2), end, y, 'right', 'ink', 600, narrow ? 16 : 23);
     });
   });
@@ -10673,8 +10699,8 @@ STYLE (follow it to the letter)
   // D4, D5, D6, D23: minimum = quote × (1 − tolerance); below it the whole transaction is undone.
   Explainer.demo('min-out', (d) => {
     const other = d.slider({
-      id: 'other', label: tr('The other swap pays in', 'Чужой обмен вносит'), min: -20000, max: 20000, value: 500, step: 500,
-      format: (v) => fmt.usd(v),
+      id: 'other', label: tr('First trade', 'Первая сделка'), min: -20000, max: 20000, value: 500, step: 500,
+      format: (v) => v<0?tr('Sell ','Продать ')+fmt.eth(-v/2000,2):v>0?tr('Spend ','Внести ')+fmt.usd(v):tr('None','Нет'),
     });
     const tol = d.slider({
       id: 'tol', label: tr('Ana accepts less by (%)', 'Ана примет меньше на (%)'), min: 0.1, max: 5, value: 0.5, step: 0.1,
@@ -10694,7 +10720,7 @@ STYLE (follow it to the letter)
       const p3 = p2.clone();
       if (ok) p3.payY(PAY);
 
-      const narrow = kit.narrow(d);
+      const narrow = d.w < 640;
       const gap = narrow ? 8 : 44;
       const panels = kit.cols(kit.inset(kit.stage(d), narrow ? 4 : 12, 6, narrow ? 4 : 12, 6), [1, 1, 1], gap);
       const pw = panels[0].w;
@@ -10704,8 +10730,8 @@ STYLE (follow it to the letter)
       const hs = narrow ? 12 : 13, hl = narrow ? 15 : 17;
       const headH = Math.max(...heads.map((h) => kit.wrap(g, d, h, pw, hs, 600).length)) * hl;
       // top to bottom: header, tag, vessel, counts, chip, readings; the column is centred in the stage
-      const vw = narrow ? Math.min(pw - 8, 96) : Math.min(pw * 0.72, 200);
-      const vh = narrow ? 56 : Math.min(vw * 0.8, d.h * 0.32);
+      const vw = narrow ? Math.min(pw - 8, 124) : Math.min(pw - 12, 200);
+      const vh = narrow ? Math.min(90, d.h * 0.2) : Math.min(vw * 0.74, d.h * 0.29);
       const chipH = narrow ? 36 : 50;
       const below = narrow ? 10 + chipH + 56 : 40 + chipH + 100;
       const total = headH + 50 + vh + below;
@@ -10743,8 +10769,10 @@ STYLE (follow it to the letter)
       const lo = quote * 0.93, hi = quote * 1.035;
       const gx = b3.x + (narrow ? 4 : 12), gw = b3.w - (narrow ? 8 : 24), gy = chipY + chipH + (narrow ? 26 : 42);
       const fx = (v) => gx + clamp((v - lo) / (hi - lo), 0, 1) * gw;
-      if (!narrow) kit.text(g, d, tr('the pool can give', 'пул может дать'), gx, gy - 12, { size: 12 });
-      kit.text(g, d, narrow ? num(can, 4) : fmt.eth(can), narrow ? gx + gw / 2 : gx + gw, gy - 12, { size: narrow ? 12 : 14, weight: 600, align: narrow ? 'center' : 'right', color: ok ? 'ink' : 'red' });
+      const offer = tr('the pool can give', 'пул может дать');
+      const full = !narrow && kit.measure(g,d,offer,12) + kit.measure(g,d,fmt.eth(can),14,600) + 8 < gw;
+      if (full) kit.text(g,d,offer,gx,gy-12,{size:12});
+      kit.text(g, d, pw < 125 ? num(can, 4) : fmt.eth(can), full ? gx + gw : gx + gw / 2, gy - 12, { size: narrow ? 12 : 14, weight: 600, align: full ? 'right' : 'center', color: ok ? 'ink' : 'red' });
       kit.box(g, d, { x: gx, y: gy - S.bar / 2, w: gw, h: S.bar, r: S.bar / 2 }, { role: 'ink-2', alpha: 0.1, line: 0 });
       kit.box(g, d, { x: gx, y: gy - S.bar / 2, w: Math.max(S.bar, fx(can) - gx), h: S.bar, r: S.bar / 2 }, { role: ok ? 'eth' : 'loss', alpha: 0.55, line: S.thin });
       kit.line(g, d, [[fx(least), gy - 9], [fx(least), gy + 9]], { color: 'ink', width: S.line, cap: 'butt' });
@@ -10753,10 +10781,9 @@ STYLE (follow it to the letter)
       if (ok) kit.text(g, d, tr('goes through', 'проходит'), rc, ry, { size: 13, weight: 600, align: 'center' });
       else {
         kit.text(g, d, tr('cancelled', 'отменён'), rc, ry, { size: 13, weight: 600, color: 'red', align: 'center' });
-        if (!narrow) block(g, d, tr('nothing swapped · gas still paid', 'обмена нет · газ всё равно уплачен'), rc, ry + 16, b3.w, { size: 12, color: 'red', lh: 15 });
       }
-      // a phone has no room under the gauge, so the rest of the verdict goes under the figure
-      d.note(narrow && !ok ? tr('Nothing swapped · gas still paid.', 'Обмена нет · газ всё равно уплачен.') : '');
+      const gapETH=can-least;
+      d.note((ok?tr('Clears the minimum by ','Сверх минимума '):tr('Below the minimum by ','До минимума не хватает '))+fmt.eth(Math.abs(gapETH),4)+(ok?tr('. Ana receives ','. Ана получает ')+fmt.eth(can,4)+'.':tr('. No swap. Ana still pays gas.','. Обмена нет. Ана всё равно платит за газ.')));
     });
   });
 })();
@@ -11931,7 +11958,10 @@ STYLE (follow it to the letter)
       c.set = (v) => { exact = clamp(+v, o.min, o.max); setPos(Math.log10(exact)); };
       c.min = o.min;
       c.max = o.max;
-      c.real = () => read(c.value);
+      const position = Object.getOwnPropertyDescriptor(c, 'value').get;
+      c.real = () => read(position.call(c));
+      Object.defineProperty(c, 'value', {get:c.real});
+      c.onChange(() => c.el.querySelector('input').setAttribute('aria-valuetext',money(c.real()*1e6)));
       c.set(o.value);
       return c;
     }
@@ -12635,6 +12665,44 @@ STYLE (follow it to the letter)
   });
 
   // Net = (1 + loss)(1 + fees) − 1; break-even fees = 1/(1 + loss) − 1 (D19, D28).
+
+  Explainer.demo('same-holdings',d=>{
+    const peak=d.slider({id:'peak',label:tr('Peak price','Цена на вершине'),min:2000,max:4000,value:2100,step:50,format:v=>fmt.usd(v)});
+    const leg=d.select({id:'leg',label:tr('Stop at','Остановка'),options:[
+      {value:'Top',label:tr('The peak','На пике')},{value:'Back',label:tr('Back at $2,000','Снова $2 000')}],value:'Top'});
+    d.draw(g=>{
+      const {w,h}=d,pad=w*.038,fs=w<550?12:15;
+      const P=peak.value,back=leg.value==='Back',p=poolAt(P),units=X0-p.x,cash=p.y-Y0;
+      const start=poolAt(P0),end=back?start:p,price=back?P0:P;
+      const proceeds=units*P,spent=back?units*P0:0,profit=proceeds-spent-(back?0:cash);
+      const label=(s,x,y,color='ink',align='left',weight=500)=>kit.text(g,d,s,x,y*h,{size:fs,color,align,baseline:'middle',weight});
+      const right=w-pad;
+      label(tr('Price per ETH','Цена за ETH'),pad,.072);
+      label(fmt.usd(price),right,.072,'price','right',650);
+      for(const [i,a,b] of [[0,P0,P],[1,P,P0]]){
+        const l=pad+i*(w-2*pad)/2,r=l+(w-2*pad)/2,y=v=>h*(.308-.141*(v-P0)/Math.max(100,P-P0));
+        kit.line(g,d,[[l,y(a)],[r,y(b)]],{color:'price',width:2.5,dash:i&&!back?[4,4]:null});
+      }
+      const point=back?right:w/2;
+      g.fillStyle=d.color('price');g.beginPath();g.arc(point,h*(.308-.141*(price-P0)/Math.max(100,P-P0)),5,0,2*Math.PI);g.fill();
+      const rows=[
+        [tr('Portfolio','Портфель'),'ETH',tr('Cash','Деньги'),'ink-2'],
+        [tr('Wallet','Кошелёк'),num(X0,4),fmt.usd(Y0,2),'ink'],
+        [tr('Pool','Пул'),num(end.x,4),fmt.usd(end.y,2),'eth'],
+        [tr('Market','Рынок'),num(end.x,4),fmt.usd(Y0+proceeds-spent,2),'fee']];
+      rows.forEach(([who,x,y,c],i)=>{
+        const yy=.407+i*.126;
+        kit.line(g,d,[[pad,(yy+.06)*h],[right,(yy+.06)*h]],{color:'grid',width:1});
+        label(who,pad,yy,c);label(x,w*.55,yy,c,'right',600);label(y,right,yy,c,'right',600);
+      });
+      label(tr('Market minus pool','Рынок минус пул'),pad,.924,'ink', 'left',600);
+      label(fmt.usd(profit,2),right,.924,'fee','right',650);
+      d.note(P===P0?tr('The price never moves. All three keep their starting balances.','Цена не меняется. У всех троих остаются исходные суммы.'):
+        back?tr('Each buys back ','Оба выкупают ')+fmt.eth(units)+tr('. The pool returns the cash it took in. The other seller pays ','. Пул возвращает всю выручку. Другой продавец платит ')+fmt.usd(spent,2)+tr(' out of ', ' из ')+fmt.usd(proceeds,2)+'.':
+        tr('Both sell ','Оба продают ')+fmt.eth(units)+tr('. The pool receives ','. Пул получает ')+fmt.usd(cash,2)+tr(', the other seller gets ', ', другой продавец получает ')+fmt.usd(proceeds,2)+'.');
+    });
+  });
+
 
   Explainer.demo('fees-vs-loss', (d) => {
     // Labels kept short: two sliders share one row of controls.
@@ -13732,7 +13800,12 @@ STYLE (follow it to the letter)
     slider.set = (v) => setLog(Math.log10(clamp(+v, 10, 10000)));
     slider.min = 10;
     slider.max = 10000;
-    const pay = () => snap(Math.pow(10, slider.value));
+    const track = Object.getOwnPropertyDescriptor(slider,'value').get;
+    const pay = () => snap(Math.pow(10,track.call(slider)));
+    Object.defineProperty(slider,'value',{get:pay});
+    const syncAmount=()=>slider.el.querySelector('input').setAttribute('aria-valuetext',usdc(pay()));
+    slider.onChange(syncAmount);
+    syncAmount();
 
     let t = 0;
     d.animate((dt) => { t += dt; });
@@ -13784,6 +13857,50 @@ STYLE (follow it to the letter)
         });
       });
       d.note((via ? tr('Via ETH', 'Через ETH') : tr('Direct', 'Напрямую')) + '  +' + tkn(Math.abs(q.through - q.straight)) + ' · ' + (via ? tr('two fees', 'две комиссии') : tr('one fee', 'одна комиссия')));
+    });
+  });
+
+  Explainer.demo('split-route',d=>{
+    const pay=d.slider({id:'budget',label:tr('Total payment','Весь платёж'),min:10,max:1000,step:10,value:100,format:v=>usdc(v)});
+    const direct=d.slider({id:'direct',label:tr('Direct share','Напрямую'),min:0,max:100,step:1,value:0,format:v=>fmt.pct(v/100,0)});
+    const amounts=f=>{
+      const x=pay.value*f/100,y=pay.value-x;
+      const a=E.out(20000,1000,x),eth=E.out(20000000,10000,y),b=E.out(5000,500000,eth);
+      return {a,b,x,y,total:a+b};
+    };
+    const best=()=>{
+      let k=0;
+      for(let j=1;j<=100;j++)if(amounts(j).total>amounts(k).total)k=j;
+      return k;
+    };
+    d.button({id:'find',label:tr('Best whole %','Лучший целый %')},()=>direct.set(best()));
+    const point=p=>direct.set(Math.round(clamp((p.x/d.w-.06)/.88,0,1)*100));
+    d.pointer({axis:'x',down:point,drag:point});
+    d.draw(g=>{
+      const {w,h}=d,l=.06*w,r=w-l,F=direct.value,m=amounts(F);
+      const label=(s,x,y,color='ink',align='left',weight=550)=>kit.text(g,d,s,x,h*y,{baseline:'middle',size:w<520?12:15,weight,color,align});
+      const unit=v=>num(v,5)+' TKN';
+      for(const [i,s,x,y,c] of [[0,tr('Direct','Напрямую'),m.x,m.a,'price'],[1,tr('Via ETH','Через ETH'),m.y,m.b,'eth']]){
+        const yy=.074+.124*i;
+        label(s,l,yy,c);label(fmt.usd(x,2),w*.53,yy,'ink','right');label(unit(y),r,yy,c,'right');
+        kit.line(g,d,[[l,h*(yy+.055)],[r,h*(yy+.055)]],{color:'grid',width:1});
+      }
+      label(tr('Together','Вместе'),l,.321);
+      label(unit(m.total),r,.321,'ink','right',650);
+      const base=Math.max(amounts(0).total,amounts(100).total);
+      const vals=Array.from({length:101},(_,i)=>amounts(i).total-base);
+      const lo=Math.min(...vals),hi=Math.max(...vals),extend=Math.max(hi-lo,.00001);
+      const px=f=>l+(r-l)*f/100,py=v=>h*(.818-.288*(v-lo)/extend);
+      const delta=m.total-base;
+      label(tr('vs. best single route','К лучшему маршруту'),l,.43,'ink-2');
+      label((delta>0?'+':'')+unit(delta),r,.43,'price','right',650);
+      kit.line(g,d,[[px(F),py(vals[F])],[px(F),h*.855]],{color:'ink-2',dash:[3,4]});
+      kit.line(g,d,[[l,py(0)],[r,py(0)]],{color:'ink-2',dash:[3,4]});
+      kit.line(g,d,vals.map((v,i)=>[px(i),py(v)]),{color:'price',width:2.4});
+      g.fillStyle=d.color('price');g.beginPath();g.arc(px(F),py(vals[F]),5,0,Math.PI*2);g.fill();
+      label('0%',l,.921);label('100%',r,.921,'ink','right');
+      label(tr('Share sent direct','Доля напрямую'),w*.5,.921,'ink-2','center');
+      d.note(tr('The dashed line shows what the better single route delivers before gas. A higher point means more TKN.', 'Пунктир показывает результат лучшего одиночного маршрута до оплаты газа. Чем выше точка, тем больше TKN получит Ана.'));
     });
   });
 
@@ -16362,6 +16479,45 @@ STYLE (follow it to the letter)
   });
 
   // ---- narrow-loss: the same move costs a narrow range many times v2's percentage (G27) --------
+
+  Explainer.demo('fee-by-range',d=>{
+    const amount=d.slider({id:'amount',label:tr('Payment','Платёж'),min:0,max:200000,step:1000,value:150000,format:v=>fmt.usd(v,v%1?2:0)});
+    const edge=E.ticks({price:P0,positions:standing()}).buyX(SWAP).steps[0].paid;
+    d.button({id:'boundary',label:tr('Stop at $2,020','До $2 020')},()=>amount.set(edge));
+    const scrub=p=>amount.set(Math.round(clamp((p.x/d.w-.06)/.88,0,1)*200)*1000);
+    d.pointer({axis:'x',down:scrub,drag:scrub});
+    d.draw(g=>{
+      const {w,h}=d,l=.06*w,r=w-l,v=amount.value;
+      const tx=E.ticks({price:P0,positions:standing()}).buyX(v);
+      const label=(s,x,y,color='ink',align='left')=>kit.text(g,d,s,x,h*y,{size:w<530?12:15,weight:575,align,color,baseline:'middle'});
+      const box=(a,b,y,hgt,role,alpha)=>{if(b>a)kit.box(g,d,{x:a,y:h*y,w:b-a,h:hgt*h,r:1},{role,alpha,line:1})};
+      const x=amt=>l+(r-l)*amt/200000;
+      const A=tx.fees.A||0,B=tx.fees.B||0;
+      label(tr('Price after trade','Цена после обмена'),l,.075);
+      label(fmt.usd(tx.price,2),r,.075,'price','right');
+      const mid=x(edge);
+      box(l,mid,.273,.245,'eth',.08);
+      box(mid,r,.273,.245,'price',.08);
+      box(l,x(Math.min(v,edge)),.273,.245*.8,'chain',.78);
+      box(l,x(Math.min(v,edge)),.273+.245*.8,.245*.2,'eth',.85);
+      box(mid,x(v),.273,.245,'eth',.85);
+      label('A + B',.5*(l+mid),.205,'chain','center');
+      label('A',.5*(mid+r),.205,'eth','center');
+      kit.line(g,d,[[x(v),h*.247],[x(v),h*.54]],{color:'ink',width:2});
+      label(fmt.usd(0),l,.598,'ink-2');label(fmt.usd(edge),mid,.598,'ink-2','center');label(fmt.usd(200000),r,.598,'ink-2','right');
+      for(const [i,name,c,sum] of [[0,'A','eth',A],[1,'B','chain',B]]){
+        const y=.746+.153*i;
+        label(name,l,y,c);
+        const left=l+23,right=r-(w<500?80:110);
+        box(left,right,y-.032,.064,c,.07);box(left,left+(right-left)*sum/(200000*FEE),y-.032,.064,c,.72);
+        label(fmt.usd(sum,2),r,y,c,'right');
+      }
+      d.note(tr('Total fee ', 'Вся комиссия ')+fmt.usd(tx.fee,2)+'. '+(v>edge+.01?
+        tr('Only A earns the fee on the last ', 'Только А получает комиссию с последних ')+fmt.usd(v-edge,2)+'.':
+        tr('A earns 20% and B earns 80% up to the boundary. Each amount is rounded separately.','До границы A получает 20%, а B — 80%. Каждая сумма округлена отдельно.')));
+    });
+  });
+
 
   Explainer.demo('narrow-loss', (d) => {
     // Z47: at the default width Ben's range is exactly 1,800 to 2,000 × 10/9.

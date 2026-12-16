@@ -595,6 +595,48 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
  .demo .slab b {font-size:.95em}
 }
 
+.demo :is(.archive-compare,.release-board,.mount-board,.ready-board) {
+  width:min(100%,600px);min-width:0;justify-self:center;font:500 15px/1.4 var(--font);color:var(--ink)
+}
+.demo :is(.archive-key,.archive-row) {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;text-align:center
+}
+.demo .archive-key {
+  font:600 clamp(13px,2.1vw,17px)/1.4 var(--mono);border-bottom:2px solid var(--axis);padding:0 0 10px
+}
+.demo .archive-key span {font:500 14px var(--mono);color:var(--muted)}
+.demo .archive-row {--tone:var(--role-base);padding-top:14px;align-items:center}
+.demo .archive-row.changed {--tone:var(--role-blog)}
+.demo .archive-row strong {text-align:left}
+.demo .archive-row span {color:var(--ink-2);text-align:right;font-size:14px}
+.demo .archive-row code {
+  background:var(--sheet);color:var(--ink);padding:10px 0;border:1px solid var(--axis);border-radius:4px;
+  font:600 clamp(12px,2.7vw,18px)/1.4 var(--mono)
+}
+.demo .archive-row.changed code:last-of-type {background:color-mix(in srgb,var(--tone) 12%,var(--sheet));border-color:var(--tone)}
+.demo .archive-row em {font-style:normal;font-weight:650;color:color-mix(in srgb,var(--tone) 75%,var(--ink));grid-column:span 2}
+.demo .release-step {font:550 14px/1.6 var(--mono);color:var(--ink-2);text-align:center;padding:6px 0}
+.demo .release-board .slab {display:grid;grid-template-columns:1fr 1.3fr auto}
+.demo .mount-flow {margin:0 0 0 25%;width:50%;text-align:left;position:relative;padding:18px 0;font-size:14px}
+.demo .mount-flow:after {content:'↓';position:absolute;right:-9px;top:50%;transform:translateY(-50%);font-size:32px;color:var(--role-base)}
+.demo .mount-flow.image {text-align:right}
+.demo .mount-flow.image:after {right:auto;left:-9px;color:var(--role-shop)}
+.demo .ready-board {padding-inline:3px;box-sizing:border-box}
+.demo .ready-lane {margin:10px 0 20px}
+.demo .ready-lane>div:first-child,.demo .ready-times {display:flex;justify-content:space-between;gap:6px;font-size:14px}
+.demo .ready-track {height:16px;margin:9px 0 0;position:relative;background:repeating-linear-gradient(90deg,var(--axis) 0 1px,transparent 1px calc(100% / 15)),var(--wash);border-right:1px solid var(--axis)}
+.demo .ready-track i {position:absolute;top:0;bottom:0;background:var(--tone);opacity:.8}
+.demo .ready-track .good {--tone:var(--role-base)}
+.demo .ready-track .bad {--tone:var(--role-fail)}
+.demo .ready-track .job {--tone:var(--role-shop)}
+.demo .ready-track .boot {--tone:var(--axis)}
+.demo .ready-track strong {position:absolute;top:50%;transform:translate(-50%,-50%);font:700 16px/24px var(--font);background:var(--sheet);width:24px;text-align:center;border-radius:50%;border:2px solid var(--tone);color:var(--tone)}
+.demo .ready-times {margin:-8px -6px 18px;font:13px var(--mono);color:var(--ink-2)}
+@media(max-width:440px){
+  .demo .mount-board .slab {flex-direction:column;align-items:flex-start;justify-content:center;height:100%;box-sizing:border-box}
+  .demo .mount-board>.slab {height:auto;flex-direction:row;align-items:center}
+  .demo .archive-row strong,.demo .archive-row span {font-size:13px}
+}
 
 :root{--role-shop:var(--c-blue);--role-blog:var(--c-orange);--role-base:var(--c-aqua);--role-kernel:var(--c-violet);--role-tool:var(--c-green);--role-fail:var(--c-red)}
 .role-shop{--c:var(--role-shop)}
@@ -629,7 +671,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="route" data-ratio="5:2"></figure>
 
-<p>First we’ll see how Linux can give two programs on the same server different views of its files, processes and network. Then we’ll package the files so we can recreate each environment on another machine. As we go, keep asking where the shop writes order 104. What happens to that particular place when we replace the container?</p>
+<p>When you send an order to shop, shop passes it to a third program, the database <code>db</code>. Which image contains order 104? Neither. We could have built both images before the customer even visited.</p>
+<p>We’ll begin with the Linux features that let shop and blog share one machine. If you’ve already used those, you can go straight to <a href="#14-docker">what happens when Docker starts a container</a> and <a href="#15-volumes">where db writes the order</a>.</p>
 
 <p class="aside">All sizes, addresses and orders belong to our example. For a refresher on files, processes and ports, see <a href="../how-operating-systems-work/index.html">How an operating system works</a>.</p>
 </section>
@@ -658,12 +701,13 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <h3>One pool of memory</h3>
 
-<p>blog has a flaw. It runs as eight worker processes, and each one slowly takes more memory and never gives it back. The bar below is the server's memory. Before you start the leak, choose which program you expect the kernel to sacrifice when the memory is gone:</p>
+<p>The system uses 300 MB. Add 400 for shop, 3,000 for db and 400 for blog. That leaves 8,192 − 4,100 = 4,092 MB free. Now each of blog’s eight workers loses track of 60 MB every minute. The program can’t reuse those bytes and the kernel still counts them as occupied. That’s a <strong>memory leak</strong>.</p>
+<p>At 8 × 60 = 480 MB a minute, how long will the free space last? Pick the program you expect to lose first, then start the leak.</p>
 
 <figure class="demo" data-demo="collide-memory" data-ratio="16:9"></figure>
 
 <p>Eight and a half minutes in, the server runs out of memory. In this model the kernel stops whichever single process uses the most. Each of blog’s eight workers holds about 560 MB. Together they use nearly 4,500 MB, but the database holds 3,000 MB in one process. So the database <span class="role-fail">gets killed</span>, even though blog caused the shortage.</p>
-<p>Run blog <a class="act" data-act="collide-memory" data-set="workers=1">as one process</a>. Now all its memory counts towards a single total. Which process does the kernel stop this time?</p>
+<p>Run blog <a class="act" data-act="collide-memory" data-set="rate=60,workers=1">as one process</a>. It still leaks 480 MB a minute. This time its entire 4,492 MB belongs to one process. Which changes, the time of the first failure or the name on it?</p>
 
 <h3>One of everything else</h3>
 
@@ -671,7 +715,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="collide-see" data-ratio="16:9"></figure>
 
-<p>It can list every process on the server, read shop's price list, and drop a file into <code>/tmp</code>, the scratch directory all programs use, under the very name shop expects for its own. It cannot kill shop, unless <a class="act" data-act="collide-see" data-set="root=true">blog runs as the user root</a>, the account the kernel refuses nothing. A bug in blog, or an intruder inside it, starts with a full view of the neighbours.</p>
+<p>With our file permissions, blog can list the other processes, read shop’s prices and take a filename shop expects to use in the shared directory <code>/tmp</code>. Knowing shop’s process number still leaves one question. May blog tell the kernel to stop it?</p>
+<p>The two programs run under different user accounts, so the kernel refuses. Try again with <a class="act" data-act="collide-see" data-set="root=true">blog running as root</a>. On this server root has permission to signal another user’s process. We’ll separate that power from the others in section 8.</p>
 
 <h3>"It works on my machine"</h3>
 
@@ -693,7 +738,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <figure class="demo" data-demo="rack-waste" data-ratio="16:9"></figure>
 
 <p>In a 2007 report to the US Congress, typical server <strong>utilisation</strong> was just 5 to 15 percent. That’s the share of its computing capacity a machine actually uses. Yet a Google study the same year found that even an idle server draws roughly half as much power as one running flat out.</p>
-<p>At the initial settings each server does a tenth of the work it could do and draws 55% of its full power. So ten servers do the work of one and draw as much power as five and a half. <a class="act" data-act="rack-waste" data-set="load=50">Raise utilisation to 50%</a> and compare the bars again. Now each machine does half the work it could do for three quarters of the power.</p>
+<p>The model draws a straight line from half power at idle to full power at full load. At 10% load a server draws 50% + 10% of the remaining 50%, or 55%. Ten such servers do the work of one and draw as much power as five and a half. <a class="act" data-act="rack-waste" data-set="load=50">Raise utilisation to 50%</a>. Where does the power bar end?</p>
 
 <p>Why would anyone buy machines ten times too large? Because a server has to survive its busiest minute. Here is one program's load over a day. The slider sets how far the evening peak rises above the day's average:</p>
 
@@ -702,7 +747,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>To handle the evening rush, you need enough capacity for the very top of the curve. At any other hour the gap between that curve and the capacity line is computing power you’ve paid for and left idle.</p>
 <p>Measured peaks were two to ten times the average. If the peak is ten times the average and the machine just handles the peak, its average utilisation is 10%. That puts it right in the middle of the range in the report. Ordering and installing a new machine took weeks, so operators often allowed extra capacity on top of that.</p>
 
-<p>The obvious saving is to put several quiet programs back on one machine, where their peaks would rarely coincide. Try it with our three:</p>
+<p>Could one machine really take all ten workloads? Ten programs at 10% each already fill it on an average day. Even a small coincident surge would leave a queue. We can save machines by finding programs whose busy hours differ, then leaving room for the peak of their <em>combined</em> demand. There’s another obstacle. Try putting just two of our programs back together.</p>
 
 <figure class="demo" data-demo="pack-again" data-ratio="16:9"></figure>
 
@@ -721,7 +766,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <figure class="demo" data-demo="chroot-tree" data-ratio="16:9"></figure>
 
 <p>Put the marker on <a class="act" data-act="chroot-tree" data-set="root=/jail/blog"><code>/jail/blog</code></a>. When blog asks for <code>/srv/shop/prices.csv</code>, the kernel starts there and looks for <code>/jail/blog/srv/shop/prices.csv</code> on the server. No such file exists. The kernel never even checks the permissions on <span class="role-shop">shop’s file</span> because the search never reaches it.</p>
-<p>The system call that changes this starting point is <strong>chroot</strong>, short for “change root”. It appeared in Version 7 Unix in 1979. Any process the caller starts afterwards inherits the new root.</p>
+<p>The system call that changes this starting point is <strong>chroot</strong>, short for “change root”. It appeared in Version 7 Unix in 1979. Any process the caller starts afterwards inherits the new root. Moving the marker costs no disk space. The paths <code>/lib</code> inside and <code>/jail/blog/lib</code> outside lead to the same directory if it exists.</p>
 
 <h3>Furnishing an empty room</h3>
 
@@ -729,7 +774,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="chroot-fill" data-ratio="16:9"></figure>
 
-<p>Every missing file produces the same error, <code>No such file or directory</code>. Once you’ve <a class="act" data-act="chroot-fill" data-set="loader=true,libc=true,ssl=true">added all five files</a>, blog starts. Now there are two libraries on the server. Blog finds <code>libssl.so.1.0.0</code> under its new root. Shop still finds <code>libssl.so.1.1</code> in the server’s <code>/lib</code>.</p>
+<p>Look closely at the first error. The executable can be right there and the kernel can still report <code>No such file or directory</code>. The executable names a loader by its absolute path. The kernel must find that file under the new root, then the loader must find the libraries. With <a class="act" data-act="chroot-fill" data-set="loader=true,libc=true,ssl=true">all five files in place</a>, blog finds <code>libssl.so.1.0.0</code> inside and shop still finds <code>libssl.so.1.1</code> outside.</p>
 <p>We’ve solved the first conflict. A directory containing a program and everything it needs to open will also be the starting point for a container.</p>
 
 <h3>What did not change</h3>
@@ -783,11 +828,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <h3>The bill, in memory</h3>
 
-<p>Every guest boots its own kernel and its own system services before its program gets a byte. On our server I take that as 300 MB a guest, the same as the host's own system. Both bars below are the same 8,192 MB, filled with copies of one program: as plain processes above, as one virtual machine each below. The slider sets how much memory the program itself needs, and starts at shop's 400 MB:</p>
+<p>Start both bars with the same server. Its own system takes 300 MB, leaving 7,892 MB for applications. In the bottom bar we also allow 300 MB for the kernel and services in <em>each guest</em>. At shop’s size a copy costs 400 MB on the top line and 700 MB on the bottom. How many whole copies fit?</p>
 
 <figure class="demo" data-demo="vm-memory" data-ratio="2:1"></figure>
 
-<p>For a program the size of shop, 19 fit as processes and 11 as virtual machines. <a class="act" data-act="vm-memory" data-set="need=50">Make the programs small</a> and it is 157 against 23: most of the memory now holds twenty-three copies of a kernel and its services.</p>
+<p>That’s 19 processes or 11 virtual machines. Now <a class="act" data-act="vm-memory" data-set="need=50">shrink the program to 50 MB</a>. The first bar fits 157 copies. The second fits 22 guests of 350 MB each. The last 192 MB could hold three more copies of the program, but there’s no room for another kernel.</p>
 
 <p>I used 300 MB as a round figure. To see what goes into it, consider a common Linux setup. One part of the hypervisor runs inside the host kernel and lets the guest use the physical CPU. A separate program on the host handles the virtual devices. Each virtual machine needs a copy of that program, its <strong>monitor</strong>.</p>
 <p>In one study the widely used monitor QEMU took about 131 MB per virtual machine before the guest had even started to load.</p>
@@ -802,11 +847,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <h3>Shipping a whole machine</h3>
 
-<p>That leaves the fourth check, shipping, and here the virtual machine has something new to offer. Its disk is a file, a <strong>virtual machine image</strong>, and that file holds shop together with every library and setting beneath it. Copy the image and you have moved a program that is certain to run, because it brought its machine along. Watch shop ship from the laptop to the server, then change one line of its code and ship again:</p>
+<p>What would we need to take to another server? In this setup a file called a <strong>virtual machine image</strong> holds the guest’s disk, including the operating system, libraries and shop. On a compatible host we can boot from that file. Ship it once, edit a single line of shop and ship it again.</p>
 
 <figure class="demo" data-demo="vm-ship" data-ratio="16:9"></figure>
 
-<p>The same software now runs on both machines. But only 2 MB of this 1,200 MB image belong to <span class="role-shop">shop</span>. Change one line of shop and our transfer starts over. Sending all 1,200 MB again takes a minute and a half on this link.</p>
+<p>Only 2 MB of the 1,200 MB disk belong to <span class="role-shop">shop</span>. Our simple copier sends the whole file both times. At 12.5 MB per second that costs 1,200 ÷ 12.5 = 96 seconds per transfer. If we could send just those 2 MB, how long would the update take?</p>
 <p>Most of the next image will be identical to this one. Building and moving each copy takes time. In 2010 Vagrant let developers describe a whole machine in a short text file. That made builds repeatable, though we still had just as much data to move. We’ve solved half of the fourth problem.</p>
 
 <p>At this point each customer can choose a kernel. Our shop and blog would happily use the same one. How much could we save by sharing it?</p>
@@ -822,13 +867,14 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="jail-args" data-ratio="16:9"></figure>
 
-<p>Inside, a process sees the chosen directory as <code>/</code>, the chosen name as the machine's name, and only the processes of its own jail. A port belongs to an address, and each jail has its own address; a program that asks to listen "on every address" is quietly given the jail's one. So two jails can each run a web server on port 80. On the host nothing is hidden: the jail's processes sit in the ordinary list with a <code>J</code> beside them. There is still one <span class="role-kernel">kernel</span>. It has begun to keep track of who is asking.</p>
+<p>The two sites can both listen on TCP port 80. How does the kernel choose one? Each jail in this release has its own address. Even “listen on every address” inside a jail means that one address. The kernel can tell the listeners apart by the destination IP of a request.</p>
+<p>Each process also gets the jail’s hostname and root directory, and sees only its jail’s processes. From the host, those same processes appear in the ordinary list with a <code>J</code> beside them. A single <span class="role-kernel">kernel</span> answers all these questions.</p>
 
 <p>The other half of a jail is a list of refusals. Try these eight things as the user root, from inside:</p>
 
 <figure class="demo" data-demo="jail-root" data-ratio="16:9"></figure>
 
-<p>Root in a jail keeps every power over the jail's own files and processes, and is <span class="role-fail">refused</span> the acts that would reach past it: loading code into the kernel, changing the network, attaching disks to the file tree, signalling a process outside. <a class="act" data-act="jail-root" data-set="mode=chroot">Under plain chroot</a> all eight succeed. The authors went through the kernel's roughly 260 checks of "is this the user root?" and decided, one at a time, that about 35 should still say yes inside a jail.</p>
+<p>Root in this jail can administer its files and processes, and is <span class="role-fail">refused</span> the acts that would reach past it: loading code into the kernel, changing the network, attaching disks to the file tree, signalling a process outside. <a class="act" data-act="jail-root" data-set="mode=chroot">Under plain chroot</a> all eight succeed. The authors went through the kernel's roughly 260 checks of "is this the user root?" and decided, one at a time, that about 35 should still say yes inside a jail.</p>
 
 <h3>Rationing</h3>
 
@@ -836,7 +882,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="beancounter" data-ratio="2:1"></figure>
 
-<p><code>held</code> follows what the group uses, <code>maxheld</code> remembers the peak, and each request beyond <code>limit</code> is refused and counted in <code>failcnt</code>, where an administrator can later see who kept hitting it. (<code>barrier</code> is a second threshold, set equal to the limit here.) Memory, open files and network connections had rows of the same shape.</p>
+<p>On a fresh run <a class="act" data-act="beancounter" data-set="ask=60">ask for 60 processes</a>. The limit is 40. Now <a class="act" data-act="beancounter" data-set="ask=25">go back to 25</a>. Could you still tell there had been a problem?</p>
+<p><code>held</code> is back to 25, but <code>maxheld</code> still shows a peak of 40 and <code>failcnt</code> remembers the 20 refusals. Drive the count up again and only the last of these two records grows. The second threshold, <code>barrier</code>, equals <code>limit</code> here. Memory, open files and network connections had rows of the same shape.</p>
 
 <h3>Again and again</h3>
 
@@ -874,13 +921,14 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>The host calls shop process 1501. Inside its own namespace the very same process has ID 1, and <a class="act" data-act="ns-pid" data-call="fork">the worker it starts</a> gets ID 2. So why does <code>ps</code> inside still list every process on the host?</p>
 <p>The command reads a directory called <code>/proc</code>, where the kernel presents its tables as files. Creating a PID namespace changes which numbers the processes use. The existing directory still shows the host’s table. Only when you <a class="act" data-act="ns-pid" data-set="proc=true">mount a new instance of it</a> inside the namespace does the list agree with the new numbers.</p>
 
-<p>Being number 1 is more than a label. On any Unix system process 1 is the ancestor of all the others, and the kernel treats the number 1 of every namespace in the same way. Here is <span class="role-blog">blog</span>, eight workers in a PID namespace. Try the three buttons:</p>
+<p>If shop exits, both numbers disappear at once. There was only one process consuming CPU time. Its number inside matters for another reason. Linux gives the first process in each PID namespace a special job. Try each button on a fresh group of blog workers and watch process 1.</p>
 
 <figure class="demo" data-demo="ns-pid1" data-ratio="16:9"></figure>
 
-<p>A <strong>signal</strong> is the kernel's way of interrupting a process; <code>kill</code> sends one. Process 1 receives a signal only if it has asked to be told of that kind, so from inside its namespace it cannot be killed at all. Only an outright kill sent from the host always gets through.</p>
+<p>A <strong>signal</strong> is a notification the kernel delivers to a process. The command <code>kill</code> sends one. Another member of this namespace can send process 1 only signals for which it has installed a handler, a piece of code to run on receipt. A program can handle <code>SIGTERM</code> by closing its files and exiting.</p>
+<p>No program can install a handler for <code>SIGKILL</code>. That explains why it has no effect on process 1 from inside. From an enclosing namespace Linux makes an exception for <code>SIGKILL</code> and <code>SIGSTOP</code>. A sender with permission can force process 1 to exit or pause.</p>
 
-<p>A process whose parent has gone is handed to process 1, and if it never checks on its adopted children they linger as dead entries in the table. And when it <a class="act" data-act="ns-pid1" data-call="host">is killed from the host</a>, the kernel <span class="role-fail">kills</span> everything else in the namespace at once. Keep this for section 14: the program you put in a container becomes process 1, with duties it was probably not written for.</p>
+<p>Here process 1 also adopts children left without a parent. When a child exits, its parent should collect the exit status. Otherwise the kernel keeps a dead entry in the table, a <strong>zombie</strong>. When process 1 itself <a class="act" data-act="ns-pid1" data-call="host">exits at the host’s request</a>, the kernel terminates all the remaining processes in that namespace. In section 14 we’ll see what happens when an ordinary application has to do this job.</p>
 
 <h3>Mounts</h3>
 
@@ -904,7 +952,9 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="ns-user" data-ratio="16:9"></figure>
 
-<p>With the map <code>0 231072 65536</code> the process is user 0 inside, so programs that insist on being root are content. On the host it is user 231072, who owns nothing and may do nothing special. When it tries to write the host's password file, the kernel checks the outside number and <span class="role-fail">refuses</span>. This one took five years to get right, because every "who is asking?" in the kernel had to learn about the table, and it produced a run of security holes while it settled. Docker did not use it until 2016, and still leaves it off unless asked. Section 20 shows what that costs.</p>
+<p>Read <code>0 231072 65536</code> as two starting numbers followed by a count. ID 0 inside maps to 231072 outside, ID 1 to 231073. Which outside number goes with <a class="act" data-act="ns-user" data-set="start=231072,uid=65535">the last ID</a>? Add 65,535. The next ID has no mapping.</p>
+<p>For the write test we share one sample file, <code>/data/sign</code>. Only its owner, host user 0, can edit it here. A process that sees itself as root but maps to user 231072 on the host can’t make the edit. We’ll use this arithmetic again when we share a directory with a container.</p>
+<p>It took five years to adapt the kernel’s permission checks. Several security flaws surfaced along the way. Docker added user remapping in 2016. It’s optional on a conventional Linux Docker Engine. Section 20 returns to that choice.</p>
 
 <h3>One call, six switches</h3>
 
@@ -949,11 +999,12 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <h3>The leak, contained</h3>
 
-<p>Now run the experiment that has gone wrong three times:</p>
+<p>This time blog starts inside the group, so its first 400 MB count too. For memory we’re using binary megabytes (MiB), as Docker does for the suffix <code>m</code>. A limit of 512 leaves room for 112 more. At 480 a minute, which runs out first, space in the group or space on the server?</p>
 
 <figure class="demo" data-demo="cg-memory" data-ratio="16:9"></figure>
 
-<p><span class="role-blog">blog</span> starts out holding 400 MB, so its group reaches its 512 MB after fourteen seconds. The kernel first tries to squeeze memory out of the group (a step I don't simulate), then kills a process <em>inside it</em>: one of blog's own workers, and then another, for as long as the leak goes on. db and <span class="role-shop">shop</span> never notice. The third collision is gone. Note that blog's program gets no error it could handle; one of its workers just disappears. <a class="act" data-act="cg-memory" data-set="on=false">Take the limit off</a> and the old ending returns.</p>
+<p><a class="act" data-act="cg-memory" data-set="on=true,limit=512" data-call="first">Stop at the first failure</a>. It takes 112 ÷ 480 × 60 = 14 seconds. The kernel would first try to reclaim memory inside the group. Here nothing can be reclaimed. It chooses a victim from that group, even though db is still the biggest process on the machine. Count the workers left and check how far the group meter fell.</p>
+<p>Now <a class="act" data-act="cg-memory" data-set="on=false" data-call="first">repeat from the start without the limit</a>. It takes over eight minutes and db disappears. The leak was identical. Only the set of processes the kernel could choose from changed.</p>
 
 <h3>Time on the CPU</h3>
 
@@ -961,7 +1012,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="cg-cpu" data-ratio="16:9"></figure>
 
-<p>You may know this file by the Docker setting that fills it in, <code>--cpus 1.5</code>, which sounds like "one and a half processors". It means 150 ms of running per 100 ms of clock, added up over all cores. Four busy threads spend that in 37.5 ms, and then all four <span class="role-fail">stand still</span> for the other 62.5, in every period. <a class="act" data-act="cg-cpu" data-set="threads=1">A single thread</a> never reaches the limit at all, since alone it cannot use more than 100. Many a mysteriously slow program in a container is simply stalled like this for most of every tenth of a second.</p>
+<p>You may know this file by the Docker setting that fills it in, <code>--cpus 1.5</code>, which sounds like "one and a half processors". It means 150 ms of running per 100 ms of clock, added up over all cores. Four busy threads spend that in 37.5 ms, and then all four <span class="role-fail">stand still</span> for the other 62.5, in every period. <a class="act" data-act="cg-cpu" data-set="cpus=1.5,threads=1">A single thread</a> never reaches the limit at all, since alone it cannot use more than 100. Many a mysteriously slow program in a container is simply stalled like this for most of every tenth of a second.</p>
 
 <p>The gentler tool is a weight, which sets proportions instead of a limit:</p>
 
@@ -971,11 +1022,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <h3>The number of processes</h3>
 
-<p>One resource is neither memory nor time. A program that starts copies of itself, each of which starts more, a "fork bomb", can swamp a machine in seconds. Set one off inside blog's group:</p>
+<p>What if each worker is tiny but a job scheduler keeps asking for more of them? The next model starts with blog’s eight workers and doubles the number of extra jobs at each step. We give each job a single process with one thread and 1 MB of memory. How many more can a group with a limit of 100 admit?</p>
 
 <figure class="demo" data-demo="cg-pids" data-ratio="16:9"></figure>
 
-<p>With <code>pids.max</code> at 100 the bomb stops at a hundred processes, every further attempt fails with an error, and the rest of the server never knows. <a class="act" data-act="cg-pids" data-set="on=false">Without the limit</a> the count doubles twelve times and the server stops answering.</p>
+<p>The group has 92 places left. When <code>pids.current</code> reaches 100, further requests fail with an error. The existing tasks keep running. <a class="act" data-act="cg-pids" data-set="on=false">Remove the limit</a> and the group runs through the server’s 4,092 free MB before it can fit 4,096 new jobs. Real <code>pids.max</code> counts individual threads, so a process with four threads uses four places.</p>
 
 <h3>Three flags, three files</h3>
 
@@ -983,7 +1034,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="cg-flags" data-ratio="5:2"></figure>
 
-<p>The resource flags of <code>docker run</code> are these files. <code>--memory 512m</code> becomes the number 536870912 in <code>memory.max</code>: 512 times 1,048,576 bytes. Docker's contribution is the multiplication.</p>
+<p>Watch <code>--memory 512m</code> turn into 512 × 1,048,576 = 536,870,912 bytes in <code>memory.max</code>. The Docker tools translate the settings and arrange for the new process to enter its group. After startup the kernel can keep enforcing those limits without a call back to Docker.</p>
 
 <p>What I have shown is the second version of the interface, which reorganised the first into a single tree. It was declared ready in 2016, and the large Linux distributions made it their default one after another from 2019. The first version still exists, and Docker still supports it for now.</p>
 
@@ -1001,7 +1052,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <h3>Root, in 41 pieces</h3>
 
 <p>Early Unix treated privileged operations as a single set. The root user could perform them all. Other users could perform none of them. Linux 2.2, released in 1999, split those powers into separate permissions called <strong>capabilities</strong>. There are now 41. Setting the clock, loading kernel modules and opening ports below 1024 each have their own permission.</p>
-<p>A process can start as root with most of these permissions permanently removed. The 14 highlighted here are the ones Docker keeps by default. Toggle a few and see which of the six actions each one controls.</p>
+<p>The 14 highlighted capabilities are the set Docker normally keeps for root here. We’re testing just this one check. For the port example we assume the network namespace reserves ports below 1024 for privileged use. That threshold can vary. Which permission can we remove if shop listens on 8080 instead of 80?</p>
 
 <figure class="demo" data-demo="caps-set" data-ratio="16:9"></figure>
 
@@ -1014,7 +1065,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="seccomp-step" data-ratio="5:2"></figure>
 
-<p>The filter is a tiny program that the kernel runs at each call. It is shown the call's number and its numeric arguments, and answers allow or <span class="role-fail">refuse</span>. It cannot follow an argument that points into memory, so it never sees a file's name: it judges the kind of request, not its object.</p>
+<p>The kernel runs this filter on each system call. It can inspect the number of the call and the numbers passed as arguments. With a filename, one of those numbers is an address in the program’s memory. The filter can see that address but can’t read the string stored there.</p>
+<p>So what does “allow” mean for a request to open a file? It can proceed to the next checks. The kernel still has to find the file under the caller’s root and check the caller’s permissions.</p>
 
 <p>Docker's filter is a list of what is allowed, and the telling case is <a class="act" data-act="seccomp-step" data-set="call=new">a call that does not exist yet</a>. When next year's kernel adds a system call, this filter has never heard of it, and refuses, with the answer an older kernel would give, "no such call", so that a careful program falls back to an older one. (I gave the call the number 473. The numbers run past the count of 386 because the table has a gap in it.) The first form of the mechanism, in 2005, allowed exactly four calls and was too strict to be of use; the programmable form came in 2012.</p>
 
@@ -1077,7 +1129,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="lxc-move" data-ratio="16:9"></figure>
 
-<p>You’ve moved the files, but look at the configuration that came along with them. It still names the laptop’s directories, network addresses and bridge. A bridge is a virtual network switch, which we’ll build in section 16. The server has none of those names or addresses. You can <span class="role-fail">fix them</span> by hand for this server. What happens when you move to the next one?</p>
+<p>The copied files include a reference to <code>lxcbr0</code>, the laptop’s virtual network switch, or <strong>bridge</strong>. The server calls its bridge <code>br0</code>. Fix just that reference and try to start shop again. There are two more local assumptions. The files now live under <code>/srv/lxc</code> and the server’s network uses addresses beginning with <code>192.168.1</code>.</p>
+<p>Once all three match, shop works without a change to its code. Which settings should we have left for the server to supply?</p>
 <p>Docker’s documentation later said that an application in a custom LXC configuration “would almost certainly not run on my machine the way it does on yours”. We need a way to package the application so someone else can run it without having to recreate our laptop.</p>
 
 <p>LXC’s commands kept changing until version 1.0 arrived in February 2014. Meanwhile, some of the largest users of containers had already made them invisible to their customers.</p>
@@ -1112,7 +1165,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="borg-rate" data-ratio="16:9"></figure>
 
-<p>Two billion starts a week works out to about 3,300 starts each second. A container that starts and exits three times contributes three to that count. The figure tells us how often Google launched containers, while the number running at any one time depends on how long they lived.</p>
+<p>There are 604,800 seconds in a week. Two billion starts spread evenly over them give about 3,307 starts a second. One container that starts and exits three times contributes three.</p>
+<p>Keep that rate steady. With <a class="act" data-act="borg-rate" data-set="rate=3307,life=1">one-second jobs</a> we’ll have about 3,307 running at once. If each lives <a class="act" data-act="borg-rate" data-set="rate=3307,life=60">a whole minute</a>, we’ll eventually have a minute’s worth of arrivals running together. The weekly count stays put. These lifetimes are our guesses. The report gave only starts.</p>
 <p>This was the scale at which Google used the control groups it had contributed to Linux. Borg was an internal tool. When Google did release container code in October 2013, six months after Docker appeared, it covered resource isolation and had no way to package an application. Google later stopped developing that code and contributed to Docker instead.</p>
 
 <h3>The matrix</h3>
@@ -1168,17 +1222,19 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <h3>The bill, again</h3>
 
-<p>Now count the hundred containers a second time:</p>
+<p>How much of the saving survives after the programs start writing? Keep 100 containers. First leave their private layers empty, then make each one edit files totalling 10 MB. Count the sizes of the files touched, even if the program changed just one byte in each.</p>
 
 <figure class="demo" data-demo="overlay-many" data-ratio="16:9"></figure>
 
-<p>On the left, a hundred full copies. On the right, the four layers once, plus a hundred writable layers that stay empty until somebody writes. Starting a container no longer copies anything: it makes an empty directory and asks the kernel for a mount, which takes the same instant for 5 MB of files as for 5 GB. This is the second reason a container starts in a fraction of a second. Nothing is booted, as section 4 showed, and now nothing is copied either.</p>
+<p>The full copies cost 17,200 MB. On the right we keep 172 MB once, plus whatever each container copied up. With <a class="act" data-act="overlay-many" data-set="n=100,edited=10">10 MB apiece</a> that’s 1,172 MB. The copies on the left were made before startup. On the right we did the copying later, when the programs wrote to the files.</p>
+<p>What if <a class="act" data-act="overlay-many" data-set="n=100,edited=172">every container edits every file</a>? The right side now holds one more copy than the left. The original image still has to be there for the next container. Here we count file contents only and assume edits keep each file’s size unchanged.</p>
 
 <p>The trick has one cost, and it lies in the unit of copying:</p>
 
 <figure class="demo" data-demo="copy-up-cost" data-ratio="5:2"></figure>
 
-<p>Copy-up works on whole files. Change one byte of a 500 MB file from a read-only layer and the kernel first copies 500 MB: on our disk two and a half seconds for the first write, and nothing for later ones. Some other layering schemes work on disk blocks and would have copied 64 KB, at costs of their own. For a program that keeps rewriting large files, a database above all, the layered file system is the wrong place, and section 15 gives it a better one.</p>
+<p>At 200 MB per second the first change to a 500 MB file adds 500 ÷ 200 = 2.5 seconds of copying. Press again. Writing still costs time, but the file is already in this container’s writable layer. Another container editing the same original would pay for its own copy.</p>
+<p>Some storage systems work in blocks. One might copy 64 KB here, with costs of its own. For a database that keeps rewriting large files, section 15 offers a way around the copy entirely.</p>
 
 <h3>A long road into the kernel</h3>
 
@@ -1214,13 +1270,17 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Besides the layers, an image needs two small files. The <strong>config</strong> records which program to start, its settings and the order of the layers. The <strong>manifest</strong> lists the config and each layer with its digest and size. Starting with the manifest, Docker can identify every other part of the image.</p>
 <p><a class="act" data-act="image-parts" data-set="image=nginx">Switch to a real example</a>. This is the public <code>nginx</code> image as I found it on 1 December 2026. It has seven layers, five of them smaller than 1,500 bytes each.</p>
 
-<p>Because every name is computed from contents, the names form a chain. Change one character in a file and see how far it travels:</p>
+<p>What if we change one price? In this first model each layer is just one short text. We’ll use its digest everywhere the layer appears, so you can follow the change through the two small files.</p>
 
 <figure class="demo" data-demo="digest-chain" data-ratio="16:9"></figure>
 
-<p>The edited layer gets a new digest. The config lists that digest, so the config's bytes change, and with them its own digest, which Docker has traditionally shown you as the image ID. The manifest lists the config, so it changes too. The three untouched layers keep their names, and everything that follows rests on that: two images that share a layer share a <em>name</em>, and a machine that already holds that name need not fetch it again.</p>
+<p>The edited layer has a new name. Replace the old name in the config and you’ve changed the config’s bytes, so its digest changes too. Docker traditionally displays that digest as the image ID. The manifest has to record the new layer and config. Its own digest changes in turn. The other three layers keep their names.</p>
 
-<p class="aside">I have simplified: a real layer has two digests, one of its compressed archive and one of the unpacked files. And the first Docker gave layers random names; names computed from contents arrived in 2016.</p>
+<p>There’s a wrinkle. A layer can travel compressed. Which bytes should we hash, the ones we sent or the ones the builder packed? Docker uses both. The config records a <strong>DiffID</strong> for the uncompressed tar archive, including its headers and padding. The manifest records a digest for the file as sent, here a gzip file.</p>
+<p>Compare two archives containing just <code>price.txt</code>. The file is eight bytes including its newline. Our tar writer pads the archive to 10,240 bytes. Below are the first twelve hexadecimal digits of each actual SHA-256 digest.</p>
+<figure class="demo" data-demo="layer-digests" data-ratio="2:1"></figure>
+<p><a class="act" data-act="layer-digests" data-set="dense=true,edit=false">Change only the compression</a>. The registry sees a different file but the DiffID stays put. The manifest must change, while the config can stay exactly as it was. Now <a class="act" data-act="layer-digests" data-set="dense=false,edit=true">change just the price</a>. Which names survive?</p>
+<p>The first Docker gave layers random names. Names calculated from content arrived in 2016.</p>
 
 <h3>A recipe</h3>
 
@@ -1284,7 +1344,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="pull-skip" data-ratio="16:9"></figure>
 
-<p>The first pull brings everything. The second finds a layer whose digest the server already holds and prints "Already exists" beside it: <span class="role-blog">blog</span> arrives as 71 MB, not 151. The three images add up to 523 MB and occupy 363. The real <code>nginx</code> and <code>python:3-slim</code> images share their Debian layer in just this way, which saves about 28% of the download if you pull both.</p>
+<p>Try blog first on an empty server. It costs 151 MB. Clear the server and pull shop first. Now blog adds only 71 MB because we already have the 80 MB <span class="role-base">Debian layer</span>. The first image always pays for it, whatever order you choose.</p>
+<p>In the sum of the three image sizes we counted that layer three times. On disk we need it once. That’s 523 − 2 × 80 = 363 MB. The real <code>nginx</code> and <code>python:3-slim</code> images in our sample share a Debian layer too, saving about 28% of the combined download.</p>
 
 <p>The same economy works on the way up, and it answers the question section 4 left open. Watch <span class="role-shop">shop</span> ship twice, once as a virtual machine and once as an image; then change a line of its code and ship again:</p>
 
@@ -1299,7 +1360,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="tag-moves" data-ratio="16:9"></figure>
 
-<p>A tag is a label hung on a manifest (or on an index of them), and whoever owns the repository can move it. After a new build is pushed, <code>shop:latest</code> points at other bytes, and server B runs code that server A does not, under the same name. <a class="act" data-act="tag-moves" data-set="pin=true">Pull by digest</a> and both get the same image whatever the label does. A digest is a fact about bytes. A tag is a promise from a person.</p>
+<p>The repository owner can move a tag to another manifest or index. So <code>shop:latest</code> can mean different builds a day apart. <a class="act" data-act="tag-moves" data-set="pin=true">Pin the digest of the first build</a> and both servers can check the same expected bytes.</p>
+<p>Where did we get that digest? If a trusted release record gave it to us, we can check the download against that record. If we simply accepted the digest from whichever manifest the registry just offered, we’ve only checked that its parts match it. We still have to decide whether to trust that release.</p>
 
 <p>We’ve taken apart the modern image format and the registry protocol. Rewind to 2013. Their early versions were simpler, but dotCloud had spotted a way to connect them to the isolation machinery we built in the first ten chapters.</p>
 </section>
@@ -1332,7 +1394,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="run-steps" data-ratio="16:9"></figure>
 
-<p>Almost nothing in the twelve is new to you. The client's request travels as an ordinary web request over a <strong>socket</strong>, a special file through which two programs on one machine exchange messages. Then come a pull of whichever layers are missing, and a layered mount.</p>
+<p>The client sends an HTTP request over a local <strong>socket</strong>, an endpoint two programs can use to exchange messages. Here that socket has a name in the file system. Look for the first failed request. The server has no local <code>shop:latest</code> yet, so the client arranges a pull and asks again. With the default pull policy, finding the image locally would have skipped that trip to the registry.</p>
 
 <p>Then a child process with six new namespaces (the five of section 6 that Docker uses, and a later kind that gives it a private view of the control-group tree), put in a control group, given a new root directory, a filter and fourteen capabilities. And at the end the child replaces itself with <span class="role-shop">shop</span>'s program and is process 1. The two steps I have not explained are the hand-off in step 6 and the cable in step 11; sections 17 and 16 take them apart. (The order of the middle steps has shifted between versions. This is the order since 2025.)</p>
 
@@ -1342,9 +1404,12 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="run-states" data-ratio="16:9"></figure>
 
-<p>Two details earn the demonstration. <code>docker stop</code> is a request: the program is sent a polite signal and given ten seconds, and only then <span class="role-fail">killed</span>. And section 6 warned what follows: a program running as process 1 receives a signal only if it has asked to. A program that never asked makes every stop wait the full ten seconds; <a class="act" data-act="run-states" data-set="handles=true">one that handles the signal</a> exits at once.</p>
+<p>In this example <code>docker stop</code> sends <code>SIGTERM</code> to process 1 and waits up to ten seconds. Our shop initially has no handler, so the timer expires and Docker forces it to exit with <code>SIGKILL</code>. Start shop again, <a class="act" data-act="run-states" data-set="handles=true">give it a handler</a> and stop it. Now it closes its log and exits promptly. A real program might use part of that interval to finish a request.</p>
 
-<p>The other detail is the box marked "exited". The process is gone, but the writable layer and the log are kept, so the container can be started again or examined, until you remove it. (Docker's own list has seven status words; I draw the four you meet most.)</p>
+<p>In the “exited” state the process is gone. Its writable layer and log remain here until you remove the container. Starting it again runs a new process with the same files. Docker lists seven states in all. We’ve followed the four most common ones.</p>
+<p>What if somebody publishes a new <code>shop:latest</code> while A is running? Follow the name in the registry, the name on our server and the version actually serving customers.</p>
+<figure class="demo" data-demo="run-replace" data-ratio="2:1"></figure>
+<p><a class="act" data-act="run-replace" data-set="step=3,pull=false">Replace A without pulling</a>. Even the new container B still runs v1. Now <a class="act" data-act="run-replace" data-set="step=2,pull=true">pull v2 while A is still running</a>. The server has the new code, yet A still uses v1. Advance one step. Which files did B inherit?</p>
 
 <h3>Where it lands</h3>
 
@@ -1384,14 +1449,19 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="vol-kinds" data-ratio="2:1"></figure>
 
-<p>A <strong>volume</strong> is a directory that Docker creates and keeps in its own corner of the host's disk. A <strong>bind mount</strong> is a directory of the host's that you name yourself, handy when you want to see and edit the files from outside. The fourth choice, tmpfs, uses temporary memory-backed storage. Some contents can reach disk through swap. With the two in the middle, <a class="act" data-act="vol-kinds" data-call="rm">removing the container</a> leaves the data where it was.</p>
+<p>A <strong>volume</strong> is a directory that Docker manages on the host. A <strong>bind mount</strong> uses a host path you supply, handy for files you also edit from outside. The fourth choice, tmpfs, uses temporary memory-backed storage. Some contents can reach disk through swap.</p>
+<p>Try each option, add an order and <a class="act" data-act="vol-kinds" data-call="rm">remove the container</a>. Both the named volume and the host directory keep the file. Which of them will the next container open? You still have to specify the mount when you create it.</p>
 
 <p>Try the sale again with the volume <code>dbdata</code> mounted from the start. Find row 104 and <a class="act" data-act="vol-swap" data-call="upgrade">upgrade to db:2</a>. Where is that row in the instant when neither database container exists?</p>
 
 <figure class="demo" data-demo="vol-swap" data-ratio="2:1"></figure>
 
 <p>The old container disappears. All five orders stay on the host. The replacement gets a fresh private layer, but opening <code>/var/lib/db/orders</code> takes it to the same file in <code>dbdata</code>. We assume the new version understands the old file format.</p>
-<p>You can even attach a <a class="act" data-act="vol-swap" data-call="second">second container</a> to the volume while shop is running. Here a backup job has permission to read the orders and no permission to change them.</p>
+<p>A <a class="act" data-act="vol-swap" data-call="second">second container</a> can mount the same volume read-only. That gives a backup job access to the files. It hasn’t made a backup yet. For a live database the job also needs a consistent view of the data and somewhere independent to save the copy.</p>
+<h3>What was under the mount?</h3>
+<p>Our image contained no orders. Suppose another directory, <code>/samples</code>, already holds a sample banner marked v2. Each trial below starts with that same image. Predict what the program will read when Docker mounts an empty volume there.</p>
+<figure class="demo" data-demo="vol-cover" data-ratio="2:1"></figure>
+<p>By default Docker copies the contents into an empty volume first. <a class="act" data-act="vol-cover" data-set="kind=old,nocopy=false">Reuse a volume containing v1</a> and no copy takes place. Even though we installed v2, we still read v1. Try <a class="act" data-act="vol-cover" data-set="kind=empty,nocopy=true">suppressing the initial copy</a> or attaching an empty host directory. The banner disappears. <a class="act" data-act="vol-cover" data-set="kind=none,nocopy=false">Create a container without the mount</a> and the image’s v2 is right where we left it.</p>
 
 <h3>Whose file is it?</h3>
 
@@ -1420,7 +1490,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <figure class="demo" data-demo="port-shut" data-ratio="2:1"></figure>
 
 <p>Both attempts are <span class="role-fail">refused</span>. The shop is listening on port 80 inside its container, but nothing on the server accepts requests for port 80 or 8080 yet. Add <a class="act" data-act="port-shut" data-set="publish=true"><code>-p 8080:80</code></a>. The first number tells Docker which port to publish on the server. The second tells it which port should receive the request inside the container.</p>
-<p><a class="act" data-act="port-shut" data-set="publish2=true">Give blog port 8081</a>. Both programs can listen on port 80 because incoming requests arrive at two different ports on the server. Let’s follow a request through the three mechanisms that make this possible. Virtual cables, virtual switches and address translation all predate Docker.</p>
+<p><a class="act" data-act="port-shut" data-set="publish=true,publish2=true">Give blog port 8081</a>. The two programs could already listen on port 80 because they have separate network namespaces. Publishing gives outside clients a way to choose between them at one server address. Can shop still talk to db if db never publishes a port?</p>
 
 <h3>A cable and a switch</h3>
 
@@ -1435,7 +1505,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <figure class="demo" data-demo="bridge-talk" data-ratio="2:1"></figure>
 
 <p>Shop knows the IP address of db. To send data over this local network it also needs the address of the network interface that belongs to db. So it asks everyone, “Who has 172.17.0.4?”</p>
-<p>The bridge forwards that first question down every cable and remembers which cable it came from. When db replies, the bridge learns where db is too. It can now forward traffic between the two without sending a copy to <span class="role-blog">blog</span>. All three containers behave like ordinary machines on a local network.</p>
+<p>The bridge forwards that first question down every cable and remembers which cable it came from. When db replies, the bridge learns where db is too. It can now forward traffic between the two without sending a copy to <span class="role-blog">blog</span>. All three containers behave like ordinary machines on a local network. That’s how shop can send the order directly to db’s private address and port. Neither end of that connection needs a published port.</p>
 
 <h3>Out to the world</h3>
 
@@ -1458,11 +1528,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <h3>Names</h3>
 
-<p>Addresses are handed out in the order containers start, so they change. shop must not have db's address written into it. Docker lets you create networks of your own beside the default one, each with its own bridge, and on those it adds a service. Look db up by name, then restart it:</p>
+<p>What happens if we replace the database container but leave shop running? In this example another container takes db’s old address before the replacement starts. Look up db, replace it and look it up again. We’re using a network we created, with a bridge of its own.</p>
 
 <figure class="demo" data-demo="net-names" data-ratio="16:9"></figure>
 
-<p>On a network you created, every container is pointed at a small name server that <span class="role-tool">Docker</span> runs at the address 127.0.0.11, which answers a container's name with its current address. db came back at a new address and the name still found it, while the address written down earlier now leads to a stranger. <a class="act" data-act="net-names" data-set="net=default">On the default bridge</a> there is no such service and the lookup fails, a leftover from Docker's first years that still surprises people.</p>
+<p>Docker’s name server at <code>127.0.0.11</code> answers the second lookup with db’s new address. An old connection won’t move there on its own. Shop has to notice the broken connection, look up the name again and reconnect. <a class="act" data-act="net-names" data-set="net=default">Switch to the default bridge</a>. Here our automatic name lookup fails even before we replace db.</p>
 
 <h3>Across servers</h3>
 
@@ -1470,7 +1540,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="overlay-wrap" data-ratio="16:9"></figure>
 
-<p>The first server wraps the whole frame in an ordinary packet addressed to the second server, which unwraps it and delivers what is inside. The wrapping is four headers, 50 bytes. An ordinary network carries packets of up to 1,500 bytes, so the containers can use 1,450. shop and db exchange frames as if they shared a bridge. What makes it work is the table in step 1, from container address to server, which something must keep up to date as containers come and go. That something is the orchestrator of section 19.</p>
+<p>Server one wraps the whole frame in a packet for server two. Count the bytes <em>inside</em> the outer network’s 1,500-byte IP limit. Take away 20 for outer IPv4, 8 for UDP, 8 for the VXLAN tunnel and 14 for the Ethernet header of the original frame. That leaves 1,450 bytes for the inner IP packet. The outer Ethernet header sits outside the 1,500.</p>
+<p>After unwrapping, db receives the same frame it would have received over a local bridge. Look again at step 1. Who keeps the table of container addresses and servers up to date? We’ll meet that job in section 19.</p>
 
 <p>Look at how many jobs Docker had taken on. One program running as root mounted files, built networks, set firewall rules and supervised the running containers. What would a restart of that one program cost the shop?</p>
 </section>
@@ -1480,7 +1551,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="daemon-dies" data-ratio="16:9"></figure>
 
-<p>In the Docker of 2014, restarting the <span class="role-tool">daemon</span>, which every upgrade requires, <span class="role-fail">stopped</span> every container on the machine: they were its children, and they were shut down with it. <a class="act" data-act="daemon-dies" data-set="era=today">In today's</a>, each container hangs from a small program of its own, and the daemon can come and go above it. (Docker still asks you to switch that behaviour on.) Getting from the first picture to the second took Docker apart.</p>
+<p>In 2014 the <span class="role-tool">daemon</span> shut down the containers as it exited. Linux can keep children alive after a parent exits, as the orphans in section 6 showed. The problem here was who would collect their exit status and keep track of their output.</p>
+<p><a class="act" data-act="daemon-dies" data-set="era=today">Try the modern arrangement</a> with <code>live-restore</code> enabled. A small supervisor stays with each container while the daemon restarts. Docker leaves this option off by default. Even with it enabled, the supervisor can’t keep shop alive through a reboot of the host.</p>
 
 <h3>A quarrel, then a standard</h3>
 
@@ -1497,7 +1569,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="bundle" data-ratio="16:9"></figure>
 
-<p>A directory with the files, and one file, <code>config.json</code>, describing the walls. Read down it and you are reading sections 6 to 8: a list of namespaces, a memory limit that will land in <code>memory.max</code>, a list of capabilities, a filter, the command to run. <a class="act" data-act="bundle" data-set="pid=false">Delete the line for the PID namespace</a> and the container sees the host's processes again. LXC's configuration file in section 9 said much the same. The difference is that this one is a published specification that any tool may write and any tool may read.</p>
+<p>The bundle contains the directory shop will see as its root and a file called <code>config.json</code>. Didn’t the image already have a config? Yes, but the image couldn’t know which directories we would mount here or how much memory this server would give shop. The bundle combines the image’s defaults with our choices for <em>this launch</em>.</p>
+<p>Find the command, memory limit, capabilities and namespaces in the file. <a class="act" data-act="bundle" data-set="pid=false">Remove the PID namespace entry</a>. Here shop now shares process numbering with the host. We changed the launch instructions without changing a byte in the image. The published OCI format lets one tool write those instructions and another follow them.</p>
 
 <h3>Five programs in a row</h3>
 
@@ -1542,12 +1615,13 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <h3>A build as a graph</h3>
 
-<p>Stages depend on one another, and a list of lines hides that. Compare two builders on the same file:</p>
+<p>Both builders need compiled code. Only one of these targets needs test results. Before switching builders, trace the arrows <em>backwards</em> from <code>final</code>. Could the documentation or tests be on the path to that result?</p>
 
 <figure class="demo" data-demo="build-graph" data-ratio="16:9"></figure>
 
-<p><a class="act" data-act="build-graph" data-set="builder=old">The old builder</a> started at the top and ran every stage up to the one you wanted. Here that meant building the documentation and running tests even when nothing in the final stage used their results.</p>
-<p><strong>BuildKit</strong>, Docker’s default builder since 2023, starts by asking what the final stage needs. It follows those dependencies back through the file to make a graph. It can then skip unrelated stages and run independent branches at the same time. This build takes 105 seconds instead of 265.</p>
+<p><a class="act" data-act="build-graph" data-set="builder=old,target=final">The old builder</a> started at the top and ran every stage up to the one you wanted. Here that meant building the documentation and running tests even when nothing in the final stage used their results.</p>
+<p><strong>BuildKit</strong>, Docker’s default builder since 2023, follows those dependencies. The independent branches for libraries and assets take 60 and 40 seconds. With enough resources they start together. The compiler waits for the slower branch, then runs for 40 seconds. The last step takes 5. So <a class="act" data-act="build-graph" data-set="builder=buildkit,target=final">the final image</a> takes 60 + 40 + 5 = 105 seconds instead of 265.</p>
+<p><a class="act" data-act="build-graph" data-set="builder=buildkit,target=tests">Ask for the tests</a>. The same 100 seconds of preparation now lead to a 90-second test run. If passing the tests is a condition of release, somebody has to request that work or make the release depend on it.</p>
 
 <p>It no longer starts a container and commits for every line, as section 12's builder did. It can also keep scratch directories between builds, and hand a password to one step without writing it into any layer, neither of which the run-and-commit loop of 2013 could do.</p>
 
@@ -1589,9 +1663,13 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="compose-up" data-ratio="16:9"></figure>
 
-<p>A network of the kind section 16 recommended, a volume, db started first because <span class="role-shop">shop</span> says it depends on it, then shop, which finds db by name. It is the same Docker commands in a sensible order, read from a file. Note the caution at the step where shop starts: "started" is all the order promises, not "ready to answer".</p>
+<p>Compose made a network and a volume. It started db first because <span class="role-shop">shop</span> depends on it. Now suppose db needs five seconds to open its data files. The process exists and the name resolves, but when can shop place its first order?</p>
+<p>Here shop makes one query two seconds after it starts. A <strong>health check</strong> asks db a small test question every two seconds, starting at second 2. We ignore the time to send it. The first successful check can release shop if we choose to wait for it.</p>
+<figure class="demo" data-demo="compose-ready" data-ratio="2:1"></figure>
+<p>With <a class="act" data-act="compose-ready" data-set="delay=5,work=2,healthy=false">the ordinary startup dependency</a> the query arrives at second 2. It’s three seconds early. Set the dependency condition to <a class="act" data-act="compose-ready" data-set="delay=5,work=2,healthy=true"><code>service_healthy</code></a>. The checks at seconds 2 and 4 fail. The check at 6 passes, so shop starts at 6 and its first query arrives at 8.</p>
+<p>What if the check just asked whether the process existed? That would miss the very delay we wanted to measure. Our check has to test the operation shop depends on. Even a successful check at startup can’t promise that db will stay available.</p>
 
-<p>And it is still one server. When that server dies, everything on it dies, and nothing notices.</p>
+<p>We still have one server. If it goes down, our whole shop becomes unavailable. What would it take to keep copies on several machines?</p>
 
 <h3>Wanted and found</h3>
 
@@ -1621,7 +1699,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="node-down" data-ratio="2:1"></figure>
 
-<p>An agent normally reports in every ten seconds. After fifty seconds without a report, the orchestrator marks the node’s status as unknown. By default it waits another five minutes before moving the work elsewhere. For nearly six minutes only four of our six copies are available.</p>
+<p>Here an agent normally reports every ten seconds. After 50 seconds without a report, the node’s status changes to unknown. Look at <a class="act" data-act="node-down" data-set="t=300">the five-minute mark</a>. We still have only four copies. The five-minute wait began at second 50. The earliest replacement in this model is at <a class="act" data-act="node-down" data-set="t=350">50 + 300 = 350 seconds</a>. Starting up and becoming ready could take longer.</p>
 <p>Both delays are configurable. Why wait that long? A network interruption can hide a machine that’s still working. Starting a replacement could leave two copies doing a job that should run only once.</p>
 
 <h3>Not quite a container</h3>
@@ -1630,7 +1708,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="pod" data-ratio="2:1"></figure>
 
-<p>The containers of a pod share a network namespace, and so one address and one <code>localhost</code>, while keeping their own files and process lists. It is a use of section 6's independent switches: share one table, separate the rest. A namespace lasts only while some process is in it, so every pod begins with a container that does nothing but exist, and the real ones join its namespace. When shop's container crashes and restarts, the address survives, because its holder never left.</p>
+<p>Within this pod the containers share a network namespace, hence one address and one <code>localhost</code>. They have separate file systems and process lists. Can the helper and shop both claim TCP port 80 on that address? We’ve deliberately brought back the collision from section 1.</p>
+<p>The little pause container keeps a reference to the network namespace while shop restarts. That’s why the replacement can use the same address. Replacing the entire pod is a different matter. A new pod can get a new address.</p>
 
 <h3>Docker leaves the chain</h3>
 
@@ -1666,7 +1745,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="esc-runc" data-ratio="16:9"></figure>
 
-<p>Two image rebuilds went by before the runtime changed. Anyone who kept track of image versions alone could easily have missed this.</p>
+<p>Stop after <a class="act" data-act="esc-runc" data-set="step=3">the second rebuild</a>. Both images read v2 and the host’s <code>runc</code> still reads v1. Go forward once. The administrator updated the runtime without rebuilding either image. Go forward again. Now we have evidence about which runtime <em>launched</em> the programs. Remember that runc itself exits after launch.</p>
 
 <p>A different notice in 2022 concerned the Linux kernel. This time read the last two rows. Is having an update installed enough to tell you which kernel is running?</p>
 
@@ -1696,7 +1775,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="gvisor-path" data-ratio="16:9"></figure>
 
-<p>The program's system calls never reach the host's kernel. They are caught and handed to the Sentry, a kernel written as an ordinary program, which carries them out in its own code and itself needs only a few dozen kinds of call to the real one. A <strong>sandbox</strong> of this sort narrows the door from hundreds of entry points to tens.</p>
+<p>gVisor intercepts the application’s requests. Its <strong>Sentry</strong> implements many kernel functions in an ordinary user process. Follow a request it can answer locally, then try one that needs a file. This second path involves a helper and ultimately the host kernel. The sandbox limits the kinds of requests its own components make to that kernel. The host still needs updates.</p>
 
 <p>The bar on the right shows how much time the extra work can take. A 2019 study compared an earlier version of the Sentry with an ordinary container. A system call the Sentry could handle on its own took about twice as long. If it needed help from the host, the call took about twenty times as long. For <a class="act" data-act="gvisor-path" data-set="kind=gofer">a call involving a file</a>, the slowdown exceeded a factor of 150.</p>
 
@@ -1730,13 +1809,14 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <h3>In numbers</h3>
 
-<p>Three published series say where things stand. Choose one:</p>
+<p>Could Docker become more common on developers’ laptops while disappearing from some cluster nodes? Before comparing these percentages, find out who counted as one observation in each survey.</p>
 
 <figure class="demo" data-demo="today-numbers" data-ratio="2:1"></figure>
 
-<p>In Stack Overflow's yearly survey of programmers, the share who use Docker went from 54% in 2024 to 71% in 2025, though part of that jump is the survey regrouping its questions. <a class="act" data-act="today-numbers" data-set="series=k8s">Among organisations that use containers</a>, 82% ran Kubernetes in production in 2025. And <a class="act" data-act="today-numbers" data-set="series=runtime">among one monitoring company's customers</a> the share running the Docker daemon fell from 88% to 65% in 2023, the last year I found measured, as clusters moved to versions of Kubernetes without the adapter and containerd took over.</p>
+<p>In Stack Overflow’s developer survey, 54% of respondents reported using Docker in 2024 and 71% in 2025. The grouping of questions changed too, making that jump harder to interpret.</p>
+<p>Now switch to <a class="act" data-act="today-numbers" data-set="series=k8s">organisations using containers</a>. In this survey 82% ran Kubernetes in production in 2025. In a third sample, <a class="act" data-act="today-numbers" data-set="series=runtime">customers of one monitoring company</a>, the Docker daemon’s share fell from 88% to 65% in the year to 2023.</p>
 
-<p>Docker's public registry, meanwhile, serves more than twenty billion pulls a month. More people use Docker every year, and less of what they run passes through it.</p>
+<p>A single team could appear in all three groups. Its developers build with Docker, the company deploys with Kubernetes and its nodes run containerd. Even the more than twenty billion monthly pulls from Docker’s public registry count requests, which can come repeatedly from the same machines.</p>
 
 <p>The company went the same way. Since the sale of 2019 it has lived on tools for developers, and it now also offers a way to run AI agents, programs that write and run code unsupervised, each in a microVM of its own instead of a container.</p>
 
@@ -1761,11 +1841,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Stopping A leaves its private layer on disk. Removing A discards the layer. If order 104 was there, even <a class="act" data-act="order-survival" data-set="volume=false,fresh=true,step=4">giving B a volume</a> comes too late.</p>
 
 <p>Now <a class="act" data-act="order-survival" data-set="volume=true,fresh=true,step=4">give A and B different volumes</a>. B sees an empty database again. This time the receipt is still on disk. <a class="act" data-act="order-survival" data-set="volume=true,fresh=false,step=4">Start B with dbdata</a>. There’s the book. Only one copy exists, so we still need a separate backup.</p>
-<p>At the start, two 80 MB layers took up space once only when they contained the same data. Here two identical paths led to different files. When an order seems to have vanished, check <strong>where the first container wrote it</strong> and <strong>what the new one mounted there</strong>.</p>
+<p>Suppose the shop reconnects successfully, the database answers and the order is missing. You’ve checked the network and startup. Now ask <strong>where A wrote the file</strong> and <strong>what B mounted there</strong>. If A wrote to dbdata, you can reconnect B to it. If the only copy went away with A, no choice of image or network can bring back the receipt.</p>
 </section>
 <section id="22-reading">
 <h2>The original designs</h2>
-<p>These sources trace the design decisions from Unix path names to contemporary image formats. For the last experiment, the key distinction is between an image, its private writable layer in a container and a separately managed volume.</p>
+<p>To check what changed in a layer, start with the OverlayFS description of copy-up below and follow it with the OCI example of a deletion. For the receipt experiment, two short guides answer different questions. <a href="https://docs.docker.com/engine/storage/volumes/">Docker’s guide to volumes</a> explains what a new container sees at a mount. <a href="https://docs.docker.com/compose/how-tos/networking/">Networking in Compose</a> explains how shop finds a replacement database after the old connection closes.</p>
 
 <ul>
 <li><a href="http://phk.freebsd.dk/pubs/sane2000-jail.pdf">Jails: Confining the omnipotent root</a>, Poul-Henning Kamp and Robert Watson, 2000. Fifteen readable pages: the whole design of the first jail, its refusals, and the gaps its authors admit to.</li>
@@ -7854,7 +7934,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
         return tr('/tmp is one directory for every program, and blog sees what shop keeps there. Press ls /tmp again.', '/tmp — один каталог на все программы, и blog видит, что держит там shop. Нажмите ls /tmp ещё раз.');
       }
       if (s.result === 'refused') return tr('Refused: an ordinary user may kill only its own processes. With blog running as the user root, try again.', 'Отказано: обычный пользователь может убивать только свои процессы. Включите работу blog от имени root и попробуйте снова.');
-      if (s.result === 'killed') return tr('As the user root, blog has killed shop: the kernel refuses root nothing.', 'От имени root blog убил shop: ядро ни в чём не отказывает root.');
+      if (s.result === 'killed') return tr('Here root may signal another user’s process. The kernel stops shop.', 'Здесь root вправе послать сигнал чужому процессу. Ядро останавливает shop.');
       return tr('shop is already gone.', 'shop уже нет.');
     }
 
@@ -10135,7 +10215,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
   });
 
   // ---- vm-memory ------------------------------------------------------------------------------
-  // Z8: ⌊(8,192 − 300) ÷ m⌋ programs as processes, ⌊8,192 ÷ (m + 300)⌋ as one-program virtual machines.
+  // Z8: ⌊(8,192 − 300) ÷ m⌋ programs as processes, ⌊(8,192 − 300) ÷ (m + 300)⌋ as one-program virtual machines.
 
   Explainer.demo('vm-memory', (d) => {
     const MEM = kit.SERVER.mem, SYS = kit.SERVER.system;
@@ -10143,8 +10223,8 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     const model = () => {
       const m = need.value;
       const np = Math.floor((MEM - SYS) / m);
-      const nv = Math.floor(MEM / (m + GUEST_SYS));
-      return { m, np, nv, freeP: MEM - SYS - np * m, freeV: MEM - nv * (m + GUEST_SYS), guests: nv * GUEST_SYS };
+      const nv = Math.floor((MEM - SYS) / (m + GUEST_SYS));
+      return { m, np, nv, freeP: MEM - SYS - np * m, freeV: MEM - SYS - nv * (m + GUEST_SYS), guests: nv * GUEST_SYS };
     };
     const note = () => {
       const x = model();
@@ -10199,8 +10279,9 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
         },
         {
           name: tr('as virtual machines', 'как виртуальные машины'), n: x.nv,
-          segs: [].concat(...Array.from({ length: x.nv }, () => [{ value: GUEST_SYS, role: 'kernel', light: true }, { value: x.m, role: 'shop' }])),
+          segs: [{ value: SYS, role: 'kernel' }].concat(...Array.from({ length: x.nv }, () => [{ value: GUEST_SYS, role: 'kernel', light: true }, { value: x.m, role: 'shop' }])),
           items: [
+            { role: 'kernel', text: tr('host ', 'хост ') + kit.mb(SYS) },
             { role: 'kernel', light: true, strong: true, text: tr('guest kernels and systems ', 'гостевые ядра и системы ') + kit.mb(x.guests) + ', ' + pct },
             { role: 'shop', text: tr('programs ', 'программы ') + kit.mb(x.nv * x.m) },
             { text: tr('free ', 'свободно ') + kit.mb(x.freeV) },
@@ -11606,10 +11687,10 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       if (st.msg && st.t < st.msg.until) return st.msg.text;
       if (st.killed) {
         if (!dead1()) return tr('kill -9 1601 from the host: on the host, process 1 is 1601.', 'kill -9 1601 с хоста: на хосте процесс 1 — это 1601.');
-        return tr('A kill from the host always gets through. Process 1 dies, and the kernel kills every other process in its namespace at once.', 'Убийство с хоста доходит всегда. Процесс 1 умирает, и ядро сразу убивает все остальные процессы его пространства имён.');
+        return tr('The host has permission to deliver SIGKILL here. Process 1 dies, and the kernel kills every other process in its namespace at once.', 'У хоста здесь есть право послать SIGKILL. Процесс 1 умирает, и ядро сразу убивает все остальные процессы его пространства имён.');
       }
       if (st.last === 'inside') {
-        return tr('kill -9 1 from inside: process 1 never asked to be told of this signal, so the kernel drops it. Nothing happens.', 'kill -9 1 изнутри: процесс 1 не просил сообщать о таком сигнале, и ядро его отбрасывает. Ничего не происходит.');
+        return tr('Process 1 accepts only signals with handlers from its neighbours. SIGKILL can never have a handler.', 'От соседей процесс 1 принимает только сигналы с обработчиками. У SIGKILL обработчика быть не может.');
       }
       if (st.orphan) {
         const n = deadCount();
@@ -12055,12 +12136,12 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
   // ---- ns-user --------------------------------------------------------------------------------
   // C24: a map line "inside outside length": inside u is outside + u for u below the length; an ID
   // with no number on the other side shows as 65534; no process inside can take an ID that is not
-  // in the map. Z4: Docker's 0 231072 65536. A write to the host's /etc/passwd (owner 0, mode 644)
+  // in the map. Z4: Docker's 0 231072 65536. A write to the host's /data/sign (owner 0, mode 644)
   // is checked against the outside number, so only an outside 0 gets through.
 
   Explainer.demo('ns-user', (d) => {
     const LEN = 65536, IN_MAX = 70000, OUT_MAX = 300000;
-    const uid = d.slider({ id: 'uid', label: tr('User ID inside', 'ID пользователя внутри'), min: 0, max: IN_MAX, value: 0, step: 1000, role: 'shop', format: (v) => String(v) });
+    const uid = d.slider({ id: 'uid', label: tr('User ID inside', 'ID пользователя внутри'), min: 0, max: IN_MAX, value: 0, step: 1, role: 'shop', format: (v) => String(v) });
     const start = d.select({ id: 'start', label: tr('First ID outside', 'Первый ID снаружи'), options: ['231072', '100000', '0'], value: '231072' });
     const view = () => {
       const s = +start.value, u = uid.value, mapped = u < LEN, out = s + u;
@@ -12073,10 +12154,10 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
         t = tr('Only IDs 0 through 65535 have a match on the host. User ' + V.u + ' falls outside that range, so a process in the container can’t switch to that ID. If a file on the host has an owner with no matching ID inside, the container shows 65534 (nobody).',
           'Только номерам от 0 до 65535 соответствуют пользователи на хосте. Номер ' + V.u + ' вне этого диапазона, поэтому процесс в контейнере не может его взять. Если у владельца файла на хосте нет номера внутри контейнера, там вместо него виден номер 65534 (nobody).');
       } else if (V.root) {
-        t = tr('Map 0 0 65536: user 0 inside is user 0 outside, the host\'s real root, and the write to the host\'s /etc/passwd goes through.', 'Карта 0 0 65536: пользователь 0 внутри — это пользователь 0 снаружи, настоящий root хоста, и запись в /etc/passwd хоста проходит.');
+        t = tr('Map 0 0 65536: user 0 inside is user 0 outside, the host\'s real root, and the write to the host\'s /data/sign goes through.', 'Карта 0 0 65536: пользователь 0 внутри — это пользователь 0 снаружи, настоящий root хоста, и запись в /data/sign хоста проходит.');
       } else {
-        t = tr('User ' + V.u + ' inside is user ' + V.out + ' on the host' + (V.u === 0 ? ': root inside, an ordinary user outside.' : '.') + ' The kernel checks the outside number, so the write to /etc/passwd is refused.',
-          'Пользователь ' + V.u + ' внутри — это пользователь ' + V.out + ' на хосте' + (V.u === 0 ? ': внутри root, снаружи обычный пользователь.' : '.') + ' Ядро проверяет внешний номер, и запись в /etc/passwd отклонена.');
+        t = tr('User ' + V.u + ' inside is user ' + V.out + ' on the host' + (V.u === 0 ? ': root inside, an ordinary user outside.' : '.') + ' The kernel checks the outside number, so the write to /data/sign is refused.',
+          'Пользователь ' + V.u + ' внутри — это пользователь ' + V.out + ' на хосте' + (V.u === 0 ? ': внутри root, снаружи обычный пользователь.' : '.') + ' Ядро проверяет внешний номер, и запись в /data/sign отклонена.');
       }
       d.note(t);
     }
@@ -12090,14 +12171,14 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
         const host = { title: tr('on the host', 'на хосте'), lines: [{ kind: 'note', text: tr('No file can be made by user ' + V.u + ' inside: there is no such user.', 'Пользователь ' + V.u + ' внутри не может создать файл: такого пользователя нет.') }] };
         return { inside, host: compact ? null : host };
       }
-      const write = '$ echo x >> /etc/passwd';
+      const write = '$ echo x >> /data/sign';
       const lines = compact ? ['$ id -u', String(V.u), write] : ['$ id -u', String(V.u), '$ touch /tmp/a', write];
       const hot = V.root ? [lines.length - 1] : [];
-      if (!V.root) lines.push({ kind: 'err', text: 'bash: /etc/passwd: Permission denied' });
+      if (!V.root) lines.push({ kind: 'err', text: 'bash: /data/sign: Permission denied' });
       const inside = { title: tr('inside, as user ', 'внутри, пользователь ') + V.u, lines, hot, hotRole: 'red' };
       if (compact) return { inside, host: null };
       const hl = ['$ stat -c %u /tmp/a', String(V.out)];
-      if (V.root) hl.push('$ tail -n 1 /etc/passwd', 'x');
+      if (V.root) hl.push('$ tail -n 1 /data/sign', 'x');
       return { inside, host: { title: tr('on the host', 'на хосте'), lines: hl, hot: V.root ? [1, 3] : [1], hotRole: V.root ? 'red' : 'shop' } };
     }
     // The tallest content each panel can have, for a layout that does not move as the slider does.
@@ -12136,7 +12217,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       const TU = terms({ u: 66000, mapped: false }, false);
       const pairH = Math.max(...[T0.inside, T1.host, TU.inside, TU.host].map((t) => kit.term.measure(g, d, { w: half }, t).h));
       // the commands must fit unwrapped; the error lines may wrap
-      const pairW = Math.max(kit.term.measure(g, d, {}, T1.host).w, kit.term.measure(g, d, {}, { lines: ['$ echo x >> /etc/passwd', '$ setpriv --reuid=66000 sh'] }).w);
+      const pairW = Math.max(kit.term.measure(g, d, {}, T1.host).w, kit.term.measure(g, d, {}, { lines: ['$ echo x >> /data/sign', '$ setpriv --reuid=66000 sh'] }).w);
       const full = pairH <= room && pairW <= half;
       const T = terms(V, !full);
       let termH, titled = true;
@@ -12637,7 +12718,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     return num(r, Number.isInteger(r) ? 0 : 1);
   };
   const clock = (min) => {
-    const s = Math.floor(min * 60 + 1e-6);
+    const s = Math.round(min * 60 + 1e-6);
     return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
   };
   // A demo that waits for a button registers its clock on the first press, so it stands still
@@ -12971,7 +13052,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     let st;
     const fresh = () => {
       st = {
-        run: false, min: 0, kills: 0, last: null, global: null,
+        run: false, min: 0, kills: 0, first: null, global: null,
         procs: [
           { key: 'shop', name: 'shop', pid: P.shop.pid, mem: P.shop.mem, role: 'shop' },
           { key: 'db', name: 'db', pid: P.db.pid, mem: P.db.mem, role: 'shop', light: true },
@@ -12985,52 +13066,64 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     const used = () => SRV.system + living().reduce((a, p) => a + p.mem, 0);
     const biggest = (list) => list.reduce((b, p) => (!b || p.mem > b.mem ? p : b), null);
     function enforce() {
-      while (on.value && group() > limit.value) {
+      while (on.value && group() >= limit.value - 1e-7) {
         const v = biggest(workers().filter((p) => !p.dead));
         if (!v) break;
         v.dead = { at: st.min, by: 'group', mem: v.mem };
         st.kills++;
-        st.last = v;
+        st.first ||= v;
       }
-      while (used() >= TOTAL) {
+      while (used() >= TOTAL - 1e-7) {
         const v = biggest(living());
         if (!v) break;
         v.dead = { at: st.min, by: 'server', mem: v.mem };
-        st.last = v;
+        st.first ||= v;
         st.global = st.min;
       }
     }
     function tick(dt) {
-      if (st.run) {
-        st.min += dt;
-        for (const p of workers()) if (!p.dead) p.mem += LEAK * dt;
+      while (st.run && dt > 0) {
+        const active = workers().filter((p) => !p.dead);
+        if (!active.length) { st.run = false; break; }
+        const room = on.value ? limit.value - group() : TOTAL - used();
+        const time = Math.min(dt, Math.max(0, room) / (LEAK * active.length));
+        st.min += time;
+        for (const p of active) p.mem += LEAK * time;
         enforce();
+        dt -= time;
       }
       d.note(noteText());
     }
     const start = starter(d, tick);
-    const changed = () => { enforce(); d.note(noteText()); };
+    const changed = () => { fresh(); d.note(noteText()); };
     limit.onChange(changed);
     on.onChange(changed);
-    d.button({ id: 'run', label: tr('Let blog leak', 'Пусть blog течёт') }, () => { start(); st.run = true; d.note(noteText()); });
+    d.button({ id: 'first', label: tr('First failure', 'Первый сбой') }, () => {
+      fresh();
+      if (!st.first) {
+        const room = on.value ? limit.value - group() : TOTAL - used();
+        st.run = true;
+        tick(room / (LEAK * WORKERS.length));
+        st.run = false;
+      }
+      d.note(noteText());
+    });
+    d.button({ id: 'run', label: tr('Let blog leak', 'Запустить утечку') }, () => { start(); st.run = true; d.note(noteText()); });
     d.button({ id: 'reset', label: tr('Start again', 'Сначала') }, () => { fresh(); d.note(noteText()); });
     fresh();
 
     function noteText() {
       const at = tr('Server time ', 'Время на сервере ') + clock(st.min) + '. ';
-      const v = st.last;
-      if (v && v.dead.by === 'server') {
-        return tr('At ' + clock(v.dead.at) + ' memory was full, and the kernel killed ' + v.name + ', the biggest process on the server, as in section 1.',
-          'В ' + clock(v.dead.at) + ' память кончилась, и ядро убило ' + v.name + ', самый большой процесс на сервере, как в разделе 1.');
-      }
+      const v = st.first;
       if (v) {
-        if (workers().every((p) => p.dead)) {
-          return tr('By ' + clock(v.dead.at) + ' all eight of blog\'s workers had been killed inside its group, one at a time. db and shop never noticed.',
-            'К ' + clock(v.dead.at) + ' все восемь рабочих процессов blog убиты внутри его группы, один за другим. db и shop ничего не заметили.');
-        }
-        const n = kit.count(st.kills, ['worker', 'workers'], ['рабочий процесс', 'рабочих процесса', 'рабочих процессов']);
-        return tr('At ' + clock(v.dead.at) + ' blog\'s group reached memory.max, and the kernel killed ' + v.pid + ' (' + kit.mb(Math.round(v.dead.mem)) + ') inside it: ' + n + ' so far. db and shop never noticed.',
-          'В ' + clock(v.dead.at) + ' группа blog дошла до memory.max, и ядро убило в ней ' + v.pid + ' (' + kit.mb(Math.round(v.dead.mem)) + '): всего ' + n + '. db и shop ничего не заметили.');
+        const first = clock(v.dead.at) + ' · ' + v.name + ' (' + v.pid + ')';
+        const lost = workers().filter((p) => p.dead).length;
+        if (v.dead.by === 'server') return tr('First loss at ' + first + '. The whole server ran out. ',
+          'Первая потеря в ' + first + '. Память закончилась на всём сервере. ') +
+          tr('Workers left in blog: ', 'Осталось процессов blog: ') + (WORKERS.length - lost) + '.';
+        return tr('First loss at ' + first + '. Only blog hit its limit. Workers left: ',
+          'Первая потеря в ' + first + '. Лимита достиг только blog. Осталось процессов: ') +
+          (WORKERS.length - lost) + '/8. ' + (st.run ? at : '');
       }
       if (st.run) {
         return at + tr('blog leaks ' + kit.mb(LEAK * 8) + ' a minute into its group.', 'blog течёт: ' + kit.mb(LEAK * 8) + ' в минуту внутри своей группы.');
@@ -13071,7 +13164,8 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
         }
       }
     }
-    const events = () => ({ title: 'memory.events', lines: ['oom ' + st.kills, 'oom_kill ' + st.kills] });
+    const killedWorkers = () => workers().filter((p) => p.dead).length;
+    const events = () => ({ title: 'memory.events', lines: ['oom ' + st.kills, 'oom_kill ' + killedWorkers()] });
     function layout(g) {
       const M = margin(d);
       const area = { x: M, y: M, w: d.w - 2 * M, h: d.h - 2 * M };
@@ -13148,10 +13242,10 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       const tw = kit.label(g, d, GROUP, tx, ty, { size: 13, weight: 600, color: 'ink', maxW: B.w - 2 * L.pad });
       let right = B.x + B.w - L.pad;
       if (!L.ev) {
-        const ec = kit.chip.measure(g, d, { h: 20 }, { text: 'oom_kill ' + st.kills, mono: true, size: 12 });
+        const ec = kit.chip.measure(g, d, { h: 20 }, { text: 'oom_kill ' + killedWorkers(), mono: true, size: 12 });
         if (tx + tw + 12 + ec.w <= right) {
           const hot = workers().some(recent);
-          kit.chip(g, d, { x: right - ec.w, y: ty - 10, w: ec.w, h: 20 }, { text: 'oom_kill ' + st.kills, mono: true, size: 12, role: hot ? 'fail' : 'kernel', hot, on: st.kills > 0 || hot });
+          kit.chip(g, d, { x: right - ec.w, y: ty - 10, w: ec.w, h: 20 }, { text: 'oom_kill ' + killedWorkers(), mono: true, size: 12, role: hot ? 'fail' : 'kernel', hot, on: killedWorkers() > 0 || hot });
           right -= ec.w + 10;
         }
       }
@@ -13522,7 +13616,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
   });
 
   // ---- cg-pids ----------------------------------------------------------------------------------
-  // Z11, C29: a fork bomb doubles every step (1, 2, 4 …). pids.current counts every task in blog's
+  // Z11, C29: the number of extra jobs doubles every step (1, 2, 4 …). pids.current counts every task in blog's
   // group, its eight workers included; a fork past pids.max fails with EAGAIN and nothing outside
   // the group is touched. Without the limit each copy costs 1 MB, and the 4,092 free MB (Z12) are
   // gone during the twelfth doubling.
@@ -13536,13 +13630,13 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     const cap = () => (on.value ? MAXP - BASE : FREE);
     const gen = () => (st.run ? Math.floor(st.t / STEP + 1e-9) : -1);
     const want = (k) => (k < 0 ? 0 : Math.pow(2, k));
-    const bomb = () => Math.min(cap(), want(gen()));
+    const jobs = () => Math.min(cap(), want(gen()));
     const capped = () => on.value && st.run && want(gen()) > cap();
-    const full = () => !on.value && bomb() >= FREE;
+    const full = () => !on.value && jobs() >= FREE;
     // the doubling at which the cap was first hit
     const capGen = () => { let k = 0; while (want(k) <= cap()) k++; return k; };
     const start = starter(d, (dt) => { if (st.run) st.t += dt; d.note(noteText()); });
-    d.button({ id: 'run', label: tr('Run the fork bomb in blog', 'Запустить форк-бомбу в blog') }, () => { start(); if (!st.run) { st.run = true; st.t = 0; } d.note(noteText()); });
+    d.button({ id: 'run', label: tr('Start the extra jobs', 'Запустить задания') }, () => { start(); if (!st.run) { st.run = true; st.t = 0; } d.note(noteText()); });
     d.button({ id: 'reset', label: tr('Start again', 'Сначала') }, () => { fresh(); d.note(noteText()); });
     on.onChange(() => d.note(noteText()));
 
@@ -13554,15 +13648,15 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
           : tr('pids.max is max: blog\'s group may start as many processes as the server can hold.', 'В pids.max записано max: группа blog может запустить столько процессов, сколько вместит сервер.');
       }
       if (full()) {
-        return tr('During doubling ' + capGen() + ' the copies took the last of the ' + kit.mb(FREE) + ' that were free, 1 MB each: nothing on the server can answer.',
-          'На удвоении ' + capGen() + ' копии заняли последние из ' + kit.mb(FREE) + ' свободной памяти, по 1 МБ каждая: ничто на сервере не может ответить.');
+        return tr('During doubling ' + capGen() + ' the copies took the last of the ' + kit.mb(FREE) + ' that were free, 1 MB each. The model stops here, before the kernel chooses a victim.',
+          'На удвоении ' + capGen() + ' копии заняли последние из ' + kit.mb(FREE) + ' свободной памяти, по 1 МБ каждая. Остановимся здесь, пока ядро ещё не выбрало жертву.');
       }
       if (capped()) {
         return tr('pids.current reached pids.max during doubling ' + capGen() + '. Every further fork fails with EAGAIN; shop and db carry on as before.',
           'pids.current дошёл до pids.max на удвоении ' + capGen() + '. Каждый следующий fork завершается ошибкой EAGAIN; shop и db работают как прежде.');
       }
-      return tr('Each copy starts two more: ' + kit.count(bomb(), ['copy', 'copies'], ['копия', 'копии', 'копий']) + ' after ' + kit.count(k, ['doubling', 'doublings'], ['удвоения', 'удвоений', 'удвоений']) + '.',
-        'Каждая копия запускает ещё две: ' + kit.count(bomb(), ['copy', 'copies'], ['копия', 'копии', 'копий']) + ' после ' + kit.count(k, ['doubling', 'doublings'], ['удвоения', 'удвоений', 'удвоений']) + '.');
+      return tr('Extra jobs since the start: ' + kit.count(jobs(), ['copy', 'copies'], ['копия', 'копии', 'копий']) + ' after ' + kit.count(k, ['doubling', 'doublings'], ['удвоения', 'удвоений', 'удвоений']) + '.',
+        'Дополнительные задания: ' + kit.count(jobs(), ['copy', 'copies'], ['копия', 'копии', 'копий']) + ' после ' + kit.count(k, ['doubling', 'doublings'], ['удвоения', 'удвоений', 'удвоений']) + '.');
     }
     d.note(noteText());
 
@@ -13695,7 +13789,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       const L = layout(g);
       const dead = full();
       kit.server(g, d, L.SL.body, { title: TITLE, sub: SRV.ip, kernel: { note: dead ? tr('out of memory', 'нет памяти') : null, fail: dead } });
-      const n = bomb();
+      const n = jobs();
       drawSpill(g, L, n - (MAXP - BASE));
       // the group's field: a slot for each of the hundred processes pids.max allows
       const F = L.field;
@@ -16346,6 +16440,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     // From BIG a second on, each sphere stands for ten starts and is drawn with ten times the area.
     const BIG = 330, LIFE = 0.9;
     const rate = d.slider({ id: 'rate', label: tr('Containers started per second', 'Контейнеров запускается в секунду'), min: 1, max: GOOGLE, value: LAPTOP, step: 1, format: (v) => num(v) });
+    const life = d.slider({ id: 'life', label: tr('Job duration, s', 'Длительность задания, с'), min: 1, max: 60, value: 10, step: 1 });
     const random = rng(2014);
     // The meter's seconds begin half a second in, so a whole-second moment never shows it empty.
     let balls = [], acc = 0, part = 0, clock = 0, sec = -0.5;
@@ -16356,9 +16451,11 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       let lead = '';
       if (r >= 3200) lead = tr('Google, May 2014: over two billion container starts a week, about ' + num(GOOGLE) + ' a second. Starts, not containers alive at once. ', 'Google, май 2014: больше двух миллиардов запусков контейнеров в неделю, около ' + num(GOOGLE) + ' в секунду. Запусков, а не контейнеров, живущих одновременно. ');
       else if (r >= 110 && r <= 150) lead = tr('One laptop, December 2015: ' + num(1000) + ' containers started at 126 to 140 a second. ', 'Один ноутбук, декабрь 2015: ' + num(1000) + ' контейнеров запущены со скоростью от 126 до 140 в секунду. ');
-      d.note(lead + (per() === 10 ? tr('Each sphere here is ten starts.', 'Каждый шарик здесь — десять запусков.') : tr('Each sphere here is one start.', 'Каждый шарик здесь — один запуск.')));
+      d.note(lead + tr('At a steady rate, ', 'При постоянном темпе ') +
+        num(r) + ' × ' + num(life.value) + ' = ' + num(r * life.value) + tr(' running at once.', ' работают одновременно.'));
     };
     rate.onChange(note);
+    life.onChange(note);
     note();
 
     d.animate((dt) => {
@@ -16407,7 +16504,8 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
         kit.ball(g, d, { x: f.x + r + b.x * (f.w - 2 * r), y: f.y + r + b.y * (f.h - 2 * r), r }, { role: 'shop' });
         g.restore();
       }
-      // legend: what one sphere is
+      const count = num(rate.value * life.value);
+      kit.label(g, d, tr('Running together ', 'Одновременно ') + count, f.x, L.legY, { size: 12, weight: 600, color: 'ink' });
       const leg = kit.count(k, ['start', 'starts'], ['запуск', 'запуска', 'запусков']);
       const lr = k === 10 ? r1 * Math.sqrt(10) : r1;
       const lw = kit.measure(g, d, '= ' + leg, 12);
@@ -16864,8 +16962,18 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
 
   Explainer.demo('overlay-many', (d) => {
     const n = d.slider({ id: 'n', label: tr('Containers of shop', 'Контейнеров shop'), min: 1, max: MAX_N, value: MAX_N, step: 1, format: (v) => num(v) });
-    d.note(tr('On layers, starting a container copies no file: it makes an empty directory and mounts it over the four layers, which takes the same time whatever their size.',
-      'На слоях запуск контейнера не копирует ни одного файла: он создаёт пустой каталог и монтирует его поверх четырёх слоёв, и это занимает одно и то же время при любом их размере.'));
+    const edited = d.slider({ id: 'edited', label: tr('Files edited per container, MB', 'Объём изменённых файлов на контейнер, МБ'), min: 0, max: SHOP_MB, value: 0, step: 1, format: (v) => kit.mb(v) });
+    const compare = () => {
+      const extra = n.value * edited.value;
+      const diff = n.value * SHOP_MB - (SHOP_MB + extra);
+      const delta = diff === 0 ? tr('Same disk use.', 'Места занято поровну.')
+        : diff > 0 ? tr('Saved ', 'Сэкономлено ') + kit.mb(diff) + '.'
+        : tr('Extra space for the original files: ', 'Лишнее место под оригиналы: ') + kit.mb(-diff) + '.';
+      d.note(tr('Shared + private', 'Общие и личные файлы') + ' · 172 + ' + num(n.value) + ' × ' + num(edited.value) + ' = ' + kit.mb(SHOP_MB + extra) + '. ' + delta);
+    };
+    n.onChange(compare);
+    edited.onChange(compare);
+    compare();
 
     d.draw((g) => {
       const A = area(d), narrow = kit.narrow(d), N = n.value;
@@ -16876,11 +16984,11 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       const capW = pw;
       const caps = [
         kit.count(N, ['copy', 'copies'], ['копия', 'копии', 'копий']) + tr(', ' + kit.mb(SHOP_MB) + ' each', ' по ' + kit.mb(SHOP_MB)),
-        kit.count(N, ['writable layer', 'writable layers'], ['слой для записи', 'слоя для записи', 'слоёв для записи']) + tr(', 0 bytes each', ' по 0 байт'),
+        kit.count(N, ['writable layer', 'writable layers'], ['слой для записи', 'слоя для записи', 'слоёв для записи']) + tr(', ', ' по ') + kit.mb(edited.value),
       ];
       const capMax = [
         kit.count(MAX_N, ['copy', 'copies'], ['копия', 'копии', 'копий']) + tr(', ' + kit.mb(SHOP_MB) + ' each', ' по ' + kit.mb(SHOP_MB)),
-        kit.count(MAX_N, ['writable layer', 'writable layers'], ['слой для записи', 'слоя для записи', 'слоёв для записи']) + tr(', 0 bytes each', ' по 0 байт'),
+        kit.count(MAX_N, ['writable layer', 'writable layers'], ['слой для записи', 'слоя для записи', 'слоёв для записи']) + tr(', ', ' по ') + kit.mb(edited.value),
       ];
       const capRows = Math.max(...capMax.map((c) => kit.wrap(g, d, c, capW, 12).length));
       const fixed = titleH + 6 + 8 + capRows * capLine + capGap + 2 * mrow + rowGap;
@@ -16901,7 +17009,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       const gridW = cols * cw + (cols - 1) * gx;
 
       const titles = [tr('A copy each', 'По копии на каждый'), tr('Shared layers', 'Общие слои')];
-      const disk = [N * SHOP_MB, SHOP_MB], wait = [N * COPY_S, 0];
+      const disk = [N * SHOP_MB, SHOP_MB + N * edited.value], wait = [N * COPY_S, N * edited.value / SRV.copy];
       panels.forEach((P, k) => {
         kit.label(g, d, titles[k], P.x, top + 9, { size: 13, weight: 600, color: 'ink', maxW: P.w });
         const gx0 = P.x + (P.w - gridW) / 2;
@@ -16922,14 +17030,14 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
           const gyb = st.y - wGap;
           for (let i = 0; i < N; i++) {
             const c = i % cols, r = Math.floor(i / cols);
-            kit.box(g, d, { x: gx0 + c * (cw + gx), y: gyb - (r + 1) * wh - r * 2, w: cw, h: wh, r: Math.min(2, wh / 2) }, { role: 'shop', alpha: 0.08, line: 1 });
+            kit.box(g, d, { x: gx0 + c * (cw + gx), y: gyb - (r + 1) * wh - r * 2, w: cw, h: wh, r: Math.min(2, wh / 2) }, { role: 'shop', alpha: 0.08 + 0.8 * edited.value / SHOP_MB, line: 1 });
           }
         }
         let y = pic.y + picH + 8;
         for (const line of wrapEven(g, d, caps[k], capW, 12)) { kit.label(g, d, line, P.x + P.w / 2, y + 7, { size: 12, color: 'ink-2', align: 'center' }); y += capLine; }
         y = pic.y + picH + 8 + capRows * capLine + capGap;
-        measureRow(g, d, { x: P.x, y, w: P.w, barH: 8 }, { label: tr('Disk used', 'Занято на диске'), text: kit.mb(disk[k]), widest: kit.mb(MAX_N * SHOP_MB), value: disk[k], max: MAX_N * SHOP_MB, role: 'shop' });
-        measureRow(g, d, { x: P.x, y: y + mrow + rowGap, w: P.w, barH: 8 }, { label: tr('Copying before start', 'Копирование до запуска'), text: secs(wait[k]), widest: secs(MAX_N * COPY_S), value: wait[k], max: MAX_N * COPY_S, role: 'shop' });
+        measureRow(g, d, { x: P.x, y, w: P.w, barH: 8 }, { label: tr('Disk used', 'Занято на диске'), text: kit.mb(disk[k]), widest: kit.mb(MAX_N * SHOP_MB), value: disk[k], max: (MAX_N + 1) * SHOP_MB, role: 'shop' });
+        measureRow(g, d, { x: P.x, y: y + mrow + rowGap, w: P.w, barH: 8 }, { label: k ? tr('Copying on edits', 'При изменении') : tr('Copying at start', 'При запуске'), text: secs(wait[k]), widest: secs(MAX_N * COPY_S), value: wait[k], max: MAX_N * COPY_S, role: 'shop' });
       });
     });
   });
@@ -17431,8 +17539,8 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       const s = size.value;
       if (st.phase === 'idle') d.note(tr('The file is in a read-only layer. To change one byte of it, the kernel must first copy it up whole.', 'Файл лежит в слое только для чтения. Чтобы изменить в нём один байт, ядро сначала должно поднять наверх его целиком.'));
       else if (st.phase === 'copying') d.note(tr('Copy-up: all ' + kit.mb(s) + ' go into the writable layer before the one byte can change.', 'Подъём копии: все ' + kit.mb(s) + ' уходят в слой для записи, прежде чем один байт сможет измениться.'));
-      else if (st.writes === 1) d.note(tr('One byte changed, at the price of ' + kit.mb(s) + ' copied: ' + secs(s / SRV.copy) + ' on our disk. Press again: the next write is free.', 'Изменён один байт ценой ' + kit.mb(s) + ' копирования: ' + secs(s / SRV.copy) + ' на нашем диске. Нажмите ещё раз: следующая запись бесплатна.'));
-      else d.note(tr('This write went straight to the copy: nothing copied, no time spent. Copy-up happens once per file.', 'Эта запись сразу попала в копию: ничего не скопировано, время не потрачено. Подъём копии бывает один раз на файл.'));
+      else if (st.writes === 1) d.note(tr('One byte changed, at the price of ' + kit.mb(s) + ' copied: ' + secs(s / SRV.copy) + ' on our disk. Press again. Will the file need copying again?', 'Изменён один байт ценой ' + kit.mb(s) + ' копирования: ' + secs(s / SRV.copy) + ' на нашем диске. Нажмите ещё раз. Придётся ли снова копировать файл?'));
+      else d.note(tr('The file is already in this writable layer. The next write still takes time but costs no extra copy.', 'Файл уже в слое для записи этого контейнера. Следующая запись тоже потребует времени, но копировать файл заново не нужно.'));
     }
 
     d.animate((dt) => {
@@ -18785,6 +18893,38 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     });
   });
 })();
+
+Explainer.demo('layer-digests', d => {
+  const { tr, num } = Explainer;
+  const edit = d.toggle({ id: 'edit', label: tr('Change 4 to 5', 'Заменить 4 на 5'), value: false });
+  const dense = d.toggle({ id: 'dense', label: tr('Use gzip level 9', 'Сжатие gzip уровня 9'), value: true });
+  const scene = d.dom();
+  const samples = [{"tar": "8dcce32c7b75", "gzip": [[152, "7f064c192559"], [110, "d682ebd0a4f6"]]}, {"tar": "9e1d9d3c9815", "gzip": [[152, "0b2bdbbf54e6"], [110, "d30f3884d12f"]]}];
+  const bytes = n => Explainer.kit.count(n, ['byte', 'bytes'], ['байт', 'байта', 'байт']);
+  const comparison = (file, a, b, where) => {
+    const changed = a !== b;
+    return `<div class="archive-row ${changed ? 'changed' : ''}">
+      <strong>${file}</strong><span>${where}</span>
+      <code>${a}</code><code>${b}</code>
+      <em>${changed ? tr('Different', 'Разные') : tr('Identical', 'Совпадают')}</em>
+    </div>`;
+  };
+  d.update(() => {
+    const a = samples[0], b = samples[+edit.value];
+    const [n1,h1] = a.gzip[0], [n2,h2] = b.gzip[+dense.value];
+    scene.innerHTML = `<div class="archive-compare">
+      <div class="archive-key"><strong>A · price=4</strong><strong>B · price=${edit.value ? 5 : 4}</strong>
+        <span>gzip 1</span><span>gzip ${dense.value ? 9 : 1}</span></div>
+      ${comparison('tar · ' + bytes(10240), a.tar, b.tar, tr('DiffID in config', 'DiffID в конфигурации'))}
+      ${comparison('gzip · ' + num(n1) + ' / ' + bytes(n2), h1, h2, tr('Digest in manifest', 'Дайджест в манифесте'))}
+    </div>`;
+    d.note(edit.value
+      ? tr('The two files have the same length. One byte differs, so both rows of SHA-256 prefixes change.', 'Файлы одной длины. Отличие в одном байте изменило начало хешей SHA-256 в обеих строках.')
+      : dense.value
+        ? tr('The registry gets a new blob. Decompress either copy and you recover the same tar bytes.', 'В реестре появился другой сжатый файл. После распаковки gzip оба архива tar совпадут до байта.')
+        : tr('Both archives and both compressed copies match. Now change just the compression.', 'Совпадают и два архива, и их сжатые копии. Измените только степень сжатия.'));
+  });
+});
 
 </script>
 <script>
@@ -21642,6 +21782,36 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
   });
 })();
 
+Explainer.demo('run-replace', d => {
+  const { tr } = Explainer;
+  const step = d.stepper({ id: 'step', count: 4, value: 1 });
+  const pull = d.toggle({ id: 'pull', label: tr('Pull before replacing', 'Скачать образ перед заменой'), value: false });
+  const scene = d.dom();
+  const stages = [tr('Initial release', 'Первый выпуск'), tr('Publish v2', 'Публикация v2'), tr('Prepare the update', 'Подготовка обновления'), tr('Replace A with B', 'Замена A на B')];
+  d.update(() => {
+    const i = step.value, replaced = i === 3;
+    const remote = i >= 1 ? 2 : 1;
+    const local = i >= 2 && pull.value ? 2 : 1;
+    const active = replaced ? local : 1;
+    const row = (title, name, v) => `<div class="slab ${v === 1 ? 'shop' : 'base'}">${title}<span>${name}</span><b>v${v}</b></div>`;
+    scene.innerHTML = `<div class="release-board">
+      <div class="scope-label">${stages[i]}</div>
+      ${row(tr('Registry', 'Реестр'), 'shop:latest', remote)}
+      <div class="release-step">${local === 2 ? '↓ docker pull shop' : tr('No pull', 'Без скачивания')}</div>
+      ${row(tr('Server', 'Сервер'), 'shop:latest', local)}
+      <div class="release-step">${replaced ? '↓ docker run shop' : tr('Same container', 'Тот же контейнер')}</div>
+      ${row(tr('Running', 'Работает') + ' · ' + (replaced ? 'B' : 'A'), replaced ? tr('New writable layer', 'Новый слой для записи') : tr('Original layer', 'Прежний слой для записи'), active)}
+    </div>`;
+    const notes = [
+      tr('A was created from v1. The name shop:latest resolves to v1 both here and in the registry.', 'Контейнер A создали из v1. И в реестре, и на хосте имя shop:latest указывает на v1.'),
+      tr('Only the registry’s tag moved. Which build does our server still have?', 'Пока сдвинулся только тег в реестре. Какая сборка осталась на сервере?'),
+      pull.value ? tr('The local tag moved too. Restarting A would still run v1.', 'Локальный тег тоже изменился. Перезапуск A всё равно даст v1.') : tr('We skip the pull. Our server still has a local image under that name.', 'Пропускаем скачивание. На сервере уже есть локальный образ с таким именем.'),
+      pull.value ? tr('B started from v2. A’s private files did not come with it.', 'B запустился из v2. Файлы из личного слоя A в него не попали.') : tr('A new container, still running v1. Docker found the local tag and used it.', 'Контейнер новый, но внутри по-прежнему v1. Docker нашёл локальный тег и взял этот образ.'),
+    ];
+    d.note(notes[i]);
+  });
+});
+
 </script>
 <script>
 // Section 15: data that outlives its container. db's orders die with its writable layer
@@ -22726,6 +22896,43 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     });
   });
 })();
+
+Explainer.demo('vol-cover', d => {
+  const { tr } = Explainer;
+  const kind = d.select({ id: 'kind', label: tr('At /samples', 'В /samples'), value: 'empty', options: [
+    { value: 'empty', label: tr('Empty volume', 'Пустой том') },
+    { value: 'old', label: tr('Used volume', 'Старый том') },
+    { value: 'bind', label: tr('Empty host folder', 'Пустой каталог хоста') },
+    { value: 'none', label: tr('Nothing mounted', 'Без подключения') }
+  ] });
+  const nocopy = d.toggle({ id: 'nocopy', label: 'volume-nocopy', value: false });
+  const scene = d.dom();
+  d.update(() => {
+    const k = kind.value;
+    const copy = k === 'empty' && !nocopy.value;
+    const empty = tr('Empty', 'Пусто');
+    const start = k === 'old' ? 'v1' : empty;
+    const contents = copy ? start + ' → v2' : start;
+    const end = copy || k === 'none' ? 'v2' : start;
+    const source = k === 'none' ? tr('Image', 'Образ') : k === 'bind' ? tr('Host directory', 'Каталог хоста') : tr('Volume', 'Том');
+    const right = k === 'none' ? tr('No mount', 'Без подключения') : source;
+    const note = k === 'bind' ? tr('A bind mount hides the image directory. Docker leaves the host directory empty.', 'Каталог хоста заслонил каталог образа. Docker оставил каталог хоста пустым.')
+      : k === 'none' ? tr('No mount covers the directory. The file from the image is visible.', 'Каталог ничем не закрыт. Видно файл из образа.')
+      : k === 'old' ? tr('A nonempty volume keeps v1. Docker skips the copy even with volume-nocopy off.', 'В непустом томе остаётся v1. Docker пропустит копирование даже при выключенном volume-nocopy.')
+      : copy ? tr('Docker first copies v2 to the empty volume. The program reads the copy from that volume.', 'Docker сначала копирует v2 в пустой том. Программа читает копию из тома.')
+      : tr('Copying is off. The volume hides the original file and contains no copy.', 'Копирование отключено. Том закрыл исходный файл, а копии в томе нет.');
+    scene.innerHTML = `<div class="mount-board">
+      <div class="scope-label">/samples/banner.txt</div>
+      <div class="runtime-pair">
+        <div><div class="slab shop">${tr('Image', 'Образ')}<b>v2</b></div></div>
+        <div><div class="slab ${k === 'none' ? 'unbuilt' : 'base'}">${right}<b>${k === 'none' ? '—' : contents}</b></div></div>
+      </div>
+      <div class="mount-flow ${k === 'none' ? 'image' : ''}">${copy ? tr('Copy v2 → volume', 'Копия v2 → том') : tr('No copy', 'Без копирования')}</div>
+      <div class="slab ${k === 'none' ? 'shop' : 'base'}">${tr('Program reads', 'Программа читает')}<span>${source}</span><b>${end === empty ? tr('File missing', 'Нет файла') : end}</b></div>
+    </div>`;
+    d.note(note);
+  });
+});
 
 </script>
 <script>
@@ -23892,7 +24099,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
       }
     };
     d.button({ id: 'lookup', label: tr('shop looks up db', 'shop ищет db') }, lookup);
-    d.button({ id: 'restart', label: tr('Restart db', 'Перезапустить db') }, () => {
+    d.button({ id: 'restart', label: tr('Replace db', 'Заменить db') }, () => {
       st.auto = null;
       if (st.restartT != null) return;
       st.restartT = st.t;
@@ -23922,7 +24129,7 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
         const found = st.routes.includes(n.slots[dbSlot()].ip);
         const head = found ? tr('The name found db at its new address.', 'Имя нашло db по новому адресу.')
           : tr('db is back at a new address. Look it up: the name server knows where it is now.', 'db вернулся с новым адресом. Поищите его: сервер имён знает, где он теперь.');
-        return head + (st.hadOld ? tr(' The address shop got before the restart leads to another container.', ' Адрес, который shop получил до перезапуска, ведёт к другому контейнеру.') : '');
+        return head + (st.hadOld ? tr(' The address shop got before replacement leads to another container.', ' Адрес, который shop получил до замены, ведёт к другому контейнеру.') : '');
       }
       return n.ns ? tr('On a network you created, Docker runs a name server for it at ' + NS + ', inside every container.', 'В созданной вами сети Docker держит для неё сервер имён по адресу ' + NS + ', внутри каждого контейнера.')
         : tr('On the default bridge, addresses are handed out in the order containers start: shop .2, blog .3, db .4.', 'На мосту по умолчанию адреса раздаются в порядке запуска контейнеров: shop .2, blog .3, db .4.');
@@ -27865,6 +28072,38 @@ window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get har
     });
   });
 })();
+
+Explainer.demo('compose-ready', d => {
+  const { tr } = Explainer;
+  const sec = n => n + tr(' s', ' с');
+  const delay = d.slider({ id: 'delay', label: tr('db ready after', 'db готова через'), min: 1, max: 9, step: 1, value: 5, format: sec });
+  const work = d.slider({ id: 'work', label: tr('shop connects after', 'shop подключается через'), min: 1, max: 5, step: 1, value: 2, format: sec });
+  const healthy = d.toggle({ id: 'healthy', label: 'service_healthy', value: false });
+  const scene = d.dom();
+  d.update(() => {
+    const ready = delay.value, pass = 2 * Math.ceil(ready / 2);
+    const start = healthy.value ? pass : 0;
+    const attempt = start + work.value, ok = attempt >= ready;
+    const x = n => (100 * n / 15) + '%';
+    const bar = (i, j, role) => `<i class="${role}" style="left:${x(i)};width:${x(j-i)}"></i>`;
+    const lane = (name, label, marks) => `<div class="ready-lane"><div><b>${name}</b><span>${label}</span></div><div class="ready-track">${marks}</div></div>`;
+    const checks = Array.from({length:pass/2}, (_,i) => {
+      const t = 2 * (1+i);
+      return `<strong class="${t===pass?'good':'bad'}" style="left:${x(t)}">${t===pass?'✓':'×'}</strong>`;
+    }).join('');
+    scene.innerHTML = `<div class="ready-board">
+      <div class="scope-label">${healthy.value ? 'service_healthy' : 'service_started'}</div>
+      ${lane('db', tr('Ready at ', 'Готова с ') + sec(ready), bar(0, ready,'boot') + bar(ready,15,'good'))}
+      ${lane(tr('Checks','Проверки'),tr('First pass at ', 'Первый успех в ') + sec(pass), checks)}
+      ${lane('shop',tr('Start at ', 'Старт в ') + sec(start),bar(start,attempt,'job') + `<strong class="${ok?'good':'bad'}" style="left:${x(attempt)}">${ok?'✓':'×'}</strong>`)}
+      <div class="ready-times">${[0,3,6,9,12,15].map(i=>`<span>${sec(i)}</span>`).join('')}</div>
+      <div class="slab ${ok?'base':'fail'}">${tr('First query', 'Первый запрос')}<b>${sec(start)} + ${sec(work.value)} = ${sec(attempt)}</b><span>${ok ? tr('Answered', 'Есть ответ') : tr('Too early', 'Слишком рано')}</span></div>
+    </div>`;
+    d.note(!ok ? tr('The database process exists. It still needs ', 'Процесс базы данных уже есть. До готовности ещё ') + sec(ready-attempt) + '.'
+      : healthy.value ? tr('After db is ready, the wait for a passing check is ', 'От готовности db до успешной проверки проходит ') + sec(pass-ready) + '.'
+      : tr('shop spent enough time starting up for db to be ready. What if db took longer?', 'Пока запускался shop, база успела подготовиться. А если ей потребуется больше времени?'));
+  });
+});
 
 </script>
 <script>
