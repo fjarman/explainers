@@ -599,8 +599,9 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Three windows share one CPU. The first letter of <code>hello</code> takes seven ticks to appear. The next takes three. Where did those four extra ticks go?</p>
 <p><a class="act" data-act="hero-os" data-call="at11">Stop at the first keystroke.</a> The keyboard has sent an <code>h</code>. Look at the editor. Who has the CPU?</p>
 <figure class="demo" data-demo="hero-os" data-ratio="16:9"></figure>
-<p>The editor is ready, its window still empty. Look below the windows and you’ll find a fourth program on the CPU, the <span class="role-kernel">kernel</span>. It’s the part of the operating system that handles the keyboard and decides who runs next. Does the editor get the very next turn?</p>
-<p><a class="act" data-act="hero-os" data-call="step">Advance one tick.</a> Follow the strip along the bottom. Each square records who had the CPU for one tick of the clock, enough time for one instruction on this little machine. Drag the strip back and forth or <a class="act" data-act="hero-os" data-call="at17">skip to the first letter</a>. Then <a class="act" data-act="hero-os" data-call="at41">catch the next keystroke</a> and count the ticks until the <code>e</code> appears.</p>
+<p>The editor is ready to run, but its window is still empty. Look below the windows. A fourth program has the CPU right now. That’s the <span class="role-kernel">kernel</span>, the part of the operating system that receives the keyboard signal and decides which program gets the CPU next. Will it pick the editor?</p>
+<p><a class="act" data-act="hero-os" data-call="step">Advance one tick.</a> Each square on the strip shows who used the CPU for one tick. In this model a program can do one instruction in that time. Count the tick spent handling the key, too. For <code>h</code> we start counting at 11.</p>
+<p>Drag along the strip or <a class="act" data-act="hero-os" data-call="at17">stop when the first letter appears</a>. The caption counts ticks 11 through 17, seven in all. <a class="act" data-act="hero-os" data-call="at41">Stop at the next key</a>. How many more presses of <strong>One tick</strong> until you see <code>e</code>?</p>
 <p>Two other programs want time on that same CPU. <span class="role-sum">sum</span> reads eight numbers from a tape and adds them up. <span class="role-primes">primes</span> counts primes below 100. Tap the <span class="role-editor">editor</span> window to send another key while they work. You can also use the button below the strip.</p>
 <p><a class="act" data-act="hero-os" data-call="at133">Finish a run without extra keys.</a> You’ll find a total of 31, a count of 25 primes and five letters. Of the 133 ticks, the programs used 106, the kernel took 26 and the CPU sat idle for one.</p>
 <p>We’ll take this desktop apart and put it back together, starting with a computer room in the early 1950s. By the time we get back to these windows you’ll be able to open the kernel, inspect its decisions and account for all four ticks.</p>
@@ -611,20 +612,24 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Clear the desktop. You have a slot in the machine room and the computer is yours until the next programmer walks in. Start with <span class="role-primes">primes</span>. It can work straight through to the answer without asking you for a thing.</p>
 <p>Our model has 256 numbered memory cells, four registers and a program counter. We’ve kept the clock deliberately simple. Each tick buys one instruction. How many ticks can this first program put to good use?</p>
 <figure class="demo" data-demo="bare-primes" data-ratio="16:9"></figure>
-<p>The strip under the machine is how this page keeps score. Every tick adds one square to it, in the colour of whoever had the CPU on that tick. Here all 80 squares are orange, because <span class="role-primes">primes</span> computes on every tick until it has its answer, 25. The meter beside the strip shows the <strong>busy share</strong>: the share of the ticks on which the CPU did a program's own work. For this program, alone on this machine, it is 100%.</p>
+<p>Watch the strip under the machine. Each tick adds a square in the colour of the program using the CPU. All 80 squares are orange because <span class="role-primes">primes</span> spends every tick calculating until it reaches the answer, 25.</p>
+<p>The meter beside the strip shows the <strong>busy share</strong>. We count a tick as busy if the CPU advances the calculation. Later you’ll see it spend ticks just checking whether data has arrived. Here the CPU spends 100% of its time calculating.</p>
 <h3>A device is two cells</h3>
-<p><span class="role-primes">primes</span> needs nothing from outside. <span class="role-sum">sum</span> does. Its list, the numbers 3, 1, 4, 1, 5, 9, 2 and 6 from the CPU page, is on a reel of magnetic tape. A tape drive, a keyboard, a printer: anything that is neither the CPU nor memory is a <strong>device</strong>, and moving numbers to and from devices is called input and output, or I/O.</p>
+<p><span class="role-primes">primes</span> had everything it needed in memory. To run <span class="role-sum">sum</span> we need its list of numbers from the CPU page, 3, 1, 4, 1, 5, 9, 2 and 6. This time they’re on a reel of magnetic tape.</p>
+<p>We’ll call hardware outside the CPU and memory a <strong>device</strong>. Tape drives, keyboards and printers are all devices. Moving data to and from them is called input and output, or I/O.</p>
 <p>A device shows the CPU a couple of cells that look like memory but are wired to the device instead. The tape has two. Its status cell reads 0 while the tape is moving and 1 when a number is ready. Its data cell then holds the number. Step through <span class="role-sum">sum</span> fetching its first number:</p>
 <figure class="demo" data-demo="bare-device" data-ratio="16:9"></figure>
-<p>The tape needs 8 ticks to bring a number under its reading head. The program has no way to learn that the number has arrived except by looking. So it looks at the status cell, finds a 0, and looks again: one instruction, carried out over and over. Seven looks find nothing and the eighth finds the number, <span class="role-lost">eight ticks</span> that accomplish nothing.</p>
-<p>Only then come two ticks of real work: one instruction adds the number to the total, and one counts down the numbers still to come. Taking the number out of the data cell also sets the tape moving towards the next one. (For this page I have given our machine two convenient instructions that the CPU page did not have: one that looks at a cell and goes round again while it holds 0, and one that counts down and branches.)</p>
+<p>The tape needs 8 ticks to bring a number under the read head. Meanwhile the CPU executes the same instruction over and over, checking the status cell. The first seven checks find a 0. The eighth tells the program it can finally read the number. The CPU has spent <span class="role-lost">eight ticks</span> on the checks and still hasn’t added anything to the total.</p>
+<p>Now the program spends two ticks on the calculation. One instruction reads the number and adds it to the total. The next reduces the count of numbers still to come. Reading the data cell also starts the tape moving towards the next number.</p>
+<p>I added two instructions to the machine from the CPU page to keep the loop short. One checks a cell and repeats while it holds 0. The other counts down and jumps back if there are more numbers to read.</p>
 <p>Here is the whole list. The first slider changes how many ticks the tape needs for each number:</p>
 <figure class="demo" data-demo="bare-sum" data-ratio="16:9"></figure>
 <p>The run takes 80 ticks, and <span class="role-sum">sum</span> works in 16 of them. The other <span class="role-lost">64</span> go on asking the tape whether it is ready, so the busy share is 20%. <a class="act" data-act="bare-sum" data-set="wait=1">With a tape so quick that the first look finds the number</a> it would be 67%, and with a slower tape it sinks towards nothing. The program is not badly written. The machine is simply waiting for its tape.</p>
 <h3>How slow is slow</h3>
 <p>Our tape takes four times as long as the work between two reads. Real devices are far worse. The next figure puts one instruction and several device events on one scale of time, on which each step to the right is ten times longer than the one before. A millisecond (ms) is a thousandth of a second, a microsecond (µs) a millionth and a nanosecond (ns) a thousand-millionth. Choose the machine, and switch on the human scale:</p>
 <figure class="demo" data-demo="bare-speed" data-ratio="5:2"></figure>
-<p>An IBM 704 of 1955 could do up to 12,000 floating-point additions a second, and its card reader passed one card in 0.4 seconds: 4,800 such additions for every card. Stretch time until one addition takes a second, and <a class="act" data-act="bare-speed" data-set="era=1955,human=true">a card takes 80 minutes</a>. Since then CPUs have gained much more than devices have. Take a round thousand million instructions a second for a CPU of today. On the human scale the arm of a hard disk needs about four months to reach its place, and a single character typed at ten a second arrives after three years.</p>
+<p>The IBM 704 of 1955 could do up to 12,000 floating-point additions per second. Its card reader took 0.4 seconds to read one card. In that time the CPU could have done 4,800 additions. Stretch time until an addition takes a second and <a class="act" data-act="bare-speed" data-set="era=1955,human=true">reading one card takes 80 minutes</a>.</p>
+<p>CPUs have sped up much more than devices have. Take a modern CPU running a billion instructions per second and stretch each instruction to a second. On that scale the arm of a hard disk needs about four months to get into position. Even if you type ten characters a second, the CPU waits three years between keystrokes.</p>
 <h3>The open shop</h3>
 <p>The slowest device of all was the programmer. A program was a deck of punched cards. You put your name on a list, and when your turn came the machine was yours.</p>
 <p>Robert Patrick, who programmed an IBM 701 in 1954, wrote down what followed. You checked the plugboards, the panels of plugged wires that set up the card reader, the printer and the card punch. You hung a tape, set the switches on the console, put your deck in the reader and pressed Load. For a deck of 300 cards, about five minutes passed before the first instruction ran. A jammed card made it ten. The sliders set the minutes of setup and of running, and the button jams a card:</p>
@@ -636,10 +641,12 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <h2>2. A program that runs programs</h2>
 <p>In 1955 IBM’s new 704 was more than twice as fast as the 701, with the same card reader, printer and punch. Now even more of a shift could disappear between programs. “We recognized we had to change our mode of operation,” wrote Patrick, by then working on a 704 for General Motors.</p>
 <p>Who could load the next program faster than the operator? The computer itself.</p>
-<p>The change was to keep one small program in memory for good, whose only work is to load the next program. Everybody's decks are copied onto one tape beforehand, card after card, and each deck is headed by one extra card that says "a new job starts here". A program handed in like this, with its cards, is a <strong>job</strong>, and the small program that stays in memory is the <strong>monitor</strong> (in full, the resident monitor). Step through two jobs:</p>
+<p>Before the computer starts work, the operator copies everybody’s decks onto a single tape. An extra card before each deck marks where the next program begins. A program submitted with its cards is called a <strong>job</strong>.</p>
+<p>Now leave a small program in memory to read those markers and load each job in turn. This program is the <strong>monitor</strong>, or resident monitor, because it stays in memory as the jobs come and go. Step through two jobs.</p>
 <figure class="demo" data-demo="mon-load" data-ratio="16:9"></figure>
-<p>The <span class="role-kernel">monitor</span> sits in the lowest cells of memory. It reads a job card, copies <span class="role-sum">sum</span> into the cells above itself and jumps there. From then on the monitor is not running at all. It runs again only when the last instruction of <span class="role-sum">sum</span> jumps back to cell 0, and then it loads <span class="role-primes">primes</span> over the top of <span class="role-sum">sum</span>. Notice what hands the CPU back: the job's own last instruction. We will return to that.</p>
-<p>The system that General Motors and North American Aviation built this way for their 704s was in use by 1957, and about twenty 704 sites ran it. Most of it was two programs that translated the decks before the jobs ran and the results afterwards. The part that stayed in memory while the jobs ran was 300 of the machine's 8,192 words, a word being that machine's cell.</p>
+<p>The <span class="role-kernel">monitor</span> occupies the lowest memory cells. It reads the first job card, copies <span class="role-sum">sum</span> into the cells above itself and jumps to the start of that code. The monitor is still in memory, but the CPU has stopped executing it.</p>
+<p>Watch the last instruction of <span class="role-sum">sum</span>. It jumps back to cell 0. Only now can the monitor load <span class="role-primes">primes</span> into the space that <span class="role-sum">sum</span> occupied. What would happen if a job left out that last jump?</p>
+<p>General Motors and North American Aviation built a system like this for their 704 computers. By 1957 it was in use, and about twenty sites with a 704 ran it. Two large programs did most of the work. One converted the decks before the jobs ran, the other converted the results afterwards. Only a small part needed to stay in memory during a job. It occupied 300 of the machine’s 8,192 words. A word was one memory cell on this machine.</p>
 <p>Running jobs one behind another from a tape is called batch processing. Here are six jobs of a minute each, done both ways:</p>
 <figure class="demo" data-demo="mon-batch" data-ratio="5:2"></figure>
 <p>By hand, with five minutes of setup before each job, the six take 36 minutes. Loaded by the monitor they take 6. Patrick remembered the time lost between jobs falling "from minutes to milliseconds", and about sixty test jobs an hour going through where people had booked the machine in blocks of six minutes.</p>
@@ -647,11 +654,12 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <h3>One copy of the tape routine</h3>
 <p>The monitor brought a second gain. In the open shop every deck carried its own routines for input and output and for converting numbers, picked by each programmer from a shelf. But the monitor is always in memory, so those routines can live in it, once. Flip the switch, and then repair the mistake in the routine:</p>
 <figure class="demo" data-demo="mon-library" data-ratio="16:9"></figure>
-<p>With the switch off there are three copies of the tape routine, and its mistake has to be repaired three times, once in each deck. <a class="act" data-act="mon-library" data-set="shared=true">With it on</a>, every job shrinks to its own instructions and a jump to a fixed address in the <span class="role-kernel">monitor</span>, and one repair serves everybody. This is the humblest thing an operating system is, and it has never stopped being it: a set of routines that every program uses and nobody has to bring.</p>
+<p>With the switch off, each deck includes its own copy of the tape routine. Fix a mistake in one copy and the other two are still wrong. <a class="act" data-act="mon-library" data-set="shared=true">Turn the switch on</a>. Now each job just jumps to the same address in the <span class="role-kernel">monitor</span> when it needs the tape. Fix the routine there once and all three jobs benefit. Operating systems still let programs share common operations this way.</p>
 <h3>The score</h3>
 <p>Back to our machine. Its tape now holds two jobs, <span class="role-sum">sum</span> and <span class="role-primes">primes</span>. Choose which goes first:</p>
 <figure class="demo" data-demo="mon-score" data-ratio="16:9"></figure>
-<p>The two jobs take 160 ticks, and in 96 of them the CPU does a job's own work: a busy share of 60%. (I am not counting the few ticks the monitor needs to load each job.) That is better than 20% only because <span class="role-primes">primes</span> brought 80 ticks of solid work with it. The <span class="role-lost">64 ticks</span> that <span class="role-sum">sum</span> spends asking the tape are exactly where they were. The order decides only who waits: <a class="act" data-act="mon-score" data-set="order=primes">put primes first</a>, and the total of <span class="role-sum">sum</span> arrives at tick 160 instead of 80.</p>
+<p>The two jobs take 160 ticks, ignoring the few ticks the monitor spends loading them. The CPU does useful work on 96 ticks, for a busy share of 60%. Did the monitor cut the wait for the tape?</p>
+<p>The share rose from 20% because <span class="role-primes">primes</span> added 80 ticks of uninterrupted calculation. The <span class="role-lost">64 ticks</span> that <span class="role-sum">sum</span> spends checking the tape are all still there. Changing the order only changes who waits. <a class="act" data-act="mon-score" data-set="order=primes">Run primes first</a> and <span class="role-sum">sum</span> finishes at tick 160 instead of tick 80.</p>
 <h3>Three ways to wreck it</h3>
 <p>The monitor is a program like any other. It lies in the same memory as the jobs and is run by the same CPU, which treats its instructions no differently from theirs. Pick what is wrong with the job in the middle of this tape. It comes after <span class="role-sum">sum</span>, so give it a few seconds, or raise the speed:</p>
 <figure class="demo" data-demo="mon-wreck" data-ratio="16:9"></figure>
@@ -670,11 +678,12 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>"Operating system" will from here on mean the kernel together with the programs that are shipped with it.</p>
 <p>Nobody can say which machine had such a bit first. The Atlas computer at Manchester had one in 1962. MIT's IBM 7094, which had none as it left the factory, got one as a special order in 1963. With IBM's System/360, announced in April 1964, it became standard equipment: one bit of that machine's status word says "problem state" or "supervisor state", and every instruction that works a device is privileged.</p>
 <h3>The door</h3>
-<p>A job can now not read the tape at all. It has to ask the kernel to do it, and the asking has to switch the CPU into kernel mode without letting the job run a single instruction of its own there. One new instruction does this, the <strong>trap instruction</strong>. Step through it:</p>
+<p>A job in user mode can no longer read the tape directly. It needs the kernel to read on its behalf. Simply changing the mode bit would let the job carry on running its own instructions with kernel privileges. How can the CPU change both the mode and the code it runs at the same instant? Step through the new <strong>trap instruction</strong>.</p>
 <figure class="demo" data-demo="mode-trap" data-ratio="16:9"></figure>
-<p>The trap does three things in one tick. It saves the program counter, so that the program can be resumed. It sets the mode bit to kernel. And it loads the program counter from a cell that only the <span class="role-kernel">kernel</span> can write. So a program can get into kernel mode whenever it likes, but it arrives at a place the kernel chose, inside the kernel's own code. The last step shows the program trying to change that cell: it lies below the boundary, and the store is <span class="role-lost">refused</span>.</p>
+<p>In one tick the CPU saves the program counter so the job can resume later, switches to kernel mode and loads a new address into the program counter. Where does that address come from? A memory cell that only the <span class="role-kernel">kernel</span> can write.</p>
+<p>The job chooses when to make the request. The kernel chooses where execution begins. On the last step the job tries to change that address. The cell lies below the boundary, so the CPU <span class="role-lost">refuses the store</span>.</p>
 <p>A refused instruction takes the same route. The CPU saves the program counter, switches to kernel mode and lands at another address of the kernel's choosing, where the kernel decides what to do about the offender.</p>
-<p>Everything on the rest of this page stands on this one door.</p>
+<p>We’ll use this separation throughout the rest of the machine. A program can ask the kernel to do something, but the kernel controls which code runs with its privileges.</p>
 <h3>Asking the kernel</h3>
 <p>A request made through the trap is a <strong>system call</strong>. The program says what it is asking for by putting a number in a register before it traps. Here is <span class="role-sum">sum</span> asking for its next number:</p>
 <figure class="demo" data-demo="mode-call" data-ratio="16:9"></figure>
@@ -684,7 +693,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Here is one line of C on a present-day PC running Linux, <code>write(1, "hi\n", 3)</code>, which sends three bytes to the terminal. Step through what the machine does with it:</p>
 <figure class="demo" data-demo="mode-linux" data-ratio="16:9"></figure>
 <p>The parts are the ones you have just met, under other names. The number of the system call goes in the register rax: 1 means write, and 0 means read, which is where our toy table got its numbers. The three arguments go in rdi, rsi and rdx.</p>
-<p>The instruction <code>syscall</code> is the trap: it keeps the address of the next instruction in rcx, switches to kernel mode and jumps to an address that the kernel put into a special register when it started. The kernel saves the program's registers and sees from the 1 in rax that this is a write. It looks up the call's first argument, which is also a 1 and here stands for the terminal (sections <a href="#12-files">12</a> and <a href="#14-devices">14</a> explain how), hands over the bytes, puts 3 in rax to say how many it wrote, and goes back with <code>sysret</code>.</p>
+<p>The <code>syscall</code> instruction plays the part of the trap. It saves the address of the next instruction in rcx, switches to kernel mode and jumps to the address the kernel put in a special register at startup.</p>
+<p>After saving the program’s registers, the kernel looks at two numbers that happen to be equal here. The 1 in rax selects the operation, write. The first argument, also 1, selects the destination, here the terminal. Sections <a href="#12-files">12</a> and <a href="#14-devices">14</a> explain how that choice works. The kernel sends the bytes, puts 3 in rax to report how many it wrote, then returns with <code>sysret</code>.</p>
 <p>Linux offers nearly 400 system calls on such a machine. Whatever a program does beyond computing in its own memory, it does through one of them.</p>
 <h3>The faulty jobs again</h3>
 <p>Here are the three jobs that wrecked the batch in the last section, on a machine with a mode bit and a boundary. As before, the bad job runs after <span class="role-sum">sum</span>:</p>
@@ -696,16 +706,17 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <figure class="demo" data-demo="mode-cost" data-ratio="5:2"></figure>
 <p>In one measurement made in 2018, calling a function took 1.77 ns and a trivial system call about 235 ns: some 130 times longer. A program that reads its megabyte one byte at a time spends 246 ms on the crossings alone. <a class="act" data-act="mode-cost" data-set="chunk=12">Reading 4,096 bytes at a time</a> takes 256 calls and 60 µs. That is why well-written programs ask for a lot at once and hand it out to themselves in small pieces.</p>
 <p>The middle bar shows the other remedy, which is not to cross at all. Programs ask the time so often that Linux keeps the clock in a piece of memory every program is allowed to read, and no trap is needed.</p>
-<p>And the score? With two modes <span class="role-sum">sum</span> needs 88 ticks and the two jobs 168, so the busy share has gone <em>down</em> a little, from 60% to 57%. Safety has a price. Worse, the kernel has inherited the silliest job on the machine: it now stands in a loop asking the tape whether it is ready.</p>
+<p>Run both jobs again. With two modes, <span class="role-sum">sum</span> takes 88 ticks and the pair takes 168. The extra ticks for entering the kernel bring the busy share <em>down</em> from 60% to 57%. And the loop that checks the tape is still there. We’ve just moved it into the kernel. Could the tape tell us when it’s ready?</p>
 </section>
 <section id="04-interrupts">
 <h2>4. The device speaks first</h2>
 <p>The editor needs to find out when you’ve pressed a key. One way is to keep asking the keyboard. This is called <strong>polling</strong>. Try to catch the letter quickly while wasting as little CPU time as you can. The slider sets how many ticks of useful work fit between checks.</p>
 <figure class="demo" data-demo="int-poll" data-ratio="16:9"></figure>
 <p>Look after every 4 ticks of work, and a fifth of the machine's time goes on <span class="role-lost">questions</span> that are nearly always answered "nothing yet". <a class="act" data-act="int-poll" data-set="every=40">Look after every 40</a>, and hardly a tick is wasted, but a key lies unnoticed for about 20 ticks. No setting is right. Polling is wasteful or slow, and usually some of both.</p>
-<p>The way out is to turn the conversation round and let the device speak first. Give it a wire into the CPU, which it raises when it has something. And have the CPU glance at the wire between one instruction and the next, which costs it nothing. Step through a keypress arriving while <span class="role-primes">primes</span> is running:</p>
+<p>What if the keyboard could signal the CPU as soon as a key was pressed? Connect them with a wire. The keyboard raises the signal when it has data. The CPU checks the wire between instructions, so no program has to spend a tick checking it. Step through a keypress while <span class="role-primes">primes</span> is running.</p>
 <figure class="demo" data-demo="int-wire" data-ratio="16:9"></figure>
-<p>If the <span class="role-device">wire</span> is up, the CPU does just what the trap instruction made it do: it saves the program counter, switches to kernel mode and takes the next address from a place the kernel prepared. This is an <strong>interrupt</strong>, and the piece of the kernel that then runs is an <strong>interrupt handler</strong>. Here the handler takes the key out of the keyboard's data cell, which lowers the wire, and returns. <span class="role-primes">primes</span> goes on with its very next instruction and never knows it was away.</p>
+<p>When the keyboard raises the signal on the <span class="role-device">wire</span>, the CPU finishes its current instruction. Then it does what it did for a trap. It saves the program counter, switches to kernel mode and jumps to an address the kernel prepared.</p>
+<p>This is an <strong>interrupt</strong>. The kernel code that responds is the <strong>interrupt handler</strong>. Here the handler reads the key from the keyboard’s data cell. That clears the signal. When the handler returns, <span class="role-primes">primes</span> resumes at the very next instruction.</p>
 <p>Machines began to get such a wire in the middle of the 1950s. Which was first is still argued about.</p>
 <h3>One table</h3>
 <p>The CPU now has three reasons to enter the kernel, and it treats them alike. Press the buttons to cause each:</p>
@@ -716,29 +727,34 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <h3>Sum, interrupted</h3>
 <p>Now the tape gets its wire. Here is <span class="role-sum">sum</span> on such a machine:</p>
 <figure class="demo" data-demo="int-sum" data-ratio="16:9"></figure>
-<p>For each number there is one <span class="role-kernel">kernel</span> tick for the call. The kernel starts the tape and then has nothing to do. It carries out the halt instruction, which on a machine with interrupts stops the CPU only until the next one arrives, and the CPU stands idle for 8 ticks. The tape raises its wire, the handler takes one more kernel tick to fetch the number, and <span class="role-sum">sum</span> does its two ticks of work. Nobody asks anybody anything.</p>
+<p>The <span class="role-kernel">kernel</span> spends one tick handling the call and starting the tape. It can now execute a halt instruction. With interrupts enabled, that pauses the CPU only until the next signal arrives.</p>
+<p>Watch the 8 idle ticks. The CPU runs no instructions to check the tape. When the number is ready, the tape signals the CPU. The handler uses one more tick to fetch the number, and <span class="role-sum">sum</span> gets its two ticks of calculation.</p>
 <h3>Too many interrupts</h3>
 <p>Interrupts are a bargain while events are as rare as our tape's, and they have a limit of their own. Here the device is a network card, which receives messages from other machines in small pieces called packets and raises its wire for each one. The slider sets how many arrive:</p>
 <figure class="demo" data-demo="int-storm" data-ratio="16:9"></figure>
-<p>At 20 packets in every 100 ticks all is well. Taking a packet from the card is only the beginning: the kernel then has to work out which program the packet is for and hand it over, and it does that when no interrupt is waiting. <a class="act" data-act="int-storm" data-set="rate=90">At 90 packets</a> an interrupt is nearly always waiting. The kernel hardly ever gets round to finishing a packet, so <span class="role-lost">fewer</span> get through than at a lower rate, and <span class="role-primes">primes</span> stops altogether.</p>
+<p>At 20 packets per 100 ticks, the kernel has time for both stages of the job. First the interrupt handler takes a packet from the card. Later, when no interrupt is waiting, the kernel works out which program needs that packet and delivers it.</p>
+<p><a class="act" data-act="int-storm" data-set="rate=90">At 90 packets</a> the next interrupt is almost always waiting. The kernel keeps taking packets from the card and rarely gets to the delivery step. So <span class="role-lost">fewer</span> packets reach applications even though more arrive, and <span class="role-primes">primes</span> stops altogether.</p>
 <p>This was reported for a real router in 1996: the packets it forwarded peaked at 4,700 a second and then fell as more arrived, because, as the authors put it, "the system spends all its time processing interrupts".</p>
 <p>The cure is to <a class="act" data-act="int-storm" data-set="rate=90,batch=true">go back to asking</a>, at the right moment. After the first interrupt the kernel switches the card's interrupts off and collects packets a batch at a time, with other work in between. What the card cannot hold meanwhile, the card throws away, at no cost to the CPU. Linux's network code works like this. For a device that answers within microseconds, plain polling can even win outright: one fast storage device completed a read in 4.4 µs when polled and 7.6 µs through an interrupt.</p>
 <h3>The score</h3>
 <p>Back to our tape. We now have three ways of running the same two jobs. Here they are on one scale:</p>
 <figure class="demo" data-demo="int-score" data-ratio="5:2"></figure>
-<p>160 ticks, then 168, then 176. The 64 ticks of waiting have changed hands twice: first the program asked them away, then the kernel did, and now they are simply left empty. The busy share has gone from 60% to 57% to 55%. Each step made the machine safer or quieter, and none of them touched the waiting itself. Still, something has changed. During those 64 ticks the CPU is now free, and it is free because nothing has thought to use it.</p>
+<p>The total rose from 160 ticks to 168 and then to 176. The busy share fell from 60% to 57% and then 55%. Yet in all three runs the tape needed the same 64 ticks.</p>
+<p>First the program spent that time checking the tape. Then the kernel did the checking. With interrupts, those 64 ticks are empty. We still have to wait for the tape, but now we could use the CPU for something else while it turns.</p>
 </section>
 <section id="05-switching">
 <h2>5. Two programs in memory</h2>
 <p>On the opening desktop, orange squares filled up while the tape was turning. We can finally make that happen. <span class="role-sum">sum</span> needs the tape. <span class="role-primes">primes</span> needs the idle CPU. If both programs fit in memory, the kernel can give the CPU to one while the other waits.</p>
 <p>How many programs should we load? Give each one the same 80% chance of waiting as <span class="role-sum">sum</span> and see how often they all wait at once.</p>
 <figure class="demo" data-demo="multi-idle" data-ratio="16:9"></figure>
-<p>The CPU is idle only when all the programs happen to be waiting at the same moment. With one program it is busy 20% of the time. With two, 36%. With five, 67%, and with ten, 89%. The curve is 1 − 0.8ⁿ for n programs. It is a model and not a measurement: it assumes that the programs wait independently of one another and that going from one to the next costs nothing. But it shows where the idle ticks can go. <a class="act" data-act="multi-idle" data-set="p=0.5,n=3">For programs that wait half the time</a>, three are enough to keep the CPU busy 88% of the time.</p>
+<p>The CPU is idle only when every program is waiting. Suppose their waits are independent. For two programs, multiply the chance that the first is waiting by the chance that the second is waiting. For n programs, the chance that all are waiting is the same product with n factors. Subtract it from one to get the busy share, 1 − 0.8ⁿ.</p>
+<p>This model assumes switching costs no time. One program keeps the CPU busy 20% of the time, two give 36%, five give 67% and ten give 89%. <a class="act" data-act="multi-idle" data-set="p=0.5,n=3">If each program waits half the time</a>, three already keep the CPU busy 88% of the time.</p>
 <h3>The switch</h3>
 <p>To run <span class="role-primes">primes</span> in the middle of <span class="role-sum">sum</span>, the kernel has to stop <span class="role-sum">sum</span> in such a way that it can go on later as if nothing had happened. Everything <span class="role-sum">sum</span> is in the middle of is held in the registers and the program counter. Step through what the kernel does with them:</p>
 <figure class="demo" data-demo="multi-switch" data-ratio="16:9"></figure>
-<p><span class="role-sum">sum</span> makes its call for the next number. The <span class="role-kernel">kernel</span> starts the tape. Then it copies the four registers and the saved program counter into a row of a table it keeps, copies another row of the table into the CPU, and returns. The CPU is now running <span class="role-primes">primes</span>, at exactly the instruction where <span class="role-primes">primes</span> last stopped. This is a <strong>context switch</strong>. (A real kernel saves in two stages, most registers on entering the kernel and the rest at the switch itself, but the effect is the same.)</p>
-<p>A program that is being run like this, with a row of its own in the kernel's table, is called a <strong>process</strong>, and the table is the <strong>process table</strong>. From here on I will keep the two words apart: a program is a set of instructions, and a process is a program that is running, together with everything the kernel keeps about it. One program can be several processes at once, and soon we will run <span class="role-primes">primes</span> twice.</p>
+<p><span class="role-sum">sum</span> asks for the next number. The <span class="role-kernel">kernel</span> starts the tape, then copies the contents of the four registers and the saved program counter into a row of its table. Now it loads the CPU from a different row, the one belonging to <span class="role-primes">primes</span>.</p>
+<p>When the kernel returns, the CPU resumes exactly where <span class="role-primes">primes</span> left off. The program counter tells it which instruction comes next and the registers hold the values that instruction needs. This is a <strong>context switch</strong>. A real kernel usually saves most registers on entry and the rest at the switch itself. The result is the same.</p>
+<p>A program is a set of instructions. Each time you launch it, the kernel creates a <strong>process</strong> with its own row in the <strong>process table</strong>. That row holds the information the kernel needs to stop and resume this particular run. Launch <span class="role-primes">primes</span> twice, as we’ll do shortly, and the two processes can be at different instructions even though they run the same code.</p>
 <h3>Three states</h3>
 <p>The table also records, for each process, what it is waiting for. Press the buttons and watch the three processes move:</p>
 <figure class="demo" data-demo="multi-states" data-ratio="16:9"></figure>
@@ -752,7 +768,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <h3>What a switch costs</h3>
 <p>On our machine the kernel took 16 of those 112 ticks. On a real machine its share is far smaller, because a real program does much more than two instructions of work between one call and the next. But a real switch has a cost that our ticks do not show. The slider sets how much data each of two processes is working on:</p>
 <figure class="demo" data-demo="multi-cost" data-ratio="16:9"></figure>
-<p>The switch itself took about 6 µs on a PC of 1996, 3.8 µs in 2007 and between 1.2 and 1.5 µs in 2018. But the process switched to finds the CPU's cache full of the other process's data, and its first accesses <span class="role-lost">miss</span>. In the 2007 measurement a switch cost 4 to 9 µs all told while the data of both processes fitted in the cache together, and <a class="act" data-act="multi-cost" data-set="data=5">up to about 1,500 µs</a> when it did not. The hidden price can be hundreds of times the visible one.</p>
+<p>Switching processes took about 6 µs on a PC in 1996, 3.8 µs in 2007 and between 1.2 and 1.5 µs in 2018. But the stopwatch can miss part of the cost if you stop it as soon as the next process starts running.</p>
+<p>While that process was waiting, the other one may have displaced its data from the CPU cache. The first few accesses <span class="role-lost">miss</span>, and the CPU waits for the data again. In the 2007 test, the total cost was 4 to 9 µs when both sets of data fit in cache and <a class="act" data-act="multi-cost" data-set="data=5">up to about 1,500 µs</a> when they didn’t. Reloading the data could take hundreds of times as long as the switch itself.</p>
 <h3>The hog</h3>
 <p>Now put everything in memory at once: the <span class="role-editor">editor</span>, <span class="role-sum">sum</span>, <span class="role-primes">primes</span>, and a second copy of <span class="role-primes">primes</span> as a process of its own, drawn in a lighter orange:</p>
 <figure class="demo" data-demo="multi-hog" data-ratio="16:9"></figure>
@@ -764,12 +781,14 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Picture two copies of <span class="role-primes">primes</span>. The first one can keep doing arithmetic without a system call, a fault or an interrupt from a device. How does the second get a turn?</p>
 <p>Give the kernel an alarm clock. The kernel sets a <strong>timer</strong> for a chosen number of ticks. When time is up the timer raises an interrupt. Step through the handover and watch where the first copy leaves off.</p>
 <figure class="demo" data-demo="timer-int" data-ratio="16:9"></figure>
-<p>The <span class="role-kernel">kernel</span> writes 4 into the <span class="role-device">timer</span> and hands the CPU to the first copy. Four ticks later the timer interrupts, in the middle of a program that had asked for nothing, and the kernel is in charge again. It saves the first copy's registers, puts that process at the tail of the queue of ready processes, loads the second copy, winds the timer once more and returns.</p>
+<p>The <span class="role-kernel">kernel</span> writes 4 into the <span class="role-device">timer</span> and starts the first copy. Four ticks later, even though that copy has made no system calls, the timer interrupts it. The kernel has the CPU again.</p>
+<p>It saves the first copy’s registers and puts that process at the end of the ready queue. Then it loads the second copy’s registers, sets the timer again and returns. Which copy executes the next instruction?</p>
 <p>To take the CPU from a running process like this is to <strong>preempt</strong> it, and the stretch a process may run before it is preempted is its <strong>time slice</strong> (also called a quantum). The endless loop is beaten at last. The timer interrupts it like any other program, and the kernel can end it, or just go on giving everybody else their turns.</p>
 <h3>How long a slice</h3>
 <p>The length of the slice is the kernel's to choose. Try it on the two copies of <span class="role-primes">primes</span>:</p>
 <figure class="demo" data-demo="timer-slice" data-ratio="16:9"></figure>
-<p>With a slice of 10 ticks the second copy waits 11 ticks for its first turn, and the <span class="role-kernel">kernel</span> takes 14 of the run's 174 ticks: a busy share of 92%. <a class="act" data-act="timer-slice" data-set="slice=40">With a slice of 40</a> the wait is 41 ticks and the busy share almost 99%. <a class="act" data-act="timer-slice" data-set="slice=2">With a slice of 2</a> the wait is 3 ticks, and a third of all the ticks are the kernel's. Short slices give everybody a turn soon and charge for it.</p>
+<p>A slice of 10 ticks makes the second copy wait 11 ticks for its first turn. The extra tick goes to the <span class="role-kernel">kernel</span> for switching processes. Over the whole run the kernel uses 14 of the 174 ticks, leaving a busy share of 92%.</p>
+<p><a class="act" data-act="timer-slice" data-set="slice=40">Set the slice to 40</a>. The second copy waits 41 ticks, but the CPU spends almost 99% of its time calculating. <a class="act" data-act="timer-slice" data-set="slice=2">Set it to 2</a>. The wait falls to 3 ticks. Now the CPU switches so often that the kernel takes a third of all the ticks.</p>
 <p>The charge is exaggerated here, as before, because our slices are a handful of instructions long. A real switch takes a microsecond or two and a real slice lasts a few milliseconds, so the switches themselves cost about a twentieth of one percent.</p>
 <p>This is also where the busy share stops being the interesting number. With enough processes in memory the CPU always has something to do. What matters from here on is how long each process, and the person behind it, has to wait.</p>
 <h3>Several machines out of one</h3>
@@ -781,7 +800,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <figure class="demo" data-demo="timer-coop" data-ratio="16:9"></figure>
 <p>On the left one loop <span class="role-lost">freezes</span> everything. The keyboard's interrupt still arrives and the editor is marked ready, but the loop never hands over, so the editor never runs and no letter appears. On the right the timer keeps the others going. Programs written for early versions of Windows, and programs on the Macintosh until Mac OS X arrived in 2001, worked the left-hand way. One program that computed without handing over hung the whole system, and the remedy was to restart the machine.</p>
 <h3>Dozens of people, one machine</h3>
-<p>The timer made a new way of using computers possible. In a memo dated 1959, John McCarthy complained that an answer from MIT's computing centre took between 3 and 36 hours, and proposed aiming at "the order of 1 second": give every person a <strong>terminal</strong>, a keyboard with a printer or a screen that is wired to the machine, and let the machine go round them all, a slice each. MIT first showed such a system, CTSS, in November 1961, with three people at typewriters while a queue of batch jobs ran behind them. This is <strong>time sharing</strong>. The slider sets how many people share the machine:</p>
+<p>In a 1959 memo John McCarthy complained that an answer from MIT’s computing centre took between 3 and 36 hours. He wanted a response in “the order of 1 second”. His proposal gave each person a <strong>terminal</strong>, a keyboard with a printer or screen connected to the computer. The computer would give each user a short turn and then move to the next.</p>
+<p>In November 1961 MIT demonstrated CTSS. Three people worked at typewriters while the same computer ran a queue of batch jobs in the background. This is <strong>time sharing</strong>. Use the slider to give more people a seat at the same computer.</p>
 <figure class="demo" data-demo="timer-users" data-ratio="16:9"></figure>
 <p>With a slice of a fifth of a second and three people, a short command gets its turn within 0.4 seconds. <a class="act" data-act="timer-users" data-set="users=25">With 25 people</a> it waits up to 4.8 seconds, and a calculation that needs a minute of the CPU takes 25 minutes if everybody is calculating at once. The machine is no faster than before. It has stopped wasting the time of people, which had become the more expensive kind. By the summer of 1965 the system at Dartmouth College was serving 40 people at a time.</p>
 <p>All of it rests on the kernel choosing, many times a second, who runs next. So far its answer has been "whoever is at the head of the queue", and that is not always a good answer.</p>
@@ -791,11 +811,14 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Your finger is on the keyboard. A calculation has already been waiting for the CPU. Should the editor get to cut in line?</p>
 <p>The kernel’s <strong>scheduler</strong> chooses a process from the <strong>ready queue</strong>. In <strong>round robin</strong> each gets one time slice, then goes to the back. We slipped in a small change in <a href="#05-switching">section 5</a>. A device that wakes a process puts it at the front. Compare pure round robin above with our rule below, and watch what happens to the editor.</p>
 <figure class="demo" data-demo="sched-turns" data-ratio="16:9"></figure>
-<p>The time from a keypress to the letter on the screen is the <strong>response</strong>. In pure round robin a woken editor waits for everybody ahead of it: with a slice of 10 it answers after 18 ticks, and <a class="act" data-act="sched-turns" data-set="slice=40">with a slice of 40</a> after as many as 82. When the woken process goes first, the editor answers in 3 to 7 ticks whatever the slice, and <span class="role-sum">sum</span> is finished after 98 ticks where round robin, at a slice of 10, kept it going until tick 226. The machine, the slice and the work are the same in both strips.</p>
+<p>This time a second copy of <span class="role-primes">primes</span> is competing for the CPU. Each bracket runs from a keystroke to the moment the letter appears. That interval is the <strong>response time</strong>. <a class="act" data-act="sched-turns" data-set="slice=10" data-call="finish">Finish both runs with a slice of 10 ticks.</a> In the top strip, each of the five keys takes 18 ticks. Below, the first takes seven and the second takes three, just as on our desktop.</p>
+<p>Look at <span class="role-sum">sum</span>. Every time the tape signals, the upper machine sends it to the back of the queue. It finishes at tick 226. On the lower machine it goes straight to the front and finishes at 98.</p>
+<p><a class="act" data-act="sched-turns" data-set="slice=40" data-call="finish">Give each process 40 ticks.</a> Follow the fourth bracket. The editor at the back waits through long stretches of arithmetic. Its fourth letter takes 82 ticks. On the lower machine that letter takes three.</p>
 <h3>Shortest first</h3>
 <p>Why does one small rule help so much? Because of how unequal the processes are. When the <span class="role-editor">editor</span> gets the CPU it needs it for 2 ticks and then waits again. <span class="role-primes">primes</span> needs it for 80. <span class="role-sum">sum</span>, like the editor, needs it for 2. Suppose all three are ready at the same moment, and choose who goes first:</p>
 <figure class="demo" data-demo="sched-order" data-ratio="5:2"></figure>
-<p>With <span class="role-primes">primes</span> first, the three stretches of work end at ticks 80, 82 and 84, on average at 82. <a class="act" data-act="sched-order" data-set="order=last">With primes last</a> they end at 2, 4 and 84, on average at 30. <span class="role-primes">primes</span> lost 4 ticks and each of the others gained 80. The time from when a piece of work arrives to when it is finished is its <strong>turnaround</strong>. (Response is about how soon something happens at all, turnaround about when it is done.) For work that arrives together, running the shortest first gives the smallest average turnaround there can be.</p>
+<p>Run <span class="role-primes">primes</span> first and the three tasks finish at ticks 80, 82 and 84. The average finish time is 82. <a class="act" data-act="sched-order" data-set="order=last">Run primes last</a> and they finish at ticks 2, 4 and 84, an average of 30. The last task finishes at exactly the same time in both runs. But delaying <span class="role-primes">primes</span> by 4 ticks lets each of the others finish 80 ticks sooner.</p>
+<p>The time from a task’s arrival to its completion is its <strong>turnaround</strong>. Response measures how soon you see the first result. Turnaround measures how long you wait for the whole job. When all tasks arrive together, running them from shortest to longest gives the lowest possible average turnaround.</p>
 <p>The trouble is that the kernel cannot see how long a process is going to want the CPU.</p>
 <h3>Guessing from the past</h3>
 <p>What it can see is how the process behaved last time. The next scheduler keeps three queues, one above the other, and always serves the highest one that has anybody in it:</p>
@@ -808,13 +831,15 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <h3>Counting instead</h3>
 <p>Levels, slices per level and lifts make a growing pile of rules. From 2007 Linux moved to a scheme with one number per process: a count of the CPU time the process has had. Each process also gets a weight, a number that says how large a share of the CPU it should have. The slider changes the weight of the second copy of <span class="role-primes">primes</span>:</p>
 <figure class="demo" data-demo="sched-fair" data-ratio="16:9"></figure>
-<p>The kernel always runs the process whose count is smallest. Two equal processes therefore share the CPU equally. Give one of them more weight, and its count grows more slowly for the same time on the CPU: <a class="act" data-act="sched-fair" data-set="nice=-5">at the setting Linux calls nice −5</a> (the lower the number, the greater the weight) its weight is about three times the ordinary one, and it gets 75% of the CPU to the other's 25%.</p>
-<p>Meanwhile <span class="role-sum">sum</span>, which mostly waits, comes back each time with a small count and runs at once. "Woken goes first" falls out of the rule without being one. The kernel does not let a process save up its absence, though: a process that returns is placed only just below the smallest count.</p>
+<p>The kernel picks the process with the smallest count. Equal weights make the counts grow at the same rate on the CPU, so the processes take turns and split the time evenly. A larger weight makes the count grow more slowly. That process gets more turns before it catches up.</p>
+<p>Try <a class="act" data-act="sched-fair" data-set="nice=-5">nice −5 in Linux</a>. A lower nice value means a larger weight. Here the weight is about three times the ordinary one, giving this process 75% of the CPU and the other one 25%.</p>
+<p>While <span class="role-sum">sum</span> waits for the tape, its count stands still and the others grow. When the number arrives, it runs straight away. We get the effect of putting a waking process first without a special rule for it. There is a limit, though. The kernel lets a returning process start only a little below the smallest current count. A long wait can’t earn it a long stretch of uninterrupted CPU time.</p>
 <p>Since 2023 Linux has used a successor of this scheduler, which keeps the count. Its slices are a few milliseconds long.</p>
 <h3>Several cores</h3>
 <p>The CPU page ended with several cores on one chip, and a scheduler has to fill all of them. Choose the number of cores, and switch the taking of work on and off:</p>
 <figure class="demo" data-demo="sched-cores" data-ratio="16:9"></figure>
-<p>Each core has a queue of its own, so that a process stays on the core whose cache holds its data. But the queues drift apart: <a class="act" data-act="sched-cores" data-set="cores=2,steal=false">without any exchange</a> one core stands <span class="role-lost">idle</span> while processes wait in line at the other. So an idle core takes a process from the longest queue. The process that is moved pays for it, because it arrives to a cache that holds nothing of its own, and in this toy it works at half speed for its first few ticks. Balancing the queues against moving as little as possible is most of what a scheduler for many cores does.</p>
+<p>Giving each core a queue of its own helps keep a process on the core that has its data in cache. But watch what happens <a class="act" data-act="sched-cores" data-set="cores=2,steal=false">without moving work between queues</a>. One core sits <span class="role-lost">idle</span> while processes wait for another.</p>
+<p>Let the idle core take a process from the longest queue. Now both cores have work, but the new core has to fetch the process’s data. In this model the process runs at half speed for its first few ticks there. The scheduler has to decide when a shorter wait is worth the cost of moving.</p>
 <p>So much for sharing out the CPU's ticks. The processes still share one memory, and nothing we have built stops one of them from storing a number into a cell that belongs to another.</p>
 </section>
 <section id="08-fences">
@@ -822,14 +847,16 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Something strange has happened to the orange window. <span class="role-primes">primes</span> gets the wrong answer every time its neighbour runs. The scheduler gives each program its own turn, yet they all write into the same memory.</p>
 <p>The <span class="role-kernel">kernel</span> occupies the lowest 64 cells, protected by the boundary from <a href="#03-modes">section 3</a>. Above it sit <span class="role-sum">sum</span> with its list in memory, <span class="role-primes">primes</span> and the <span class="role-editor">editor</span>. A few cells at the top are free. There’s a mistake in the address where <span class="role-sum">sum</span> stores its total. Trace that single store.</p>
 <figure class="demo" data-demo="fence-stray" data-ratio="16:9"></figure>
-<p>The address is off by a little, and the store lands in cell 104, which happens to be where <span class="role-primes">primes</span> keeps its count. Nothing complains. <span class="role-primes">primes</span> finishes and reports <span class="role-lost">31 primes</span> below 100, where there are 25. This is the worst kind of failure: it shows up in the wrong program, later, and without a word. <a class="act" data-act="fence-stray" data-set="fence=true">Put a fence round sum</a>, and the store is stopped at its edge. The kernel is entered, <span class="role-sum">sum</span> is ended, and <span class="role-primes">primes</span> answers 25.</p>
+<p>The total lands in cell 104, right where <span class="role-primes">primes</span> keeps its count. The CPU sees an ordinary store and carries it out. Only later does <span class="role-primes">primes</span> report <span class="role-lost">31 primes</span> below 100 instead of 25. If you looked only at the program that gave the wrong answer, you might never find the mistake.</p>
+<p><a class="act" data-act="fence-stray" data-set="fence=true">Put a fence around sum</a> and repeat the run. This time the CPU stops the store before it changes the count. The kernel ends <span class="role-sum">sum</span> and <span class="role-primes">primes</span> answers 25.</p>
 <h3>Two registers</h3>
 <p>The fence consists of two registers in the CPU and a rule that the CPU applies to every address a program uses. Move the address with the slider:</p>
 <figure class="demo" data-demo="fence-check" data-ratio="16:9"></figure>
-<p>The <strong>bound register</strong> (on some machines the limit register) holds the size of the program's memory, 32 cells for <span class="role-sum">sum</span>. The <strong>base register</strong> holds where that memory begins, cell 64. On every access the CPU checks that the address is below the bound, and then adds the base. So address 24, where <span class="role-sum">sum</span> keeps its list, becomes cell 88. <a class="act" data-act="fence-check" data-set="addr=40">Address 40</a> is not below 32, so it reaches no cell at all: it is a fault, and the kernel is entered.</p>
+<p>The <strong>bound register</strong>, sometimes called a limit register, tells the CPU how many cells the process can use. For <span class="role-sum">sum</span> that’s 32. The <strong>base register</strong> says where those cells start in memory, here at cell 64.</p>
+<p>The CPU checks the address against the bound first. Only if it’s smaller does the CPU add the base. Address 24, where <span class="role-sum">sum</span> keeps its list, passes the check and becomes cell 88. <a class="act" data-act="fence-check" data-set="addr=40">Try address 40</a>. It already exceeds the bound of 32. The CPU raises a fault and enters the kernel before touching any cell.</p>
 <p>Two terms belong here. The address a program uses is a <strong>virtual address</strong>, and the cell it finally lands in has a <strong>physical address</strong>. From now on a program never sees a physical address. The boundary register of <a href="#03-modes">section 3</a> can go: it was this fence in its crudest form, with only the kernel on the safe side. The idea of such a pair of registers dates from the late 1950s, and the CDC 6600 of 1964 guarded its programs with exactly this pair.</p>
 <h3>A fence for each</h3>
-<p>The fence is not part of the machine. It is part of the process. Step through a switch from <span class="role-sum">sum</span> to <span class="role-primes">primes</span>:</p>
+<p>The CPU has just one pair of registers for these limits. How can each process have a different range of memory? Step through a switch from <span class="role-sum">sum</span> to <span class="role-primes">primes</span>.</p>
 <figure class="demo" data-demo="fence-switch" data-ratio="16:9"></figure>
 <p>Base and bound are two more values in each row of the process table. The <span class="role-kernel">kernel</span> saves and loads them with the other registers at every switch, and loading them is a privileged instruction. So each process runs inside a fence of its own and cannot move it: in the last step <span class="role-primes">primes</span> tries, and is <span class="role-lost">refused</span>.</p>
 <h3>Anywhere will do</h3>
@@ -839,7 +866,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <h3>Holes</h3>
 <p>The scheme asks one thing of memory: every program must have one unbroken run of cells. Here four programs fill the memory. Let two of them end:</p>
 <figure class="demo" data-demo="fence-holes" data-ratio="16:9"></figure>
-<p>When B and D are gone, 80 cells are free. Program E needs 64 and <span class="role-lost">cannot be loaded</span>, because the free cells lie in two holes, of 32 and of 48. This is <strong>fragmentation</strong>. The kernel can <a class="act" data-act="fence-holes" data-call="compact">close the gap</a> by copying C's 64 cells down next to A, but a program has to stand still while it is moved, and after a few more arrivals and departures the holes are back.</p>
+<p>After B and D finish, 80 cells are free. E needs only 64, yet it <span class="role-lost">can’t be loaded</span>. One gap has 32 cells and the other has 48. Neither can hold E in one piece. This is <strong>fragmentation</strong>.</p>
+<p>The kernel can <a class="act" data-act="fence-holes" data-call="compact">move the free space together</a> by copying C’s 64 cells next to A. It has to pause C during the move. Let a few more programs start and finish, and the gaps appear again.</p>
 <p>The holes have one root: memory is being handed out in pieces of whatever size is asked for. And there is a second limit behind them. A program has to be in memory whole, so none can be larger than memory itself. The next section deals with the holes, and the one after it with the second limit.</p>
 </section>
 <section id="09-pages">
@@ -853,7 +881,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>In place of a base and a bound, each process now gets a table with one row for each of its pages, saying which frame holds it. This is its <strong>page table</strong>. Follow an address through it, and switch between the three processes:</p>
 <figure class="demo" data-demo="page-table" data-ratio="16:9"></figure>
 <p>The memory of <span class="role-sum">sum</span> is now three pages: its program, its list and, far up at page 15, its stack, the scratch space where a program keeps track of the functions it is in the middle of. They lie in frames 6, 9 and 4: scattered, and not even in order.</p>
-<p>It makes no difference. The CPU splits address 24 into page 1 and offset 8, finds frame 9 in the row for page 1, and arrives at cell 152. <a class="act" data-act="page-table" data-set="who=primes">For primes</a> the same address 24 leads to cell 120. Each process has its own table, and therefore its own complete set of addresses from 0 to 255, which is called its <strong>address space</strong>.</p>
+<p>Split address 24 into page 1 and offset 8. In the table, the row for page 1 points to frame 9. The CPU keeps the offset and counts that many cells from the start of the frame, arriving at cell 152.</p>
+<p><a class="act" data-act="page-table" data-set="who=primes">Switch to primes</a>. Now address 24 leads to cell 120. The offset stayed the same, but the CPU consulted another table. Each process gets its own set of addresses from 0 to 255, called its <strong>address space</strong>.</p>
 <p>A page with no row has no frame behind it. <a class="act" data-act="page-table" data-set="who=sum,addr=100">Address 100</a> is in page 6, which <span class="role-sum">sum</span> does not have, and the lookup <span class="role-lost">stops</span> there. One register in the CPU, the <strong>page-table register</strong>, says where the running process's table is, and the kernel changes it at every switch.</p>
 <p>Now the test that the last section failed. On the left the programs get unbroken runs of cells, on the right pages:</p>
 <figure class="demo" data-demo="page-holes" data-ratio="16:9"></figure>
@@ -861,17 +890,20 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <h3>Three bits per row</h3>
 <p>Each row of the table, called an <strong>entry</strong>, also carries a few bits of permission, which the CPU checks on every access. Choose a page and what to do to it:</p>
 <figure class="demo" data-demo="page-bits" data-ratio="16:9"></figure>
-<p>The <strong>present</strong> bit says that the page has a frame at all. The <strong>writable</strong> bit says that it may be stored into: the page that holds the instructions of <span class="role-sum">sum</span> is not writable, so <a class="act" data-act="page-bits" data-set="page=program,action=write">a program cannot overwrite its own instructions</a> by accident. The <strong>user</strong> bit says that the page may be touched in user mode. The kernel's own pages <a class="act" data-act="page-bits" data-set="page=kernel,action=read">appear in every process's table</a> with that bit off, so the kernel finds its memory in place whenever it is entered and the process cannot reach it.</p>
+<p>The <strong>present</strong> bit tells the CPU whether the page has a frame in memory. The <strong>writable</strong> bit gives permission to change its contents. The page holding the instructions of <span class="role-sum">sum</span> has that bit cleared. <a class="act" data-act="page-bits" data-set="page=program,action=write">Try writing over the program’s own instructions</a> and watch the CPU stop the write.</p>
+<p>The <strong>user</strong> bit permits access in user mode. In this model, the kernel’s pages <a class="act" data-act="page-bits" data-set="page=kernel,action=read">appear in every process’s table</a> with that bit cleared. This way the kernel can reach its memory as soon as it starts running, while the process in user mode can’t touch it.</p>
 <p>When an access breaks one of these rules, the instruction is not carried out: it is a fault, with a row of its own in the interrupt table. If the program had no business at that address, the kernel ends it, and the message is "Segmentation fault", a name left over from an older scheme in which a program's memory was divided into a few "segments" of different sizes.</p>
 <p>If you write C you have met it through a null pointer: on real systems address 0 is deliberately left without a page, so that this mistake is caught at once. (Our toy puts a page there, to keep its numbers small.)</p>
 <h3>A table that is a tree</h3>
 <p>One line per page is easy when a process has 16 pages. A real one has rather more. Use the slider to change how much memory a process uses:</p>
 <figure class="demo" data-demo="page-tree" data-ratio="16:9"></figure>
 <p>The 36 bits of page number on a PC make 2³⁶ pages. At 8 bytes an entry, a single table with a row for every page would take 512 GiB for each process, nearly all of it describing pages the process will never have.</p>
-<p>So the table is built as a tree with four levels. Every table in it has 512 entries and fills exactly one frame, and an entry in an upper table says where a lower table is, or that there is none. A process that uses one page needs four small tables, 16 KiB. <a class="act" data-act="page-tree" data-set="used=18">One that uses 1 GiB</a> needs 515 of them, about 2 MiB, which is a fifth of one percent of its memory.</p>
+<p>Instead of reserving room for every possible address, the kernel builds a tree of small tables four levels deep. Each table holds 512 entries and occupies one frame. An entry in an upper table can point to a lower one. If a process never uses that whole range of addresses, the kernel can leave the entry empty and skip the lower table entirely.</p>
+<p>A process using just one page needs four tables along the path to that page, or 16 KiB. <a class="act" data-act="page-tree" data-set="used=18">A process using 1 GiB</a> here needs 515 tables, about 2 MiB. That’s a fifth of one percent of the memory it uses.</p>
 <p>The tree has a price, and here it is. Step through the translation of one address:</p>
 <figure class="demo" data-demo="page-walk" data-ratio="16:9"></figure>
-<p>The 48 bits are cut into four groups of 9 and one of 12. Each group of 9 picks one of the 512 entries in a table, and that entry leads to the next table. The fourth entry gives the frame, and the last 12 bits are the offset. That is four reads of memory before the one read the program asked for. The CPU does this walk by itself, without the kernel, but a machine that paid for it on every access would run at a fraction of its speed.</p>
+<p>Take the 48 bits of the address. Split off four groups of 9 bits each, leaving 12 bits at the end. Start at the top table. The first 9 bits select one of its 512 entries. Follow that entry to the next table and use the next group to choose a row there.</p>
+<p>The fourth lookup gives you the frame. The last 12 bits tell you where to look inside it. The CPU does this whole walk without calling the kernel. But it took four memory reads just to find the address for the one read the program requested. Imagine repeating that for every byte.</p>
 <h3>A cache of translations</h3>
 <p>So the CPU keeps the translations it has just worked out. The slider sets how many it can keep, and the choice below it changes how the program moves through memory:</p>
 <figure class="demo" data-demo="page-tlb" data-ratio="16:9"></figure>
@@ -883,7 +915,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>What if a perfectly good page has no frame at all? Its present bit is clear. The CPU tries to use the page, raises a fault and hands control to the kernel. Now the kernel gets a chance to fetch what’s missing and retry the instruction. Follow <span class="role-sum">sum</span> as it tries to store a number. Count how many attempts it takes to make one write.</p>
 <figure class="demo" data-demo="fault-steps" data-ratio="16:9"></figure>
 <p><span class="role-sum">sum</span> stores to address 37, in page 2, which is marked not present. The CPU cannot carry the instruction out, so it enters the <span class="role-kernel">kernel</span> and hands over the address.</p>
-<p>The kernel keeps, for every process, a list of the regions of addresses that the process is entitled to use. The list is drawn up when the program starts, from what its file says it needs, and it grows when the program asks the kernel for more memory with a system call. Address 37 lies in one of the regions. So the kernel takes a free frame, fills it with zeros, writes its number into the page table, sets the present bit and returns to the very same instruction, which now succeeds. <span class="role-sum">sum</span> cannot tell that anything happened.</p>
+<p>First the kernel checks whether the process is allowed to use this address. It keeps a list of allowed regions for each process. Initially the list comes from the program file. It can grow when the program asks for memory with a system call.</p>
+<p>Address 37 is in one of those regions. The kernel finds a free frame, fills it with zeros and records its number in the page table. Then it sets the present bit. This time it returns to the instruction that caused the fault. The CPU tries the store again and it works. As far as <span class="role-sum">sum</span> can tell, it wrote the number once.</p>
 <p>This is a <strong>page fault</strong>. The last step shows the other outcome: an address that lies in none of the regions, which is the segmentation fault of the last section.</p>
 <h3>Nothing until it is touched</h3>
 <p>With this, a program can start with no memory at all. The next one has 8 pages: 5 of instructions, which lie in its file on the disk, and 3 of data, which start out as zeros. Tap a page to touch it, or let the program run:</p>
@@ -893,7 +926,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <h3>More pages than frames</h3>
 <p>The same mechanism lets the programs together be larger than memory. Our four processes want 17 pages between them, and there are 12 frames. Change the number of frames:</p>
 <figure class="demo" data-demo="fault-swap" data-ratio="16:9"></figure>
-<p>When no frame is free, the <span class="role-kernel">kernel</span> picks a page that has not been used lately, writes it to a part of the disk called <strong>swap</strong>, and gives its frame away. If the owner touches that page again, the page fault brings it back, and the owner waits 8 ticks for the disk. With 12 frames this happens every ten ticks or so. <a class="act" data-act="fault-swap" data-set="frames=6">With 6</a> only a quarter of the ticks do a program's work, and the rest go on <span class="role-lost">waiting</span> for pages and on the kernel.</p>
+<p>When every frame is full, the <span class="role-kernel">kernel</span> picks a page that hasn’t been used lately. In this example it saves the page in an area of the disk called <strong>swap</strong> and reuses the frame for another page. The original process still has the same virtual address. What happens when it uses that address again?</p>
+<p>It gets a page fault and waits 8 ticks for the disk to bring the page back. With 12 frames this happens roughly every ten ticks. <a class="act" data-act="fault-swap" data-set="frames=6">Try 6 frames</a>. Now only a quarter of the ticks go to the programs. The rest go to <span class="role-lost">waiting</span> for pages and running the kernel.</p>
 <p>How does the kernel know which pages have been used lately? The CPU sets a bit in the page's entry whenever the page is used, and the kernel clears those bits as it goes round. A page whose bit is still clear when the kernel comes round again has not been touched in the meantime.</p>
 <p>The choice of page matters more than you might expect. Here are twelve accesses to five pages, handled by three rules. Step through them, and then change the number of frames:</p>
 <figure class="demo" data-demo="fault-replace" data-ratio="16:9"></figure>
@@ -902,12 +936,14 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <h3>Too much of a good thing</h3>
 <p>If programs larger than memory can run, why not run more and more of them? Each process in the next figure needs 3 pages at a time, works for a few ticks and then waits a while for its user, as most programs do. There are 12 frames. Add processes:</p>
 <figure class="demo" data-demo="fault-thrash" data-ratio="16:9"></figure>
-<p>Up to four processes everything fits, and each one adds to the work done. <a class="act" data-act="fault-thrash" data-set="procs=5">Add a fifth</a>, and every process keeps losing pages it is about to need. They spend their time blocked on the disk, the CPU stands <span class="role-lost">idle</span>, and the work done falls to a fifth of what four processes managed. This is <strong>thrashing</strong>, and the paging systems of the 1960s all ran into it. (The curve you see is this toy's own, not a measurement.)</p>
+<p>Up to four processes fit, and each extra process gives the CPU more useful work. <a class="act" data-act="fault-thrash" data-set="procs=5">Add a fifth</a>. Now loading a page for one process forces the kernel to evict a page another process will need almost immediately. Soon the processes are all waiting for the disk. The CPU sits <span class="role-lost">idle</span> even though there’s plenty to do.</p>
+<p>In this model, five processes get through only a fifth as much work as four did. The paging systems of the 1960s ran into this problem, called <strong>thrashing</strong>. The curve here shows the model’s results.</p>
 <p>The cure found then was to let a process run only if the pages it has been using lately fit in memory. Linux is more relaxed. It lets programs reserve more memory than exists, since most never use all they ask for, and when memory really runs out it ends one of them. Phones end apps that are in the background.</p>
 <h3>A copy for almost nothing</h3>
 <p>One more thing the writable bit makes possible is copying a whole process without copying its memory. (Why anybody would want a copy of a process is the subject of the next section.) Step through how it is done:</p>
 <figure class="demo" data-demo="fault-cow" data-ratio="16:9"></figure>
-<p>The copy gets a page table of its own that points at the same frames, and every shared page is marked read-only in both tables. Reading costs nothing. The first store by either process faults, and the <span class="role-kernel">kernel</span> then copies that one page of 16 cells and gives the writer its own. This is <strong>copy-on-write</strong>. On a real machine a process holding 6.9 GB was copied this way in 62 ms, because only its page tables had to be duplicated.</p>
+<p>The new process gets its own page table pointing to the same frames. The kernel marks the shared pages read-only in both tables. Both processes can read them without making a copy.</p>
+<p>Suppose one process tries to change a single cell. The write causes a fault. The <span class="role-kernel">kernel</span> copies just that page of 16 cells into a new frame and lets the writer change its private copy. The other process still sees the old contents. This is <strong>copy-on-write</strong>. In one measurement, copying a process holding 6.9 GB took 62 ms because only the page tables needed duplicating at first.</p>
 <p>So a process can be made cheaply. Which brings up a question I have dodged since <a href="#05-switching">section 5</a>, where our processes were simply there when the story began. Who makes them?</p>
 </section>
 <section id="11-processes">
@@ -918,13 +954,15 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <h3>fork</h3>
 <p>Unix, which was begun in 1969 on a small computer at Bell Labs, makes a new process in a peculiar way: it copies the process that asks. The system call is <code>fork</code>. Step through process 7 calling it:</p>
 <figure class="demo" data-demo="proc-fork" data-ratio="16:9"></figure>
-<p>The kernel takes a free row and the next free PID, 12. It copies the caller's page table, which costs far less than copying the pages would: the pages themselves are shared, copy-on-write, as at the end of the last section. It copies the saved registers, program counter included, and notes 7 as the origin of the new row. Then it makes the one difference between the two. In the caller, the <strong>parent</strong>, the call returns 12. In the copy, the <strong>child</strong>, it returns 0.</p>
-<p>So one call returns twice, in two processes, to the same next line of the program, and the test <code>if (pid == 0)</code> sends them different ways. There is no magic in this. The two processes resume from two copies of the same saved registers, which differ in one value.</p>
+<p>The kernel finds a free row and assigns it the next available PID, 12. It copies the caller’s page table. The pages themselves stay shared until someone writes to them, just as in the last section. The kernel also copies the saved registers, including the program counter, and records process 7 as the creator of the new process.</p>
+<p>Now watch the register holding the return value. In the caller, the <strong>parent</strong>, the kernel puts the new process’s PID, 12. In the copy, the <strong>child</strong>, it puts 0.</p>
+<p>Both processes resume at the same line after the call. Each reads the result from its own copy of that register. So when they reach <code>if (pid == 0)</code>, only the child takes that branch. One call has returned twice, once in each process.</p>
 <p>Fork did not go into Unix for its elegance. The call was borrowed from an earlier time-sharing system at Berkeley, and Dennis Ritchie recalled that on their first machine it "required precisely 27 lines of assembly code".</p>
 <h3>exec</h3>
 <p>A copy of the parent is rarely what was wanted. The second call, <code>exec</code>, turns the copy into something else:</p>
 <figure class="demo" data-demo="proc-exec" data-ratio="16:9"></figure>
-<p><code>exec</code> does not make a process. It empties the address space of the process that calls it and sets it up again from a program file: regions for the program's instructions and data, a fresh stack, the scratch space for its function calls, with the program's arguments on it, and the program counter at the first instruction. Nothing is loaded yet, because the pages will arrive through page faults, as in the last section. The row keeps its PID, its parent and its open files.</p>
+<p>Watch the PID as <code>exec</code> runs. It stays the same because the existing process is changing which program it runs. Its parent and open files also stay the same here.</p>
+<p>The kernel replaces the old address space with regions for the new program’s instructions and data. It sets up a fresh stack for function calls, puts the program’s arguments on it and sets the program counter to the first instruction. The pages from the file can wait until the program needs them. Page faults bring them in as before.</p>
 <p>So starting a program takes two steps: fork a copy, and let the copy exec. It looks roundabout, and it has its critics. But the gap between the two steps is useful. In it the child is still running the parent's code and can rearrange its own affairs before it becomes the new program. We will see the use of that in <a href="#14-devices">section 14</a>. Windows does it in a single call, which takes ten parameters.</p>
 <h3>exit and wait</h3>
 <p>Processes also end. Press the buttons in different orders:</p>
@@ -934,7 +972,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <h3>The program that starts programs</h3>
 <p>The program that reads your commands in a terminal (today usually a window that plays the part of one) is called a <strong>shell</strong>, and with these three calls we can read its heart. Choose a command and press Enter:</p>
 <figure class="demo" data-demo="proc-shell" data-ratio="16:9"></figure>
-<p>The loop is ten lines long. Read a line. Fork. The child execs the program named on the line, and the parent waits for it. Then the shell prints its prompt again. <a class="act" data-act="proc-shell" data-set="cmd=cd" data-call="enter">The command cd</a>, which changes the current directory (one more field of a process's row, which I left out above), is handled by the shell itself, without a fork, and it has to be. <a class="act" data-act="proc-shell" data-set="cmd=cdchild" data-call="enter">Run it as a separate program</a>, and the child changes its own directory and exits, leaving the shell where it was.</p>
+<p>The ten-line loop reads a command and calls fork. The child uses exec to run the named program. The parent waits for it to finish, then prints the next prompt.</p>
+<p>Why does the shell handle <a class="act" data-act="proc-shell" data-set="cmd=cd" data-call="enter">cd</a> itself, without forking? The current directory is another field in each process’s record, one we left out earlier. <a class="act" data-act="proc-shell" data-set="cmd=cdchild" data-call="enter">Run cd as a separate program</a>. The child changes its own directory and exits. The shell’s next prompt appears in the very same directory as before.</p>
 <p>Unix's authors met exactly this soon after they added fork. Ritchie called it the most memorable of their surprises: the command for changing directory "had stopped working".</p>
 <h3>Too many</h3>
 <p>A process table has a last row. Here is a program whose only instruction is "fork, and again":</p>
@@ -955,25 +994,31 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>File A <a class="act" data-act="file-runs" data-call="grow">cannot grow</a>, because the block after it belongs to B. And once <a class="act" data-act="file-runs" data-call="del">B and D are deleted</a>, four blocks are free in two places, and <a class="act" data-act="file-runs" data-call="save">a file of four blocks</a> <span class="role-lost">does not fit</span>. These are the holes of <a href="#08-fences">section 8</a> again, on a disk.</p>
 <p>The next idea is a chain. Each block of a file names the block that follows it. Pick a block of the file to read:</p>
 <figure class="demo" data-demo="file-chain" data-ratio="16:9"></figure>
-<p>Now a file can grow into any free block. But to reach block 6 the disk has to read blocks 0 to 5 first, seven reads for one block. The repair is to <a class="act" data-act="file-chain" data-set="table=true">keep all the links together in one table</a>, which is stored on the disk and held in memory while the disk is in use, so that following them costs no disk reads at all. This is the "file allocation table" that gives the FAT format of memory cards its name. The format notes a file's size in 4 bytes, which is why no file on such a card can reach 4 GiB.</p>
+<p>Now any free block can extend a file. But where is block 6 of the file? The only way to find its address is to follow the links through blocks 0 to 5. That’s seven disk reads for the one block we want.</p>
+<p><a class="act" data-act="file-chain" data-set="table=true">Put all the links in one table</a>. Store the table on disk and keep it in memory while the disk is in use. We still follow the chain, but we can now do that part entirely in memory. This file allocation table gives the FAT format on memory cards its name. FAT stores the file size in 4 bytes, so the largest file falls just short of 4 GiB.</p>
 <h3>The inode</h3>
 <p>Unix took a third way: one small record per file that lists the file's blocks itself. The record is called an <strong>inode</strong>. Use the slider to make the file larger:</p>
 <figure class="demo" data-demo="file-inode" data-ratio="16:9"></figure>
 <p>An inode says who owns the file, what may be done with it, how large it is and when it was changed, and, in the layout Linux used for many years, it has fifteen slots for block numbers. The first twelve point straight at blocks of data. With blocks of 4 KiB that covers 48 KiB, and since most files are smaller, most files are reached in a single step.</p>
-<p>The thirteenth slot points at a block that is full of block numbers, 1,024 of them, which adds 4 MiB. <a class="act" data-act="file-inode" data-set="size=14">The fourteenth</a> points at a block of such blocks and adds 4 GiB, and the fifteenth goes one level further and adds 4 TiB. Even the last block of an enormous file is only three extra reads away, and small files pay nothing for that.</p>
+<p>Follow the thirteenth slot. It points to a block holding 1,024 numbers, each pointing to a data block. That adds 4 MiB. <a class="act" data-act="file-inode" data-set="size=14">The fourteenth slot</a> adds another step. Its numbers lead to blocks of numbers, which in turn lead to data. That adds 4 GiB. The fifteenth adds one more level and covers another 4 TiB.</p>
+<p>Even for the last block of a huge file, finding the address takes at most three extra reads. A small file uses only the direct slots and skips those reads entirely.</p>
 <p>(Ext4, the format many Linux systems use for their disks, notes runs of blocks instead, "a thousand blocks starting at this one", and four such notes fit in the inode.)</p>
 <h3>Names</h3>
 <p>One thing an inode does not hold is the file's name. Names are kept in a <strong>directory</strong>, which is itself a file whose contents are pairs: a name, and the number of an inode. A <strong>path</strong> such as <code>/home/ana/list.txt</code> is followed one name at a time. Step through it on our toy disk of 64 blocks:</p>
 <figure class="demo" data-demo="file-path" data-ratio="16:9"></figure>
 <p>The toy disk has a fixed layout: first a block that describes the disk as a whole, then two maps with one bit for every inode and for every block, saying which are in use, then the inodes, then the blocks of data.</p>
-<p>The kernel reads the inode of <code>/</code>, the directory everything hangs from, and then that directory's block, where it finds "home" and the number 4. It reads inode 4 and its block, and finds "ana" and 5. It reads inode 5 and its block, and finds "list.txt" and 8. Inode 8 says that the file is one block long and that the block is number 13. That makes seven reads to find the file, and the eighth fetches the list: two reads for each name on the way, and one more.</p>
+<p>Start at the root directory, <code>/</code>. Read its inode to find the directory’s data block, then read that block to find the entry for “home”. The number beside it is 4. Now repeat. Inode 4 leads to the directory block that lists “ana” with number 5. Inode 5 leads to the block that lists “list.txt” with number 8.</p>
+<p>Each name took two reads, one for the directory’s inode and one for its contents. The seventh read fetches inode 8. It tells us the file occupies one block, number 13. Only the eighth read fetches the list itself.</p>
 <p>A name, then, is only an entry in a directory. Give the file a second one, and then take names away:</p>
 <figure class="demo" data-demo="file-links" data-ratio="16:9"></figure>
-<p>A second name is a second entry with the same inode number. Neither is the "real" one, and the inode keeps count of how many it has. <a class="act" data-act="file-links" data-call="unlink">Removing a name</a> removes one entry and lowers the count. Only when the count reaches zero are the inode and its blocks marked free, and even then nothing erases the bytes in them. The system call that does this is not called "delete". It is called <code>unlink</code>.</p>
+<p>Give the file a second name. Now two directory entries point to the same inode and both names work equally well. The inode counts how many such links it has. <a class="act" data-act="file-links" data-call="unlink">Remove one name</a> and the count drops by one. The other name still leads to the file.</p>
+<p>Once the last link is gone and no process has the file open, its inode and blocks can be reused. The old bytes may still be there. The system call is called <code>unlink</code> because what it removes is a link from a name to an inode.</p>
 <h3>An open file</h3>
 <p>Following a path for every read would be absurd, so a program opens a file once and keeps a handle to it. Step through a few calls:</p>
 <figure class="demo" data-demo="file-open" data-ratio="16:9"></figure>
-<p><code>open</code> follows the path, makes an entry in the kernel's table of open files, holding a position in the file and a pointer to the inode, and gives the program a small number, a <strong>file descriptor</strong>. The descriptor is simply a place in a table that belongs to the process. Places 0, 1 and 2 are taken before a program starts, here by the terminal, and <a href="#14-devices">section 14</a> will say why. Each <code>read</code> moves the position along. After a fork the child's descriptor leads to the same entry, so parent and child share one position. A separate <code>open</code> of the same file gets a position of its own.</p>
+<p>When a program calls <code>open</code>, the kernel follows the path and adds an entry to its table of open files. That entry holds the current position in the file and a pointer to its inode. The program gets a small number, a <strong>file descriptor</strong>.</p>
+<p>There are two tables here. The descriptor selects a slot in the process’s own table. That slot points to the entry in the kernel’s table. Slots 0, 1 and 2 in our example already lead to the terminal when the program starts. We’ll see why in <a href="#14-devices">section 14</a>.</p>
+<p>Each <code>read</code> advances the position in the kernel’s entry. After fork, the child has its own descriptor table, but its slot points to the same entry as the parent’s. If one reads, the other picks up where it left off. A separate <code>open</code> creates a new entry with a position of its own.</p>
 <p>The whole arrangement on the disk, with its inodes, directories and maps of what is free, is a <strong>file system</strong>.</p>
 <p>It works, and it is slow. Eight reads at 13 ms each come to a tenth of a second, to fetch a small file whose blocks have not changed since yesterday.</p>
 </section>
@@ -982,17 +1027,21 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Read the same list twice. On the second read, watch the disk. Does it move?</p>
 <p>This kernel keeps a copy of each block it reads in a spare memory frame. Memory can be roughly a hundred thousand times faster to reach than a spinning disk. But a program might need that frame too. Try asking the kernel for memory after the second read.</p>
 <figure class="demo" data-demo="cache-read" data-ratio="16:9"></figure>
-<p>The first read waits 8 ticks for the <span class="role-device">disk</span>. The second is answered from memory in none. This is the <strong>page cache</strong>, and it lives in whatever frames the programs are not using. The moment a program needs those frames the cached blocks simply vanish, because the disk still has them. That is why a Linux machine that has been running for a while reports hardly any free memory. It is full of cache, all of which is handed back on demand.</p>
+<p>The first read spends 8 ticks waiting for the <span class="role-device">disk</span>. The second finds a copy in memory and spends no ticks waiting for the disk. Those cached copies form the <strong>page cache</strong>. The kernel keeps them in frames that programs aren’t using.</p>
+<p>Now ask for memory. The kernel can discard these copies to free up frames because the disk still holds the same bytes. That’s why Linux can report very little free memory even when plenty is available for a new program.</p>
 <p>The inodes and directories on the way to a file are cached in the same way, so the eight reads of the last section shrink to none the second time.</p>
 <h3>Writing is harder</h3>
-<p>The cache works for writing too, and there it has a price. Watch the <span class="role-editor">editor</span> save its notes every few seconds, and then pull the plug:</p>
+<p>The editor adds a line to <code>notes.txt</code> at two seconds, then another every four seconds. All the new lines fit in the same block. <a class="act" data-act="cache-write" data-set="fsync=false" data-call="before">Cut the power at 34.5 seconds.</a> How many changes did the editor think it had saved?</p>
 <figure class="demo" data-demo="cache-write" data-ratio="16:9"></figure>
-<p>A save changes the block in the cache and returns at once. The block in memory now differs from the one on the disk, and is said to be <strong>dirty</strong>. Every 5 seconds a part of the kernel looks through the cache and writes out the blocks that have been dirty for 30 seconds. (These are the settings Linux starts with.) So work the editor was told had been saved can exist in memory alone for half a minute, and a power cut <span class="role-lost">takes it</span>.</p>
-<p>A program that cannot afford this makes one more system call, <code>fsync</code>, which means "do not come back until this is on the disk". <a class="act" data-act="cache-write" data-set="fsync=true">Switch it on</a>, and nothing is lost, but every save now waits for the disk: 17 to 25 ms on a spinning one, in one set of measurements.</p>
+<p>The editor gets a reply as soon as the kernel updates the cached block. The new text is in memory, while the disk still holds the old text. A block whose contents differ this way is called <strong>dirty</strong>.</p>
+<p>Nine saves succeeded and all nine lines vanished. In this model the kernel checks every five seconds for blocks that have been dirty for at least 30 seconds. At the 30-second check our block was only 28 seconds old. At 35 seconds the kernel writes the latest version, including all nine lines. <a class="act" data-act="cache-write" data-set="fsync=false" data-call="after">Cut power at 35.5 seconds</a> and they all survive. These intervals come from Linux defaults. A real kernel can also write earlier, for instance under memory pressure.</p>
+<p>Try <a class="act" data-act="cache-write" data-set="fsync=true" data-call="before">the earlier cut with <code>fsync</code></a>. The editor now waits for the disk before confirming each save. We allow 20 ms, within the 17 to 25 ms measured on one set of spinning disks. Switching the setting replays the edits from the start.</p>
+<p>What if power fails <a class="act" data-act="cache-write" data-set="fsync=true" data-call="during">halfway through the ninth wait</a>? The first eight saves were confirmed. The ninth wasn’t. Here the disk honours a request to flush its cache. The example changes an existing file. Preserving a new name on Linux also requires syncing its directory.</p>
 <h3>Three writes</h3>
-<p>Losing the last half-minute of work is bearable. What is worse is that the plug can be pulled in the middle of one change. To add a single block to the editor's file, the kernel has to change three blocks on the disk. Use the switches to say which of the three were written before the power went:</p>
+<p>Even a single save may involve several disk writes. To append a block to the editor’s file, our file system changes three blocks. Pick the ones that reached disk before the power failed. Would the kernel know where to find the new data after a restart?</p>
 <figure class="demo" data-demo="crash-append" data-ratio="16:9"></figure>
-<p>The three are the new block of data, the file's inode, which gains a block number and a larger size, and the map that says which blocks are in use. The disk writes them one at a time. <a class="act" data-act="crash-append" data-set="data=false,inode=true,map=false">If only the inode got there</a>, the file now includes a block that still holds somebody's old bytes, and the map calls that block free, so it will be given to another file as well. <a class="act" data-act="crash-append" data-set="data=false,inode=false,map=true">If only the map got there</a>, a block is marked as used that no file owns, and it is <span class="role-lost">lost</span> until somebody checks the whole disk. Of the eight possibilities, five leave some such mess.</p>
+<p>One block holds the new data. The second holds the file’s inode, with the new block number and the increased file size. The third holds the map marking that block as used. The disk writes them one at a time.</p>
+<p><a class="act" data-act="crash-append" data-set="data=false,inode=true,map=false">If only the inode reaches disk</a>, the file now points to a block that still contains old bytes. The map says the block is free, so the kernel could give it to a second file too. <a class="act" data-act="crash-append" data-set="data=false,inode=false,map=true">If only the map reaches disk</a>, the block is marked as used but no file points to it. That space is <span class="role-lost">lost</span> until a check of the whole disk. Five of the eight possible outcomes leave the disk inconsistent.</p>
 <h3>Checking everything</h3>
 <p>The first remedy was to check the whole disk after every crash. Choose a size of disk and run the check:</p>
 <figure class="demo" data-demo="crash-check" data-ratio="16:9"></figure>
@@ -1000,8 +1049,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <h3>Write it down first</h3>
 <p>The remedy in use today is older than computers: before doing something that must not be left half done, write down what you are about to do. Step through one append, and choose where the power fails:</p>
 <figure class="demo" data-demo="crash-journal" data-ratio="16:9"></figure>
-<p>A strip of the disk is set apart as a <strong>journal</strong>. Before touching the file's own blocks, the kernel writes copies of the three changed blocks into the journal. Then it writes one last small block after them, the <strong>commit</strong>, which a disk writes entirely or not at all. Only then do the three blocks go to their real places. Such a group of changes that must happen together is a <strong>transaction</strong>.</p>
-<p><a class="act" data-act="crash-journal" data-set="fail=before,step=7">If the power fails before the commit</a>, the next start finds an entry without its commit and ignores it, and the file is as it was. <a class="act" data-act="crash-journal" data-set="fail=after,step=7">If it fails after</a>, the next start finds a complete entry and carries it out again, which does no harm however often it is done. The file is the old one or the new one and never a mixture, and the restart reads only the journal, however large the disk.</p>
+<p>The kernel reserves part of the disk for a <strong>journal</strong>. It writes the new versions of all three blocks there while leaving the originals untouched. Once all three copies are on disk, the kernel adds a small block called the <strong>commit</strong>. In this model the disk writes that block in full or leaves it out entirely.</p>
+<p>The commit tells us that the journal now holds everything needed to finish the update. Only then does the kernel write the three blocks to their usual places. A set of changes that must take effect together is called a <strong>transaction</strong>.</p>
+<p><a class="act" data-act="crash-journal" data-set="fail=before,step=7">If power fails before the commit</a>, the kernel ignores the incomplete journal entry at the next start. The original file is intact. <a class="act" data-act="crash-journal" data-set="fail=after,step=7">If power fails after the commit</a>, the kernel copies all three blocks from the journal to their destinations again. Any block already written gets exactly the same bytes a second time.</p>
+<p>Either way, the file ends up entirely old or entirely new. To recover it the kernel reads only the journal, however large the disk is.</p>
 <p>The cost is that everything is written twice. So Linux's usual setting journals only the inode and the map, and writes the data block to its place before the commit. Windows has had a journal of this kind since 1993 and Linux since 2001.</p>
 <h3>Never overwrite</h3>
 <p>The newer answer is the copy-on-write of <a href="#10-faults">section 10</a>, applied to a disk: never overwrite a block that is in use. Step through the same append:</p>
@@ -1014,7 +1065,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <h2>14. Everything looks like a file</h2>
 <p>Here is the last line of <span class="role-sum">sum</span>, <code>write(1, "31\n", 3)</code>. It sends three bytes to descriptor 1. Can you tell from that line where the number 31 will appear? Point descriptor 1 at a different destination without touching the program.</p>
 <figure class="demo" data-demo="dev-same" data-ratio="16:9"></figure>
-<p>Descriptor 1 leads to an entry for an open file, and every such entry carries a table of functions: how to write to this thing, how to read from it, how to close it. If the entry stands for the screen, the functions belong to the code that works the terminal. If it stands for a file on the disk, they belong to the file system. If it stands for a pipe, which we will come to in a moment, they put the bytes in a buffer. <a class="act" data-act="dev-same" data-set="to=nowhere">If it stands for the file called /dev/null</a>, they throw the bytes away.</p>
+<p>Follow descriptor 1 to the entry for an open file. The entry includes a table of functions for reading, writing and closing. Which write function runs depends on what you opened.</p>
+<p>Choose the screen and the terminal code handles the bytes. Choose a disk file and the file system takes over. A pipe, which we’ll explore in a moment, puts the bytes in a buffer. <a class="act" data-act="dev-same" data-set="to=nowhere">Choose the file /dev/null</a> and the write function simply discards them.</p>
 <p>The line in <span class="role-sum">sum</span> is the same every time, and <span class="role-sum">sum</span> cannot tell the difference.</p>
 <p>By convention descriptor 0 is a program's <strong>standard input</strong> and descriptor 1 its <strong>standard output</strong>, with 2 for error messages. A well-behaved program reads from 0 and writes to 1, and leaves it to whoever started it to decide what those are. Unix carried the idea through to devices: each has a name in the directory <code>/dev</code> and is opened, read and written like a file.</p>
 <h3>Drivers</h3>
@@ -1025,17 +1077,20 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <h3>Pipes</h3>
 <p>One more kind of thing can sit behind a descriptor, and it belongs to no device. Set how fast one process writes and another reads:</p>
 <figure class="demo" data-demo="dev-pipe" data-ratio="16:9"></figure>
-<p>A <strong>pipe</strong> is a buffer inside the kernel with a descriptor at each end, one for writing and one for reading. If the writer is faster, the buffer fills, and the writer is blocked, in the sense of <a href="#05-switching">section 5</a>, until the reader has made room. <a class="act" data-act="dev-pipe" data-set="wr=0.5">If the reader is faster</a>, it is the reader that is blocked. <a class="act" data-act="dev-pipe" data-call="close">When the writer closes its end</a>, the reader takes what is left and is then told that the data has ended. Neither process knows about the other. Each just writes to a descriptor or reads from one.</p>
+<p>A <strong>pipe</strong> is a buffer in the kernel. One process gets a descriptor for writing into it and another gets a descriptor for reading from it. If the writer runs ahead and fills the buffer, the kernel blocks it as in <a href="#05-switching">section 5</a>. It can resume once the reader makes room.</p>
+<p><a class="act" data-act="dev-pipe" data-set="wr=0.5">Make the reader faster</a>. Now the reader has to wait whenever the buffer is empty. <a class="act" data-act="dev-pipe" data-call="close">Close the writer’s end</a>. The reader can still take the bytes left in the buffer. Only after those are gone does it get an end-of-file indication. Each program just uses its descriptor, without needing to know which program is at the other end.</p>
 <p>The idea is older than Unix. In 1964 Doug McIlroy wrote that there should be ways of "connecting programs like garden hose". Ken Thompson added pipes to Unix in a single night, in 1972 or early 1973. On Linux a pipe holds 65,536 bytes.</p>
 <h3>The shell's wiring</h3>
 <p>All that is left is for somebody to connect the ends, and that somebody is the shell. Step through what it does with the command line <code>cat list.txt | sum</code>, where <code>cat</code> is a program that copies a file to its standard output:</p>
 <figure class="demo" data-demo="dev-shell" data-ratio="16:9"></figure>
-<p>The shell makes a pipe and forks twice. In the gap between fork and exec, the gap I promised a use for in <a href="#11-processes">section 11</a>, the first child makes its descriptor 1 a copy of the pipe's writing end, and the second child makes its descriptor 0 a copy of the reading end. Each then execs its program. <code>cat</code> writes to its standard output as it always does, and <span class="role-sum">sum</span> reads its standard input. Neither contains a word about pipes.</p>
+<p>The shell creates a pipe and calls fork twice. Remember the interval between fork and exec in <a href="#11-processes">section 11</a>? Both children are still running the shell’s code. Each has its own table of descriptors, so each can rearrange that table without changing the shell’s.</p>
+<p>The first child points descriptor 1 at the writing end of the pipe. The second points descriptor 0 at the reading end. Then each child calls exec. Now <code>cat</code> writes to standard output as usual, and <span class="role-sum">sum</span> reads standard input. The pipe connects them without either program having to ask for it.</p>
 <p>After that the shell only waits. It does not carry the data, and the two programs run at the same time. <a class="act" data-act="dev-shell" data-set="cmd=redirect,step=5">The command line sum &lt; list.txt &gt; total.txt</a> is the same trick played with two files.</p>
 <h3>One keystroke</h3>
 <p>We can now follow a single keystroke through almost everything on this page so far. <span class="role-primes">primes</span> is running in a terminal, and you press Ctrl-C to stop it:</p>
 <figure class="demo" data-demo="dev-ctrlc" data-ratio="16:9"></figure>
-<p>The keyboard interrupts (<a href="#04-interrupts">section 4</a>), and the handler receives the byte 3. The kernel's terminal code recognises 3 as the interrupt character, so it does not pass it on as input. Instead it sends <span class="role-primes">primes</span> a <strong>signal</strong>. A signal is a small numbered message from the kernel to a process, saying that something has happened, and number 2 means "interrupted from the keyboard". Sending it is no more than setting a mark, "signal 2 pending", in the row of <span class="role-primes">primes</span> in the process table.</p>
+<p>The keyboard triggers an interrupt (<a href="#04-interrupts">section 4</a>). In this model the handler receives the byte 3. The kernel’s terminal code recognises 3 as the interrupt character. What should it do with that character?</p>
+<p>It sends <span class="role-primes">primes</span> a <strong>signal</strong>, a numbered message about an event. Signal 2 means “interrupted from the keyboard”. At this point the kernel just records “signal 2 pending” in the row for <span class="role-primes">primes</span> in the process table. The program hasn’t stopped yet.</p>
 <p>The next time the kernel is about to return to <span class="role-primes">primes</span> in user mode, which is at the end of its time slice at the latest (<a href="#06-timer">section 6</a>), it sees the mark. A process can tell the kernel in advance which of its functions to run when a given signal arrives. <span class="role-primes">primes</span> has not, and for most signals the kernel then <span class="role-lost">ends the process</span>. The shell, blocked in <code>wait</code> (<a href="#11-processes">section 11</a>), wakes up, learns that its child was ended by signal 2 and prints its prompt. The shell itself did nothing to stop the program.</p>
 <p>One thing has not changed since <a href="#01-bare">section 1</a>. Each of our programs still runs on a single core, however many the machine has.</p>
 </section>
@@ -1043,19 +1098,22 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <h2>15. Two cores, one total</h2>
 <p>Give <span class="role-sum">sum</span> a second core. With all eight numbers in memory, one core takes 16 ticks to add them. The other core is free. A second process would have its own address space and its own total. What if we could run two streams of instructions inside the same process, using the same list? Try it and see how close you can get to eight ticks.</p>
 <figure class="demo" data-demo="thr-two" data-ratio="16:9"></figure>
-<p>Such a line of execution is a <strong>thread</strong>. It has registers, a program counter and a stack of its own, and it shares everything else with the other threads of its process: the address space, and so the list, and the open files. <a class="act" data-act="thr-two" data-set="threads=two">With two threads</a>, one on each core, the first adds the first four numbers in a register of its own and gets 9, the second adds the other four and gets 22, and the two results are added at the end: 31 after 9 ticks where it took 16.</p>
+<p>Each stream of instructions is a <strong>thread</strong>. A thread needs its own registers, program counter and stack so it can pause and resume independently. Threads of the same process share its open files and its address space. That gives them access to the same list of numbers.</p>
+<p>Run <a class="act" data-act="thr-two" data-set="threads=two">two threads</a>, one on each core. The first adds the first four numbers in its own register and gets 9. The second adds the other four and gets 22. One final addition combines the subtotals. We get 31 in 9 ticks instead of 16.</p>
 <p>You have used threads in your programming language. To the kernel a thread is the thing that gets scheduled, and on Linux threads and processes are made by one and the same system call, with flags that say what the newcomer shares with its maker. (Every process in sections <a href="#05-switching">5</a> to <a href="#07-scheduling">7</a> had exactly one thread, so there the difference did not show.)</p>
 <h3>One total</h3>
 <p>That version was careful: each thread kept a subtotal to itself. The obvious way to write it is for both threads to add straight into the one total in memory. But <code>total += x</code> is three instructions: load the total into a register, add the number, store the register back. Here you run the machine by hand. Each button lets one thread carry out its next instruction (until you press one, the figure plays an order of its own):</p>
 <figure class="demo" data-demo="thr-race" data-ratio="16:9"></figure>
-<p>Let one thread finish before the other starts, and the total is 31. Now let thread 1 load the total, which is 0, and then let thread 2 load it too. Both add, and both store: one writes 3 and the other 5. An addition has <span class="role-lost">vanished</span>, although each thread did exactly what it was written to do. A mistake that depends on the order in which things happen to occur is a <strong>race</strong>. <a class="act" data-act="thr-race" data-call="worst">The worst order</a> leaves a total of 6, and in all, 25 different totals are possible.</p>
+<p>Let one thread finish before the other starts. You get 31. Now let thread 1 load the total, still 0, and let thread 2 load the same value before either writes. The first adds its number and stores 3. The second adds its number to its own old copy of the total and stores 5, replacing what the first thread wrote.</p>
+<p>An addition has <span class="role-lost">vanished</span> even though both threads followed their instructions. A mistake that depends on the order in which the threads’ steps happen is a <strong>race</strong>. <a class="act" data-act="thr-race" data-call="worst">The worst order</a> leaves a total of 6. Across all the possible orders you can get 25 different totals.</p>
 <p>How often does it go wrong in practice? Here the two threads run the whole sum again and again:</p>
 <figure class="demo" data-demo="thr-often" data-ratio="16:9"></figure>
 <p><a class="act" data-act="thr-often" data-set="cores=one">On one core</a> nearly every run gives 31, because a switch has to fall exactly between a load and its store. On two cores the three steps overlap all the time, and <span class="role-lost">wrong totals</span> turn up often, and differently on each run. In a real measurement, two threads that each added 1 ten million times produced 19,345,221 on one run and 19,221,041 on the next. This is why such mistakes survive testing: the program is right most of the time.</p>
 <h3>A lock</h3>
 <p>The cure is to let only one thread at a time be between its load and its store. That stretch of the program is a <strong>critical section</strong>, and it is guarded by one more cell of memory, a <strong>lock</strong> (also called a mutex), which holds 0 when it is free and 1 when it is taken. Step through both threads arriving at once:</p>
 <figure class="demo" data-demo="thr-lock" data-ratio="16:9"></figure>
-<p>The first step shows the obvious attempt failing. To read the lock, see a 0 and then write a 1 takes two instructions, and both threads can read the 0 before either writes: the same race, moved to another cell. What rescues us is a special instruction, SWAP in the figure, that writes a 1 into the cell and hands back what was there before, in a single step that no other core can get into the middle of. A step like that is called <strong>atomic</strong>.</p>
+<p>Watch the first attempt. A thread reads the lock, sees 0 and writes 1. There’s a gap between the read and the write. Both threads can see 0 in that gap and both will think they took the lock. The race has moved to the lock itself.</p>
+<p>Now try SWAP. This instruction writes 1 and returns the old value in one indivisible step. If both cores try at once, one exchange must finish before the other can take effect. An operation with that property is called <strong>atomic</strong>.</p>
 <p>The thread that gets back a 0 holds the lock. The thread that gets back a 1 knows it was taken, and tries again. Thread 1 does its three instructions and puts a 0 back, and no addition can be lost any more. Every CPU has an instruction, or a pair of instructions, of this kind, and every lock in every program you have written rests on it.</p>
 <h3>Two ways to wait</h3>
 <p>What should a thread do while the lock is taken? There are two answers. The slider sets how long the holder keeps the lock:</p>
@@ -1070,17 +1128,21 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>The last failure needs a scheduler with priorities, as in <a href="#07-scheduling">section 7</a>, and it happened a long way from home. Step through it:</p>
 <figure class="demo" data-demo="thr-mars" data-ratio="16:9"></figure>
 <p>In July 1997, a few days into its mission, the Mars Pathfinder lander began resetting its computer. (Its system called its threads tasks.) A low-priority task that gathered weather data held a lock. A high-priority task needed that lock and was blocked, which should have lasted a moment.</p>
-<p>But tasks of medium priority, which needed no lock at all, outranked the low one and kept it off the CPU. So it could not release the lock, the high task waited past its deadline, and the task at the very top, which ran the lander's data bus, found the high task unfinished and reset the whole computer. This is <strong>priority inversion</strong>.</p>
+<p>The weather task needed a little CPU time to finish and release the lock. But the scheduler kept choosing medium-priority tasks ahead of it. They never needed the lock themselves, yet they were keeping the high-priority task waiting. That reversal is called <strong>priority inversion</strong>.</p>
+<p>The high-priority task missed its deadline. When the task in charge of the lander’s data bus ran, it found the work unfinished. That task had the highest priority of all and reset the computer.</p>
 <p><a class="act" data-act="thr-mars" data-set="fix=on,step=7">The fix</a> lets the holder of a lock borrow the priority of whoever is waiting for it. The engineers reproduced the fault on a copy of the lander on Earth in under 18 hours, and sent the change to Mars.</p>
 <p>Threads share a process. The next question is how people share a machine.</p>
 </section>
 <section id="16-users">
 <h2>16. Whose file is it</h2>
-<p>Ana and Ben sit at different terminals and type the same path to Ana’s list. Both requests reach the kernel through the door we built in <a href="#03-modes">section 3</a>. How can it let one of them change the file and still let both of them read it?</p>
-<p>A word first. A <strong>user</strong> from here on is a person's account on the machine. That has nothing to do with the "user" in "user mode", which is just the mode every program runs in. Each user has a number, the <strong>user ID</strong>, and every process carries the user ID of whoever started it, handed down from parent to child at each fork. Every inode holds the user ID of the file's owner, the ID of a group of users, and nine <strong>permission bits</strong>. Choose who is asking and for what:</p>
+<p>Ana and Ben sit at different terminals and type the same path to Ana’s list. Both editors use the same system call to reach the kernel, as in <a href="#03-modes">section 3</a>. How can the kernel let both people read the file but only one of them change it?</p>
+<p>A <strong>user</strong> here means an account on the computer. Ana and Ben have separate accounts even though both of their editors run in the same CPU mode, user mode. Each account has a number, its <strong>user ID</strong>. In our model a process carries the ID of the person who started it, and a child inherits that ID at fork.</p>
+<p>The file’s inode records its owner’s user ID, a group ID and nine <strong>permission bits</strong>. Choose who is making the request and what they want to do.</p>
 <figure class="demo" data-demo="perm-check" data-ratio="16:9"></figure>
-<p>The nine bits are three sets of three: read, write and run, written r, w and x, once for the owner, once for the members of the file's group, and once for everybody else. The kernel picks exactly one of the three sets: the owner's if the process belongs to the owner, otherwise the group's if it belongs to a member, otherwise the last. With <code>rw-r-----</code> on the list, Ana can read and write it, Ben, who is in the group, can read it, and <a class="act" data-act="perm-check" data-set="who=dan">Dan can do nothing</a>.</p>
-<p>There is no falling through from one set to the next. <a class="act" data-act="perm-check" data-set="who=ana,bits=odd">With the odd setting ---rwxrwx</a> Ana, who owns the file, is <span class="role-lost">refused</span>, while everybody else is allowed. One user ID is exempt from nearly all of it: 0, the administrator, known as <strong>root</strong>. (Even root can run only a file that has an x bit set somewhere.)</p>
+<p>Read the permissions in groups of three. In each group, r allows reading, w allows writing and x allows execution. The first group applies to the file’s owner, the second to members of the file’s group and the third to everyone else. The kernel uses the first group that matches and stops there.</p>
+<p>Try <code>rw-r-----</code>. Ana owns the list, so the first three bits let her read and write. Ben is in the file’s group, so the middle three let him read. <a class="act" data-act="perm-check" data-set="who=dan">Try Dan</a>. The last three give him no access.</p>
+<p>What if the owner’s permissions are more restrictive than everyone else’s? <a class="act" data-act="perm-check" data-set="who=ana,bits=odd">Set the bits to ---rwxrwx</a>. Ana is the owner, so the kernel picks the first three bits. All three are clear. Ana is <span class="role-lost">denied access</span>, even though everyone else is allowed in.</p>
+<p>One account is exempt from most of these checks. The administrator, user ID 0, is called <strong>root</strong>. Even root needs at least one x bit set to run a regular file as a program.</p>
 <h3>Borrowing root</h3>
 <p>This simple rule soon needs an exception. The file of passwords can be written by root alone. So how does Ben change his own password? Step through it:</p>
 <figure class="demo" data-demo="perm-setuid" data-ratio="16:9"></figure>
@@ -1090,7 +1152,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>The rule has a larger hole. Ana has downloaded a game. Start it:</p>
 <figure class="demo" data-demo="perm-deputy" data-ratio="16:9"></figure>
 <p>The check asks which user a process belongs to. It never asks which program it is. The game runs as Ana, so when it opens her notes the kernel finds the owner asking, and allows it. The game then sends the notes <span class="role-lost">out through the network</span>, and nothing we have built objects.</p>
-<p>The repair is to <a class="act" data-act="perm-deputy" data-set="sandbox=true" data-call="go">run the game in a sandbox</a>. A <strong>sandbox</strong> gives a program an identity and a list of rights of its own. Here the game gets its own user ID, as every app on an Android phone does, and it runs behind a filter that lists the system calls it may make. Now opening the notes is refused by the nine bits, and reaching the network is refused by the filter. Phones and browsers do some version of this today.</p>
+<p>Now <a class="act" data-act="perm-deputy" data-set="sandbox=true" data-call="go">run the game in a sandbox</a>. A <strong>sandbox</strong> limits what a particular program can do, even if Ana chose to run it. In this model the game has its own user ID, as apps normally do on Android. It also has a filter listing the system calls it can make.</p>
+<p>Try the same two actions again. The file permissions keep the game from opening Ana’s notes because it no longer runs as Ana. The filter blocks the network request. Phones and browsers use variations of this approach.</p>
 <h3>All of root, or one right</h3>
 <p>Root is the opposite problem: too much power in one place. A service, which is a program that runs in the background and answers requests from the network, needs one privileged thing, such as the right to listen at a network address reserved for the system, and the old way to give it that one thing was to run it as root. Break into it:</p>
 <figure class="demo" data-demo="perm-root" data-ratio="16:9"></figure>
@@ -1109,18 +1172,20 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>Press the power button. There’s a file on the disk containing the kernel. We need a file system to find it, and the file system is part of the kernel. Who gets to run first?</p>
 <p>The word <strong>boot</strong> comes from the image of pulling yourself up by your own bootstraps. Step through the start of this machine and watch how little the first program needs to know.</p>
 <figure class="demo" data-demo="boot-chain" data-ratio="16:9"></figure>
-<p>The answer is a chain of loaders, each just able to find and start the next, larger one. The CPU is built to begin at a fixed address, in a chip that keeps its contents without power. The program in that chip is the <strong>firmware</strong>. It checks the memory, finds the disk, copies one block from it into memory and jumps there. That block holds the <strong>boot loader</strong>, which knows just enough about the file system to find the kernel's file, load it, many times its own size, and jump again.</p>
-<p>The <span class="role-kernel">kernel</span> then sets itself up, in an order we will come to, and builds the row for process 1 by hand, there being nobody yet to fork from. Process 1 runs a program traditionally called <strong>init</strong>, which forks and execs everything else, down to your shell.</p>
+<p>The CPU always starts at a fixed address. That address leads to a chip that keeps its contents without power. The program stored there, the <strong>firmware</strong>, can check memory and find the disk. On this machine it simply copies one known block from the disk into memory and jumps to the code there.</p>
+<p>That block contains the <strong>boot loader</strong>. It knows enough about the file system to find the kernel file. The loader brings that much larger program into memory and jumps to it. Each program in the chain only has to know how to start the next one.</p>
+<p>The <span class="role-kernel">kernel</span> now has to set up its own data structures. We’ll follow that sequence shortly. There’s one process it can’t create by copying a parent, because no parent exists yet. The kernel fills in the row for process 1 itself. Process 1 runs a program traditionally called <strong>init</strong>. From there, fork and exec can start the rest of the system, including your shell.</p>
 <p>On PCs with a hard disk and the older kind of firmware, known as the BIOS, that first block was 512 bytes long, of which 446 were program. Before there were such chips, the first loader was entered by hand, on a row of switches. (A real disk keeps its first blocks free for the loader, in front of the file system. Our toy disk of <a href="#12-files">section 12</a> did not, so here the loader simply takes block 0.)</p>
 <h3>Trusting the chain</h3>
-<p>Whatever runs before the kernel runs with none of this page's protections around it: no modes that mean anything, no fences, no permission bits. Choose a stage that somebody has tampered with, and power on:</p>
+<p>So far the kernel has used CPU modes, memory boundaries and file permissions to protect the running system. During startup, the code that loads the kernel runs before the kernel can apply any of those rules. Choose a stage that has been altered and power on.</p>
 <figure class="demo" data-demo="boot-verify" data-ratio="16:9"></figure>
 <p>An altered loader or kernel owns the machine before any defence exists, and decides what every later stage will be. <a class="act" data-act="boot-verify" data-set="check=false">Switch the checking off</a> to see it happen.</p>
 <p>So today each stage checks a signature on the next before jumping to it. A signature is a number worked out from a program's bytes, which only the program's maker could have produced and which anyone can check against the maker's key. The chain begins from a key kept in the firmware, which on phones is fixed in the chip, and an altered stage is <span class="role-lost">never run</span>. PCs do this through UEFI, the firmware standard that replaced the BIOS, and machines sold with Windows have had to since 2012. iPhones and Android phones do it too.</p>
 <h3>The first seconds</h3>
 <p>The kernel's own start retraces this page. Step through the order in which Linux brings up its parts:</p>
 <figure class="demo" data-demo="boot-order" data-ratio="16:9"></figure>
-<p>It begins on one core, with interrupts off. First come the rows of the interrupt table that deal with faults, so that from here on the kernel's own mistakes are caught. Then memory, and then the scheduler and the process table, which need memory. Then the rows for devices, and the timer. Only now are interrupts switched on, since any earlier one would have arrived with no handler to receive it. After that come the beginnings of process 1, the other cores, the drivers, the file system on the disk, and finally init. Each part is built from the parts before it, in nearly the order we built them.</p>
+<p>Linux starts on a single CPU core with device interrupts disabled. It installs handlers for faults first, so even mistakes during startup can be caught. Next it sets up memory management. Now it can allocate space for the scheduler and process table.</p>
+<p>Before enabling interrupts, the kernel prepares the table entries for devices and sets up the timer. Otherwise a device might signal before there was a handler to receive it. The kernel can now begin creating process 1, start the other cores, load drivers, reach the file system on disk and finally run init. Each step needs something built in an earlier step.</p>
 <h3>Where the time goes</h3>
 <p>The top bar shows the start of one laptop, as measured by its owner in 2022. Below it are eight services, the background programs such as the network and the clock that process 1 has to start. Flip the switch:</p>
 <figure class="demo" data-demo="boot-time" data-ratio="5:2"></figure>
@@ -1133,7 +1198,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>You rent a computer and choose which operating system to install. Somebody else rents a computer, chooses a different system, and ends up on the very same physical machine. Each kernel expects to control the CPU and the devices. How can both be in charge?</p>
 <p>Try running one kernel as a guest. Follow a system call from a program inside that guest and count how many times control changes hands.</p>
 <figure class="demo" data-demo="vm-trap" data-ratio="16:9"></figure>
-<p>The visiting system is called the <strong>guest</strong>, and its kernel runs in user mode. Every privileged instruction the guest's kernel tries is refused and enters the real kernel, which in this role is called a <strong>hypervisor</strong>. For the guest the hypervisor keeps a pretend machine: a mode bit, an interrupt table, a tape that is really a file. It carries out the refused instruction on the pretend machine and lets the guest continue. The guest's kernel never finds out that it is not in charge.</p>
+<p>The operating system we’re running inside another system is the <strong>guest</strong>. In this first model even the guest kernel runs in user mode. If it tries a privileged instruction, the CPU refuses and hands control to the kernel managing the machine. In this role we call it the <strong>hypervisor</strong>.</p>
+<p>The hypervisor keeps a separate mode bit and interrupt table for the guest. Even the guest’s tape is a file on the real machine. The hypervisor works out what the refused instruction should do to those resources, makes the change and lets the guest continue. From inside, the guest appears to control a whole computer.</p>
 <p>A system run in this way is a <strong>virtual machine</strong>, and the real machine under it is the <strong>host</strong>. IBM ran systems like this from 1967. It works on one condition: every instruction that behaves differently in user mode has to be refused there, so that the hypervisor gets to hear of it.</p>
 <h3>The PC did not qualify</h3>
 <p>On the CPUs of PCs, seventeen instructions, by one count, broke that condition. The slider sets how often a guest has to hand over to the hypervisor:</p>
@@ -1142,7 +1208,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>In 2005 and 2006 Intel and AMD built the remedy into the CPU: a guest mode with a user mode and a kernel mode of its own, which is left for the hypervisor only on chosen events. Each such round trip cost 3,963 ticks of the CPU's clock on the first chips and 784 by 2011. At 100,000 round trips a second that is 13% of a core running at 3 GHz in the first case and under 3% in the second.</p>
 <p>Memory needs the same treatment. The guest's kernel keeps page tables for its processes, but what it takes for frames of memory are themselves pages handed to it by the host. Step through one translation:</p>
 <figure class="demo" data-demo="vm-memory" data-ratio="16:9"></figure>
-<p>There are now two sets of page tables. The guest's turn a program's address into what the guest believes is a memory address, and the hypervisor's turn that into a real one. The CPU walks both. Each of the guest's four tables lies at a believed address, which costs four reads to find and one to read, and the final address costs four more: up to 24 reads where there were 4. The TLB of <a href="#09-pages">section 9</a> is what makes this bearable, because it remembers the end result.</p>
+<p>The guest’s page tables translate a program’s address to a frame in the guest’s memory. The hypervisor’s tables tell the CPU where that frame is on the physical machine. The catch is that the guest’s page tables themselves live in guest memory.</p>
+<p>To read one entry from a guest table, the CPU may need four reads of the hypervisor’s tables just to locate it, then one read for the entry itself. Repeat that for each of the four guest tables. Finally, locating the data takes four more reads. That’s up to 24 reads for translation where we used to need 4. The TLB from <a href="#09-pages">section 9</a> can cache the final translation and skip the whole sequence next time.</p>
 <p>With all this in hardware, computing inside a virtual machine costs little. One comparison in 2014 measured a loss of 2% on pure arithmetic, once the virtual machine had been tuned. The costs that remain are in work that leans on memory and in input and output: the same study found 18% on a compression job, where the double walk is the suspect, and network round trips that took 80% longer.</p>
 <h3>Containers</h3>
 <p>The other answer is not to bring a second kernel at all. Compare the two, and press the buttons:</p>
@@ -1151,10 +1218,12 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>It also makes the wall thinner. <a class="act" data-act="vm-container" data-call="bug">A flaw in the shared kernel</a>, with nearly 400 system calls open to every tenant, is <span class="role-lost">everybody's flaw</span>. So people have built virtual machines that are nearly as light: one design of 2018 starts a small one in 125 ms with about 3 MB of overhead, where the classic program for running virtual machines needs 131 MB.</p>
 <p>What is the narrowed view made of? Flip the three switches:</p>
 <figure class="demo" data-demo="vm-names" data-ratio="16:9"></figure>
-<p>It is made of separate tables of names, called <strong>namespaces</strong>. Given its own table of process IDs, a program believes that it is process 1 and sees only its own children, while the host sees it as process 4012 among all the rest. <a class="act" data-act="vm-names" data-set="mount=true,net=true">Given its own table of attached file systems and its own network table</a>, it sees its own files under <code>/</code> and its own addresses. (A machine can hold several file systems, each attached at some directory, and that table says which is where.) Nothing else has changed. For these processes the kernel simply looks names up in different tables.</p>
+<p>The kernel can look up a name in different tables depending on which process is asking. These separate views are called <strong>namespaces</strong>. Give a container its own set of process IDs. Inside, the first process sees itself as process 1 and can see only its descendants. The host sees that very same process as 4012 alongside all the others.</p>
+<p><a class="act" data-act="vm-names" data-set="mount=true,net=true">Give the container separate tables for mounted file systems and networking</a>. Now it sees its own files under <code>/</code> and its own network addresses. A machine can have several file systems attached at different directories. The mount table tells the kernel which file system to show at each directory.</p>
 <p>Hiding names does not stop a process from taking everything, though. Here two containers share the machine's frames, and one of them is greedy:</p>
 <figure class="demo" data-demo="vm-limits" data-ratio="16:9"></figure>
-<p>With no limit the greedy program takes every free frame, and its neighbours' pages are pushed out to the disk, with the waits of <a href="#10-faults">section 10</a>. <a class="act" data-act="vm-limits" data-set="limit=true">With a limit</a> it is ended, in this toy, the moment its group reaches its ceiling, and the neighbours never notice. (A real kernel first tries to take memory back from the group.) The mechanism is a <strong>control group</strong>: the kernel counts the memory, the CPU time and the number of processes each group uses, and enforces a ceiling on each.</p>
+<p>Without a limit, the growing process takes every free frame. Its neighbours’ pages end up on disk, forcing them to wait as in <a href="#10-faults">section 10</a>. <a class="act" data-act="vm-limits" data-set="limit=true">Set a limit</a> and watch the neighbours. In this model the kernel stops the growing process as soon as its group reaches the limit. The neighbours keep their frames. A real kernel would first try to reclaim memory from the group.</p>
+<p>This mechanism is a <strong>control group</strong>. The kernel tracks memory, CPU time and the number of processes for the group as a whole. It can enforce a separate limit on each resource.</p>
 <p>Namespaces, control groups and a bundle of files to run: that is all a container is. The pieces entered Linux between 2002 and 2013, and Docker made a convenient package of them in 2013.</p>
 <p>That was the last part to add. What is left is to see all of them at work together.</p>
 </section>
@@ -1162,7 +1231,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <h2>19. Today's systems</h2>
 <p>Back to the missing four ticks. Before we open the little machine, try one real keystroke. We followed Ctrl-C in <a href="#14-devices">section 14</a>. Here’s how a plain letter reaches a terminal window on a Linux desktop. Watch for the moments when a process is ready but still waiting to run.</p>
 <figure class="demo" data-demo="today-key" data-ratio="16:9"></figure>
-<p>The keyboard has a small computer of its own, which notices the switch close and holds a report until the USB controller collects it. The controller <span class="role-device">interrupts</span> (<a href="#04-interrupts">section 4</a>). A driver (<a href="#14-devices">section 14</a>) turns the report into a key event and queues it on a file in <code>/dev</code>. The program that draws the windows was blocked reading that file (<a href="#05-switching">section 5</a>). It is woken, the scheduler runs it (<a href="#07-scheduling">section 7</a>), and it reads the event with a system call (<a href="#03-modes">section 3</a>).</p>
+<p>A tiny computer inside the keyboard detects the closing switch and holds a report until the USB controller collects it. The controller <span class="role-device">interrupts the CPU</span> (<a href="#04-interrupts">section 4</a>). A driver (<a href="#14-devices">section 14</a>) turns the report into a key event and adds it to a queue that programs can read through a file in <code>/dev</code>.</p>
+<p>The program that draws the windows was blocked waiting to read that file (<a href="#05-switching">section 5</a>). Now it’s ready. It still has to wait for the scheduler to give it the CPU (<a href="#07-scheduling">section 7</a>) before it can finish reading the event through its system call (<a href="#03-modes">section 3</a>).</p>
 <p>That program passes the key to the terminal window, through a channel much like a pipe (<a href="#14-devices">section 14</a>). The terminal window writes a byte to the shell, the shell writes the letter back, and the terminal draws it. Then the picture waits for the display's next refresh, which at 60 pictures a second can be up to 16.7 ms away. One letter takes many entries into the kernel and several context switches, between at least three processes.</p>
 <p>What does it all add up to? Here are 21 measurements of computers made between 1977 and 2017, from the moment a key starts to move to the moment the screen changes:</p>
 <figure class="demo" data-demo="today-latency" data-ratio="16:9"></figure>
@@ -1170,7 +1240,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <h3>Inside or outside</h3>
 <p>One large question of design has stayed open through all of this: how much should run in kernel mode? Choose a design, then read a file and break a driver:</p>
 <figure class="demo" data-demo="today-kernels" data-ratio="16:9"></figure>
-<p>Linux keeps everything inside: the scheduler, memory, the file systems, the network code and nearly every driver. Such a kernel is called a <strong>monolithic kernel</strong>. A read is one entry into it, and one faulty driver can stop everything, as we saw in <a href="#14-devices">section 14</a>. The other design, the <strong>microkernel</strong>, keeps only address spaces, scheduling and the passing of messages inside. <a class="act" data-act="today-kernels" data-set="design=small">File systems, network code and drivers become ordinary processes</a>. In this figure the same read now passes between user mode and kernel mode eight times where it passed twice, and a driver that fails is <span class="role-lost">restarted</span> like any other program.</p>
+<p>In Linux the scheduler, memory management, file systems, network code and nearly all drivers run in kernel mode. This is a <strong>monolithic kernel</strong>. A read takes one trip into the kernel and back. As we saw in <a href="#14-devices">section 14</a>, a single faulty driver can stop the whole machine.</p>
+<p>A <strong>microkernel</strong> keeps just the essentials in kernel mode, here address spaces, scheduling and message passing. <a class="act" data-act="today-kernels" data-set="design=small">File systems, network code and drivers run as separate processes</a>. To finish the same read, those processes have to exchange messages. In this diagram that takes eight crossings between user and kernel mode, up from two. If a driver fails, it can be <span class="role-lost">restarted</span> like any other program.</p>
 <p>In 1992 Andrew Tanenbaum, the author of the teaching system MINIX, called the new Linux kernel "a giant step back into the 1970s". Speed decided the matter on desktops and servers: in the early 1990s a message between processes took about 100 µs, and designs twenty times faster came after Linux had appeared. Windows and macOS also keep nearly all of theirs inside.</p>
 <p>Microkernels run today where being right matters more than being fast, in the modems of phones and in the security chip of iPhones. One of them, 8,700 lines of C, comes with a proof, checked by machine, that the code does what its specification says.</p>
 <h3>Two families</h3>
@@ -1180,15 +1251,27 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <p>In one survey of web traffic in October 2026, about 77% of the page views from desktop machines came from Windows, 16% from Macs and 6% from Linux. Among phones, 72% came from Android and 28% from iOS.</p>
 <p>And here is how large one of these has grown:</p>
 <figure class="demo" data-demo="today-size" data-ratio="16:9"></figure>
-<p>Linux was 10,239 lines in 1991 and 176,250 in 1994. <a class="act" data-act="today-size" data-set="pick=2">In 2007</a> it had 8.2 million, 52% of them drivers. In 2020 it had 28 million, and in 2026 about 40 million. By an estimate of 2020, a laptop runs about 2 million of them. The rest are drivers for hardware it does not have and code for kinds of CPU it is not. In one release cycle of 63 days in 2026, a record 3,021 people made 18,765 changes, about twelve an hour.</p>
+<p>Linux grew from 10,239 lines of code in 1991 to 176,250 in 1994. <a class="act" data-act="today-size" data-set="pick=2">By 2007</a> it had 8.2 million lines, 52% of them drivers. In 2020 the count reached 28 million and in 2026 about 40 million.</p>
+<p>How much of that code runs on one laptop? A 2020 estimate put it at about 2 million lines. Much of the rest supports devices the laptop doesn’t have or CPUs of other kinds. During one 63-day release cycle in 2026, a record 3,021 contributors made 18,765 changes, about twelve an hour.</p>
 <h3>The four extra ticks</h3>
 <p>Our three windows are back. Step forward to uncover each part of the kernel, or <a class="act" data-act="today-whole" data-set="step=7" data-call="at11">open everything at the first keystroke</a>. The tape has given way to a disk. The timing is unchanged. Which program is first in the ready queue? Predict who gets the next tick.</p>
 <figure class="demo" data-demo="today-whole" data-ratio="8:5"></figure>
-<p><a class="act" data-act="today-whole" data-set="step=7" data-call="at12">Inspect tick 12.</a> The disk has reported in. The <span class="role-kernel">kernel</span> has just moved <span class="role-sum">sum</span> ahead of the <span class="role-editor">editor</span>. As in <a href="#07-scheduling">section 7</a>, the last process to wake up goes to the front.</p>
+<p>Two signals were waiting at the start of tick 11. Our machine handles the keyboard first, then the disk. <a class="act" data-act="today-whole" data-set="step=7" data-call="at12">Inspect tick 12.</a> The disk has a number for <span class="role-sum">sum</span>. The <span class="role-kernel">kernel</span> puts it ahead of the <span class="role-editor">editor</span>. As in <a href="#07-scheduling">section 7</a>, the most recent process to wake goes to the front.</p>
 <p>Step through the next three ticks. <span class="role-sum">sum</span> works twice and calls the kernel to request another number. Only then can the editor do its two ticks of work. <a class="act" data-act="today-whole" data-set="step=7" data-call="at17">The first letter appears on tick 17.</a></p>
-<p><a class="act" data-act="today-whole" data-set="step=7" data-call="at41">Replay the second keystroke.</a> This time nothing jumps the queue. Two ticks of work follow the keyboard interrupt and <a class="act" data-act="today-whole" data-set="step=7" data-call="at43">the second letter appears</a>. The first key took seven ticks and the second took three. The difference was one disk interrupt, two instructions of arithmetic and one system call.</p>
+<p><a class="act" data-act="today-whole" data-set="step=7" data-call="at41">Replay the second keystroke.</a> This time the editor keeps its place. The keyboard interrupt takes one tick, the editor works for two and <a class="act" data-act="today-whole" data-set="step=7" data-call="at43">the second letter appears</a>. That accounts for three ticks. What made the first letter take seven? The disk interrupt added one tick, the arithmetic two more and the system call one last tick. There are the missing four.</p>
 <p>You now get to change one rule. <a class="act" data-act="today-whole" data-set="step=7" data-call="compare">Give the editor first pick.</a> Look at ticks 11 to 17 again. The disk still interrupts, but the editor takes the next two turns. Your first letter takes four ticks. Who pays for the improvement?</p>
 <p><a class="act" data-act="today-whole" data-set="step=7" data-call="at133">Run the original schedule to the end.</a> Toggle Editor first and compare when <span class="role-sum">sum</span> finishes. It slips from tick 98 to tick 107. The computer still has the same amount of work and finishes in 133 ticks either way. Choosing who gets to go first can change how fast a computer feels.</p>
+<h3>Press later, finish sooner?</h3>
+<p>Keep the programs and both scheduling rules. Move just the first keystroke. Each row shows the same nine ticks. The green line runs from the signal to the moment <code>h</code> appears.</p>
+<figure class="demo" data-demo="today-shift" data-ratio="5:2"></figure>
+<p><a class="act" data-act="today-shift" data-set="when=11">Press at tick 11.</a> The top editor finishes the letter on tick 17. What happens if you <a class="act" data-act="today-shift" data-set="when=12">wait until tick 12</a>? Now the kernel handles the disk first. The keyboard wakes the editor last, so it goes straight to the front. The letter appears on tick 14. You pressed one tick later and saw it three ticks sooner.</p>
+<p>Try <a class="act" data-act="today-shift" data-set="when=9">tick 9</a>. Look for the gap between the editor’s two ticks. Even a process that has started handling your key can lose the CPU before it finishes.</p>
+</section>
+<section id="21-final">
+<h2>What was the editor waiting for?</h2>
+<p>Type a letter into a window on your own machine. In the blink of an eye the CPU can enter the kernel several times. The keyboard signal makes a waiting process ready. When the scheduler picks its thread, the CPU uses that process’s page tables to find the memory it needs to work on the letter.</p>
+<p>Now save the document. The program can finish its write while the only copy of your latest change is still in the page cache. As we saw in <a href="#13-crash">section 13</a>, whether that letter survives a power cut depends on when the change reaches disk.</p>
+<p><a class="act" data-act="today-shift" data-set="when=11">Press a key at tick 11</a>. The editor is ready. Which program has the CPU? Now <a class="act" data-act="today-shift" data-set="when=12">press one tick later</a>. The letter appears sooner because the editor spends less time waiting for its turn.</p>
 </section>
 <section id="20-reading">
 <h2>Further reading</h2>
@@ -1204,12 +1287,6 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 <li><a href="https://www.cs.unc.edu/~anderson/teach/comp790/papers/mars_pathfinder_long_version.html">What really happened on Mars</a>, by Glenn Reeves: the Pathfinder resets, told by the leader of the flight software team.</li>
 <li><a href="https://danluu.com/input-lag/">Computer latency: 1977–2017</a>, by Dan Luu: the keypress measurements of the last section, and where the milliseconds go.</li>
 </ul>
-</section>
-<section id="21-final">
-<h2>Final words</h2>
-<p>Type a letter into a window on your own machine. A pause as short as a blink could hide several trips into the kernel. A device signals. A waiting process becomes ready. The scheduler picks a thread. The CPU uses that process’s page tables to reach the right memory.</p>
-<p>Save the document. Now the important question changes. The program can finish writing while the last copy of your letter is still in the page cache, waiting for its turn on the disk. <a href="#13-crash">Section 13</a> shows how that gap matters in a power cut.</p>
-<p>On our desktop you could drag the clock back to the instant the editor was ready and still had to wait. That distinction is worth keeping. The next time a program feels slow, ask what it’s waiting for. A device? A lock? Or simply its turn?</p>
 </section>
 </main>
 <script>
@@ -4569,6 +4646,14 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
         if (c.idle) parts.push(kit.whoName('idle')+' '+num(c.idle));
         const pendingKeys = history.filter(t=>t===machine.t).length;
         if (pendingKeys) parts.push(tr('keys queued ','в очереди клавиш ')+num(pendingKeys));
+        const count=machine.pressed.length;
+        if (count) {
+          const i=Math.min(machine.responses.length,count-1);
+          const key=kit.sim.TEXT[i%kit.sim.TEXT.length];
+          const elapsed=machine.responses[i] ?? machine.t-machine.pressed[i];
+          const start=machine.pressed[i]+1;
+          parts.unshift(key+' '+num(start)+'–'+num(start+elapsed-1)+' · '+kit.ticks(elapsed)+(machine.responses[i]?'':'…'));
+        }
         d.note(parts.join('   ·   '));
       }
     });
@@ -9934,6 +10019,9 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     fresh();
     slice.onChange(fresh);
     d.button({ id: 'reset', label: tr('Start again', 'Сначала') }, fresh);
+    d.button({id:'finish',label:tr('Finish both runs','Оба прогона до конца')}, () => {
+      for (const r of runs) r.m.run();
+    });
     d.animate((dt) => drive.advance(dt));
 
     const NAMES = () => [tr('to the tail', 'в конец'), tr('first', 'первым')];
@@ -10050,7 +10138,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       rows.forEach((r, k) => kit.meter(g, d, { x: pad, y: y + 16 + k * 22, w: mw }, Object.assign({ labelW: labelW + 4, valueW }, r)));
 
       const list = (r) => (r.m.responses.length ? r.m.responses.map((v) => num(v)).join(', ') : '—');
-      if (!runs[0].m.pressed.length) d.note(tr('Keys arrive at ticks 10, 40, 70, 100 and 130 on both machines; slice ', 'Клавиши приходят на тактах 10, 40, 70, 100 и 130 на обеих машинах; квант ') + kit.ticks(slice.value) + '.');
+      if (!runs[0].m.pressed.length) d.note(tr('On each machine the keys arrive after 10, 40, 70, 100 and 130 ticks. Time slice ', 'На обеих машинах клавиши нажимают через 10, 40, 70, 100 и 130 тактов от старта. Квант ') + kit.ticks(slice.value) + '.');
       else d.note(tr('Responses, in ticks — to the tail: ', 'Отклики в тактах — в конец: ') + list(runs[0]) + tr(' · first: ', ' · первым: ') + list(runs[1]));
     });
   });
@@ -16230,7 +16318,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
   Explainer.demo('cache-write', (d) => {
     const FIRST = 2, EVERY = 4, WAKE = 5, AGE = 30, WINDOW = 60;
-    let t, saves, ver, dirtySince, wakes, cut, nextSave, nextWake, saveAt, writeAt, wakeAt, waitUntil;
+    let t, saves, ver, dirtySince, wakes, cut, nextSave, nextWake, saveAt, writeAt, wakeAt, commitAt;
     const fresh = () => {
       t = 0;
       saves = [];
@@ -16241,7 +16329,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       nextSave = FIRST;
       nextWake = WAKE;
       saveAt = writeAt = wakeAt = -9;
-      waitUntil = -9;
+      commitAt = Infinity;
     };
     fresh();
 
@@ -16249,7 +16337,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     d.button({ id: 'plug', label: tr('Pull the plug', 'Выдернуть вилку') }, () => { if (!cut) cut = { at: t, wall: d.t }; });
     const speed = d.slider({ id: 'speed', label: tr('Seconds per second', 'Секунд в секунду'), min: 1, max: 20, value: 4, step: 1, format: (v) => num(v) });
     const run = d.toggle({ id: 'run', label: tr('Run', 'Пуск'), value: true });
-    d.button({ id: 'reset', label: tr('Start again', 'Сначала') }, fresh);
+    d.button({ id: 'reset', label: tr('Start again', 'Сначала') }, () => { fresh(); run.set(true); });
     run.onChange((v) => d.play(v));
 
     const onDisk = () => saves.filter((s) => s.disk).length;
@@ -16265,9 +16353,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       if (dirtySince == null) dirtySince = t;
       saveAt = d.t;
       if (fsync.value) {
-        writeBack();
-        // shown long enough to see; the real wait is milliseconds (F24)
-        waitUntil = d.t + Math.min(0.45, (0.5 * EVERY) / speed.value);
+        commitAt = t + 0.020;
       }
     }
     // the kernel's writer task: every 5 s, blocks dirty for 30 s go to the disk (F22)
@@ -16280,12 +16366,30 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     function advance(dtm) {
       const end = t + dtm;
       for (;;) {
-        const ev = Math.min(nextSave, nextWake);
+        const ev = Math.min(nextSave, nextWake, commitAt);
         if (ev > end) break;
         t = ev;
+        if (ev === commitAt) { writeBack(); commitAt = Infinity; continue; }
         if (nextSave <= nextWake) { save(); nextSave += EVERY; } else { wake(); nextWake += WAKE; }
       }
       t = end;
+    }
+    function replay(time) {
+      fresh();
+      advance(time);
+      saveAt = writeAt = wakeAt = -9;
+    }
+    fsync.onChange(()=>{
+      const at=t, off=!!cut;
+      replay(at);
+      if (off) cut={at,wall:d.t};
+    });
+    for (const [id,time] of [['before',34.5],['after',35.5],['during',34.010]]) {
+      d.action(id,()=>{
+        run.set(false);
+        replay(time);
+        cut={at:t,wall:d.t};
+      });
     }
     d.animate((dt) => { if (!cut) advance(dt * speed.value); });
 
@@ -16309,11 +16413,12 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       const narrow = kit.narrow(d);
       const pad = narrow ? 10 : 16;
       const W = d.w - 2 * pad;
-      const believed = ver, safe = onDisk(), lost = cut ? believed - safe : 0;
-      const waiting = !cut && d.t < waitUntil;
+      const pending = Number.isFinite(commitAt);
+      const believed = ver - Number(pending), safe = onDisk(), lost = cut ? believed - safe : 0;
+      const waiting = !cut && pending;
       const dirty = !cut && dirtySince != null;
       const age = dirty ? t - dirtySince : 0;
-      const writing = d.t - writeAt < 0.5;
+      const writing = !cut && d.t - writeAt < 0.5;
       const woke = !cut && d.t - wakeAt < 0.5;
 
       // top row: editor, the block in memory, the disk
@@ -16333,7 +16438,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       const edStatus = cut ? null : waiting ? 'blocked' : 'running';
       kit.prog(g, d, ed, {
         name: 'editor', status: edStatus, dim: !!cut,
-        value: ver ? [savesWord(ver), num(ver)] : [tr('typing', 'набор текста')],
+        value: ver ? [savesWord(believed), num(believed)] : [tr('typing', 'набор текста')],
       });
       const memTitle = [tr('notes.txt, block 14', 'notes.txt, блок 14'), 'notes.txt'];
       if (cut) card(g, d, memC, { ghost: true, title: memTitle, text: [tr('empty: no power', 'пусто: нет питания'), tr('empty', 'пусто')] });
@@ -16362,12 +16467,13 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       });
       y += meterH + 4;
       // the kernel's writer task
-      const kH = 28;
+      const compact = narrow && d.h < 322;
+      const kH = compact ? 0 : 28;
       const kBox = { x: narrow ? pad : memC.x, y, w: narrow ? W : mw, h: kH };
       const kText = cut ? '' : tr('looks again in ', 'проверка через ') + sec(Math.max(1, Math.ceil(nextWake - t - 1e-9)));
-      kit.prog(g, d, kBox, { name: 'kernel', label: tr('kernel: writes dirty blocks', 'ядро: пишет грязные блоки'), status: cut ? null : woke ? 'running' : 'ready', word: false, value: kText ? [kText] : null, dim: !!cut });
+      if (!compact) kit.prog(g, d, kBox, { name: 'kernel', label: tr('kernel: writes dirty blocks', 'ядро: пишет грязные блоки'), status: cut ? null : woke ? 'running' : 'ready', word: false, value: kText ? [kText] : null, dim: !!cut });
       if (!narrow) kit.link(g, d, [{ x: kBox.x - 2, y: kBox.y + kH / 2 }, { x: memC.x - 24, y: kBox.y + kH / 2 }, { x: memC.x - 24, y: memC.y + topH - 8 }, { x: memC.x - 3, y: memC.y + topH - 8 }], { role: 'kernel', on: woke, arrow: true });
-      y += kH + (narrow ? 14 : 24);
+      y += kH + (compact ? 6 : narrow ? 14 : 24);
       // on a wide stage the counters sit at the bottom and the timeline in the middle of what is left
       const meterTop = narrow ? 0 : d.h - pad - 74;
       if (!narrow) y += Math.max(0, (meterTop - y - 126) / 2);
@@ -16397,7 +16503,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       g.strokeStyle = d.color(cut ? 'lost' : 'ink');
       g.stroke();
       const ax = kit.axis(g, d, { x: x0, y: yK + 12, w: x1 - x0 }, { min: from, max: from + WINDOW, format: (v) => sec(v) });
-      y = yK + 12 + ax.h + 8;
+      y = yK + 12 + ax.h + (compact ? 3 : 8);
       if (!narrow) {
         ballKey(g, x0, y + 6, [
           { look: { role: 'editor' }, label: tr('on the disk', 'на диске') },
@@ -16412,24 +16518,28 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       // the two counters, and the power
       const plugW = 70;
       const rows = [
-        { label: tr('editor believes', 'editor считает'), value: believed, text: num(believed), role: 'editor' },
-        { label: tr('on the disk', 'на диске'), value: safe, text: num(safe), role: 'editor' },
+        { label: tr('confirmed', 'принято'), value: believed, text: num(believed), role: 'editor' },
+        { label: tr('disk version', 'на диске'), value: safe, text: num(safe), role: 'editor' },
       ];
       if (cut) rows.push({ label: tr('lost', 'потеряно'), value: lost, text: num(lost), role: 'lost' });
       kit.meters(g, d, { x: pad, y, w: W - plugW - 16 }, { rows, max: Math.max(believed, 1) });
       const px = d.w - pad - plugW + 10;
       plug(g, d, px, y + 12, !!cut);
       kit.label(g, d, cut ? tr('power cut', 'питания нет') : tr('power on', 'питание есть'), px + 18, y + 34, { size: 12, align: 'center', color: cut ? 'ink' : 'ink-2' });
-      if (cut) kit.label(g, d, sec(Math.floor(cut.at)), px + 18, y + 50, { size: 12, align: 'center', color: 'muted' });
+      if (cut) kit.label(g, d, num(cut.at,cut.at%1===0?0:cut.at%1===.5?1:3)+tr(' s',' с'), px + 18, y + 50, { size: 12, align: 'center', color: 'muted' });
 
       if (cut) {
-        d.note(tr('Power cut at ', 'Питание отключилось на ') + sec(Math.floor(cut.at)) + tr(': the editor was told ', ': editor сообщили о ') + savesWord(believed)
-          + tr(' had worked; the disk has ', ', а на диске ') + num(safe) + '. ' + (lost ? tr('Lost: ', 'Потеряно: ') + num(lost) + '.' : tr('Nothing lost.', 'Ничего не потеряно.')));
+        const time=num(cut.at,cut.at%1===0?0:cut.at%1===.5?1:3)+tr(' s',' с');
+        const status=tr('At '+time+' the editor had confirmed '+savesWord(believed)+'. The disk held version '+safe+'.',
+                        'Питание пропало через '+time+'. Подтверждено сохранений '+believed+'. На диске версия '+safe+'.');
+        d.note(status+(pending?tr(' Save '+ver+' was still waiting for the disk at power loss.',' Запись версии '+ver+' ещё не завершилась.'):
+          lost?tr(' Edits lost '+lost+'.',' Потеряно подтверждённых правок '+lost+'.'):
+          tr(' All acknowledged edits survived.',' Все подтверждённые правки сохранились.')));
       } else if (fsync.value) {
-        d.note(tr('Every save waits for the disk before it returns: 17 to 25 ms each on a spinning disk, in one measurement.', 'Каждое сохранение ждёт диск и только потом возвращается: 17–25 мс на вращающемся диске, по одному измерению.'));
+        d.note(tr('Each save waits 20 ms for the disk here. Change the setting to replay the same edits.', 'При каждом сохранении редактор ждёт диск 20 мс. Смените режим для повтора тех же правок.'));
       } else {
         d.note(tr('Clock ', 'Часы: ') + sec(Math.floor(t)) + '. ' + tr('Saved: ', 'Сохранено: ') + num(believed) + tr(', on the disk: ', ', на диске: ') + num(safe)
-          + tr('. The kernel writes a block once it has been dirty for 30 s.', '. Ядро пишет блок, когда он грязный уже 30 с.'));
+          + tr('. Every 5 s the kernel checks for blocks dirty for at least 30 s.', '. Раз в 5 с ядро ищет блоки, которые были грязными хотя бы 30 с.'));
       }
     });
   });
@@ -17361,7 +17471,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       if (!arrived) kit.token(g, d, kit.along(pts, f), { text: '31', role: 'sum', mono: true });
       else if (sel === 'nowhere' && fade > 0) kit.token(g, d, { x: card.x + card.w / 2, y: card.y + 22 + (card.h - 30) / 2 }, { text: '31', role: 'sum', mono: true, fade });
 
-      d.note(said[sel] + tr(' sum’s line is the same, and so is the 3 it gets back.', ' Строка в sum та же, и ответ 3 тот же.'));
+      d.note(said[sel] + tr(' The program sum makes the same write call each time. The return value is 3 because the destination accepted all three bytes.', ' Программа sum каждый раз вызывает write одинаково. Во всех случаях write возвращает 3, потому что приняты все три байта.'));
     });
   });
 
@@ -20828,13 +20938,13 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       if (now.kind === 'run' && i === bad) {
         d.note(tr('The altered ' + E(i)[0] + ' runs, with nothing around it to stop it.', cap(R(i)[2]) + ' ' + R(i)[0] + ' работает, и ничто вокруг не может его остановить.'));
       } else if (now.kind === 'run' && owned(i)) {
-        d.note(tr(cap(E(i)[0]) + ' runs, as the altered ' + E(bad)[0] + ' left it.', 'Работает ' + R(i)[0] + '. Что будет дальше, решает ' + R(bad)[2] + ' ' + R(bad)[0] + '.'));
+        d.note(tr(cap(E(i)[0]) + ' is running. The altered ' + E(bad)[0] + ' could already have changed its code.', 'Работает ' + R(i)[0] + '. На этом этапе код уже мог измениться. Причина — ' + R(bad)[2] + ' ' + R(bad)[0] + '.'));
       } else if (now.kind === 'run') {
         d.note(tr(cap(E(i)[0]) + ' runs.', 'Работает ' + R(i)[0] + '.'));
       } else if (now.kind === 'check') {
         const done = t >= now.a + CHECK * 0.75;
         const tail = done ? (now.fails ? [': it does not match.', ': не совпадает.'] : [': it matches.', ': совпадает.']) : ['…', '…'];
-        d.note(tr('The ' + E(i)[0] + ' recomputes ' + E(i + 1)[1] + ' signature with the key' + tail[0], cap(R(i)[0]) + ' пересчитывает подпись ' + R(i + 1)[1] + ' ключом' + tail[1]));
+        d.note(tr('The ' + E(i)[0] + ' uses its key to check ' + E(i + 1)[1] + ' signature' + tail[0], cap(R(i)[0]) + ' проверяет подпись ' + R(i + 1)[1] + ' с помощью ключа' + tail[1]));
       } else if (now.kind === 'hop') {
         d.note(tr('Nobody checks: the ' + E(i)[0] + ' jumps straight to the ' + E(i + 1)[0] + '.', 'Никто не проверяет: ' + R(i)[0] + ' сразу переходит к следующему этапу, ' + R(i + 1)[0] + '.'));
       } else if (now.kind === 'stop') {
@@ -23065,8 +23175,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       'Под программами — граница между пользовательским режимом и режимом ядра с единственной дверью, а за ней таблица системных вызовов (раздел 03). Системный вызов подсвечивает свою строку.'),
     () => tr('The interrupt table, one row for each device (04). The tape’s and the keyboard’s interrupts light their rows.',
       'Таблица прерываний, по строке на каждое устройство (04). Прерывания ленты и клавиатуры подсвечивают свои строки.'),
-    () => tr('The process table, ready queue and timer (05–07). Below the devices, ticks 11–17 show the first keystroke in detail.',
-      'Таблица процессов, очередь готовых и таймер (05–07). Под устройствами крупным планом показаны такты 11–17, когда пришла первая буква.'),
+    () => tr('The process table, ready queue and timer (05–07). The close-up follows h, switches to e at tick 41, then returns to h at tick 71.',
+      'Таблица процессов, очередь готовых и таймер (05–07). Под устройствами показано появление h, с такта 41 видна буква e, а с такта 71 снова h.'),
     () => tr('A page table for each process, saying which frame of memory holds each of its pages (sections 08 to 10).',
       'Таблица страниц у каждого процесса: в каком кадре памяти лежит каждая её страница (разделы 08–10).'),
     () => tr('The open files and their inodes (12), and the cache in front of the disk (13). From here sum’s list is list.txt on the disk; its reads light its open file.',
@@ -23273,6 +23383,14 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       const hot = lit();
       const disk = s >= 5;
       const users = s >= 7;
+      if (users) {
+        let note=WHOLE_CAPTIONS[s]();
+        if (!run.value && m.t===41) note=tr('Tick 41. The keyboard interrupts the CPU. Watch which process runs on the next two ticks.',
+          'Такт 41. Клавиатура прерывает процессор. Какой процесс получит следующие два такта?');
+        if (!run.value && m.t===43 && m.responses[1]===3) note=tr('The keyboard took tick 41. The editor got ticks 42 and 43, so the second letter appeared in three ticks.',
+          'Такт 41 заняла клавиатура. Такты 42 и 43 достались редактору. Вторая буква появилась за три такта.');
+        d.note(note);
+      }
 
       const span = Math.max(136, m.t);
       const stripGeo = { x: pad, y: 0, w: d.w - 2 * pad, h: narrow ? 16 : 22 };
@@ -23386,8 +23504,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       const sumP = m.prog('sum');
       const devKind = disk ? 'disk' : 'tape';
       const f = flash ? 1 - (d.t - flash.at) / 0.7 : 0;
-      const run = m.running ? m.prog(m.running) : null;
-      const used = run && who === run.name ? run.used : 0;
+      const runningProcess = m.running ? m.prog(m.running) : null;
+      const used = runningProcess && who === runningProcess.name ? runningProcess.used : 0;
       if (plain) {
         // too low for the devices' pictures: each one a named body, green while it works
         const dev = (r, name, busy) => part(g, d, r, name, busy ? { role: 'device' } : { neutral: true });
@@ -23396,7 +23514,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
         if (s >= 3) dev(timR, kit.deviceName('timer'), used > 0);
       } else {
         kit.device(g, d, tapeR, { kind: devKind, busy: m.tape.busy, spin, progress: sumP.reads / 8, arm: sumP.reads / 8 });
-        kit.device(g, d, keysR, { kind: 'keyboard', busy: f > 0, key: f > 0 ? flash.letter : null, flash: clamp(f, 0, 1) });
+        kit.device(g, d, keysR, { kind: 'keyboard', label:keysR.w<92?tr('keys','клавиши'):undefined, busy: f > 0, key: f > 0 ? flash.letter : null, flash: clamp(f, 0, 1) });
         if (s >= 3) {
           kit.device(g, d, timR, { kind: 'timer', busy: used > 0, count: used, max: 4 });
           tagsOn(g, d, timR, ['06']);
@@ -23405,21 +23523,22 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
       if (expand) {
         const y=bottom+6, dx=(d.w-2*pad)/7;
-        const first=m.responses[0], done=m.prog('sum').done;
-        const line=tr('First letter','Буква h')+'  '+(first ? kit.ticks(first) : '…');
+        const index=m.t>=41 && m.t<71?1:0, offset=kit.sim.KEYS[index];
+        const first=m.responses[index], done=m.prog('sum').done;
+        const line=tr('Letter ','Буква ')+kit.sim.TEXT[index]+'  '+(first ? kit.ticks(first) : '…');
         const total=tr('sum finishes','Конец sum')+'  '+(done!=null ? tr('tick ','такт ')+num(done+1) : '…');
         kit.label(g,d,line,pad+1,y+9,{color:'editor',weight:650,size:13});
         kit.label(g,d,total,d.w-pad-1,y+9,{color:'sum',weight:650,size:13,align:'right'});
         for (let i=0;i<7;i++) {
           const x=pad+dx*i;
-          const t=11+i, e=m.strip[t-1], active=m.t===t;
+          const t=offset+1+i, e=m.strip[t-1], active=m.t===t;
           const who=e?.who || 'axis';
           const box={x:x+1,y:y+22,w:dx-3,h:40,r:1};
           kit.body(g,d,box,{role:who,alpha:active ? .41 : e ? .16 : .05,line:active?2.5:1});
           const item=!e ? '·' : e.kind==='tapeint' ? (disk?tr('disk','диск'):tr('tape','лента')) : e.kind==='keyint'?tr('key','клав.'):e.kind==='call'?'read':e.who;
           kit.label(g,d,num(t),x+dx/2,y+33,{align:'center',size:12,color:active?'ink':who,weight:700,mono:true});
           kit.label(g,d,item,x+dx/2,y+51,{align:'center',size:12,color:'ink',weight:active ? 650 : 500});
-          if (first && first+10===t) {
+          if (first && first+offset===t) {
             g.fillStyle=d.color('editor');
             g.fillRect(x+1,y+60,dx-3,3);
           }
@@ -23439,6 +23558,61 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       kit.strip(g, d, stripGeo, sOpts);
     });
   });
+
+  Explainer.demo('today-shift', d => {
+    const when = d.slider({id:'when',label:tr('Tick when h arrives','Такт нажатия h'),min:9,max:13,value:11,step:1});
+    function simulate(first) {
+      const keys=[when.value-1,...kit.sim.KEYS.slice(1)];
+      const pick=q=>first?Math.max(0,q.findIndex(p=>p.name==='editor')):0;
+      const m=kit.sim.create('timer',WHOLE_PROGS,{keys,slice:4,pick});
+      m.run();
+      return m;
+    }
+    d.draw(g=>{
+      const w=d.w,h=d.h, x0=12, dx=(w-2*x0)/9, start=when.value;
+      const rows=[simulate(false),simulate(true)];
+      const say=(t,x,y,role='ink',align='center',size=13)=>kit.label(g,d,t,x,y,{size,align,color:role,weight:620});
+      const x=t=>x0+dx*(t-9), short=dx<64;
+      for(let t=9;t<=17;t++){
+        say(num(t),x(t)+dx/2,.058*h,t===start?'editor':'ink-2');
+        if(t===start) {
+          g.fillStyle=d.color('editor');
+          g.fillRect(x(t)+1,h*.089,dx-3,3);
+        }
+      }
+      rows.forEach((m,i)=>{
+        const y=h*(.116+i*.43), duration=m.responses[0], finish=start+duration-1;
+        const label=i?tr('Editor first','Редактор первым'):tr('Latest to wake','Кто проснулся позже');
+        kit.body(g,d,{x:x0-3,y:y-2,w:w-2*x0+6,h:.393*h,r:2},{role:'axis',alpha:.07,line:1});
+        g.fillStyle=d.color('bg');g.fillRect(x0-1,y,w-2*x0+2,.373*h);
+        say(label,x0+5,y+.048*h,'ink','left',13);
+        say('h  ·  '+kit.ticks(duration),w-x0-6,y+.048*h,'editor','right',14);
+        for(let t=9;t<=17;t++){
+          const e=m.strip[t-1], selected=t>=start && t<=finish;
+          const desc={
+            keyint:tr('key','клав.'),tapeint:tr('disk','диск'),call:'read',timer:tr('timer','тайм.')
+          };
+          const txt=desc[e.kind] || (short ? {editor:'ed',primes:'pr.'}[e.who] : null) || e.who;
+          kit.body(g,d,{x:x(t)+1,y:y+h*.103,w:dx-3,h:h*.142,r:1},{role:e.who,alpha:selected?.31:.055,line:selected?1.6:.6});
+          say(txt,x(t)+dx/2,y+h*.176,selected?'ink':'muted','center',short?12:14);
+        }
+        g.fillStyle=d.color('editor');
+        g.fillRect(x(start)+1,y+h*.258,duration*dx-3,3);
+        say(tr('h appears at ','Буква h на такте ')+num(finish),x0+5,y+h*.323,'editor','left');
+        say(tr('sum ends at ','Конец sum на такте ')+num(m.prog('sum').done+1),w-x0-6,y+h*.323,'sum','right');
+      });
+      const note=start===11
+        ? tr('Both devices signal together. We handle the key first and the disk next. The first scheduling difference comes at tick 13.',
+             'Оба сигнала пришли одновременно. Сначала обслуживаем клавиатуру, затем диск. Выбор меняется на такте 13.')
+        :start>=12
+        ? tr('The disk interrupt is behind us. Both rules give the editor the next two ticks.',
+             'Прерывание от диска уже обработано. При обоих правилах два следующих такта получает редактор.')
+        :tr('The disk interrupts while the editor still needs CPU time. Which program resumes first?',
+            'Когда приходит сигнал диска, редактор ещё не закончил. Какая программа продолжит работу первой?');
+      d.note(note+(short?tr(' ed = editor, pr. = primes.',' ed = editor, pr. = primes.'):''));
+    });
+  });
+
 })();
 
 </script>

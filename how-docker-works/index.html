@@ -615,9 +615,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <p>The store is open. A customer has just bought a book. The confirmation page says <strong>order 104</strong>, and tomorrow you’re replacing the software that recorded it. Can you throw away every running container and still find the order?</p>
 
-<p>Start with the files. An <strong>image</strong> contains the layers of files an application needs, plus instructions for starting it. Choose <a class="act" data-act="layer-cutaway" data-set="apps=shop">shop alone</a> and you’ll see 172 MB. The older blog needs 151 MB. Add it and the total is only 243 MB. These two images refer to exactly the same 80 MB of <span class="role-base">Debian files</span>. On this host one copy will do.</p>
+<p>Start with the files. An <strong>image</strong> stores an application’s files in layers, along with instructions for starting the application. Select <a class="act" data-act="layer-cutaway" data-set="apps=shop">shop alone</a> and you’ll see 172 MB. The blog’s image is 151 MB. How much space will the two take together?</p>
+<p><a class="act" data-act="layer-cutaway" data-set="apps=both,different=false">Add the blog</a>. The server already has the 80 MB of <span class="role-base">Debian files</span>. The other blog layers add 45 + 25 + 1 = 71 MB, bringing the total to 243 MB.</p>
+<p>Now give the blog <a class="act" data-act="layer-cutaway" data-set="apps=both,different=true">a different Debian build</a>. The two bottom layers are exactly the same size. Why does the server now need 323 MB? It has to keep both sets of files. For the rest of the story we’ll use the shared layer.</p>
 
-<p>Watch the stacks travel from the <span class="role-tool">registry</span>, a store for images on another machine. <a class="act" data-act="hero-run" data-call="shop">Run shop</a>, then <a class="act" data-act="hero-run" data-call="blog">start blog</a> and <a class="act" data-act="hero-run" data-call="request">send shop a request</a>. Which layer stays behind the second time?</p>
+<p>The <span class="role-tool">registry</span> stores images on another machine. The Docker client sends commands to a program on our server called the daemon. It fetches missing layers and starts the programs. <a class="act" data-act="hero-run" data-call="shop">Run shop</a>, then <a class="act" data-act="hero-run" data-call="blog">start blog</a>. Watch which layers travel the second time. Then <a class="act" data-act="hero-run" data-call="request">send shop a request</a>.</p>
 
 <figure class="demo" data-demo="hero-run" data-ratio="16:9"></figure>
 
@@ -627,7 +629,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="route" data-ratio="5:2"></figure>
 
-<p>We’ll build this machine twice. First we’ll give two programs separate views of one Linux server. Then we’ll pack their files so we can rebuild both views somewhere else. Keep an eye on the order file. Its owner will matter more than its name.</p>
+<p>First we’ll see how Linux can give two programs on the same server different views of its files, processes and network. Then we’ll package the files so we can recreate each environment on another machine. As we go, keep asking where the shop writes order 104. What happens to that particular place when we replace the container?</p>
 
 <p class="aside">All sizes, addresses and orders belong to our example. For a refresher on files, processes and ports, see <a href="../how-operating-systems-work/index.html">How an operating system works</a>.</p>
 </section>
@@ -643,7 +645,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="collide-lib" data-ratio="16:9"></figure>
 
-<p>The loader is not being stubborn: a name is all it has to go on. With 1.1 installed blog dies at start with "cannot open shared object file". <a class="act" data-act="collide-lib" data-set="installed=1.0,who=shop,step=4">Install 1.0 instead</a> and shop does. On a real system the two files can sometimes sit side by side, and I left out two ways a program can point the loader elsewhere. But the same trap closes one level up, where there is exactly one command called <code>python</code>, and shop needs it to mean Python 3 while blog needs Python 2.</p>
+<p>With version 1.1 installed, the loader can’t find the file blog asks for. Startup fails with “cannot open shared object file”. <a class="act" data-act="collide-lib" data-set="installed=1.0,who=shop,step=4">Install 1.0 instead</a> and now shop won’t start.</p>
+<p>I’ve simplified the example. On a real system these two files can sometimes coexist, and a program has a couple of ways to tell the loader to look elsewhere. But suppose both programs start by calling <code>python</code>. If they both search the same directories in the same order, they’ll both get the same interpreter. Shop needs Python 3 and blog needs Python 2.</p>
 
 <h3>One port 80</h3>
 
@@ -659,7 +662,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="collide-memory" data-ratio="16:9"></figure>
 
-<p>After eight and a half minutes of server time the pool is empty, and the kernel does the only thing left to it: it kills a process. It picks the single process holding the most, which is db with its 3,000 MB, not any of blog's workers at about 560 MB each. The database <span class="role-fail">dies</span> because its neighbour leaked. Run blog <a class="act" data-act="collide-memory" data-set="workers=1">as one process</a> and it becomes the biggest and is killed itself: the rule looks at size, never at guilt.</p>
+<p>Eight and a half minutes in, the server runs out of memory. In this model the kernel stops whichever single process uses the most. Each of blog’s eight workers holds about 560 MB. Together they use nearly 4,500 MB, but the database holds 3,000 MB in one process. So the database <span class="role-fail">gets killed</span>, even though blog caused the shortage.</p>
+<p>Run blog <a class="act" data-act="collide-memory" data-set="workers=1">as one process</a>. Now all its memory counts towards a single total. Which process does the kernel stop this time?</p>
 
 <h3>One of everything else</h3>
 
@@ -675,7 +679,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="collide-drift" data-ratio="2:1"></figure>
 
-<p>Any single mismatch stops shop, each with a different unhelpful message, and these are only the four I chose to draw. By 2007 the excuse was common enough to be mocked with a certificate: "Works on My Machine". People answered in two ways. Tools like virtualenv (2007) gave one language's libraries a private directory, but only that language's. Configuration managers like Puppet (2005) and Chef (2009) rebuilt a server from a written description, which makes two machines alike and does nothing to keep two programs on one machine apart.</p>
+<p>Any one of these four differences can prevent shop from starting. Each produces a different error, and the error rarely tells you what’s different about the laptop. By 2007 the excuse was familiar enough to inspire a mock certificate, “Works on My Machine”.</p>
+<p>Two kinds of tools helped. With virtualenv (2007), each Python application could keep its own directory of libraries. That helped with Python packages alone. With Puppet (2005) or Chef (2009) you could describe a server’s configuration once and reproduce it on another machine. That made the two machines alike. We still needed a way to keep programs on the same machine apart.</p>
 
 <p>That makes four things to want for a program, and I'll keep score of them as four <strong>checks</strong> for the rest of the page. Its <strong>own files</strong>, so that its libraries are its own business. Its <strong>own names</strong>: its own port 80 and its own list of processes. Its <strong>own share</strong> of memory and CPU, which no neighbour can take. And that it <strong>ships</strong>: the bytes that ran on the laptop run on the server. A shared server fails all four.</p>
 
@@ -687,13 +692,15 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="rack-waste" data-ratio="16:9"></figure>
 
-<p>Almost nothing. In 2007 a report to the United States Congress put a typical server's <strong>utilisation</strong>, the share of its capacity in use, at "five to 15 percent". And an idle server is not a cheap one: a Google study of the same year found that a server doing virtually no work still draws about half its full power. With the sliders where they start, ten servers burn the power of five and a half flat-out machines to do the work of one. <a class="act" data-act="rack-waste" data-set="load=50">Raise the load to 50%</a>: each server now delivers half its capacity for three quarters of its power.</p>
+<p>In a 2007 report to the US Congress, typical server <strong>utilisation</strong> was just 5 to 15 percent. That’s the share of its computing capacity a machine actually uses. Yet a Google study the same year found that even an idle server draws roughly half as much power as one running flat out.</p>
+<p>At the initial settings each server does a tenth of the work it could do and draws 55% of its full power. So ten servers do the work of one and draw as much power as five and a half. <a class="act" data-act="rack-waste" data-set="load=50">Raise utilisation to 50%</a> and compare the bars again. Now each machine does half the work it could do for three quarters of the power.</p>
 
 <p>Why would anyone buy machines ten times too large? Because a server has to survive its busiest minute. Here is one program's load over a day. The slider sets how far the evening peak rises above the day's average:</p>
 
 <figure class="demo" data-demo="day-load" data-ratio="2:1"></figure>
 
-<p>The capacity line has to clear the peak, so everything under it for the rest of the day is paid for and unused. Measured peaks ran from two to ten times the average; at ten, the server's average utilisation is 10%, the middle of the report's range. A new machine also took weeks to order and install, so nobody dared to run close to the line. The empty racks were prudence.</p>
+<p>To handle the evening rush, you need enough capacity for the very top of the curve. At any other hour the gap between that curve and the capacity line is computing power you’ve paid for and left idle.</p>
+<p>Measured peaks were two to ten times the average. If the peak is ten times the average and the machine just handles the peak, its average utilisation is 10%. That puts it right in the middle of the range in the report. Ordering and installing a new machine took weeks, so operators often allowed extra capacity on top of that.</p>
 
 <p>The obvious saving is to put several quiet programs back on one machine, where their peaks would rarely coincide. Try it with our three:</p>
 
@@ -709,11 +716,12 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <h3>Where a path starts</h3>
 
-<p>For every process the kernel keeps a pointer to the directory that process calls <code>/</code>, its <strong>root directory</strong>. Normally every pointer aims at the top of the server's one file tree, so nobody notices they exist. Below is that tree, with a marker on the directory <span class="role-blog">blog</span> calls its root. Move the marker and watch what blog can still name:</p>
+<p>The kernel remembers which directory each process means by <code>/</code>. This is the process’s <strong>root directory</strong>. Usually all the processes start at the very top of the same tree of files. In the diagram a marker shows where <span class="role-blog">blog</span> starts. Move the marker down a level. Which files can blog still reach by following a path from there?</p>
 
 <figure class="demo" data-demo="chroot-tree" data-ratio="16:9"></figure>
 
-<p>With the marker on <a class="act" data-act="chroot-tree" data-set="root=/jail/blog"><code>/jail/blog</code></a>, blog's path <code>/srv/shop/prices.csv</code> is looked up as <code>/jail/blog/srv/shop/prices.csv</code>, which does not exist. No rule protects <span class="role-shop">shop's files</span>; blog simply has no path that leads to them. The system call that moves the pointer is <strong>chroot</strong>, "change root". It appeared in Version 7 Unix in 1979, and every process the caller starts afterwards inherits the moved pointer.</p>
+<p>Put the marker on <a class="act" data-act="chroot-tree" data-set="root=/jail/blog"><code>/jail/blog</code></a>. When blog asks for <code>/srv/shop/prices.csv</code>, the kernel starts there and looks for <code>/jail/blog/srv/shop/prices.csv</code> on the server. No such file exists. The kernel never even checks the permissions on <span class="role-shop">shop’s file</span> because the search never reaches it.</p>
+<p>The system call that changes this starting point is <strong>chroot</strong>, short for “change root”. It appeared in Version 7 Unix in 1979. Any process the caller starts afterwards inherits the new root.</p>
 
 <h3>Furnishing an empty room</h3>
 
@@ -721,7 +729,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="chroot-fill" data-ratio="16:9"></figure>
 
-<p>Each missing piece fails the same way: <code>No such file or directory</code>. With <a class="act" data-act="chroot-fill" data-set="loader=true,libc=true,ssl=true">all five in place</a> blog starts, and look at what the server now holds: <code>libssl.so.1.0.0</code> under blog's root and <code>libssl.so.1.1</code> in the real <code>/lib</code>, each found by the program that wants it. The first collision is gone. Remember this recipe, a directory that holds a program and everything it opens. It is half of what a container will be.</p>
+<p>Every missing file produces the same error, <code>No such file or directory</code>. Once you’ve <a class="act" data-act="chroot-fill" data-set="loader=true,libc=true,ssl=true">added all five files</a>, blog starts. Now there are two libraries on the server. Blog finds <code>libssl.so.1.0.0</code> under its new root. Shop still finds <code>libssl.so.1.1</code> in the server’s <code>/lib</code>.</p>
+<p>We’ve solved the first conflict. A directory containing a program and everything it needs to open will also be the starting point for a container.</p>
 
 <h3>What did not change</h3>
 
@@ -755,7 +764,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <h3>A kernel each</h3>
 
-<p>A <strong>virtual machine</strong> is a pretend computer: a pretend CPU, pretend memory, and a pretend disk that is really one large file. It is run by a <strong>hypervisor</strong>, a program with the kernel's kind of privilege, and it boots a complete operating system, the <strong>guest</strong>, kernel and all, which has no idea its hardware is not real. From here on I'll call the real machine and its kernel the <strong>host</strong>. Step through the construction, then run the three collisions against the result:</p>
+<p>A <strong>virtual machine</strong> gives an operating system a computer of its own to run on. It has a virtual CPU, a share of memory and a disk that might be a single large file. A privileged program called the <strong>hypervisor</strong> manages access to the physical hardware.</p>
+<p>The operating system that boots inside the virtual machine is the <strong>guest</strong>. It runs its own kernel and can use the virtual devices as it would physical ones. We’ll call the physical machine and its kernel the <strong>host</strong>. Build a virtual machine step by step, then try the three conflicts again.</p>
 
 <figure class="demo" data-demo="vm-build" data-ratio="16:9"></figure>
 
@@ -779,7 +789,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <p>For a program the size of shop, 19 fit as processes and 11 as virtual machines. <a class="act" data-act="vm-memory" data-set="need=50">Make the programs small</a> and it is 157 against 23: most of the memory now holds twenty-three copies of a kernel and its services.</p>
 
-<p>The 300 MB is my round number. Here is a measured one. On Linux the hypervisor's work is split in two: a part inside the host's kernel lets the guest use the real CPU, and an ordinary program on the host, one for each virtual machine, plays its pretend devices. That program is the machine's <strong>monitor</strong>, and the usual one, QEMU, was found to cost about 131 MB per virtual machine before the guest had loaded anything.</p>
+<p>I used 300 MB as a round figure. To see what goes into it, consider a common Linux setup. One part of the hypervisor runs inside the host kernel and lets the guest use the physical CPU. A separate program on the host handles the virtual devices. Each virtual machine needs a copy of that program, its <strong>monitor</strong>.</p>
+<p>In one study the widely used monitor QEMU took about 131 MB per virtual machine before the guest had even started to load.</p>
 
 <h3>The bill, in time</h3>
 
@@ -795,7 +806,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="vm-ship" data-ratio="16:9"></figure>
 
-<p>It works, and "works on my machine" is beaten at last. But the image is 1,200 MB of which <span class="role-shop">shop</span> is 2, and after the smallest change all 1,200 travel again: a minute and a half each time on our link. Such images are slow to build, slow to move and nearly identical to one another. In 2010 a tool called Vagrant let developers describe a machine in a short text file, which made building one repeatable and left it as heavy as before. Call the fourth check half passed.</p>
+<p>The same software now runs on both machines. But only 2 MB of this 1,200 MB image belong to <span class="role-shop">shop</span>. Change one line of shop and our transfer starts over. Sending all 1,200 MB again takes a minute and a half on this link.</p>
+<p>Most of the next image will be identical to this one. Building and moving each copy takes time. In 2010 Vagrant let developers describe a whole machine in a short text file. That made builds repeatable, though we still had just as much data to move. We’ve solved half of the fourth problem.</p>
 
 <p>At this point each customer can choose a kernel. Our shop and blog would happily use the same one. How much could we save by sharing it?</p>
 </section>
@@ -805,7 +817,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <h3>A chroot that means it</h3>
 
-<p>In 2000 the FreeBSD operating system shipped exactly that, written with web-hosting companies in mind, which wanted to hand each customer the user root's password without handing over the server. It was called a <strong>jail</strong>, borrowing the nickname people already gave a chroot directory (which is why I named ours <code>/jail/blog</code>). Its authors started from chroot and asked what else a group of processes needs for the illusion of a private server. Their answer: a name for the machine, and a network address of its own. The line at the top is the real command from that release. Change its three arguments and compare the two terminals:</p>
+<p>In 2000 FreeBSD shipped a feature for web hosts who wanted to give each customer a root password. The customer needed to administer their own site. Only the hosting company should be able to administer the whole server.</p>
+<p>The feature was called a <strong>jail</strong>, a nickname people already used for a chroot directory. That’s where our path <code>/jail/blog</code> got its name. Along with a separate root directory, each jail got its own hostname and network address. The first line in the diagram shows the command as it appeared in that release. Change its three arguments and compare the terminals.</p>
 
 <figure class="demo" data-demo="jail-args" data-ratio="16:9"></figure>
 
@@ -833,7 +846,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <p>FreeBSD's jails, Linux-VServer, Virtuozzo, Solaris Zones, OpenVZ, IBM's partitions for AIX. Sun, which showed zones in 2004 and shipped them with Solaris the next year, gave the idea the name that stuck: a zone with resource limits attached was a <strong>container</strong>.</p>
 
-<p>But read the last line of each card. Three of the six were features of somebody's own Unix. The three for Linux lived outside it: Virtuozzo as a product you bought, Linux-VServer as a patch touching more than 300 of the kernel's files, OpenVZ as a whole modified kernel, which its makers moved onto newer Linux releases five times in little over two years. To use any of them you ran that vendor's kernel, not the one your Linux distribution shipped and tested.</p>
+<p>Look at the last line of each card. Three of the six systems were built into particular versions of Unix. The other three ran on Linux, but each required a different kernel from the one your Linux distributor supplied and tested.</p>
+<p>With Virtuozzo you bought the software. Linux-VServer supplied a patch that changed more than 300 kernel files. OpenVZ shipped a whole modified kernel. Each time Linux changed, someone had to adapt that work. The OpenVZ team moved its changes to newer Linux releases five times in just over two years.</p>
 
 <p>And nearly all were sold as the same product: a small server. You got a root password, logged in, installed your programs and looked after the thing for years. Hosting companies loved it. It did nothing for a developer with a program on a laptop.</p>
 
@@ -857,7 +871,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="ns-pid" data-ratio="16:9"></figure>
 
-<p>One process, two numbers. To the host shop is 1501, a process like any other. Inside its namespace it is number 1, and <a class="act" data-act="ns-pid" data-call="fork">a worker it starts</a> is number 2. I left a catch in on purpose. With the namespace on and nothing else, <code>ps</code> inside still prints the whole host. The command reads its list from a special directory, <code>/proc</code>, in which the kernel shows its tables as files, and that goes on showing the host's table until <a class="act" data-act="ns-pid" data-set="proc=true">a fresh one is attached</a> inside. Namespaces are independent to a fault: each changes one table and nothing else.</p>
+<p>The host calls shop process 1501. Inside its own namespace the very same process has ID 1, and <a class="act" data-act="ns-pid" data-call="fork">the worker it starts</a> gets ID 2. So why does <code>ps</code> inside still list every process on the host?</p>
+<p>The command reads a directory called <code>/proc</code>, where the kernel presents its tables as files. Creating a PID namespace changes which numbers the processes use. The existing directory still shows the host’s table. Only when you <a class="act" data-act="ns-pid" data-set="proc=true">mount a new instance of it</a> inside the namespace does the list agree with the new numbers.</p>
 
 <p>Being number 1 is more than a label. On any Unix system process 1 is the ancestor of all the others, and the kernel treats the number 1 of every namespace in the same way. Here is <span class="role-blog">blog</span>, eight workers in a PID namespace. Try the three buttons:</p>
 
@@ -897,7 +912,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="ns-flags" data-ratio="16:9"></figure>
 
-<p>Each flag owns one answer. (Two of them, process IDs and the network, show theirs only when the mount flag is on as well. It is the catch from the first figure: the commands read the kernel's tables as files, and the child needs a mount list of its own to attach fresh ones.) The numbers on the right are how the kernel itself names the tables. Two processes are in the same namespace when the numbers match, and that is all "being in the same container" will ever mean.</p>
+<p>Each flag changes one part of the child’s environment. To see the new process IDs and network settings in this terminal, you’ll also need the mount flag. As with the first diagram, these commands read files. The child needs a mount list of its own to make those files show its view of the kernel’s tables.</p>
+<p>Look at the numbers on the right. The kernel assigns each namespace an ID. If two processes have matching network namespace IDs, for example, they share a network. They can still have different views of the files. That’s why we’ve been able to build up the environment of a container one flag at a time.</p>
 
 <p>The kinds arrived over eleven years: mounts in 2002; UTS and IPC in 2006; process IDs in 2008, written by the OpenVZ team with IBM, who were feeding their patch into Linux piece by piece; the network by 2009; users in 2013. (Linux has since gained two more, in 2016 and 2020, which matter little here. Docker switches on five of our six and leaves out the user namespace.)</p>
 
@@ -917,7 +933,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="07-cgroups">
 <h2>Who gets the last megabyte?</h2>
-<p>In 2006 two engineers at Google, Rohit Seth and then Paul Menage, began sending Linux patches for something they called "process containers". Google ran its services as jobs packed together onto shared machines, and needed the kernel to stop one job from starving the rest. The work was merged in January 2008 under another name, because "container" plainly meant something larger by then, and this was, in the words of Jonathan Corbet, who edits the kernel community's news site LWN, "far from the whole thing". The new name was <strong>control groups</strong>, soon shortened to <strong>cgroups</strong>.</p>
+<p>Google ran many jobs on the same machines. If one job used up the memory, unrelated services could fail along with it. In 2006 two Google engineers, first Rohit Seth and then Paul Menage, began submitting Linux patches to let the kernel limit what a job could use.</p>
+<p>They called the feature “process containers”. By the time it entered Linux in January 2008, “container” already meant more than resource limits. As Jonathan Corbet, editor of the kernel news site LWN, put it, this was “far from the whole thing”. The feature became known as <strong>control groups</strong>, or <strong>cgroups</strong> for short.</p>
 
 <h3>A directory is a group</h3>
 
@@ -925,9 +942,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="cg-files" data-ratio="16:9"></figure>
 
-<p>Making the directory made the group, and the <span class="role-kernel">kernel</span> filled it with files by itself. (The parent directory must first be told which resources its groups may manage; I start with that done.) Writing blog's eight process IDs into <code>cgroup.procs</code> moved them in: every process is in exactly one group, and its children start in the same one. No new system call was needed.</p>
+<p>When you created the directory, the <span class="role-kernel">kernel</span> created a group and supplied its settings as files. I’d already selected in the parent directory which resources these groups could manage.</p>
+<p>Writing the eight process IDs to <code>cgroup.procs</code> moved all eight of blog’s workers into the group. In this hierarchy each process belongs to one group at a time. Any child it starts joins that same group. All of this uses ordinary file operations, so Linux needed no new system call.</p>
 
-<p>Writing a number into <code>memory.max</code> set a limit of 512 MB, while <code>memory.current</code> reports what the group is using. It counts from the moment a process joins: what blog took earlier stays on its old group's books, which is why tools put a process in its group before it starts.</p>
+<p>We set a 512 MB limit by writing a number to <code>memory.max</code>. To find out how much memory counts towards that limit, read <code>memory.current</code>. If a worker allocated memory before joining, the kernel still charges those allocations to its old group. That’s why tools arrange for a process to join its group before it starts doing any work.</p>
 
 <h3>The leak, contained</h3>
 
@@ -977,11 +995,13 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="root-inside" data-ratio="16:9"></figure>
 
-<p>blog set the server's clock back a year, and <span class="role-shop">shop</span>, which has never heard of blog, now stamps its orders with last year's date. Loading its own code into the kernel would be worse. (A reboot, for once, is caught: asked for from inside a PID namespace, it ends only that namespace.) <a class="act" data-act="root-inside" data-set="drop=true">Take the permission away</a> and each attempt ends in <code>Operation not permitted</code>. Deciding what a process may do takes two more walls, a third and a fourth.</p>
+<p>The two programs share a clock. When blog set it back a year, <span class="role-shop">shop</span> began dating every receipt a year too early. Other operations have different consequences. Loading code into the kernel would affect the whole host. A reboot requested inside a PID namespace, on the other hand, shuts down just that namespace.</p>
+<p><a class="act" data-act="root-inside" data-set="drop=true">Take the permission away</a> and each attempt now returns <code>Operation not permitted</code>. We’ve seen how to separate what programs can see and limit what they can consume. We’ll need two more checks to control which actions they can take.</p>
 
 <h3>Root, in 41 pieces</h3>
 
-<p>Unix began with a single distinction: the user root may do everything, everyone else nothing special. Since version 2.2, of 1999, Linux has cut root's power into separate permissions called <strong>capabilities</strong>, 41 of them by now: one to set the clock, one to load kernel modules, one to open ports below 1024, and so on. A process running as root can be started with most of them removed, and cannot get them back. The 14 lit chips are what Docker leaves a container. Switch chips and watch the six actions:</p>
+<p>Early Unix treated privileged operations as a single set. The root user could perform them all. Other users could perform none of them. Linux 2.2, released in 1999, split those powers into separate permissions called <strong>capabilities</strong>. There are now 41. Setting the clock, loading kernel modules and opening ports below 1024 each have their own permission.</p>
+<p>A process can start as root with most of these permissions permanently removed. The 14 highlighted here are the ones Docker keeps by default. Toggle a few and see which of the six actions each one controls.</p>
 
 <figure class="demo" data-demo="caps-set" data-ratio="16:9"></figure>
 
@@ -989,7 +1009,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <h3>A filter on the door</h3>
 
-<p>That was the third wall. Capabilities guard what the kernel's authors thought to guard. But each of the kernel's system calls, 386 of them on an ordinary PC by a count of its own table, is a door into some forty million lines of code, and some doors lead to things that are neither in a namespace nor behind a capability. The fourth wall is a <strong>filter</strong> that inspects every system call a process makes, before the kernel acts on it. Linux calls the mechanism seccomp. Choose a call and step through:</p>
+<p>Checking capabilities works only for operations the kernel developers put behind such a check. Consider the size of the interface. I counted 386 system calls in the kernel’s table for an ordinary PC. The kernel itself has some forty million lines of code. Some operations that a process can request through those calls fall outside both namespace isolation and capability checks.</p>
+<p>Linux offers another way to limit what a program can do. A <strong>filter</strong> inspects each system call before the kernel carries it out. The mechanism is called seccomp. Pick a call and step through the decision.</p>
 
 <figure class="demo" data-demo="seccomp-step" data-ratio="5:2"></figure>
 
@@ -1045,9 +1066,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="lxc-machine" data-ratio="2:1"></figure>
 
-<p>A start-up program as process 1, a remote-login service, a log writer, a scheduler: a system, with blog as one tenant among its services. The result was a cheaper virtual machine.</p>
+<p>Process 1 starts the system. A remote login service, a logger and a scheduler run alongside blog. You could administer this container much like a small server, at a lower cost than a virtual machine.</p>
 
-<p><a class="act" data-act="lxc-machine" data-set="view=one">The other picture</a>, a container holding the one process you care about and nothing else, was possible with the same kernel features. LXC even had a command for it, <code>lxc-execute</code>, but its templates and its habits all pointed at the small server. When Docker appeared, its makers drew exactly this line: LXC's scripts treated containers "as lightweight machines - basically servers that boot faster and need less RAM", and "we think there's more to containers than just that".</p>
+<p><a class="act" data-act="lxc-machine" data-set="view=one">Switch views</a> and you’ll see just the application process. The very same Linux features made this possible. LXC even supplied a command for it, <code>lxc-execute</code>, though the templates encouraged people to set up a small server.</p>
+<p>When Docker appeared, its creators described how LXC scripts treated containers “as lightweight machines - basically servers that boot faster and need less RAM”. They had a different use in mind. In their words, “we think there’s more to containers than just that”.</p>
 
 <h3>It stays where it was built</h3>
 
@@ -1055,7 +1077,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="lxc-move" data-ratio="16:9"></figure>
 
-<p>The container is a directory of files plus a configuration that names the laptop's network bridge (its virtual network switch; section 16 builds one), the laptop's addresses and the laptop's paths. None of them exists on the server. Each can be <span class="role-fail">repaired</span> by hand, and the next server will differ in some other way. Docker's documentation later put it bluntly: an application installed in a custom LXC configuration "would almost certainly not run on my machine the way it does on yours". Nothing here is a package. There is nothing to hand to somebody else.</p>
+<p>You’ve moved the files, but look at the configuration that came along with them. It still names the laptop’s directories, network addresses and bridge. A bridge is a virtual network switch, which we’ll build in section 16. The server has none of those names or addresses. You can <span class="role-fail">fix them</span> by hand for this server. What happens when you move to the next one?</p>
+<p>Docker’s documentation later said that an application in a custom LXC configuration “would almost certainly not run on my machine the way it does on yours”. We need a way to package the application so someone else can run it without having to recreate our laptop.</p>
 
 <p>LXC’s commands kept changing until version 1.0 arrived in February 2014. Meanwhile, some of the largest users of containers had already made them invisible to their customers.</p>
 </section>
@@ -1069,7 +1092,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="heroku-push" data-ratio="16:9"></figure>
 
-<p>The customer typed one command. Behind it the <span class="role-tool">platform</span> ran a "buildpack" for the program's language to fetch its libraries, packed program and libraries into a compressed archive it called a <strong>slug</strong>, recorded the result as a numbered release, and unpacked the slug into a fresh container on one of its servers, where its router began sending requests. This is the experience this page has been walking towards: no server to look after, a program that runs the same every time, containers made and discarded in seconds. In 2011.</p>
+<p>The customer typed a single command. First the <span class="role-tool">platform</span> chose a buildpack for the application’s language. This set of scripts fetched the libraries the application needed. Heroku packed the code and the libraries into a compressed archive called a <strong>slug</strong> and gave the release a number.</p>
+<p>On one of its servers Heroku unpacked that archive into a fresh container. Its router could now send requests there. Already in 2011 customers could run the same release again and again, replacing containers in seconds without managing a server themselves.</p>
 
 <h3>A package that cannot leave</h3>
 
@@ -1077,7 +1101,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="slug-stack" data-ratio="2:1"></figure>
 
-<p>The slug holds <span class="role-shop">shop</span> and its libraries, but not the <span class="role-base">system</span> beneath them: the C library, the encryption library, the hundred small files a Linux program takes for granted. Those belong to the platform, which chooses them, upgrades them, and decides which languages are welcome. Move the slug <a class="act" data-act="slug-stack" data-set="where=server">to our server</a> and its lower edge meets nothing: the platform built it on a newer C library than ours, the same mismatch that ended section 1. The package was real, and it was half a package. The other half was the company.</p>
+<p>The archive contains <span class="role-shop">shop</span> and its application libraries. It still depends on the <span class="role-base">system</span> Heroku provides, including the C library, an encryption library and a hundred small files a Linux program expects to find. The platform chooses those versions, decides when to upgrade them and determines which languages it supports.</p>
+<p>Move the archive <a class="act" data-act="slug-stack" data-set="where=server">to our server</a>. Heroku built shop against a newer C library than the one installed here, exactly the mismatch we saw in section 1. We can take the archive with us. How can we take those system files too?</p>
 
 <p>Every platform had this shape. Cloud Foundry's containers sat on a read-only base system shared by all of them. A small platform company called dotCloud, which is about to matter a great deal, had run its customers' programs in containers since its OpenVZ prototypes of 2009, hundreds of thousands of them over two years by its own count. Its business was in trouble for a reason its later chief executive put in five words: "your best customers outgrow you". What those customers wanted was the engine, the part that packs a program and runs it in a container, without the rest of the platform.</p>
 
@@ -1087,7 +1112,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="borg-rate" data-ratio="16:9"></figure>
 
-<p>Two billion container starts a week comes to about 3,300 every second. (Starts, not containers alive at once.) Google had given Linux its control groups, and this is the scale it ran them at. But what it had was an internal tool, not a product. (To run ahead for a moment: when Google did publish its container code, in October 2013, half a year after Docker appeared, the code isolated resources and had no notion of a package at all. Google later stopped developing it and put its effort into Docker's code instead.)</p>
+<p>Two billion starts a week works out to about 3,300 starts each second. A container that starts and exits three times contributes three to that count. The figure tells us how often Google launched containers, while the number running at any one time depends on how long they lived.</p>
+<p>This was the scale at which Google used the control groups it had contributed to Linux. Borg was an internal tool. When Google did release container code in October 2013, six months after Docker appeared, it covered resource isolation and had no way to package an application. Google later stopped developing that code and contributed to Docker instead.</p>
 
 <h3>The matrix</h3>
 
@@ -1117,11 +1143,13 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <h3>Directories, stacked</h3>
 
-<p>The cure is to stop copying. Keep each set of files once, read-only, and give every container the <em>appearance</em> of a private copy. The kernel can present several directories as if they were one, laid over each other like sheets of tracing paper. Each directory in the stack is a <strong>layer</strong>. Below are shop's files split into four read-only layers, with one more on top, empty: the <strong>writable layer</strong>, which belongs to this container alone. On the right is what a process sees. Look up a path:</p>
+<p>What if a hundred containers could share the same read-only files? Linux can give each program the <em>appearance</em> of a private copy by combining several directories into a single view. Each directory contributes one <strong>layer</strong>.</p>
+<p>Here shop uses four read-only layers. Each container gets a fifth directory on top, initially empty. This <strong>writable layer</strong> belongs to that container alone. Choose a path and compare the stack on the left with the single file tree the program sees on the right.</p>
 
 <figure class="demo" data-demo="overlay-lookup" data-ratio="2:1"></figure>
 
-<p>The rule is one line: search from the top, and the first layer that has the name answers. <code>/etc/motd</code> exists twice, in <span class="role-base">Debian files</span> and in <span class="role-shop">shop's code</span>; the upper one wins and the lower is never reached. A directory is the exception: <a class="act" data-act="overlay-lookup" data-set="path=/etc">list <code>/etc</code></a> and you get the names from every layer in one listing. Lists of names are merged. File contents never are.</p>
+<p>For a file, the kernel searches from the top down and stops at the first match. Here <code>/etc/motd</code> appears twice. It’s in the <span class="role-base">Debian files</span> and in <span class="role-shop">shop’s code</span>. The shop layer is higher up, so that’s the version the program reads.</p>
+<p>Now <a class="act" data-act="overlay-lookup" data-set="path=/etc">list the directory <code>/etc</code></a>. You see names from several layers at once. Linux combines the lists of names, while the contents of each file still come from a single layer.</p>
 
 <h3>Writing without changing anything</h3>
 
@@ -1129,9 +1157,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="overlay-write" data-ratio="2:1"></figure>
 
-<p>At the first attempt to write, the kernel copies the whole file into the writer's own top layer, and the write lands on the copy. From then on the first container finds its copy first, the second still finds the original, and the read-only layer has not changed by one byte, which is why any number of containers can share it. The kernel calls this step a <strong>copy-up</strong>.</p>
+<p>To change one price, the kernel first copies the entire price file into the first container’s writable layer. It writes the new price there. On the next read that container finds the updated file at the top. The second container still reads the original price from the shared layer below.</p>
+<p>The kernel calls this first copy a <strong>copy-up</strong>. The original stays untouched, so a hundred other containers could still read it from the same place.</p>
 
-<p>By the same logic deleting looks impossible, and it is solved the same way:</p>
+<p>What if the first container deletes the price file? The second container still needs it. Watch what appears in the writable layer.</p>
 
 <figure class="demo" data-demo="overlay-delete" data-ratio="2:1"></figure>
 
@@ -1173,15 +1202,17 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="commit-diff" data-ratio="16:9"></figure>
 
-<p>Everything the container did sits in its writable layer as three kinds of entry: a file added, a file changed (the whole new file, after its copy-up), and a file deleted, recorded as an empty entry whose name begins <code>.wh.</code>, the travelling form of the whiteout. Pack those into an archive and you have a new read-only layer. That is all <code>docker commit</code> does. In the first Docker it was how one image was made from another: run a command in a container, commit, repeat.</p>
+<p>Look at the container’s writable layer. A file you added appears there in full. So does a file you edited, even if you changed just one line, because of the copy-up. For a file you deleted, the archive stores an empty entry whose name begins with <code>.wh.</code>. That’s how the whiteout survives the trip to another machine.</p>
+<p>Package all those changes in an archive and you have a new read-only layer. This is how <code>docker commit</code> captures changes to files. With the original Docker you could build up an image by running a command in a container, committing the result and repeating the process.</p>
 
 <h3>Names that cannot lie</h3>
 
-<p>An image, then, is some layer archives and a few settings. Docker names each of those pieces by its <strong>digest</strong>: a fixed-length fingerprint computed from the piece's bytes by a function called SHA-256. Change any byte and the fingerprint changes, and the function is designed so that no two different files share one. Computing it is called hashing the file. Here are the parts, and how they refer to each other:</p>
+<p>How does Docker recognise a particular archive? It runs the bytes of the archive through a function called SHA-256. This calculation, called hashing, gives a fixed-length fingerprint, or <strong>digest</strong>. The same calculation works for a small settings file. Change even one byte and you should see a different digest. SHA-256 is designed to make finding two different files with the same digest impractical. Follow the references in the diagram.</p>
 
 <figure class="demo" data-demo="image-parts" data-ratio="16:9"></figure>
 
-<p>Three kinds of thing. The layers. A <strong>config</strong>: a small file saying what to run, with which settings, on which layers in which order. And a <strong>manifest</strong>: a smaller file still, listing the config and the layers by digest and size. The manifest stands for the whole image: everything else hangs from it. <a class="act" data-act="image-parts" data-set="image=nginx">Switch to a real one</a>: the public <code>nginx</code> image as I read it on 1 December 2026, seven layers of which five are under 1,500 bytes each.</p>
+<p>Besides the layers, an image needs two small files. The <strong>config</strong> records which program to start, its settings and the order of the layers. The <strong>manifest</strong> lists the config and each layer with its digest and size. Starting with the manifest, Docker can identify every other part of the image.</p>
+<p><a class="act" data-act="image-parts" data-set="image=nginx">Switch to a real example</a>. This is the public <code>nginx</code> image as I found it on 1 December 2026. It has seven layers, five of them smaller than 1,500 bytes each.</p>
 
 <p>Because every name is computed from contents, the names form a chain. Change one character in a file and see how far it travels:</p>
 
@@ -1203,7 +1234,9 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="build-cache" data-ratio="2:1"></figure>
 
-<p>The rule: a step is reused only if its own text is unchanged, the files it copies (if it copies any) are unchanged, and every step above it was reused. The first changed line runs again, and so does everything after it. With the libraries installed before the code is copied, a one-line change to the code costs one second. <a class="act" data-act="build-cache" data-set="order=code-first">Copy the code first</a> and the same change makes the installation <span class="role-fail">run again</span>: 61 seconds, every time. This is the reason behind a standard piece of Dockerfile advice, to put what changes least at the top.</p>
+<p>In this build Docker can reuse a step if its instructions and any files it copies are unchanged and it reused every preceding step. Why do earlier steps matter? They supply the files the next step works with. Once a step has to run again, so does every step that follows it here.</p>
+<p>With the libraries installed first, editing a line of code costs one second. <a class="act" data-act="build-cache" data-set="changed=code,order=code-first,rebuild=false">Copy the code first</a>. Even though the install command is identical, its starting files changed. The libraries <span class="role-fail">install again</span>, taking the total to 61 seconds.</p>
+<p>What if a library author <a class="act" data-act="build-cache" data-set="changed=published,order=libs-first,rebuild=false">publishes version B</a> while we change nothing locally? The command and its starting files still match the cache. Version A goes straight into the image. <a class="act" data-act="build-cache" data-set="changed=published,order=libs-first,rebuild=true">Run the installation again</a> and the installer can discover B. Here we assume it always picks the latest compatible version and has no cache of its own.</p>
 
 <h3>Two things people get wrong</h3>
 
@@ -1239,9 +1272,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="pull-talk" data-ratio="16:9"></figure>
 
-<p>Nothing here is exotic. It is ordinary web requests: a polite refusal that says where to get a pass, the pass, three small text files, and seven archives. The first text file is a fourth kind of piece: an index, listing the same image built for different kinds of machine, from which the client takes the entry that matches itself. Section 18 returns to it. The other two are the manifest and the config.</p>
+<p>The client makes a series of ordinary web requests. The first response asks the client to get an access token and tells it where to go. Once the client has the token, it can download three small text files and seven archives.</p>
+<p>The first file is an index. An image can have separate builds for different machines. The index lets the client find the build for this machine and request its manifest. We’ll return to this in section 18. The second and third files are the manifest and the config we saw earlier.</p>
 
-<p>What makes the exchange trustworthy is step 7. Every piece after the first was asked for by its digest, so the client can hash what arrives and compare. <a class="act" data-act="pull-talk" data-set="corrupt=true,step=7">Corrupt a layer on the way</a> and the mismatch is <span class="role-fail">caught</span> before a single file is unpacked. You need not trust the network, or even the registry's disks. You need only be sure you began from the right manifest, which is the subject of this section's last demonstration.</p>
+<p>Watch step 7. After the initial request, the client already knows the expected digest of each part before it arrives. It hashes the data it receives and compares the result with that digest. <a class="act" data-act="pull-talk" data-set="corrupt=true,step=7">Corrupt a layer in transit</a> and the client <span class="role-fail">detects the mismatch</span> before unpacking a single file.</p>
+<p>That check also works if a file was damaged on the registry’s disk. It does leave one question open. How did the client know it had the right manifest to begin with? We’ll come back to this in the last demonstration.</p>
 
 <h3>Fetching only what is missing</h3>
 
@@ -1255,7 +1290,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="push-change" data-ratio="16:9"></figure>
 
-<p>The first time, the image takes 14 seconds against 96 for the virtual machine. (I count one leg of the journey for both; by way of a registry an image makes two.) The second time the laptop asks the registry about each layer, hears "exists" three times, and sends the one layer that changed: 2 MB, a sixth of a second. The virtual machine image goes again in full. This is what the fourth check asked for. The program's whole file system, system files included, ships; and ships again for the price of the change. The next section puts the mark on the scoreboard.</p>
+<p>The first transfer takes 14 seconds for the container image and 96 for the virtual machine. For a fair comparison we time a single transfer in each case. A trip through the registry involves two, one upload and one download.</p>
+<p>Now edit one line. The laptop checks each layer with the registry. Three times it gets the answer “exists”. It needs to send just the 2 MB layer that changed, which takes a sixth of a second. The virtual machine image takes another 96 seconds. We can finally deliver the program with its entire file system and pay only for the layers that change on the next release. That was our fourth test.</p>
 
 <h3>The label that moves</h3>
 
@@ -1273,7 +1309,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <h3>Seven steps of glue</h3>
 
-<p>It was small: about 4,500 lines of the Go language, not counting its tests. It was one program that played two parts. Started in the background as the user root, it was the <strong>Docker daemon</strong>, which does the work. Typed as a command, the same <code>docker</code> looked for a running daemon and became its <strong>client</strong>, which only passes your request on. (Since 2016 the two are separate programs, and the daemon's is named <code>dockerd</code>, as in this page's pictures.) And it could be small because nearly everything it did was done by something else. Step through its <code>docker run</code>:</p>
+<p>The first Docker took about 4,500 lines of Go, excluding tests. One program did two jobs. Running in the background as root, it was the <strong>Docker daemon</strong>. When you typed <code>docker</code> in a terminal, a second copy ran as a <strong>client</strong>. It found the daemon and asked it to do the work.</p>
+<p>Since 2016 these have been separate programs. The daemon is called <code>dockerd</code>, as in our diagrams. How did the first version do so much in so little code? Step through the original <code>docker run</code> and watch which tasks it handed to existing tools.</p>
 
 <figure class="demo" data-demo="run-2013" data-ratio="16:9"></figure>
 
@@ -1287,11 +1324,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <p>Of making a new image this way Hykes told doubters, in the first week: "The whole thing is 2 commands and maybe half a second." And: "Docker maintains a filesystem-level diff between versions of an image, and only needs to transmit each diff once." Nobody had to learn about namespaces. You got a file system someone else had prepared, with its program running, in the time it took to download the difference.</p>
 
-<p>Asked what Docker added to LXC, its makers listed the package and not the walls: portable deployment, automatic builds, versioning, re-use of components, sharing through a public registry. That answers section 8's question. The walls had been standing for years, waiting for something worth putting inside them.</p>
+<p>What did Docker add to LXC? Its creators pointed to the things you could do with a packaged application. You could automate the build, keep several versions, reuse layers and share the result through a public registry. A colleague could then run the same version on another machine. That answers the question from section 8. Linux could already isolate a process. Docker made it practical to send someone the environment that process needed.</p>
 
 <h3>Twelve steps today</h3>
 
-<p>The program has been rebuilt several times since, and the next sections follow that. But the command is the same, and now we can read it whole. Here is <code>docker run -d -p 8080:80 shop</code> as a current Docker carries it out; <code>-d</code> leaves the container running in the background, and <code>-p 8080:80</code> is section 16's subject. Each part carries the number of the section that explained it:</p>
+<p>Docker’s internals have changed several times since then, but the command will look familiar. Follow a modern installation as it handles <code>docker run -d -p 8080:80 shop</code>. The flag <code>-d</code> leaves shop running in the background. The option <code>-p 8080:80</code> connects a port on the server to one in the container, as we’ll see in section 16. The numbers in the diagram refer back to the sections where we met each part.</p>
 
 <figure class="demo" data-demo="run-steps" data-ratio="16:9"></figure>
 
@@ -1335,7 +1372,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </section>
 <section id="15-volumes">
 <h2>An order that survives an upgrade</h2>
-<p>A customer could reload a page served by <span class="role-shop">shop</span> or <span class="role-blog">blog</span> from a fresh container. Recovering a lost order is harder. Let db keep its only copy of each sale in its private layer. Add a few orders, stop db and start it again. What happens to the list?</p>
+<p>The customer bought a book from <span class="role-shop">shop</span>. We can recreate shop or <span class="role-blog">blog</span> from their images. Neither image contains the sale. Find <code>104 book</code> in the order table that db keeps in its private layer. Add an order, stop db and start it again. Which rows survive?</p>
 
 <figure class="demo" data-demo="vol-lost" data-ratio="2:1"></figure>
 
@@ -1349,11 +1386,12 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <p>A <strong>volume</strong> is a directory that Docker creates and keeps in its own corner of the host's disk. A <strong>bind mount</strong> is a directory of the host's that you name yourself, handy when you want to see and edit the files from outside. The fourth choice, tmpfs, uses temporary memory-backed storage. Some contents can reach disk through swap. With the two in the middle, <a class="act" data-act="vol-kinds" data-call="rm">removing the container</a> leaves the data where it was.</p>
 
-<p>That changes what an upgrade is:</p>
+<p>Try the sale again with the volume <code>dbdata</code> mounted from the start. Find row 104 and <a class="act" data-act="vol-swap" data-call="upgrade">upgrade to db:2</a>. Where is that row in the instant when neither database container exists?</p>
 
 <figure class="demo" data-demo="vol-swap" data-ratio="2:1"></figure>
 
-<p>The old container is not upgraded. It is deleted. A new one is made from the newer image, attached to the same volume, and finds the orders waiting. Program and data now have separate lives: one is replaced every week, the other never. A <a class="act" data-act="vol-swap" data-call="second">second container</a> can be attached to the same volume at the same time, here a backup job that may only read.</p>
+<p>The old container disappears. All five orders stay on the host. The replacement gets a fresh private layer, but opening <code>/var/lib/db/orders</code> takes it to the same file in <code>dbdata</code>. We assume the new version understands the old file format.</p>
+<p>You can even attach a <a class="act" data-act="vol-swap" data-call="second">second container</a> to the volume while shop is running. Here a backup job has permission to read the orders and no permission to change them.</p>
 
 <h3>Whose file is it?</h3>
 
@@ -1361,7 +1399,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="vol-uid" data-ratio="2:1"></figure>
 
-<p>The container's process ran as its default user, number 0, so on the host the file belongs to the real user root and Ana <span class="role-fail">cannot edit it</span>; she can only delete it, because the directory is hers. <a class="act" data-act="vol-uid" data-set="user=1000">Run the container as user 1000</a>, let Ana try again, and it works, by a coincidence of numbers. <a class="act" data-act="vol-uid" data-set="user=999">Run it as 999</a>, a user that exists only inside the image, and the host shows a file owned by nobody it knows. Nothing translates the numbers at the boundary, unless a user namespace does.</p>
+<p>The process wrote the file as user 0, the default here. The host also reads 0 as root, so Ana <span class="role-fail">can’t edit the file</span>. She can delete it in this example because removing a name from a directory requires permission to change the directory, and she owns that directory.</p>
+<p><a class="act" data-act="vol-uid" data-set="user=1000">Run the container as user 1000</a> and try again. That’s Ana’s number on the host, so this time she owns the file. <a class="act" data-act="vol-uid" data-set="user=999">Try 999</a>. The image has a name for that user, but the host has only a number. Unless a user namespace translates these IDs, the two systems use the same numbers even when the names differ.</p>
 
 <h3>Why the mount comes along</h3>
 
@@ -1369,7 +1408,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="vol-order" data-ratio="16:9"></figure>
 
-<p>By timing. The outside directory is mounted onto a path under the new root <em>before</em> the root is switched, so at the switch it is already part of the tree and comes along. And because it is a mount of its own, a write there goes straight to the host's directory: no layers are searched and nothing is copied up. The directory can outlive the container.</p>
+<p>The order matters. Linux mounts the outside directory at a path under the new root <em>before</em> it switches roots. At the moment of the switch the directory is already part of the tree the process will see.</p>
+<p>Once a write reaches that mount, it goes directly to the directory on the host. The kernel has no reason to search the image layers or copy the file up. That’s how the data can stay on the host after the container disappears.</p>
 
 <p>We can keep the file through a replacement. Let’s trace the message that puts an order there in the first place.</p>
 </section>
@@ -1379,11 +1419,12 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="port-shut" data-ratio="2:1"></figure>
 
-<p>Both are <span class="role-fail">refused</span>: the server's own port table has nothing on 80 or on 8080. The flag <a class="act" data-act="port-shut" data-set="publish=true"><code>-p 8080:80</code></a> joins the server's port 8080 to the container's port 80, and the request gets through. <a class="act" data-act="port-shut" data-set="publish2=true">Give blog 8081</a> and both programs listen on "their" port 80 behind different doors of the server. That is what the flag does. The rest of this section is how, and it is made of three parts that are each older than Docker: a virtual cable, a virtual switch, and a trick with addresses.</p>
+<p>Both attempts are <span class="role-fail">refused</span>. The shop is listening on port 80 inside its container, but nothing on the server accepts requests for port 80 or 8080 yet. Add <a class="act" data-act="port-shut" data-set="publish=true"><code>-p 8080:80</code></a>. The first number tells Docker which port to publish on the server. The second tells it which port should receive the request inside the container.</p>
+<p><a class="act" data-act="port-shut" data-set="publish2=true">Give blog port 8081</a>. Both programs can listen on port 80 because incoming requests arrive at two different ports on the server. Let’s follow a request through the three mechanisms that make this possible. Virtual cables, virtual switches and address translation all predate Docker.</p>
 
 <h3>A cable and a switch</h3>
 
-<p>A network namespace is sealed, and an interface can be in only one namespace at a time. The way through the seal is an interface with two ends. Step through the six moves:</p>
+<p>A network interface can belong to only one namespace at a time. How can we connect two namespaces? Give each of them an interface and arrange for anything sent through one to come out of the other. Step through the six moves.</p>
 
 <figure class="demo" data-demo="veth-build" data-ratio="2:1"></figure>
 
@@ -1393,7 +1434,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="bridge-talk" data-ratio="2:1"></figure>
 
-<p>shop knows db's address but not which machine on the network holds it, so its first message is a question that the bridge passes down every cable: who has 172.17.0.4? The bridge notes which cable the question came in on, db answers, the bridge notes that too, and from then on traffic between the two runs only along their two cables. <span class="role-blog">blog</span>, on the third, sees nothing after the first question. None of this is special to containers. To each other they are machines on a small local network.</p>
+<p>Shop knows the IP address of db. To send data over this local network it also needs the address of the network interface that belongs to db. So it asks everyone, “Who has 172.17.0.4?”</p>
+<p>The bridge forwards that first question down every cable and remembers which cable it came from. When db replies, the bridge learns where db is too. It can now forward traffic between the two without sending a copy to <span class="role-blog">blog</span>. All three containers behave like ordinary machines on a local network.</p>
 
 <h3>Out to the world</h3>
 
@@ -1401,7 +1443,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="nat-out" data-ratio="16:9"></figure>
 
-<p>As the packet leaves, one rule in the server's firewall replaces its source address, 172.17.0.2, with the server's own, and the <span class="role-kernel">kernel</span> writes itself a note: this conversation really belongs to shop. When the reply comes back addressed to the server, the note is consulted and the destination rewritten the other way. The machine outside believes it talked to the server. This is <strong>address translation</strong>, <strong>NAT</strong> for short, the same thing a home router does for the devices behind it.</p>
+<p>On the way out, a firewall rule replaces the packet’s source address, 172.17.0.2, with the server’s address. The <span class="role-kernel">kernel</span> records which connection belongs to shop. The machine outside sees a request from the server, so that’s where it sends its reply.</p>
+<p>When the reply arrives, the kernel looks up the connection and changes the destination back to 172.17.0.2. This is <strong>network address translation</strong>, or <strong>NAT</strong>. A home router does the same thing for the devices in your house.</p>
 
 <h3>In from the world</h3>
 
@@ -1445,11 +1488,12 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="split-years" data-ratio="5:2"></figure>
 
-<p>In December 2014 a company called CoreOS announced a rival, Rocket. Its complaint was the shape: Docker was now building "tools for launching cloud servers, systems for clustering", all "compiled into one monolithic binary running primarily as root on your server". For a few months it looked as if containers would split into incompatible camps. Seven months later both camps founded the Open Container Initiative, <strong>OCI</strong>, to write the common parts down, and Docker handed over the code that actually talks to the kernel. Rocket was archived in 2019. Its argument had won.</p>
+<p>In December 2014 CoreOS announced a rival called Rocket. Its objection to Docker was that features such as “tools for launching cloud servers, systems for clustering” were all “compiled into one monolithic binary running primarily as root on your server”. Could another tool run the same containers without taking on the rest of Docker?</p>
+<p>For a few months it looked as if the two tools might become incompatible. Seven months later both sides helped found the Open Container Initiative, or <strong>OCI</strong>, to define the parts their tools could share. Docker contributed the code that communicated with the kernel. Rocket was archived in 2019, but the separation its creators argued for survived.</p>
 
 <h3>A container as a file</h3>
 
-<p>One thing OCI standardised answers the question "what exactly do I hand to a program that makes containers?" The answer is called a <strong>bundle</strong>. Edit one:</p>
+<p>Suppose one tool prepares the files and another starts the container. How does the second tool know what to run and which limits to apply? OCI defines a standard set of files to pass between the two, called a <strong>bundle</strong>. Try editing one.</p>
 
 <figure class="demo" data-demo="bundle" data-ratio="16:9"></figure>
 
@@ -1457,11 +1501,12 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <h3>Five programs in a row</h3>
 
-<p>The program that reads a bundle and makes the kernel calls is a <strong>runtime</strong>. Docker's, the one it gave to OCI, is called runc. With it the single daemon became a relay. Step through today's chain:</p>
+<p>The <strong>runtime</strong> reads the bundle and asks the kernel to create the environment it describes. Docker contributed its runtime, runc, to OCI. Let’s follow a request through the programs that now divide up the work of the original daemon. Which one calls runc?</p>
 
 <figure class="demo" data-demo="chain" data-ratio="16:9"></figure>
 
-<p>The client asks the daemon. The daemon works out what the container should be and asks <strong>containerd</strong>, a smaller daemon that looks after images and running containers. containerd lays out the files and starts a <strong>shim</strong>, a tiny program that will be this one container's parent. The shim runs runc, which builds the container and then, at the last step, exits. The program that knows how to make a container is not running while the container runs. What remains is the shim, holding the container's output and waiting for its exit status, which is why everything above it can be restarted.</p>
+<p>The client sends your request to the Docker daemon. The daemon decides how to configure the container and passes the job to <strong>containerd</strong>, a smaller daemon that manages images and running containers. It prepares the files and starts a helper called a <strong>shim</strong> for this particular container.</p>
+<p>Watch runc. The shim starts it, runc creates the container, and then runc exits. Shop keeps running. Its parent is now the shim, which keeps shop’s output streams open and waits to collect its exit status. That’s what allows us to restart the daemons above the shim while shop continues to serve customers.</p>
 
 <h3>No daemon at all</h3>
 
@@ -1475,7 +1520,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <h3>Any part, swapped</h3>
 
-<p>Three specifications came out of OCI: one for the bundle and the runtime, one for the image format of section 12, one for the registry's protocol of section 13. Between them every joint of the system is a standard plug. Pick one of each:</p>
+<p>The OCI published three specifications. One describes the bundle and how a runtime uses it. The other two describe the image format from section 12 and the registry protocol from section 13. That lets different tools handle each job. Pick one for each step and see whether they can run the same application together.</p>
 
 <figure class="demo" data-demo="mix-match" data-ratio="16:9"></figure>
 
@@ -1501,7 +1546,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="build-graph" data-ratio="16:9"></figure>
 
-<p><a class="act" data-act="build-graph" data-set="builder=old">The old builder</a> walked the file from the top and ran every stage it met on the way to the one you asked for, documentation and tests included. <strong>BuildKit</strong>, Docker's builder since 2023, reads the file as a graph. It works back from the target, never runs what the target does not need, and runs independent branches side by side: 105 seconds here against 265.</p>
+<p><a class="act" data-act="build-graph" data-set="builder=old">The old builder</a> started at the top and ran every stage up to the one you wanted. Here that meant building the documentation and running tests even when nothing in the final stage used their results.</p>
+<p><strong>BuildKit</strong>, Docker’s default builder since 2023, starts by asking what the final stage needs. It follows those dependencies back through the file to make a graph. It can then skip unrelated stages and run independent branches at the same time. This build takes 105 seconds instead of 265.</p>
 
 <p>It no longer starts a container and commits for every line, as section 12's builder did. It can also keep scratch directories between builds, and hand a password to one step without writing it into any layer, neither of which the run-and-commit loop of 2013 could do.</p>
 
@@ -1511,7 +1557,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="index-pick" data-ratio="16:9"></figure>
 
-<p>The tag does not point at an image. It points at an <strong>image index</strong>: a list of images, one per kind of machine, from which each client takes the one that matches itself. The same command fetches different bytes on a Mac and on a server, and both are "nginx". (The eight extra entries are not images. They are statements of how each image was built and what went into it, which is where the work of making images verifiable goes on today.)</p>
+<p>Here the tag points to an <strong>image index</strong>. The index lists separate builds for different processors. Each client picks the entry that matches its machine. That’s how a Mac and a server can both ask for “nginx” and download different files.</p>
+<p>The eight additional entries describe how the images were built and what went into them. They give someone checking an image a record of its origins.</p>
 
 <p>Somebody still has to build all the variants. There are three ways to make an image for a CPU you are not sitting at:</p>
 
@@ -1525,7 +1572,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="desktop-hops" data-ratio="16:9"></figure>
 
-<p>Of Docker's chain of programs, only the <code>docker</code> command runs on the Mac, beside two helpers that pass its requests and its ports along. The daemon, the images and the containers are all inside a Linux virtual machine that the application starts and hides. Section 4's machine is back, as the floor under section 14's container, and every command and every published port is relayed across its boundary. On Windows the arrangement is the same, with Microsoft's built-in Linux virtual machine in the hidden role. (Windows also has containers of its own kind, for Windows programs; that is another story.)</p>
+<p>Of the Docker programs we’ve followed, only the <code>docker</code> client runs directly on macOS. Docker Desktop starts a Linux virtual machine and keeps the daemon, images and containers inside it. Two helpers on the Mac relay commands and forward traffic for published ports.</p>
+<p>We’re using the virtual machine from section 4 to supply the Linux kernel that all the containers from section 14 need. On Windows, Docker Desktop can do the same thing with Microsoft’s built-in Linux virtual machine. Windows also has its own kind of container for Windows programs.</p>
 
 <p>The boundary is cheap for commands and was painfully dear for files. A developer's project lives on the Mac and is shared into the container, so every file the container reads is fetched across. The hops I draw are those Docker described for the Windows version of the same design:</p>
 
@@ -1547,13 +1595,16 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <h3>Wanted and found</h3>
 
-<p>The cure needs several machines and one idea, on which every system in this section is built. Stop issuing commands. State what should be true, here "six copies of shop, spread over three machines", and let a program work at keeping it true. (Something must also spread the incoming requests over the copies; I leave that part out.) Kill some copies:</p>
+<p>Suppose you start six copies of shop on three machines. If a machine fails overnight, who will notice that two copies are missing and start replacements?</p>
+<p>The systems in this section let you specify a goal, such as “six copies of shop spread over three machines”. A program then keeps checking how close it is to that goal. Stop a few copies and watch what the program does. We’ll leave out the separate job of distributing customer requests among the copies.</p>
 
 <figure class="demo" data-demo="reconcile" data-ratio="16:9"></figure>
 
-<p>The loop looks, compares and acts. Found five, wanted six: start one. It does not know <em>why</em> there are five, and it keeps no memory of the copy you killed. That is its strength: crash the loop itself, start it again, and it simply compares again. <a class="act" data-act="reconcile" data-set="off=true">Switch the loop off</a> and you have Compose again: what <span class="role-fail">dies</span> stays dead.</p>
+<p>Each time around the loop, the program counts the running copies and compares the total with six. If it finds five, it starts one more. It can do that without knowing <em>why</em> a copy disappeared. Even if the program itself crashes and restarts, it can count again and make the same decision.</p>
+<p><a class="act" data-act="reconcile" data-set="off=true">Turn the loop off</a>. We’re back to the behaviour of the Compose setup above. When <span class="role-fail">a copy stops</span>, nothing here starts a replacement.</p>
 
-<p>The vocabulary: the group of machines is a <strong>cluster</strong> and each machine in it a <strong>node</strong>; each copy is a <strong>replica</strong>; the number you set is the <strong>desired state</strong>; and the program that runs the loop is an <strong>orchestrator</strong>. On every node it keeps a small program of its own, its <strong>agent</strong>, which reports in and starts and stops the containers that node has been given. The orchestrator also keeps the books that many machines imply, among them section 16's table of which container address lives on which server.</p>
+<p>Our three machines form a <strong>cluster</strong>. Each machine is a <strong>node</strong>, and each copy of shop is a <strong>replica</strong>. The goal of keeping six replicas running is our <strong>desired state</strong>. The program that compares it with what’s actually running is an <strong>orchestrator</strong>.</p>
+<p>On each node a small program called an <strong>agent</strong> reports which containers are running and starts or stops them as directed. The orchestrator keeps track of the whole cluster, including the table from section 16 that tells us which server hosts each container address.</p>
 
 <h3>Where to put it</h3>
 
@@ -1561,7 +1612,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="schedule" data-ratio="2:1"></figure>
 
-<p>Two passes. First, strike out every node where the request does not fit. Then score the rest by how much room would be left, and take the best: here node 2, with half of everything remaining. But look at the thin markers. The scheduler works only from what each program <em>asked for</em>, never from what it uses, and most programs ask for a good deal more than they use. A full cluster is often an idle one, and section 2's waste returns in a new form.</p>
+<p>First the scheduler rules out any node that can’t meet the request. Then it scores the candidates by how much capacity they’d have left. Here node 2 wins, with half of each resource still available.</p>
+<p>Compare the thin markers with the larger bars. In this example the scheduler reserves what each program <em>asked for</em>. If a program asks for four times the memory it actually uses, the scheduler will still count all four parts as taken. A cluster can look full to the scheduler while much of its capacity sits idle. We’ve met the waste from section 2 again.</p>
 
 <h3>How long is "dead"?</h3>
 
@@ -1569,7 +1621,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="node-down" data-ratio="2:1"></figure>
 
-<p>Each node's agent reports in every ten seconds. After fifty seconds of silence it is marked unknown, and then, by default, its work is given five more minutes before being started elsewhere: about six minutes in all with two of the six copies missing. Both waits are settings. They are long on purpose, because starting a second copy of something that was only out of reach can do more harm than waiting.</p>
+<p>An agent normally reports in every ten seconds. After fifty seconds without a report, the orchestrator marks the node’s status as unknown. By default it waits another five minutes before moving the work elsewhere. For nearly six minutes only four of our six copies are available.</p>
+<p>Both delays are configurable. Why wait that long? A network interruption can hide a machine that’s still working. Starting a replacement could leave two copies doing a job that should run only once.</p>
 
 <h3>Not quite a container</h3>
 
@@ -1645,15 +1698,17 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <p>The program's system calls never reach the host's kernel. They are caught and handed to the Sentry, a kernel written as an ordinary program, which carries them out in its own code and itself needs only a few dozen kinds of call to the real one. A <strong>sandbox</strong> of this sort narrows the door from hundreds of entry points to tens.</p>
 
-<p>The price is in the bar on the right. A call the Sentry answers alone took about twice as long as in an ordinary container when measured in 2019, on an earlier version of the mechanism; one that must go on to the host about twenty times; <a class="act" data-act="gvisor-path" data-set="kind=gofer">one that needs a file</a> over a hundred and fifty times.</p>
+<p>The bar on the right shows how much time the extra work can take. A 2019 study compared an earlier version of the Sentry with an ordinary container. A system call the Sentry could handle on its own took about twice as long. If it needed help from the host, the call took about twenty times as long. For <a class="act" data-act="gvisor-path" data-set="kind=gofer">a call involving a file</a>, the slowdown exceeded a factor of 150.</p>
 
-<p>Amazon's answer was to shrink the virtual machine itself. Its Firecracker is a monitor that pretends to be only four devices and costs a few megabytes for each guest, which it has running in an eighth of a second. A virtual machine slimmed down this far is called a <strong>microVM</strong>. Here is the whole range, on our server:</p>
+<p>Amazon asked how little hardware a virtual machine really needs. Its Firecracker monitor emulates just four devices. The monitor needs a few megabytes of memory per guest and can have a guest running in an eighth of a second. A virtual machine pared down this far is called a <strong>microVM</strong>. Compare the options on our server.</p>
 
 <figure class="demo" data-demo="spectrum" data-ratio="16:9"></figure>
 
-<p>Read it from top to bottom as section 4's trade, re-priced. A classic monitor costs about 131 MB, so <a class="act" data-act="spectrum" data-set="n=100">a hundred of them</a> would need more memory than our server has before any program loaded. A hundred of Firecracker's cost about 300 MB, plus a small kernel for each guest, which is why Amazon's service for running customers' short functions can give each one a kernel of its own.</p>
+<p>In section 4 we gave up a separate kernel for each application to save memory. Is that trade still necessary? At about 131 MB each, <a class="act" data-act="spectrum" data-set="n=100">a hundred traditional monitors</a> would need more memory than our server has, even before any guests start running programs.</p>
+<p>A hundred Firecracker monitors need about 300 MB in total. We still need space for a small kernel per guest. But the monitors now take so little space that Amazon can give each customer function its own kernel, even for a short run.</p>
 
-<p>A microVM even starts faster than section 14's container, by these figures. Nothing boots in a container, but its twelve steps of preparation take their fifth of a second, and a guest kernel stripped to the minimum is up in less. The classic monitor's quarter of a second is for a guest tuned the same way; a whole Debian system, measured on another hypervisor, took section 4's two seconds. And the figures come from three papers on three sets of hardware: trust their order of magnitude and no more.</p>
+<p>Does a microVM really start faster than a container? The figures here suggest it can. A container avoids booting a kernel, but the twelve setup steps in section 14 took a fifth of a second. A minimal guest kernel can start in less time.</p>
+<p>Even the traditional monitor took just a quarter of a second to start a similarly minimal guest. Section 4’s two seconds measured a whole Debian system on another hypervisor. These measurements come from three studies on different hardware. They give us a sense of scale, and the precise ranking could change on your machine.</p>
 
 <p>The guest kernel we set aside in section 4 has returned in a smaller machine. And yet we can still recognise the same stack of files that came from our laptop.</p>
 </section>
@@ -1663,13 +1718,15 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <figure class="demo" data-demo="today-where" data-ratio="16:9"></figure>
 
-<p>On a laptop there is the Docker of this page, inside its hidden virtual machine. On a machine that builds images, a Docker daemon and BuildKit. <a class="act" data-act="today-where" data-set="place=cluster">On a cluster node</a> there is no Docker at all: an agent, containerd, runc. <a class="act" data-act="today-where" data-set="place=function">In a service that runs functions</a> there may be no container in section 8's sense, only a microVM with the image's files inside. The four stacks share one thing, the thing dotCloud's engineers found missing: the package. The image format, by now a public standard, has outgrown the <span class="role-tool">tool</span> that introduced it.</p>
+<p>On the laptop, Docker runs inside the virtual machine we just saw. On the build machine, a Docker daemon works with BuildKit. <a class="act" data-act="today-where" data-set="place=cluster">On this cluster node</a> the agent can start shop with containerd and runc alone. <a class="act" data-act="today-where" data-set="place=function">In a service that runs functions</a>, the service might put the files from the same image straight into a microVM.</p>
+<p>What do all four installations use? The package that dotCloud’s engineers wanted to be able to take away with them. The image format is now a public standard. Programs can read it independently of the <span class="role-tool">tool</span> that introduced it.</p>
 
-<p>The tool is still here, and it is every rung of this page bolted together. Build it up in the order history supplied the parts:</p>
+<p>How did all these parts come together in Docker? Rebuild the system in the order its components appeared.</p>
 
 <figure class="demo" data-demo="anatomy" data-ratio="16:9"></figure>
 
-<p>A process on a kernel. A root directory of its own, from 1979. Names of its own, a share of its own, powers cut down: the walls Linux gathered up to 2013. Layers under its feet. A name for the layers and a place to fetch them from. One command that does it all, a cable to the world, and the daemon cut into standard parts. Nothing in the picture is younger than 2017, and most of it is older than Docker.</p>
+<p>At the centre is a process running on the host kernel. Its private root directory dates back to 1979. By 2013 Linux could also give it a separate view of the system, limit its resources and restrict its privileges.</p>
+<p>The process reads files from layers. We can give that collection of layers a name and fetch it from a registry. One command sets up the process, connects it to the network and starts the application. Even the daemon’s work is now divided among standard components. Everything in this diagram was in place by 2017. Most of it predates Docker.</p>
 
 <h3>In numbers</h3>
 
@@ -1693,6 +1750,19 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
 <p>We can replace the tool that launches shop and keep the image. We can replace the image and keep the order. The first choice depends on a common format. The second depends on the storage we chose.</p>
 </section>
+<section id="23-final">
+<h2>Where did order 104 go?</h2>
+<p>The book has shipped. You need the receipt for a return. Yesterday’s database container was stopped, then removed, then replaced. You know the file was called <code>/var/lib/db/orders</code>. Can you tell whether it still exists?</p>
+
+<p>Start with db container A. Which step loses the receipt? <a class="act" data-act="order-survival" data-set="volume=true,fresh=false,step=1">Replay the sale on dbdata</a> and follow it through to replacement B. Each switch replays the experiment with a different storage choice.</p>
+
+<figure class="demo" data-demo="order-survival" data-ratio="2:1"></figure>
+
+<p>Stopping A leaves its private layer on disk. Removing A discards the layer. If order 104 was there, even <a class="act" data-act="order-survival" data-set="volume=false,fresh=true,step=4">giving B a volume</a> comes too late.</p>
+
+<p>Now <a class="act" data-act="order-survival" data-set="volume=true,fresh=true,step=4">give A and B different volumes</a>. B sees an empty database again. This time the receipt is still on disk. <a class="act" data-act="order-survival" data-set="volume=true,fresh=false,step=4">Start B with dbdata</a>. There’s the book. Only one copy exists, so we still need a separate backup.</p>
+<p>At the start, two 80 MB layers took up space once only when they contained the same data. Here two identical paths led to different files. When an order seems to have vanished, check <strong>where the first container wrote it</strong> and <strong>what the new one mounted there</strong>.</p>
+</section>
 <section id="22-reading">
 <h2>The original designs</h2>
 <p>These sources trace the design decisions from Unix path names to contemporary image formats. For the last experiment, the key distinction is between an image, its private writable layer in a container and a separately managed volume.</p>
@@ -1712,18 +1782,6 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 </ul>
 
 <p>And for the machinery underneath all of it, this page's prerequisite: <a href="../how-operating-systems-work/index.html">How an operating system works</a>.</p>
-</section>
-<section id="23-final">
-<h2>Where did order 104 go?</h2>
-<p>The book has shipped. You need the receipt for a return. Yesterday’s database container was stopped, then removed, then replaced. You know the file was called <code>/var/lib/db/orders</code>. Can you tell whether it still exists?</p>
-
-<p>Advance one step at a time. Find the first step that loses the receipt. Then <a class="act" data-act="order-survival" data-set="volume=true,step=1">replay with a named volume</a> at the same path.</p>
-
-<figure class="demo" data-demo="order-survival" data-ratio="2:1"></figure>
-
-<p>Stopping db leaves its private layer on disk. Removing db discards that layer. When the order lives in a named volume, the file survives both events. The replacement container reads it once you attach that same volume. There’s still only one copy of the order. We’ll need a separate backup.</p>
-
-<p>Our first puzzle and our last have the same answer. Two images could share 80 MB because both pointed to the same layer. Two successive containers can find order 104 because both point to the same volume. Whenever you plan to replace something, ask <strong>where the bytes live</strong> and <strong>what owns their lifetime</strong>.</p>
 </section>
 </main>
 <script>
@@ -1900,7 +1958,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     for (const d of active) {
       if (d._dead || !d.visible) { active.delete(d); continue; }
       d._step(dt);
-      if (!(d._tick && d.playing)) active.delete(d);
+      if (!(d._tick && d.playing && !d.motionPaused)) active.delete(d);
     }
     if (active.size) rafId = requestAnimationFrame(frame);
   }
@@ -2034,7 +2092,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     _step(dt) {
       if (this._dead) return;
       try {
-        if (this._tick && this.playing && dt > 0) {
+        if (this._tick && this.playing && !this.motionPaused && dt > 0) {
           this.t += dt;
           this._tick(dt, this.t);
           this._dirty = true;
@@ -2382,6 +2440,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     }
     const d = new Demo(figure, init);
     demos.set(id, d);
+    if (!TEST) window.ExplainerMotion?.attach(d);
     return d;
   }
 
@@ -2424,9 +2483,17 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       if (!d) return;
       try { applyAct(d, a.dataset.set, a.dataset.call); } catch (err) { warn(d.id, err.message); }
       const r = f.getBoundingClientRect();
-      if (r.top < 0 || r.bottom > innerHeight) f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (r.top < 56 || r.bottom > innerHeight) {
+        const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+        f.scrollIntoView({ behavior, block: r.height > innerHeight - 65 ? 'start' : 'center' });
+      }
     });
 
+    for (const f of figures) f.id ||= 'experiment-' + f.dataset.demo;
+    for (const a of document.querySelectorAll('a[data-act]')) {
+      const f = figureFor(a.dataset.act);
+      if (f && !a.hasAttribute('href')) a.href = '#' + f.id;
+    }
     pageSwitches();
   }
 
@@ -2841,6 +2908,871 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
+})();
+
+;/* Generated by _3d/assemble.py */
+(function(){
+"use strict";
+const {sin,cos,sqrt,hypot,PI,abs,min,max,round}=Math, tau=2*PI, rad=PI/180;
+const add=([a,b,c],[x,y,z])=>[a+x,b+y,c+z], sub=([a,b,c],[x,y,z])=>[a-x,b-y,c-z], mul=([x,y,z],k)=>[x*k,y*k,z*k], dot=([a,b,c],[x,y,z])=>a*x+b*y+c*z;
+const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x], unit=v=>mul(v,1/(hypot(...v)||1)), mix=(a,b,t)=>add(mul(a,1-t),mul(b,t));
+const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)), curve=(n,f)=>seq(n+1,i=>f(i/n));
+const sat=x=>min(1,max(0,x)),ramp=(a,b,x)=>a===b?+(x>=b):sat((x-a)/(b-a)),smooth=(a,b,x)=>{const f=ramp(a,b,x);return f*f*(3-2*f)};
+const O=[0,0,0],X=[1,0,0],Y=[0,1,0],Z=[0,0,1];
+const ice=0xb5ccf0, blue=0x718dff, green=0x45d6bd, teal=0x198d90, gold=0xffb942, pink=0xff6292, purple=0xa988ff, red=0xee674d, white=0xf0f5ff, gun=0x475e86, dark=0x243656, copper=0xe88340;
+const movies=new Map();
+function movie(id,def) {
+  if(movies.has(id))throw Error('Duplicate scene '+id);
+  movies.set(id,def);
+}
+const organic={},assets={};
+function unpack([view,v,f]){
+  const bytes=s=>new DataView(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
+  const V=bytes(v),F=bytes(f);
+  const data=new Float32Array(V.byteLength/9*6),faces=new Uint32Array(F.byteLength/10*4);
+  for(let i=0;i<V.byteLength;i+=9)for(let j=0;j<3;j++){
+    data[i/9*6+j]=V.getInt16(i+j*2,true)/4000;
+    data[i/9*6+3+j]=V.getInt8(i+j+6)/126;
+  }
+  for(let i=0;i<F.byteLength;i+=10){
+    for(let j=0;j<3;j++)faces[i/10*4+j]=F.getUint16(i+j*2,true);
+    faces[i/10*4+3]=F.getUint32(i+6,true);
+  }
+  return {view,data,faces};
+}
+for(const id of Object.keys(assets)) {
+  let cached;
+  Object.defineProperty(organic,id,{enumerable:true,get:()=>cached||=unpack(assets[id])});
+}
+
+const spheres=new Map();
+function geometry(){
+  let data=new Float32Array(3072),faces=new Uint32Array(4096),vp=0,fp=0;
+  function reserve(v,f){
+    if(vp+v>data.length){const expanded=new Float32Array(max(data.length*2,vp+v));expanded.set(data);data=expanded}
+    if(fp+f>faces.length){const expanded=new Uint32Array(max(faces.length*2,fp+f));expanded.set(faces);faces=expanded}
+  }
+  function vertex(p,n){
+    if(vp+6>data.length)reserve(6,0);
+    data[vp++]=p[0];data[vp++]=p[1];data[vp++]=p[2];
+    data[vp++]=n[0];data[vp++]=n[1];data[vp++]=n[2];
+    return vp/6-1;
+  }
+  function face(a,b,c,col){
+    if(fp+4>faces.length)reserve(0,4);
+    faces[fp++]=a;faces[fp++]=b;faces[fp++]=c;faces[fp++]=col;
+  }
+  function mesh(m){
+    const offset=vp/6;
+    reserve(m.data.length,m.faces.length);
+    data.set(m.data,vp);vp+=m.data.length;
+    const f=m.faces;
+    for(let j=0;j<f.length;j+=4)face(f[j]+offset,f[j+1]+offset,f[j+2]+offset,f[j+3]);
+  }
+  function tri(a,b,c,color){
+    const n=unit(cross(sub(b,a),sub(c,a)));
+    face(vertex(a,n),vertex(b,n),vertex(c,n),color);
+  }
+  function quad(a,b,c,d,color){
+    const n=unit(cross(sub(b,a),sub(c,a)));
+    const i=vertex(a,n),j=vertex(b,n),k=vertex(c,n),l=vertex(d,n);
+    face(i,j,k,color);face(i,k,l,color);
+  }
+  function surface(n,m,at,color,normal){
+    const start=vp/6;
+    for(let i=0;i<=n;i++)for(let j=0;j<=m;j++){
+      const a=i/n,b=j/m;
+      const N=normal?normal(a,b):unit(cross(sub(at(a+.0001,b),at(a-.0001,b)),sub(at(a,b+.0001),at(a,b-.0001))));
+      vertex(at(a,b),N);
+    }
+    for(let i=0;i<n;i++)for(let j=0;j<m;j++){
+      const c=typeof color==='function'?color((i+.5)/n,(j+.5)/m):color;
+      if(c==null)continue;
+      const a=start+i*(m+1)+j,b=a+m+1;
+      face(a,b,a+1,c);face(a+1,b,b+1,c);
+    }
+  }
+  function ball(p,r,c,n=18){
+    const [x,y,z]=typeof r==='number'?[r,r,r]:r;
+    if(!(x>0&&y>0&&z>0))return;
+    n=max(4,round(n));
+    let sphere=spheres.get(n);
+    if(!sphere){
+      const g=geometry();
+      const pos=(a,b)=>[cos(tau*a)*sin(PI*b),cos(PI*b),sin(tau*a)*sin(PI*b)];
+      g.surface(n,Math.ceil(n*.65),pos,0,pos);
+      sphere=g.finish([0,0],O);
+      spheres.set(n,sphere);
+    }
+    const a=sphere.data,b=sphere.faces,offset=vp/6;
+    reserve(a.length,b.length);
+    for(let k=0;k<a.length;k+=6){
+      data[vp++]=p[0]+x*a[k];data[vp++]=p[1]+y*a[k+1];data[vp++]=p[2]+z*a[k+2];
+      const u=a[k]/x,v=a[k+1]/y,w=a[k+2]/z,h=1/sqrt(u*u+v*v+w*w);
+      data[vp++]=u*h;data[vp++]=v*h;data[vp++]=w*h;
+    }
+    for(let k=0;k<b.length;k+=4)face(offset+b[k],offset+b[k+1],offset+b[k+2],c);
+  }
+  function rod(a,b,r,c,n=12,r2=r,caps=true){
+    const ab=sub(b,a),len=hypot(...ab);
+    if(len<1e-7)return;
+    const dir=mul(ab,1/len),u=unit(cross(abs(dir[1])>.8?X:Y,dir)),v=cross(u,dir);
+    const start=vp/6,slope=mul(dir,(r-r2)/len),normal=mul(dir,-1);
+    for(let j=0;j<n;j++){
+      const N=add(mul(u,cos(tau*j/n)),mul(v,sin(tau*j/n))),k=r===r2?N:unit(add(N,slope));
+      const A=add(a,mul(N,r)),B=add(b,mul(N,r2));
+      vertex(A,k);vertex(B,k);
+      if(caps){vertex(A,normal);vertex(B,dir)}
+    }
+    for(let j=0;j<n;j++){
+      const k=start+(caps?4:2)*j,l=start+(caps?4:2)*((j+1)%n);
+      face(k,l,l+1,c);face(l+1,k+1,k,c);
+      if(caps&&j>0&&j<n-1){face(start+2,k+2,l+2,c);face(start+3,l+3,k+3,c)}
+    }
+  }
+  function pipe(path,r,c,n=10){
+    let u;
+    const rings=path.map((p,i)=>{
+      const dir=unit(sub(path[min(path.length-1,i+1)],path[max(0,i-1)]));
+      if(!u)u=unit(cross(dir,abs(dir[0])>.8?Y:X));
+      const v=unit(cross(dir,u));u=cross(v,dir);
+      return seq(n,j=>{
+        const N=add(mul(u,cos(j*tau/n)),mul(v,sin(j*tau/n)));
+        return vertex(add(p,mul(N,r)),N);
+      });
+    });
+    for(let i=1;i<rings.length;i++)for(let j=0;j<n;j++){
+      const k=(j+1)%n, a=rings[i-1],b=rings[i];
+      face(a[j],a[k],b[j],c);face(a[k],b[k],b[j],c);
+    }
+  }
+  function ring(p,r,w,c,axis=Y){
+    const u=axis===X?Y:X,v=cross(axis,u);
+    pipe(curve(64,t=>add(p,add(mul(u,r*cos(t*tau)),mul(v,r*sin(t*tau))))),w,c);
+  }
+  function box(p,size,c,w=0){
+    const pts=seq(8,i=>add(p,size.map((d,j)=>d*(i&(1<<j)?.5:-.5))));
+    if(w){for(let i=0;i<8;i++)for(const j of [1,2,4])if(!(i&j))rod(pts[i],pts[i+j],w,c,8);return}
+    for(const ids of [[0,1,3,2],[4,5,7,6],[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5]])quad(...ids.map(i=>pts[i]),c);
+  }
+  function finish(view=[-30,24],focus=null){
+    let mid=focus;
+    if(!mid){
+      const lo=[Infinity,Infinity,Infinity],hi=lo.map(v=>-v);
+      for(let i=0;i<vp;i+=6)for(let j=0;j<3;j++){lo[j]=min(lo[j],data[i+j]);hi[j]=max(hi[j],data[i+j])}
+      mid=mul(add(lo,hi),.5);
+    }
+    const copy=data.slice(0,vp);
+    if(mid!==O)for(let i=0;i<vp;i+=6)for(let j=0;j<3;j++)copy[i+j]-=mid[j];
+    return {data:copy,faces:faces.slice(0,fp),view};
+  }
+  function clear(){vp=fp=0}
+  function frame(){return {data:data.subarray(0,vp),faces:faces.subarray(0,fp)}}
+  return {tri,quad,surface,ball,rod,ring,box,pipe,finish,mesh,clear,frame};
+}
+
+function camera(size,center,angle,w,h,zoom){
+  const a=angle[0]*rad,b=angle[1]*rad,ca=cos(a),sa=sin(a),sb=sin(b),cb=cos(b);
+  const [x,y,z]=size;
+  const dx=abs(x*ca)+abs(z*sa),dz=abs(x*sa)+abs(z*ca);
+  const dy=y*abs(cb)+dz*abs(sb);
+  const scale=min(w/max(.001,dx),h/max(.001,dy))*.91*zoom;
+  return {ca,sa,cb,sb,scale,center,range:1.2*hypot(x,y,z)};
+}
+function shaderProgram(gl,vs,fs){
+  const program=gl.createProgram();
+  for(const [type,source] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
+    const sh=gl.createShader(type);
+    gl.shaderSource(sh,'#version 300 es\nprecision highp float;\n'+source);
+    gl.compileShader(sh);
+    if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));
+    gl.attachShader(program,sh);gl.deleteShader(sh);
+  }
+  gl.linkProgram(program);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+  return program;
+}
+function hardware(){
+  const buffer=document.createElement('canvas');
+  const gl=buffer.getContext('webgl2',{alpha:true,antialias:false,depth:false,stencil:false,premultipliedAlpha:true});
+  if(!gl)return null;
+  buffer.addEventListener('webglcontextlost',event=>{event.preventDefault();renderer=null});
+  buffer.addEventListener('webglcontextrestored',()=>{renderer=undefined});
+  const solid=shaderProgram(gl,`
+    layout(location=0) in vec3 pos;
+    layout(location=1) in vec3 normal;
+    layout(location=2) in vec4 tint;
+    uniform mat3 rot;
+    uniform vec3 origin, factor;
+    out vec3 n;
+    flat out vec3 base;
+    void main(){
+      n=rot*normal;
+      base=tint.bgr;
+      gl_Position=vec4((rot*(pos-origin))*factor,1.);
+    }`,`
+    in vec3 n;
+    flat in vec3 base;
+    out vec4 color;
+    void main(){
+      vec3 N=length(n)>.001?normalize(n):vec3(0.,0.,1.);
+      if(N.z<0.)N=-N;
+      vec3 L=normalize(vec3(-.55,.81,.68));
+      vec3 H=normalize(L+vec3(0.,0.,1.));
+      float diffuse=max(0.,dot(N,L));
+      float shine=pow(max(dot(N,H),0.),38.);
+      float rim=pow(1.-N.z,3.);
+      float side=max(dot(N,normalize(vec3(.85,.5,.4))),0.);
+      vec3 fill=mix(vec3(.39,.44,.55),vec3(.66,.69,.76),.5+.5*N.y);
+      vec3 c=base*(fill+diffuse*vec3(.59,.56,.52)+.19*side);
+      c+=vec3(.92,.96,1.)*(.21*shine+.16*rim)+.065*pow(side,12.);
+      color=vec4(c,1.);
+    }`);
+  const pass=shaderProgram(gl,`
+    out vec2 uv;
+    void main(){
+      uv=vec2((gl_VertexID<<1)&2,gl_VertexID&2);
+      gl_Position=vec4(uv*2.-1.,0.,1.);
+    }`,`
+    precision highp sampler2D;
+    uniform sampler2D picture,zmap;
+    uniform vec2 pixel;
+    uniform float span, radius;
+    in vec2 uv;
+    out vec4 color;
+    void main(){
+      vec4 c=texture(picture,uv);
+      if(c.a==0.){color=vec4(0.);return;}
+      float z=texture(zmap,uv).x;
+      float ao=0.;
+      vec2 dir=vec2(1.,0.);
+      for(int i=0;i<12;i++){
+        float r=1.55+radius*float(i*i)*.006;
+        vec2 ds=pixel*round(dir*r);
+        float a=(z-texture(zmap,uv+ds).x)*span/r;
+        float b=(z-texture(zmap,uv-ds).x)*span/r;
+        float v=max(a+b-.035,0.);
+        ao+=min(v,1.)/(1.+.074*(abs(a)+abs(b)));
+        dir=mat2(-.737,.676,-.676,-.737)*dir;
+      }
+      color=vec4(c.rgb*(1.-ao*.046),1.);
+    }`);
+  const colors=gl.createTexture(),depth=gl.createTexture(),target=gl.createFramebuffer();
+  function allocate(tex,w,h,internal,type,format,slot){
+    gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D,0,internal,w,h,0,format,type,null);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER,slot,gl.TEXTURE_2D,tex,0);
+  }
+  const vbo=gl.createBuffer(),vao=gl.createVertexArray();
+  gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
+  gl.vertexAttribPointer(0,3,gl.FLOAT,false,28,0);
+  gl.vertexAttribPointer(1,3,gl.FLOAT,false,28,12);
+  gl.vertexAttribPointer(2,4,gl.UNSIGNED_BYTE,true,28,24);
+  for(let i=0;i<3;i++)gl.enableVertexAttribArray(i);
+  const location=(p,k)=>gl.getUniformLocation(p,k);
+  const uniforms=Object.fromEntries(['rot','origin','factor'].map(k=>[k,location(solid,k)]));
+  const post=Object.fromEntries(['picture','zmap','pixel','span','radius'].map(k=>[k,location(pass,k)]));
+  gl.useProgram(pass);gl.uniform1i(post.picture,0);gl.uniform1i(post.zmap,1);
+  let positions,packed,allocated=0;
+  return function draw(canvas,{data,faces},{ca,sa,cb,sb,center,range,scale}){
+    const w=canvas.width,h=canvas.height;
+    if(gl.isContextLost())throw Error('Lost 3D context');
+    gl.bindFramebuffer(gl.FRAMEBUFFER,target);
+    if(buffer.width!==w||buffer.height!==h||!allocated){
+      buffer.width=w;buffer.height=h;
+      allocate(colors,w,h,gl.RGBA8,gl.UNSIGNED_BYTE,gl.RGBA,gl.COLOR_ATTACHMENT0);
+      allocate(depth,w,h,gl.DEPTH_COMPONENT24,gl.UNSIGNED_INT,gl.DEPTH_COMPONENT,gl.DEPTH_ATTACHMENT);
+      if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Incomplete 3D target');
+    }
+    gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
+    const count=faces.length/4*3;
+    if(count>allocated||!positions){
+      allocated=max(12288,count*2);
+      positions=new Float32Array(allocated*7);packed=new Uint32Array(positions.buffer);
+      gl.bufferData(gl.ARRAY_BUFFER,positions.byteLength,gl.DYNAMIC_DRAW);
+    }
+    let n=0;
+    for(let i=0;i<faces.length;i+=4){
+      const c=faces[i+3];
+      for(let k=0;k<3;k++){
+        const j=faces[i+k]*6;
+        positions[n++]=data[j];positions[n++]=data[j+1];positions[n++]=data[j+2];
+        positions[n++]=data[j+3];positions[n++]=data[j+4];positions[n++]=data[j+5];
+        packed[n++]=c;
+      }
+    }
+    if(n)gl.bufferSubData(gl.ARRAY_BUFFER,0,positions,0,n);
+    gl.viewport(0,0,w,h);
+    gl.enable(gl.DEPTH_TEST);
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(solid);
+    gl.uniformMatrix3fv(uniforms.rot,false,[ca,sa*sb,-sa*cb,0,cb,sb,sa,-ca*sb,ca*cb]);
+    gl.uniform3fv(uniforms.origin,center);
+    gl.uniform3f(uniforms.factor,2*scale/w,2*scale/h,-2/range);
+    gl.drawArrays(gl.TRIANGLES,0,count);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+    gl.bindVertexArray(null);
+    gl.disable(gl.DEPTH_TEST);
+    gl.useProgram(pass);
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,colors);
+    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,depth);
+    gl.uniform2f(post.pixel,1/w,1/h);gl.uniform1f(post.span,range*scale);
+    gl.uniform1f(post.radius,min(w,h)*.038);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    const ctx=canvas.getContext('2d');
+    ctx.globalCompositeOperation='copy';ctx.drawImage(buffer,0,0);ctx.globalCompositeOperation='source-over';
+  };
+}
+let renderer;
+function paint(canvas,mesh,angle,size,center,zoom,fast,gutter=0){
+  const W=canvas.clientWidth,H=canvas.clientHeight;
+  if(!W||!H)return;
+  if(renderer===undefined){
+    try{renderer=hardware()}catch(err){console.warn('Using software 3D',err);renderer=null}
+  }
+  const scale=max(1.5,window.devicePixelRatio||1);
+  const ratio=renderer?min(2,scale,(fast?1190:1920)/max(W,H)):fast?min(1.2,590/max(W,H)):min(2,1400/max(W,H));
+  const w=round(W*ratio),h=round(H*ratio);
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  const cam=camera(size,center,angle,w,h-gutter*ratio,zoom);
+  if(renderer){
+    try{renderer(canvas,mesh,cam);return cam}catch(err){console.warn('Using software 3D',err);renderer=null}
+  }
+  software(canvas,mesh,cam,fast);return cam;
+}
+let depthBuffer=new Float32Array(0), project=new Float32Array(0);
+function software(canvas,{data,faces},{ca,sa,cb,sb,scale,center},fast){
+  const w=canvas.width,h=canvas.height;
+  const ctx=canvas.getContext('2d'),frame=ctx.createImageData(w,h),out=frame.data,size=w*h;
+  const ratio=w/canvas.clientWidth;
+  if(depthBuffer.length<size)depthBuffer=new Float32Array(size);
+  if(project.length<data.length)project=new Float32Array(data.length);
+  const depth=depthBuffer,P=project;
+  depth.fill(-1e5,0,size);
+
+  for(let i=0;i<data.length;i+=6){
+    for(let k=i;k<=i+3;k+=3){
+      const x=data[k]-(i===k?center[0]:0),y=data[k+1]-(i===k?center[1]:0),z=data[k+2]-(i===k?center[2]:0),d=ca*z-sa*x;
+      P[k]=ca*x+sa*z;P[k+1]=cb*y-sb*d;P[k+2]=sb*y+cb*d;
+    }
+  }
+  const ox=w/2,oy=h/2;
+  for(let i=0;i<data.length;i+=6){
+    P[i]=ox+scale*P[i];P[i+1]=oy-scale*P[i+1];P[i+2]*=scale;
+    const s=P[i+5]<0?-1:1,x=P[i+3]*s,y=P[i+4]*s,z=P[i+5]*s;
+    const light=max(0,-.47*x+.72*y+.50*z),rim=(1-z)**3,highlight=max(0,-.28*x+.42*y+.862*z)**32;
+    P[i+3]=.53+.53*light+.09*y+.13*max(0,x)+.1*rim;
+    P[i+4]=48*highlight+19*rim;
+  }
+  for(let t=0;t<faces.length;t+=4){
+    const i=6*faces[t],j=6*faces[t+1],k=6*faces[t+2],c=faces[t+3];
+    const x=P[i],y=P[i+1],z=P[i+2],dx=P[j]-x,dy=P[j+1]-y,ex=P[k]-x,ey=P[k+1]-y;
+    const det=dx*ey-dy*ex;
+    if(abs(det)<1e-6)continue;
+    const x0=max(0,Math.ceil(min(x,P[j],P[k]))),x1=min(w-1,Math.floor(max(x,P[j],P[k]))),
+      y0=max(0,Math.ceil(min(y,P[j+1],P[k+1]))),y1=min(h-1,Math.floor(max(y,P[j+1],P[k+1])));
+    const ux=ey/det,vx=-dy/det,uy=-ex/det,vy=dx/det,dz=P[j+2]-z,ez=P[k+2]-z;
+    const l=P[i+3],dl=P[j+3]-l,el=P[k+3]-l,f=P[i+4],df=P[j+4]-f,ef=P[k+4]-f;
+    const R=c>>16,G=c>>8&255,B=c&255;
+    for(let r=y0;r<=y1;r++){
+      let u=(x0-x)*ux+(r-y)*uy,v=(x0-x)*vx+(r-y)*vy,q=r*w+x0;
+      for(let col=x0;col<=x1;col++,q++,u+=ux,v+=vx){
+        if(u<-.00001||v<-.00001||u+v>1.00001)continue;
+        const d=z+u*dz+v*ez;
+        if(d<=depth[q])continue;
+        depth[q]=d;
+        const m=l+dl*u+el*v,s=f+df*u+ef*v;
+        out[q*4]=R*m+s;out[q*4+1]=G*m+s;out[q*4+2]=B*m+s;out[q*4+3]=255;
+      }
+    }
+  }
+  if(!fast){
+    const offsets=[1,3,8,17].flatMap((n,i)=>seq(8,j=>{
+      const t=(j%2)*PI+Math.floor(j/2)*PI/4+i*.32,d=n*ratio;
+      return [round(cos(t)*d)+w*round(sin(t)*d),1/d];
+    }));
+    for(let q=0;q<size;q++){
+      const z=depth[q];if(z<-9e4)continue;
+      let occlusion=0;
+      for(let j=0;j<offsets.length;j+=2){
+        const dx=offsets[j][0],dz=(depth[q+dx]-z)*offsets[j][1],ez=(depth[q+offsets[j+1][0]]-z)*offsets[j][1];
+        if(dz+ez>0)occlusion+=min(1,(dz+ez)*.45)/(1+.05*(abs(dz)+abs(ez)));
+      }
+      const m=1-.038*occlusion;
+      out[q*4]*=m;out[q*4+1]*=m;out[q*4+2]*=m;
+    }
+  }
+  ctx.putImageData(frame,0,0);
+}
+
+(() => {
+  const location = new Map([
+    ['/etc/os-release',0], ['/etc/motd',1], ['/srv/shop/app.py',2], ['/srv/shop/prices.csv',3],
+    ['/bin/sh',4], ['/lib/libc.so.6',5], ['/usr/lib/python3/flask/',6], ['/usr/bin/python3',7]
+  ]);
+  const x = i => (i%4 - 1.5)*1.28, y = i => (2 - i)*1.125, z = i => i < 4 ? .61 : -.61;
+  const center = (i,j) => [x(j),y(i),z(j)];
+  const file = (g, p, c) => {
+    g.box(add(p,[0,.102,0]),[1.092,.199,.808],c);
+    g.box(add(p,[0,.212,0]),[.997,.04,.786],c);
+    for (let k=0; k<3; k++) {
+      const w = k === 2 ? .371 : .692;
+      g.box(add(p,[-.338+w/2,.239,.192*(k-1)]), [w,.014,.076],ice);
+    }
+    g.box(add(p,[0,.108,.41]), [.779,.063,.021],ice);
+  };
+  function stack(g, layers, selected, result, under) {
+    for (let i=0; i<layers.length; i++) {
+      const trim = [purple,blue,teal,0x476fd4,gun][i];
+      for (const k of [-1, 0, 1]) {
+        g.box([0,y(i)-.138,k*1.22], [5.53,.175,.151], dark);
+        g.box([0,y(i)-.068,k*1.30], [5.44,.063,.041],trim);
+      }
+      for (let k=-2; k<=2; k++) g.box([1.28*k,y(i)-.138,0],[.122,.167,2.46],dark);
+      for (let j=0; j<8; j++) {
+        const p = center(i,j);
+        const c = selected(i,j) ? 0x88571b : i ? gun : 0x564b87;
+        for (const side of [-1,1]) {
+          g.box(add(p,[0,-.025,side*.52]),[1.216,.05,.087],c);
+          g.box(add(p,[side*.56,-.025,0]),[.096,.05,.98],c);
+        }
+      }
+      if (!i) continue;
+      for (const path of layers[i].entries.keys()) {
+        const j = location.get(path);
+        if (j === undefined) continue;
+        const c = result(i,j) ? green : under(i,j) ? gun : selected(i,j) ? copper : trim;
+        file(g,center(i,j),c);
+      }
+    }
+  }
+  function target(g, p, c) {
+    for (const side of [-1,1]) {
+      g.box(add(p,[side*.556,.021,0]),[.034,.041,.96],c);
+      g.box(add(p,[0,.021,side*.48]),[1.14,.041,.034],c);
+    }
+  }
+  const framing = {view: [-21,14], size: [5.76,5.78,2.78], center: [0,.36,0]};
+  movie('overlay-lookup', {
+    ...framing, duration: 5, thumb: .615,
+    draw(g, s, t, e) {
+      const {cur,layers,visits} = s.live;
+      const dir = cur.endsWith('/');
+      const slots = Array.from(location, ([name,j]) => (dir ? name.startsWith(cur) : name === cur) ? j : -1).filter(j=>j>=0);
+      const n = visits.length, depth = ramp(.04,.71,t)*n;
+      const seen = Math.floor(depth);
+      s.lookupDepth = depth;
+      const end = visits[n-1].i, hits = visits.filter(v=>v.hit);
+      const selected = (i,j) => slots.includes(j);
+      const first = new Map();
+      for (const [path,j] of location) first.set(j,layers.findIndex(L=>L.entries.has(path)));
+      const result = (i,j) => i<seen && visits[i]?.hit && selected(i,j) && first.get(j)===i;
+      stack(g,layers,selected,result,(i,j)=>i>first.get(j) && selected(i,j));
+      for (const j of slots) {
+        for (let i=0; i<seen; i++) target(g,center(i,j),result(i,j) ? green : gold);
+        const a = min(1,depth-seen);
+        const start = seen ? y(seen-1)+.39 : y(0)+.69;
+        const h = start + (y(seen)+.39-start)*smooth(.01,.88,a);
+        const probe = [x(j),h,z(j)];
+        g.ball(probe,dir ? .106 : .15,seen === n ? green : gold,12);
+        if (j === slots[0] && seen < n) e.label?.(probe,gold,'Checking layer ' + (seen+1),'Проверка слоя ' + (seen+1));
+        g.rod([x(j),y(0)+.69,z(j)],probe,.025,gold,7);
+        if (seen === n && !dir) {
+          const returned = [x(j),h + (y(0)+.6-h)*smooth(.73,.971,t),z(j)];
+          g.ball(returned,.151,green,11);
+          e.label?.(returned,green,'File found','Файл найден');
+        }
+      }
+      if (seen === n && dir) e.label?.(add(center(0,slots[0]),[0,.02,.48]),gold,'Merged directory','Общий каталог');
+      const j = slots[0], hidden = dir ? -1 : layers.findIndex((l,i) => i > end && l.entries.has(cur));
+      if (hidden >= 0) e.label?.(add(center(hidden,j),[0,.15,.4]),ice,'Hidden copy','Скрытая копия');
+      else if (first.get(j) >= 0) e.label?.(add(center(first.get(j),j),[0,.15,.4]),seen === n ? green : copper,
+        dir ? 'Directory entry' : 'Stored file',dir ? 'Запись каталога' : 'Файл в слое');
+      if (dir) return [
+        'For ' + cur + ' the search continues through every layer. Green files contribute names to one merged directory.',
+        'Для ' + cur + ' поиск проходит через все слои. Имена зелёных файлов попадают в общий каталог.'
+      ];
+      const duplicate = layers.slice(end+1).some(L=>L.entries.has(cur));
+      if (seen < n) return [
+        'The gold probe checks ' + cur + ' from the writable layer down. It passes empty slots.',
+        'Золотой шарик ищет ' + cur + ' сверху вниз, начиная со слоя для записи. Пустые ячейки он проходит насквозь.'
+      ];
+      if (duplicate) return [
+        'The upper copy of ' + cur + ' wins. The grey copy in Debian stays on disk, hidden at the same path.',
+        'Видна верхняя копия ' + cur + '. Серая копия из Debian остаётся на диске, скрытая по тому же пути.'
+      ];
+      return [
+        'The first copy of ' + cur + ' appears in layer ' + (hits[0].i+1) + ' from the top. The search stops there.',
+        'Первая копия ' + cur + ' находится в слое №' + (hits[0].i+1) + ' сверху. На этом поиск останавливается.'
+      ];
+    }
+  });
+  movie('overlay-delete', {
+    ...framing, duration: 5, thumb: .925,
+    draw(g, s, t, e) {
+      const {layers, last, opaque, top} = s.live;
+      if (e.actionVersion !== e.version) {
+        e.actionVersion = e.version;
+        e.placed = false;
+      } else if (t < e.lastTime && !e.seeking) e.placed = true;
+      e.lastTime = t;
+      const placing = ['opaque','created','whiteout'].includes(last) && (!e.placed || e.seeking);
+      const settle = placing ? smooth(.03,.42,t) : 1;
+      const covered = !!top || opaque;
+      const selected = (i,j) => i<=1 && (j===3 || opaque && j===2);
+      stack(g,layers,selected,(i,j)=>i===1 && !covered && j===3 && t>.32,
+        (i,j)=>i===1 && settle===1 && (opaque && j===2 || covered && j===3));
+      const p = center(0,3), lift = .756*(1-settle);
+      if (opaque) {
+        const lid = add(p,[-.64,.081+(last==='opaque' ? lift : 0),0]);
+        g.box(lid,[2.43,.157,1.043],pink);
+        for (let k=0; k<7; k++) g.box(add(lid,[-.962+.321*k,.081,0]),[.106,.008,.871],0xac3568);
+      }
+      if (top==='whiteout') {
+        const q = add(p,[0,lift,0]);
+        g.box(add(q,[0,.124,0]),[1.12,.245,1.061],pink);
+        for (const dir of [-1,1]) {
+          g.rod(add(q,[-.31,.254,dir*.31]),add(q,[.31,.254,-dir*.31]),.052,white,8);
+          g.rod(add(q,[-.371,.124+dir*.092,.538]),add(q,[.371,.124-dir*.092,.538]),.025,white,7);
+        }
+      }
+      if (top==='file') file(g,add(p,[0,lift + (opaque ? .162 : 0),0]),green);
+      const from = [x(3),y(0)+.757,z(3)],to = [x(3),y(covered?0:1)+.385+(opaque && top ? .162 : 0),z(3)];
+      const flight = smooth(covered ? .44 : .04, covered ? .68 : .32,t);
+      const bounce = smooth(covered ? .71 : .42,covered ? .97 : .62,t);
+      const missing = covered && top !== 'file';
+      g.ball(mix(from,to,flight*(1-bounce)),.148,flight < 1 ? gold : missing ? pink : green,12);
+      target(g,center(1,3),covered ? gun : green);
+      if (top === 'whiteout') e.label?.(add(p,[0,lift+.25,0]),pink,'Deletion marker','Метка удаления');
+      else if (top === 'file') e.label?.(add(p,[0,lift+(opaque ? .39 : .23),0]),green,'New prices.csv','Новый prices.csv');
+      else if (opaque) e.label?.(add(p,[-.64,.16+(last==='opaque' ? lift : 0),0]),pink,'Opaque directory','Непрозрачный каталог');
+      else e.label?.(add(p,[-.54,.02,.48]),gold,'Empty writable slot','Ячейка для записи');
+      e.label?.(add(center(1,3),[0,.15,.4]),covered ? ice : green,
+        covered ? 'Hidden original' : 'Original prices.csv',covered ? 'Скрытый оригинал' : 'Исходный prices.csv');
+      if (last==='unlink') return [
+        'The writable copy is gone. The opaque directory still hides the original, so a whiteout is unnecessary.',
+        'Верхняя копия удалена. Непрозрачный каталог всё ещё прячет оригинал, поэтому метка удаления не нужна.'
+      ];
+      if (last==='exists') return [
+        'prices.csv already exists. The attempted creation leaves every layer unchanged.',
+        'Файл prices.csv уже существует. Попытка создания не меняет ни одного слоя.'
+      ];
+      if (last==='none') return [
+        'prices.csv is already hidden. A second deletion changes nothing.',
+        'Файл prices.csv уже скрыт. Повторное удаление ничего не меняет.'
+      ];
+      if (top==='whiteout') return [
+        'The pink whiteout makes prices.csv look absent. The lower file is untouched, so deleting it frees 0 bytes below.',
+        'Розовая метка скрывает prices.csv. Сам файл остаётся в нижнем слое, где освобождается 0 байт.'
+      ];
+      if (opaque) return top==='file' ? [
+        'Only the new prices.csv shows through. The pink directory still hides both old files below.',
+        'Виден только новый prices.csv. Розовый каталог по-прежнему скрывает оба старых файла внизу.'
+      ] : [
+        'The recreated /srv/shop is opaque. Its pink cover hides both prices.csv and app.py in the layer below.',
+        'Новый каталог /srv/shop непрозрачен. Розовая крышка скрывает и prices.csv, и app.py в нижнем слое.'
+      ];
+      if (top==='file') return [
+        'The new prices.csv replaces the whiteout. Reads stop at this green copy while the old file stays below.',
+        'Новый prices.csv заменяет метку удаления. Чтение доходит до зелёной копии, а старый файл остаётся внизу.'
+      ];
+      return [
+        'The writable slot for prices.csv is empty. A read reaches the original in the image layer below.',
+        'Ячейка prices.csv в слое для записи пуста. При чтении виден оригинал из нижнего слоя образа.'
+      ];
+    }
+  });
+})();
+
+const icons={
+  play:'M6 4l14 8L6 20Z', pause:'M5 4h5v16H5ZM14 4h5v16h-5Z',
+  restart:'M3 4v6h6M3 10a9 9 0 1 1 2 8',
+  cube:'M12 2l10 5v10l-10 5-10-5V7ZM2 7l10 5 10-5M12 12v10',
+  split:'M3 4h18v16H3ZM12 4v16', diagram:'M3 3v18h18M7 14l4-6 4 3 5-7',
+  home:'M4 11l8-8 8 8v9h-5v-6H9v6H4Z',plus:'M5 12h14M12 5v14',minus:'M5 12h14',
+  tag:'M3 3h9l9 9-9 9-9-9ZM8 8h.3v.3H8Z',
+  expand:'M3 10V3h7M14 3h7v7M3 14v7h7M14 21h7v-7',
+  close:'M5 5l14 14M5 19 19 5',turn:'M6 16c-7-2-6-9 6-9 13 0 14 9 1 10M16 13l-4 4 4 4M12 3v8'
+};
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>';
+const tr=(a,b)=>document.documentElement.lang.startsWith('ru')?b:a;
+const commonStyle=":host{display:block;container-name:motion;container-type:inline-size;min-width:0;max-width:100%;--accent3d:#83ebce;--hair:#ffffff20;--ink3d:#edf3ff;--sub3d:#b3c0d6;--space:#101829;color:var(--ink);font:14px/1.42 system-ui,-apple-system,sans-serif;letter-spacing:0}\n*{box-sizing:border-box}\n[hidden]{display:none!important}\nheader,.group,.transport,.toolbar,.views,.tabs{display:flex;align-items:center}\nheader{gap:10px;justify-content:space-between;margin:0;padding:9px 11px;background:color-mix(in srgb,var(--bg) 90%,var(--ink));border-radius:9px 9px 0 0}\nbutton,input{font:inherit;color:inherit;cursor:pointer}\nbutton{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;min-height:33px;min-width:33px;white-space:nowrap;padding:6px 9px;border:0;border-radius:6px;background:none;font-size:13px;line-height:1.25;font-weight:550;letter-spacing:0}\nbutton:focus-visible,canvas:focus-visible,input:focus-visible{outline:2px solid #38bb92;outline-offset:-2px}\nbutton:hover{background:color-mix(in srgb,currentColor 8%,transparent)}\nbutton:disabled{opacity:.35}\nheader button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px #0001}\nheader button{color:var(--ink-2)}\n.tabs{gap:2px}\nsvg{display:block;width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}\n.panels{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:center}\n.panels.both{gap:15px}\n.panels.model .graph{position:absolute;inset:0 0 auto;visibility:hidden;overflow:hidden;height:100%;pointer-events:none}\n.panels.diagram .film{display:none}\n.graph{min-width:0;width:100%}\n::slotted(div){display:block;position:relative;min-width:0}\n.film{min-width:0;align-self:stretch;display:flex;flex-direction:column;background:var(--space);color:var(--ink3d);border:1px solid #303f58;border-radius:0 0 9px 9px;overflow:hidden}\n.board{position:relative;display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:258px;background:radial-gradient(circle at 50% 45%,#22304b 0%,#152036 65%,#111a2c 100%)}\n.board::before{position:absolute;content:'';inset:0;background-image:radial-gradient(#abcaff21 1px,transparent 1px);background-size:22px 22px}\ncanvas{display:block;width:100%;height:clamp(275px,55cqw,475px);position:relative;cursor:grab;touch-action:none}\ncanvas:active{cursor:grabbing}\n.toolbar{justify-content:space-between;gap:3px;padding:5px 9px;background:#172339;color:#cad7ed;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}\n.views,.group{gap:2px}\n.toolbar button:hover,.transport button:hover{color:white;background:#ffffff14}\n.toolbar button[aria-pressed=true]{color:var(--accent3d);background:#62ddbe18}\n.toolbar button{font-size:12px}\n.toolbar .tool{padding:4px}\n.tool svg{width:16px}\n.transport{padding:8px 13px 5px 11px;gap:9px;min-height:49px}\n.play{width:34px;height:34px;min-width:34px;border-radius:50%;background:var(--accent3d);color:#0c2425}\n.transport .play:hover{background:#c2ffec;color:#0e3335}\n.play svg{fill:currentColor;stroke-width:1.15;width:16px;height:16px}\n.transport .restart{color:var(--sub3d);padding:5px;min-width:26px}\ninput{margin:0;width:0;min-width:55px;flex:1;height:32px;accent-color:var(--accent3d);background:transparent;appearance:none;-webkit-appearance:none}\ninput::-webkit-slider-runnable-track{height:5px;border-radius:10px;background:linear-gradient(90deg,var(--accent3d) var(--progress),#40516d var(--progress))}\ninput::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;margin-top:-4.5px;width:14px;height:14px;border-radius:50%;background:var(--accent3d);box-shadow:0 0 0 2px #102335}\ninput::-moz-range-track{height:5px;border-radius:10px;background:#40516d}\ninput::-moz-range-progress{height:5px;background:var(--accent3d)}\ninput::-moz-range-thumb{background:var(--accent3d);border-color:#102335}\n.time{font:12px ui-monospace,Menlo,monospace;white-space:nowrap;color:var(--sub3d);font-variant-numeric:tabular-nums;min-width:7.2em;text-align:right}\n.note{padding:4px 16px 12px;margin:0;color:#e5ebf9;font-size:14px;line-height:1.45;letter-spacing:0;min-height:62px;text-align:left;text-wrap:pretty}\n.hint{display:flex;align-items:center;color:var(--muted);font-size:12px;margin-left:auto;gap:7px}\ndialog{width:min(1200px,97vw);max-width:none;max-height:96dvh;padding:0;border:none;border-radius:13px;background:var(--space);color:var(--ink3d);margin:auto}\ndialog::backdrop{background:#020611de;backdrop-filter:blur(5px)}\ndialog .board{min-height:180px}\ndialog canvas{height:clamp(180px,calc(95dvh - 190px),830px)}\ndialog .note{font-size:16px}\ndialog .exit{position:absolute;z-index:5;right:12px;top:12px;color:white;background:#111b2ccc;border:1px solid var(--hair)}\n@container motion (min-width:745px){\n  .panels.both{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-right:7px}\n  .both canvas{height:clamp(285px,35cqw,470px)}\n  .both .film{border-radius:0 0 9px 9px}\n}\n@container motion (max-width:600px){\n  header{padding:6px;gap:6px}\n  .hint{display:none}\n  .note{font-size:13.5px;padding:5px 12px 12px}\n  .transport{gap:6px;padding:8px}\n  .time{font-size:11px}\n  .toolbar{padding:3px 6px}\n  button{padding:6px 8px;min-height:36px}\n}\n@container motion (max-width:370px){\n  .tabs button{padding:6px;font-size:12px}\n  .toolbar button{padding:5px 6px;min-width:28px}\n  .tabs svg{display:none}\n  .views,.group{gap:0}\n}\n.view3{width:100%;position:relative}\n.guide,.guide svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}\n.guide path{stroke:#061021bb;stroke-width:3px}\n.guide path+path{stroke:#c7dbf2;stroke-width:1.15px}\n.guide circle{stroke:#f3f7ff;stroke-width:1.3px}\n.guide span{position:absolute;transform:translateX(-50%);display:flex;align-items:center;gap:7px;border-radius:6px;border:1px solid #42536d;color:#f3f7ff;background:#0c1629ed;padding:4px 9px;white-space:nowrap;font-size:12px;line-height:16px;font-weight:550}\n.guide span:first-of-type{top:7px}\n.guide span:last-of-type{bottom:7px}\n.guide span:before{content:'';display:block;width:8px;height:8px;background:var(--mark);border-radius:50%}\n@container motion (max-width:720px){.hint{display:none}.labels{margin-left:auto}}\n@container motion (max-width:475px){.labels span{display:none}.guide span{font-size:11px;gap:5px;padding:3px 7px}}\n@container motion (max-width:320px){header{gap:1px;padding:5px 3px}.tabs button{padding:5px 4px}}\n.readout{font-size:12px;line-height:1.3;padding:9px 14px 10px;border-top:1px solid var(--hair);background:#111c30;color:#d0dcef}\n.readout .summary{display:flex;align-items:center;gap:5px;justify-content:space-between;font-weight:600;color:#edf3ff;flex-wrap:wrap}\n.summary b{font-variant-numeric:tabular-nums;color:#bdcbe2;font-size:11.5px;font-weight:500}\n.summary [data-hit=true]{color:#72f1ab}\n.summary [data-hit=false]{color:#ff90b0}\n.rails{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 10px;margin-top:5px;font-size:11.5px}\n.rails div{height:6px;border-radius:2px;background:#2b3c58;position:relative;grid-column:2}\n.rails div:nth-child(2){grid-row:1;color:#85a7ff}\n.rails div:nth-child(4){grid-row:2;color:#5ad9bf}\n.rails div:nth-child(6){grid-row:3;color:#ba9fff}\n.rails i{display:block;position:absolute;height:100%;background:currentColor;border-radius:2px}\n.rails aside{grid-column:2;grid-row:1/4;align-self:stretch;position:relative}\n.rails em,.rails strong{position:absolute;top:0;bottom:0}\n.rails em{background:#effaff3d;border:1px solid white;border-radius:2px}\n.rails strong{border-left:2px solid #ffca5c}\n.treeBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(132px,39%);padding-top:6px;align-items:center;gap:9px}\n.treeBody svg{width:100%;height:104px;stroke:none}\n.fork{text-align:center;font-size:11px;font-variant-numeric:tabular-nums}\n.parent{background:#263753;color:white;border:1px solid #bcd2ed;padding:3px 8px;border-radius:4px;display:inline-block;font-weight:600}\n.branches{display:grid;grid-template-columns:1fr 1fr;gap:6px;position:relative;padding-top:12px}\n.branches:before{content:'';position:absolute;top:0;left:50%;height:6px;border-left:1px solid #8597b7}\n.branches:after{content:'';position:absolute;top:6px;left:24%;right:24%;height:6px;border:1px solid #8597b7;border-bottom:none}\n.branches div{border:1px solid;border-radius:4px;padding:2px 0}\n.branches b{display:block}\n.saved{color:#c6adff;margin-top:5px}\n.outcome{padding:10px 0;color:#d9e9ff}\ndialog .illustrated canvas{height:clamp(165px,calc(95dvh - 333px),695px)}\n@container motion (max-width:490px){.readout{padding:8px;font-size:11px}.summary b{font-size:10.5px}.treeBody{gap:5px}.fork{font-size:10.5px}}\n.tiles{display:flex;align-items:center;justify-content:space-between;gap:5px;max-width:630px;margin:7px auto 0;font-size:11px;text-align:center}\n.tiles>div{flex:1;max-width:80px}\n.tile{position:relative;border:1px solid #54617d;border-radius:3px;margin-bottom:3px}\n.tile.chosen{border-color:#ffd06b;box-shadow:0 0 0 1px #ffd06b}\n.tile canvas,dialog .tile canvas,.both .tile canvas{width:100%;height:auto;aspect-ratio:1;image-rendering:pixelated;pointer-events:none}\n.tile i{display:block;position:absolute;width:12%;aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid white;box-shadow:0 0 0 1px #161d33;background:#ffc453}\n.pixelPanel,.depthPanel{display:flex;justify-content:center;align-items:center;gap:clamp(8px,3cqw,38px);font-variant-numeric:tabular-nums}\n.pixelPanel{text-align:center;font-size:11.5px}\n.pixelPanel canvas,.depthPanel canvas,dialog .pixelPanel canvas,dialog .depthPanel canvas,.both .pixelPanel canvas,.both .depthPanel canvas{width:100%;height:auto;image-rendering:pixelated;cursor:auto;background:#0a1223;pointer-events:none}\n.pixelPanel>div{width:clamp(72px,21cqw,111px)}\n.pixelPanel canvas{border:1px solid #475c80;margin-top:4px}\n.pixelPanel b{line-height:1.6;font-weight:550;white-space:pre-line}\n.depthPanel .map{position:relative;width:92px;border:1px solid #52668a;flex:none}\n.depthPanel i{position:absolute;transform:translate(-50%,-50%);width:9px;height:9px;border:2px solid #ffca5c;box-shadow:0 0 0 1px #142033;border-radius:50%}\n.depthPanel .steps{margin:7px 0}\n";
+const players=new Map(),errors=[],reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const clockText=v=>Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0');
+const variable=(v,s)=>typeof v==='function'?v(s):v;
+const art=geometry();
+function attach(d){
+  const spec=movies.get(d.id);
+  if(!spec||players.has(d.id)||d._dead)return;
+  const host=document.createElement('div');
+  host.className='motion-host';
+  if(!d.el.id)d.el.id='experiment-'+d.id;
+  const root=host.attachShadow({mode:'open'}),$=q=>root.querySelector(q);
+  const tab=(id,svg,title)=>'<button type="button" data-tab="'+id+'">'+icon(svg)+title+'</button>';
+  const btn=(name,svg,title)=>'<button type="button" class="'+name+'" title="'+title+'" aria-label="'+title+'">'+icon(svg)+'</button>';
+  root.innerHTML=`<style>${commonStyle}</style>
+    <header><div class="tabs">${tab('model','cube','3D')}${tab('diagram','diagram',tr('Diagram','Схема'))}${tab('both','split',tr('Compare','Сравнить'))}</div>
+    <span class="hint">${icon('turn')}${tr('Drag to rotate','Потяните, чтобы повернуть')}</span>
+    <button type="button" class="labels" aria-label="${tr('Labels','Подписи')}" title="${tr('Labels','Подписи')}">${icon('tag')}<span>${tr('Labels','Подписи')}</span></button>
+    ${btn('expand','expand',tr('Enlarge animation','Развернуть анимацию'))}</header>
+    <div class="panels">
+      <div class="film">
+        <div class="board"><div class="view3"><canvas tabindex="0" aria-label="${tr('Rotate with the arrow keys. Home restores the view.','Стрелки поворачивают модель. Home возвращает исходный вид.')}"></canvas>
+          <div class="guide"><svg aria-hidden="true">${'<g><path/><path/><circle r="3.6"/></g>'.repeat(2)}</svg><span></span><span></span></div>
+        </div></div>
+        <div class="toolbar">
+          <div class="views"><button type="button" data-view="0,0">${tr('Front','Спереди')}</button>
+          <button type="button" data-view="0,90">${tr('Top','Сверху')}</button>
+          <button type="button" data-view="-90,0">${tr('Side','Сбоку')}</button></div>
+          <div class="group">${btn('tool minus','minus',tr('Zoom out','Отдалить'))}${btn('tool plus','plus',tr('Zoom in','Приблизить'))}${btn('tool home','home',tr('Reset view','Исходный вид'))}</div>
+        </div>
+        <div class="transport">
+          ${btn('play','play',tr('Play','Пуск'))}${btn('restart','restart',tr('Replay sequence','Повторить с начала'))}
+          <input type="range" min="0" max="1000" value="0" aria-label="${tr('Animation timeline','Время анимации')}"><span class="time"></span>
+        </div>
+        <div class="note"></div>
+      </div>
+      <div class="graph"><slot name="graph"></slot></div>
+    </div>
+    <dialog>${btn('exit','close',tr('Close','Закрыть'))}</dialog>`;
+  const graph=document.createElement('div');
+  graph.slot='graph';
+  d.el.insertBefore(host,d.stage);
+  graph.append(d.stage,d._note);host.appendChild(graph);
+  const film=$('.film'),panels=$('.panels'),canvas=$('canvas'),note=$('.note'),timeline=$('input'),time=$('.time'),dialog=$('dialog');
+  const controls=[...d.controls.values()],stepper=controls.find(c=>spec.drive?c.id===spec.drive:c.kind==='stepper');
+  let state={},follow=true,silent=false,manual=false,mode='',seen=false,raf=0,progress=0,prevTime=0;
+  let running=!reduced.matches,drag=null,dirty=true,zoom=1,lastKey,preferred,version=0;
+  const e={prev:null,change:'',version:0,tr,angle:[],cut:true,manualStep:false};
+  const labels=[],toggle=$('.labels'),guide=$('.guide');
+  const leaders=[...guide.querySelectorAll('g')].map((group,i)=>({
+    group,tag:guide.querySelectorAll('span')[i],dot:group.querySelector('circle'),paths:group.querySelectorAll('path')
+  }));
+  e.label=(point,color,en,ru)=>labels.push([point,color,tr(en,ru)]);
+  toggle.setAttribute('aria-pressed','true');
+  toggle.onclick=()=>{
+    guide.hidden=!guide.hidden;
+    toggle.setAttribute('aria-pressed',String(!guide.hidden));
+    wake();
+  };
+  function annotate({ca,sa,cb,sb,scale,center},w,h){
+    if(guide.hidden)return;
+    for(const [i,{tag,group,dot,paths}] of leaders.entries()){
+      const item=labels[i];
+      let px,py;
+      if(item){
+        const [x,y,z]=sub(item[0],center);
+        px=w*(.5+scale*(ca*x+sa*z)/canvas.width);
+        py=h*(.5-scale*(cb*y-sb*(ca*z-sa*x))/canvas.height);
+      }
+      const show=px>=0&&px<=w&&py>=0&&py<=h;
+      if(show===tag.hidden){
+        tag.hidden=!show;
+        group.style.display=show?'':'none';
+      }
+      if(!show)continue;
+      const [,color,text]=item;
+      if(tag.textContent!==text)tag.textContent=text;
+      const ink='#'+color.toString(16).padStart(6,'0');
+      if(tag.style.getPropertyValue('--mark')!==ink){
+        tag.style.setProperty('--mark',ink);dot.setAttribute('fill',ink);
+      }
+      const inset=min(w*.43,101),x=max(inset,min(w-inset-(dialog.open&&!i?36:0),px*.57+w*(i?.32:.11)));
+      tag.style.left=x.toFixed(1)+'px';
+      const points='M'+x.toFixed(1)+' '+(i?h-26:26)+'V'+(i?h-36:36)+'L'+px.toFixed(1)+' '+py.toFixed(1);
+      for(const p of paths)p.setAttribute('d',points);
+      dot.setAttribute('cx',px.toFixed(1));dot.setAttribute('cy',py.toFixed(1));
+    }
+  }
+  if(spec.instrument)spec.instrument(film,e,tr);
+  const clicks=Object.create(null);
+  let button='';
+  function read(){
+    const s={button,clicks:{...clicks}};
+    for(const c of controls)s[c.id]=c.value;
+    return s;
+  }
+  state=read();
+  state.live={};
+  function home(){
+    preferred=spec.autoAngle?.(state)||spec.view||[-32,22];
+    e.angle=[...preferred];manual=false;zoom=1;
+    updateView();
+  }
+  function updateView(){
+    for(const b of root.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',String(e.angle.join(',')===b.dataset.view));
+    $('.minus').disabled=zoom<=.65;$('.plus').disabled=zoom>=2.35;
+    wake();
+  }
+  function changeView(a,b){
+    e.angle=[a,max(-90,min(90,b))];manual=true;updateView();
+  }
+  function play(on){
+    running=!!on;if(running)e.seeking=false;d.motionPaused=!running&&mode!=='diagram';
+    const b=$('.play');
+    b.innerHTML=icon(on?'pause':'play');
+    b.title=on?tr('Pause','Пауза'):tr('Play','Пуск');
+    b.setAttribute('aria-label',b.title);
+    prevTime=0;
+    if(on)d.invalidate();
+    wake();
+  }
+  function layout(next){
+    mode=next;
+    panels.className='panels '+mode;
+    for(const b of root.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',String(b.dataset.tab===mode));
+    graph.inert=mode==='model';
+    $('.hint').hidden=mode==='diagram';
+    toggle.hidden=$('.expand').hidden=mode==='diagram';
+    d.motionPaused=!running&&mode!=='diagram';
+    prevTime=0;d.invalidate();wake();
+  }
+  function changed(id,byKey=false){
+    e.prev=state;e.change=id;e.version=++version;
+    const next=read();
+    next.live=state.live;
+    state=next;
+    if(!byKey)lastKey=undefined;
+    if(id===stepper?.id){follow=false;e.manualStep=true}
+    if(spec.resume?.includes(id)){follow=true;e.manualStep=false}
+    if(!manual&&spec.autoAngle)home();
+    const restart=spec.restart!==false&&(typeof spec.restart!=='function'||spec.restart(id,state,e.prev));
+    if(!restart){wake();return}
+    progress=0;
+    if(!reduced.matches)play(true);else{progress=spec.thumb??.65;wake()}
+  }
+  for(const c of controls)c.onChange(()=>{
+    if(silent)return;
+    if(c.kind==='button'){button=c.id;clicks[button]=(clicks[button]||0)+1}
+    changed(c.id);
+  });
+  function wake(){
+    dirty=true;
+    if(!raf&&(seen||dialog.open)&&!document.hidden&&mode!=='diagram')raf=requestAnimationFrame(tick);
+  }
+  function cycleLength(){
+    const length=variable(spec.duration,state)||8;
+    return e.manualStep&&stepper.kind==='stepper'&&typeof spec.duration==='number'?min(4,length):length;
+  }
+  function tick(now){
+    raf=0;
+    if((!seen&&!dialog.open)||document.hidden||mode==='diagram')return;
+    const elapsed=prevTime?now-prevTime:0;
+    if(dirty||!prevTime||elapsed>=(renderer===null?30:14)){
+      if(running&&prevTime)progress+=min(elapsed,100)/1000/cycleLength();
+      if(progress>1)progress%=1;
+      prevTime=now;
+      dirty=false;
+      try{draw()}catch(err){
+        console.error('3D animation failed',d.id,err);
+        errors.push({id:d.id,error:String(err)});layout('diagram');return;
+      }
+    }
+    if(running&&!raf)raf=requestAnimationFrame(tick);
+  }
+  function draw(){
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    if(!w||!h)return;
+    const live=d.motion?.()||{};
+    if(live.key!==undefined&&lastKey!==undefined&&!Object.is(lastKey,live.key))changed('live',true);
+    lastKey=live.key;
+    state.live=live;
+    if(follow&&stepper&&spec.track){
+      const k=spec.track(state,progress,e);
+      if(Number.isInteger(k)&&k!==stepper.value){
+        silent=true;
+        try{stepper.set(k)}finally{silent=false}
+        state[stepper.id]=stepper.value;
+        if(d.motion)state.live=d.motion();
+      }
+    }
+    art.clear();labels.length=0;
+    const copy=spec.draw(art,state,progress,e);
+    if(d.motionSync)d.motionSync(state,progress);
+    const frame=art.frame();
+    const size=variable(spec.size,state),center=variable(spec.center,state)||O;
+    const cam=paint(canvas,frame,e.angle,size,center,zoom,running||drag,guide.hidden?0:44);
+    annotate(cam,w,h);
+    const sentence=Array.isArray(copy)?tr(...copy):copy;
+    if(sentence!==note.textContent)note.textContent=sentence||'';
+    timeline.value=round(progress*1000);
+    timeline.style.setProperty('--progress',(progress*100).toFixed(2)+'%');
+    const duration=cycleLength();
+    const now=clockText(duration*progress)+' / '+clockText(duration);
+    if(time.textContent!==now){time.textContent=now;timeline.setAttribute('aria-valuetext',now)}
+    api.frames++;api.triangles=frame.faces.length/4;
+  }
+  function seek(t){progress=sat(t);e.seeking=true;play(false)}
+  $('.play').onclick=()=>{if(progress>=1)progress=0;play(!running)};
+  $('.restart').onclick=()=>{
+    if(stepper){follow=true;e.manualStep=false;e.change='';e.prev=null;e.version=++version}
+    progress=0;play(true);
+  };
+  timeline.oninput=()=>seek(+timeline.value/1000);
+  root.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{automatic=false;layout(b.dataset.tab)});
+  root.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>changeView(...b.dataset.view.split(',').map(Number)));
+  $('.home').onclick=home;
+  function resize(k){zoom=max(.65,min(2.35,zoom*k));updateView()}
+  $('.plus').onclick=()=>resize(1.22);$('.minus').onclick=()=>resize(1/1.22);
+  if(spec.cutaway){
+    const cut=document.createElement('button');
+    cut.type='button';cut.className='cut';cut.textContent=tr('Cut','Разрез');cut.setAttribute('aria-pressed','true');
+    cut.onclick=()=>{e.cut=!e.cut;cut.setAttribute('aria-pressed',String(e.cut));wake()};
+    $('.views').appendChild(cut);
+  }
+  canvas.onpointerdown=ev=>{
+    if(drag||ev.button!==0)return;
+    drag=[ev.clientX,ev.clientY,...e.angle,ev.pointerId];canvas.setPointerCapture(ev.pointerId);
+  };
+  canvas.onpointermove=ev=>{
+    if(drag&&drag[4]===ev.pointerId)changeView(drag[2]+.48*(ev.clientX-drag[0]),drag[3]+.43*(ev.clientY-drag[1]));
+  };
+  canvas.onlostpointercapture=()=>{drag=null;wake()};
+  canvas.ondblclick=home;
+  canvas.onkeydown=ev=>{
+    const delta={ArrowRight:[10,0],ArrowLeft:[-10,0],ArrowDown:[0,-10],ArrowUp:[0,10]}[ev.key];
+    if(delta)changeView(e.angle[0]+delta[0],e.angle[1]+delta[1]);
+    else if(ev.key==='Home')home();
+    else if(ev.key===' ')play(!running);
+    else if(ev.key==='+'||ev.key==='=')resize(1.22);
+    else if(ev.key==='-')resize(1/1.22);
+    else return;
+    ev.preventDefault();
+  };
+  $('.expand').onclick=()=>{
+    if(window.motionEnlarge)window.motionEnlarge(true);
+    dialog.appendChild(film);dialog.showModal();prevTime=0;wake();
+  };
+  $('.exit').onclick=()=>dialog.close();
+  dialog.onclose=()=>{
+    panels.prepend(film);if(window.motionEnlarge)window.motionEnlarge(false);
+    $('.expand').focus({preventScroll:true});prevTime=0;wake();
+  };
+  const api={id:d.id,host,canvas,frames:0,triangles:0,seek,play,layout,home,draw,get state(){return state},get running(){return running},get progress(){return progress},get mode(){return mode},spec};
+  players.set(d.id,api);
+  if(reduced.matches)progress=spec.thumb??.65;
+  let automatic=true;
+  const initialLayout=()=>layout(host.clientWidth>=745?'both':'model');
+  initialLayout();home();play(running);
+  new ResizeObserver(()=>{if(automatic&&mode!==(host.clientWidth>=745?'both':'model'))initialLayout()}).observe(host);
+  new ResizeObserver(wake).observe(canvas);
+  new IntersectionObserver(entries=>{
+    seen=entries.at(-1).isIntersecting;prevTime=0;
+    if(seen)wake();
+    else if(!dialog.open){canvas.width=0;canvas.height=0}
+  },{threshold:0}).observe(host);
+  document.addEventListener('visibilitychange',()=>{prevTime=0;wake()});
+  if(d.motion){
+    const inspect=()=>{if(!running)wake()};
+    for(const name of ['click','pointerup','pointermove'])graph.addEventListener(name,inspect);
+  }
+}
+window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get hardware(){return !!renderer}};
+
 })();
 
 </script>
@@ -5398,6 +6330,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     const apps = d.select({id:'apps', value:'both', options:images});
     const gap = d.slider({id:'separation', label:tr('Separate layers','Раздвинуть слои'), role:'shop',
       min:0, max:100, step:1, value:82, format:x=>x+'%'});
+    const distinct = d.toggle({id:'different',value:false,label:tr('Different Debian build for blog','Другая сборка Debian для blog')});
     const stage = d.dom();
     const art = document.createElement('div');
     art.className='assembly';
@@ -5447,8 +6380,10 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     };
     d.update(()=>{
       const selected=apps.value==='both'?['shop','blog']:[apps.value];
-      const ids=new Set(selected.flatMap(app=>kit.IMAGES[app]));
-      const mb=[...ids].reduce((sum,key)=>sum+kit.LAYERS[key].size,0);
+      const keys = app => kit.IMAGES[app].map(id => id==='debian' && app==='blog' && distinct.value ? 'debianB' : id);
+      const ids=new Set(selected.flatMap(keys));
+      const mb=[...ids].reduce((sum,key)=>sum+kit.LAYERS[key==='debianB'?'debian':key].size,0);
+      const split = distinct.value && selected.length===2;
       const libraries=tr('Libraries','Библиотеки');
       const y=422, rise=57+gap.value*.44;
       const decks=selected.map((app,i)=>{
@@ -5459,17 +6394,20 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
           ${roof(x,y-3*rise,app)}
         </g>`;
       }).join('');
-      const desc=selected.map(k=>kit.IMAGES[k].map(id=>kit.LAYERS[id].name).join(', ')).join('. ');
+      const desc=selected.map(k=>keys(k).map(id=>id==='debianB'?'Debian B':kit.LAYERS[id].name).join(', ')).join('. ');
+      const foundation=split ? plate(46,y,242,'debian','Debian A')+plate(311,y,242,'debian','Debian B')
+        : plate(23,y,551,'debian',distinct.value ? 'Debian '+(apps.value==='shop'?'A':'B') : tr('Debian files','Файлы Debian'));
       art.innerHTML=`<svg viewBox="0 0 653 512" role="img" aria-label="${desc}">
         <defs>${['shop','blog','base'].map(k=>`<linearGradient id="${k}edge" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="var(--role-${k})"/><stop offset="1" stop-color="color-mix(in srgb,var(--role-${k}) 44%,var(--ink))"/></linearGradient>`).join('')}</defs>
         <g fill="none" stroke="var(--axis)" stroke-width="1.5">
         <path d="M6 422h615M6 476h615M46 487V45M553 487V45" opacity=".5" stroke-dasharray="6 7"/>
         <path d="M16 476h-8v-54h8M600 30h22M611 19v22M8 30h22M19 19v22"/></g>
-        ${plate(23,y,551,'debian',tr('Debian files','Файлы Debian'))}
+        ${foundation}
         ${decks}
       </svg>`;
       d.note(kit.mb(mb)+tr(' on disk. ',' на диске. ')+(selected.length===2 ?
-        tr('Both images use the same 80 MB of Debian files.','Оба образа используют одни и те же 80 МБ файлов Debian.') :
+        split ? tr('Two different layers, each 80 MB. Both must be stored.','Два разных слоя по 80 МБ. Хранить придётся оба.') :
+        tr('The blog adds 71 MB. Its 80 MB Debian layer is already here.','Блог добавляет 71 МБ. Его слой Debian в 80 МБ уже есть на диске.') :
         tr('Add the other image. How much more will it cost?','Добавьте второй образ. Сколько места понадобится ещё?')));
     });
   });
@@ -11132,8 +12070,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       const V = view();
       let t;
       if (!V.mapped) {
-        t = tr('User ' + V.u + ' is past the map\'s 65536 IDs: it has no number outside, so no process inside can become it. The other way round, an outside owner with no number inside shows there as 65534, nobody.',
-          'Пользователь ' + V.u + ' за пределами 65536 ID карты: снаружи у него нет номера, и ни один процесс внутри не может им стать. И наоборот: владелец снаружи без номера внутри виден там как 65534, nobody.');
+        t = tr('Only IDs 0 through 65535 have a match on the host. User ' + V.u + ' falls outside that range, so a process in the container can’t switch to that ID. If a file on the host has an owner with no matching ID inside, the container shows 65534 (nobody).',
+          'Только номерам от 0 до 65535 соответствуют пользователи на хосте. Номер ' + V.u + ' вне этого диапазона, поэтому процесс в контейнере не может его взять. Если у владельца файла на хосте нет номера внутри контейнера, там вместо него виден номер 65534 (nobody).');
       } else if (V.root) {
         t = tr('Map 0 0 65536: user 0 inside is user 0 outside, the host\'s real root, and the write to the host\'s /etc/passwd goes through.', 'Карта 0 0 65536: пользователь 0 внутри — это пользователь 0 снаружи, настоящий root хоста, и запись в /etc/passwd хоста проходит.');
       } else {
@@ -16222,6 +17160,13 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     let cur = asPath(sel.value), t0 = 0, clock = 0;
     const STEP = 0.32, FIRST = 0.25, REST = 2.8;
     const go = (p) => { if (p !== cur) { cur = p; t0 = clock; note(); } };
+    d.motion = () => ({ key: cur, cur, layers, visits: lookup(layers, cur) });
+    d.motionSync = ({ lookupDepth, live }) => {
+      const tt = lookupDepth >= live.visits.length ? FIRST + (live.visits.length - 1) * STEP + 0.11 :
+        lookupDepth < 1 ? FIRST * lookupDepth : FIRST + (lookupDepth - 1) * STEP;
+      t0 = clock - tt;
+      if (d.motionPaused) d.invalidate();
+    };
     sel.onChange((v) => go(asPath(v)));
 
     function note() {
@@ -16651,6 +17596,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     let layers = freshLayers();
     let last = 'start', hot = null;
     const rw = () => layers[0].entries;
+    d.motion = () => ({ layers, last, opaque: !!rw().get(DIR)?.opaque, top: rw().get(PRICES)?.type });
     const lowerHas = (p) => !opaqueOver(layers[0], p) && layers.slice(1).some((Ly) => Ly.entries.has(p));
 
     d.button({ id: 'delete', label: tr('Delete prices.csv', 'Удалить prices.csv') }, () => {
@@ -17334,11 +18280,11 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   Explainer.demo('build-steps', (d) => {
     const CAP = [
       tr('shop\'s Dockerfile: four lines. Nothing is built yet.', 'Dockerfile программы shop: четыре строки. Ничего ещё не собрано.'),
-      tr('FROM python:3-slim: the base image\'s layers arrive. It has four; I draw them as two, Debian files and Python 3.', 'FROM python:3-slim: прибывают слои базового образа. Их четыре; я рисую два: файлы Debian и Python 3.'),
-      tr('RUN pip install flask gunicorn: a container starts on the two layers so far, and the command writes the libraries into its writable layer.', 'RUN pip install flask gunicorn: на двух уже готовых слоях запускается контейнер, и команда пишет библиотеки в его слой для записи.'),
-      tr('The builder commits the writable layer: it becomes the read-only layer shop\'s libraries, 40 MB. The container is removed.', 'Сборщик делает commit слоя для записи: он становится слоем только для чтения «библиотеки shop», 40 МБ. Контейнер удаляется.'),
-      tr('COPY . /srv/shop/: the files of the directory on the laptop go into a new layer, shop\'s code, 2 MB.', 'COPY . /srv/shop/: файлы каталога на ноутбуке ложатся в новый слой «код shop», 2 МБ.'),
-      tr('CMD: no file changes, so no layer; the command is written into the config. Four lines, four layers, but not one each: FROM brought two, CMD none. 172 MB.', 'CMD: файлы не меняются, поэтому слоя нет; команда записывается в конфигурацию. Четыре строки и четыре слоя, но не по одному на строку: FROM принёс два, CMD ни одного. 172 МБ.'),
+      tr('FROM python:3-slim starts with the layers of the base image. We’ve grouped its four layers into two in this drawing, one for Debian and one for Python 3.', 'FROM python:3-slim берёт готовые слои из базового образа. На рисунке мы объединили его четыре слоя в два. В одном лежат файлы Debian, в другом Python 3.'),
+      tr('RUN pip install flask gunicorn starts a temporary container. The installer saves the libraries in its writable layer.', 'По инструкции RUN pip install flask gunicorn сборщик запускает временный контейнер. Установщик записывает библиотеки в его верхний слой.'),
+      tr('The builder saves those 40 MB of libraries as a new read-only layer and removes the temporary container.', 'Сборщик сохраняет 40 МБ библиотек в новом слое, доступном только для чтения, и удаляет временный контейнер.'),
+      tr('COPY . /srv/shop/ puts the code from the laptop into a new layer. That adds 2 MB.', 'COPY . /srv/shop/ копирует код с ноутбука в новый слой. Это ещё 2 МБ.'),
+      tr('CMD saves the startup command in the image settings. It changes no files, so it adds no layer. Of the four layers shown, two came from FROM, one from RUN and one from COPY. Together they take up 172 MB.', 'CMD сохраняет команду запуска в настройках образа. Файлы не меняются, поэтому нового слоя нет. Из четырёх слоёв на рисунке два взяты из базового образа по инструкции FROM, ещё по одному добавили RUN и COPY. Всего 172 МБ.'),
     ];
     const step = d.stepper({ id: 'step', count: 6, value: 0, caption: (i) => CAP[i] });
     const SLOT = ['debian', 'py3', 'shoplib', 'shopcode'];
@@ -17498,46 +18444,65 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     const changed = d.select({ id: 'changed', label: tr('What changed', 'Что изменилось'), value: 'code', options: [
       { value: 'nothing', label: tr('nothing', 'ничего') },
       { value: 'code', label: tr('a line of code', 'строка кода') },
-      { value: 'libs', label: tr('the libraries', 'библиотеки') },
+      { value: 'libs', label: tr('the install command', 'команда установки') },
+      { value: 'published', label: tr('new release online', 'вышла новая версия') },
       { value: 'base', label: tr('the base image', 'базовый образ') },
     ] });
-    const order = d.select({ id: 'order', label: tr('Order of the file', 'Порядок в файле'), value: 'libs-first', options: [
+    const order = d.select({ id: 'order', label: tr('Instruction order', 'Порядок команд'), value: 'libs-first', options: [
       { value: 'libs-first', label: tr('libraries, then code', 'библиотеки, потом код') },
       { value: 'code-first', label: tr('code, then libraries', 'код, потом библиотеки') },
     ] });
     const FROM = { text: 'FROM python:3-slim', t: 10.4, role: 'base', inputs: ['base'] };
     const CMD = { text: 'CMD ' + SHOP_CMD, t: 0, role: 'ink-2', inputs: [] };
-    // In the code-first order the list of libraries is requirements.txt, one of the files COPY copies.
+    const install = { text: 'RUN pip install flask gunicorn', t:60, role:'shop', inputs:['libs'] };
+    const copy = { text: 'COPY . /srv/shop/', t:1, role:'shop', inputs:['code'] };
     const STEPS = {
-      'libs-first': [FROM, { text: 'RUN pip install flask gunicorn', t: 60, role: 'shop', inputs: ['libs'] }, { text: 'COPY . /srv/shop/', t: 1, role: 'shop', inputs: ['code'] }, CMD],
-      'code-first': [FROM, { text: 'COPY . /srv/shop/', t: 1, role: 'shop', inputs: ['code', 'libs'] }, { text: 'RUN pip install -r /srv/shop/requirements.txt', t: 60, role: 'shop', inputs: [] }, CMD],
+      'libs-first': [FROM, install, copy, CMD],
+      'code-first': [FROM, copy, install, CMD],
     };
+    const rebuild = d.toggle({id:'rebuild',value:false,label:tr('Run the install again','Повторить установку')});
     function verdicts() {
       let missed = false;
-      return STEPS[order.value].map((s) => {
-        const own = s.inputs.includes(changed.value);
+      return STEPS[order.value].map(s => {
+        const own = s.inputs.includes(changed.value) || (s === install && rebuild.value);
         const runs = missed || own;
-        if (runs) missed = true;
+        missed = runs;
         return { s, own, runs };
       });
     }
-    const NOTE = {
-      nothing: () => tr('Nothing changed: every step is found in the cache, and the build takes no time.', 'Ничего не изменилось: каждый шаг найден в кэше, и сборка не занимает времени.'),
-      'code/libs-first': () => tr('A line of shop\'s code changed. COPY compares the files it copies, finds a difference and runs again. The installation above it is reused: its own text is the same.', 'Изменилась строка кода shop. COPY сравнивает копируемые файлы, находит разницу и выполняется заново. Установка выше берётся из кэша: её собственный текст тот же.'),
-      'code/code-first': () => tr('A line of shop\'s code changed. COPY runs again, and so does everything after it: the installation, 60 s, though no library changed.', 'Изменилась строка кода shop. COPY выполняется заново, а с ним и всё, что после: установка, 60 с, хотя ни одна библиотека не менялась.'),
-      'libs/libs-first': () => tr('The list of libraries is in the RUN line, so that line\'s text changed: it runs again, and so does COPY after it.', 'Список библиотек записан в строке RUN, поэтому изменился её текст: она выполняется заново, а за ней и COPY.'),
-      'libs/code-first': () => tr('The list of libraries is requirements.txt, one of the files COPY copies: COPY runs again, and the installation after it.', 'Список библиотек — это requirements.txt, один из файлов, которые копирует COPY: COPY выполняется заново, а за ним и установка.'),
-      base: () => tr('A new base image: FROM fetches it, and every step after it runs again.', 'Новый базовый образ: FROM скачивает его, и каждый шаг после него выполняется заново.'),
-    };
     const refresh = () => {
-      const c = changed.value;
-      d.note((NOTE[c] || NOTE[c + '/' + order.value])());
+      const V = verdicts(), installs = V.find(v=>v.s===install).runs;
+      const published = changed.value==='published';
+      const version = published && installs ? 'B' : 'A';
+      const available = published ? 'B' : 'A';
+      let text;
+      if (published) {
+        text = installs
+          ? tr('The installer checks for releases and gets B.','Установщик проверяет доступные версии и получает B.')
+          : tr('Both inputs to RUN are unchanged. Docker reuses the result without asking the package server.','Оба входа RUN прежние. Docker берёт результат из кэша, не обращаясь к серверу пакетов.');
+      } else if (changed.value==='base') {
+        text=tr('The base changed. Every instruction now starts from a different filesystem.','Изменился базовый образ. Теперь у каждой команды другая исходная файловая система.');
+      } else if (changed.value==='libs') {
+        text=tr('The install command now includes requests. All later steps run again.','В команду установки добавили requests. Все последующие шаги выполняются заново.');
+      } else if (rebuild.value) {
+        text=tr('Forcing the installation also repeats the steps that follow it.','Повторная установка влечёт за собой повтор всех следующих шагов.');
+      } else if (changed.value==='code') {
+        text=installs ? tr('COPY changed the files that RUN starts from. The same install command now costs another 60 s.',
+          'COPY изменила файлы, с которыми начинает работу RUN. Та же команда установки снова занимает 60 с.')
+          : tr('COPY sees a changed file. RUN comes first, so its inputs are unchanged and the installation is reused.',
+          'COPY обнаружила изменение файла. RUN стоит раньше, её исходные данные прежние. Результат установки берётся из кэша.');
+      } else {
+        text=tr('Every step is cached. We ignore the time it takes to check the cache.','Все шаги есть в кэше. Время на проверку кэша здесь не учитываем.');
+      }
+      d.note((published ? tr('Online '+available+' · In image '+version+'. ','На сервере '+available+' · В образе '+version+'. ') : '') + text);
     };
     changed.onChange(refresh);
     order.onChange(refresh);
+    rebuild.onChange(refresh);
     refresh();
 
-    const ALL = STEPS['libs-first'].concat(STEPS['code-first']);
+    const display = s => s===install && changed.value==='libs' ? s.text+' requests' : s.text;
+    const ALL = STEPS['libs-first'].concat([{text:install.text+' requests'}]);
     function layout(g) {
       const narrow = kit.narrow(d);
       const A = areaOf(d);
@@ -17552,7 +18517,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       const lineH = size + 5;
       const bigSize = narrow ? 20 : 28;
       const totalH = bigSize + 12;
-      const rowsFor = (s) => (one ? 1 : kit.wrap(g, d, s.text, W - 2 * pad - 8, size, 400, true).length);
+      const rowsFor = (s) => (one ? 1 : kit.wrap(g, d, display(s), W - 2 * pad - 8, size, 400, true).length);
       // Laid out for the order whose lines take the most rows, so the panel never changes height.
       const maxRows = Math.max(...Object.values(STEPS).map((list) => list.reduce((a, s) => a + rowsFor(s), 0)));
       const subH = one ? 0 : 24;
@@ -17578,7 +18543,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       const barW = P.x + P.w - L.pad - L.timeW - barX;
       let y = P.y + 24 + 10;
       V.forEach((v) => {
-        const lines = L.one ? [v.s.text] : kit.wrap(g, d, v.s.text, P.w - 2 * L.pad - 8, L.size, 400, true);
+        const lines = L.one ? [display(v.s)] : kit.wrap(g, d, display(v.s), P.w - 2 * L.pad - 8, L.size, 400, true);
         const textH = L.one ? L.rowH : lines.length * L.lineH;
         // the changed step's band covers its text and, on two rows, its verdict
         const bandH = L.one ? textH : textH + L.subH;
@@ -17599,8 +18564,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       const sum = V.reduce((a, v) => a + (v.runs ? v.s.t : 0), 0);
       const word = tr('this build', 'эта сборка');
       if (L.inTitle) {
-        const vw = kit.label(g, d, secs(sum), P.x + P.w - 10, P.y + 12, { size: 16, weight: 600, color: 'ink', align: 'right' });
-        kit.label(g, d, word, P.x + P.w - 10 - vw - 8, P.y + 12, { size: 12, color: 'ink-2', align: 'right' });
+        const vw = kit.label(g, d, secs(sum), P.x + P.w - 42, P.y + 12, { size: 16, weight: 600, color: 'ink', align: 'right' });
+        kit.label(g, d, word, P.x + P.w - 42 - vw - 8, P.y + 12, { size: 12, color: 'ink-2', align: 'right' });
         return;
       }
       const ww = kit.label(g, d, word, P.x + 2, L.totalY, { size: 13, color: 'ink-2' });
@@ -20691,7 +21656,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
 
   // Rows of db's table: the demo's own toy data, printed as the database stores it.
   const ITEMS = ['mug', 'teapot', 'kettle', 'cup', 'jug', 'tray', 'bowl', 'plate', 'vase', 'spoon', 'lamp', 'clock'];
-  const orderText = (n) => String(n).padEnd(3) + ' ' + ITEMS[(n - 1) % ITEMS.length];
+  const orderText = (n) => String(n).padEnd(3) + ' ' + (n===104 ? 'book' : ITEMS[(n - 1) % ITEMS.length]);
   const ordersWord = (n) => kit.count(n, ['order', 'orders'], ['заказ', 'заказа', 'заказов']);
   const CONTAINER = () => tr('container', 'контейнер');
   const TABLE = () => tr('orders table', 'таблица orders');
@@ -20759,7 +21724,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
     const TRAVEL = 0.5, HOT = 0.8, OUT = 0.7, IN0 = 0.9, IN1 = 1.6, STOP = 0.35, BACK = 1.1;
     let st;
     function fresh() {
-      st = { t: 0, orders: [], next: 1, lost: 0, gone: [], rmAt: -99, restartAt: -99, acted: false, last: 'start' };
+      st = { t: 0, orders: [], next: 103, lost: 0, gone: [], rmAt: -99, restartAt: -99, acted: false, last: 'start' };
       for (const at of [-9, -9, 1.2, 2.6]) st.orders.push({ n: st.next++, at, auto: at > 0 });
     }
     fresh();
@@ -21191,7 +22156,7 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   // option). The images db:1 and db:2 and the backup program are the demo's.
 
   Explainer.demo('vol-swap', (d) => {
-    const ROWS = [1, 2, 3, 4, 5];
+    const ROWS = [103, 104, 105, 106, 107];
     // the upgrade, in seconds after the press
     const U = { unplug: 0.5, out0: 0.2, out1: 0.9, in0: 1.3, in1: 2.0, plug: 2.4, found: 3.2 };
     const B = { in1: 0.6, plug: 1.0 };
@@ -21217,9 +22182,12 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
       if (st.last === 'again') return tr('Already on db:2. Start again to watch the upgrade once more.', 'Уже db:2. Нажмите «Сначала», чтобы посмотреть обновление ещё раз.');
       if (st.last === 'second-again') return tr('The backup container is already attached.', 'Контейнер для резервной копии уже подключён.');
       if (st.last === 'second') return tr('A backup program in a container of its own mounts the same volume read-only (-v dbdata:/var/lib/db:ro): it reads the orders and cannot change them.', 'Программа резервного копирования в своём контейнере монтирует тот же том только для чтения (-v dbdata:/var/lib/db:ro): она читает заказы и не может их изменить.');
-      if (u >= 0 && u < U.in0) return tr('docker rm: the container and its writable layer are deleted. The volume is attached to nothing for a moment, and keeps its ' + ordersWord(5) + '.', 'docker rm: контейнер и его слой для записи удалены. Том на миг ни к чему не подключён, и в нём по-прежнему ' + ordersWord(5) + '.');
-      if (u >= U.in0) return tr('docker run -v dbdata:/var/lib/db db:2: a new container from the newer image, on the same volume. The ' + ordersWord(5) + ' are waiting for it.', 'docker run -v dbdata:/var/lib/db db:2: новый контейнер из нового образа, на том же томе. Его ждут те же ' + ordersWord(5) + '.');
-      return tr('db, from the image db:1, keeps its orders in the volume dbdata, mounted at /var/lib/db. Its writable layer stays empty.', 'db из образа db:1 хранит заказы в томе dbdata, смонтированном в /var/lib/db. Его слой для записи остаётся пустым.');
+      if (u >= 0 && u < U.in0) return tr('Removing the old container discards its private layer. The five rows stay on dbdata.',
+        'Вместе со старым контейнером исчезает его собственный слой. Все пять строк остаются в dbdata.');
+      if (u >= U.in0 && u < U.plug) return tr('The replacement uses db:2. It still needs a connection to dbdata.', 'Новый контейнер использует db:2. Осталось подключить dbdata.');
+      if (u >= U.plug && u < U.found) return tr('dbdata is mounted. The new process opens the order file.', 'Том dbdata подключён. Новый процесс открывает файл заказов.');
+      if (u >= U.found) return tr('The new db reads the same five rows. Order 104 is still a book.', 'Новый db прочитал те же пять строк. В заказе 104 по-прежнему книга.');
+      return tr('Find 104 in dbdata. The volume is mounted at /var/lib/db, so the private layer has no copy.', 'Найдите заказ 104 в томе dbdata. Том подключён к /var/lib/db, поэтому в слое контейнера копии нет.');
     }
     d.animate((dt) => {
       st.t += dt;
@@ -23400,8 +24368,8 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
         return tr('The daemon is back, alone: its three containers were stopped with it and stay stopped.', 'Демон вернулся один: три его контейнера остановились вместе с ним и так и остались.');
       }
       if (st.at == null) return tr('Today: each container\'s parent is a shim of its own, and the daemon runs beside them. This needs the daemon\'s live-restore setting, which is off unless you switch it on.', 'Сегодня: родитель каждого контейнера — его собственный шим, а демон работает рядом. Для этого нужна настройка демона live-restore, которая выключена, пока её не включить.');
-      if (down()) return tr('The daemon is down; the shims, and the containers under them, do not notice.', 'Демон остановлен; шимы и контейнеры под ними этого не замечают.');
-      return tr('The daemon is back from a fresh start; shop, blog and db ran on throughout. (With live-restore switched on; it is off by default.)', 'Демон вернулся и начал с нуля; shop, blog и db всё это время работали. (С включённой настройкой live-restore; по умолчанию она выключена.)');
+      if (down()) return tr('The daemon has stopped. We enabled live-restore, so the shims and their containers keep running.', 'Демон остановлен. Мы включили live-restore, поэтому шимы и их контейнеры продолжают работать.');
+      return tr('The daemon has restarted. With live-restore enabled, shop, blog and db kept running the whole time. Docker leaves this setting off by default.', 'Демон снова запущен. Благодаря настройке live-restore контейнеры shop, blog и db работали без перерыва. По умолчанию эта настройка выключена.');
     }
 
     d.animate((dt) => {
@@ -28870,34 +29838,46 @@ figure.demo { margin: 2.6rem calc(50% - min(430px, 50vw - 16px)); }
   'use strict';
   const { tr }=Explainer;
   Explainer.demo('order-survival',d=>{
-    const volume=d.toggle({id:'volume',value:false,role:'base',label:tr('Use a named volume','Подключить именованный том')});
+    const volume=d.toggle({id:'volume',value:false,role:'base',label:tr('Start A with dbdata','Том dbdata для A')});
     const step=d.stepper({id:'step',count:5,value:1});
+    const fresh=d.toggle({id:'fresh',value:false,label:tr('Give B a new volume','Новый том для B')});
     const scene=d.dom();
     const states=[tr('Start db','Запуск db'),tr('Record order 104','Заказ 104 принят'),tr('Stop db','Остановка db'),tr('Remove db','Удаление db'),tr('Start a replacement','Запуск нового db')];
     const order=()=>`<div class="receipt"><span>shop</span><b>№ 104</b><span>1 × ${tr('book','книга')}</span></div>`;
     d.update(()=>{
       const i=step.value, mounted=volume.value, present=i!==3, active=present&&i!==2;
-      const stored=i>0&&(mounted||i<3);
+      const replaced=i===4;
+      const target=!present ? null : replaced && fresh.value ? 'dbnew' : mounted ? 'dbdata' : 'private';
+      const stores={private:!mounted && i>0 && i<3, dbdata:mounted && i>0, dbnew:false};
+      const attached=target==='dbdata' || target==='dbnew';
+      const source=attached ? target : tr('private layer','слоя контейнера');
+      const result=stores[target] ? tr('Found № 104','Есть № 104') : tr('No order 104','Нет заказа 104');
       const labels=[
         tr('A new db container starts with an empty order file.','Новый контейнер db начинает с пустого файла заказов.'),
         mounted ? tr('The database writes order 104 to the volume through its mounted directory.','База записывает заказ 104 в том через подключённый каталог.') : tr('The database writes order 104 to its own writable layer.','База записывает заказ 104 в собственный слой контейнера.'),
         tr('The process has stopped. Both the container and the order still exist.','Процесс остановлен. Контейнер и заказ пока на месте.'),
         mounted ? tr('The private layer is gone. Order 104 remains on the named volume.','Личный слой удалён. Заказ 104 остался на именованном томе.') : tr('The container’s layer held the only copy. Removing it also removed order 104.','Единственная копия заказа 104 была в слое контейнера и исчезла вместе с ним.'),
-        mounted ? tr('The new db opens the same volume. There is order 104.','Новый db открывает тот же том. Заказ 104 на месте.') : tr('The replacement opens an empty file. Replay with the volume attached.','Новый db открыл пустой файл. Повторите опыт с томом.'),
+        stores[target] ? tr('B opens dbdata and reads order 104. The replacement has its own empty private layer.',
+          'Контейнер B открывает dbdata и читает заказ 104. Его собственный слой пуст.')
+          : stores.dbdata ? tr('B reads an empty volume. The only copy of 104 is still in dbdata. Recreate B with that volume.',
+          'Контейнер B читает пустой том. Единственная копия заказа 104 по-прежнему в dbdata. Пересоздайте B с этим томом.')
+          : tr('Removing A deleted its only copy. Giving B a volume now cannot recover that order.',
+          'При удалении A исчезла единственная копия. Даже если сейчас подключить том к B, заказ уже не вернуть.'),
       ];
       scene.innerHTML=`<div class="replay-title">${states[i]}</div>
         <div class="manifest-plate">
           <div class="storey ${present?'':'demolished'}">
             <div class="slab shop">db · ${i===4?'B':'A'}<b>${active?tr('Running','Работает'):present?tr('Stopped','Остановлен'):tr('Removed','Удалён')}</b></div>
             <div class="slot">
-              <span>${tr('Private layer','Слой контейнера')}</span>
-              ${stored&&!mounted?order():'<b>—</b>'}
+              <span>${replaced ? tr('Reads from ','Читает из ')+source : tr('Private layer','Слой контейнера')}</span>
+              ${replaced ? '<b>'+result+'</b>' : stores.private ? order() : '<b>—</b>'}
             </div>
           </div>
-          <div class="shaft ${present&&mounted?'connected':''}"><code>/var/lib/db/orders</code></div>
+          <div class="shaft ${attached?'connected':''}"><code>/var/lib/db/orders</code></div>
+          ${target==='dbnew' ? '<div class="slab blog"><div>'+tr('Volume','Том')+' · dbnew</div><b>'+tr('Empty','Пусто')+'</b></div>' : ''}
           <div class="slab base ${mounted?'':'unbuilt'}">
-            <div>${tr('Volume','Том')} · orders</div>
-            ${stored&&mounted?order():`<b>${mounted?tr('Empty','Пусто'):tr('Absent','Отсутствует')}</b>`}
+            <div>${tr('Volume','Том')} · dbdata</div>
+            ${stores.dbdata?order():`<b>${mounted?tr('Empty','Пусто'):tr('Absent','Отсутствует')}</b>`}
           </div>
         </div>`;
       d.note(labels[i]);

@@ -770,33 +770,41 @@ figure[data-demo=first-print] {
 <h2>One price for a roomful of traders</h2>
 <p>It’s 9:30. You have a room full of people who want to trade Kestrel and a pile of paper tickets. Each buyer wrote down a quantity and the most they’d pay. Each seller wrote down a quantity and the least they’d accept. Your job is to announce a single price.</p>
 
-<p>In a market with no organisation at all, pairs of such people meet and haggle, and every pair settles on its own price. Here nobody haggles. We collect every slip first, and only then look for a price.</p>
+<p>Suppose someone offers $50.02 and a seller asks for $49.97. They could trade at either price or anywhere in between. Take all six tickets together. Which price lets the most shares change hands?</p>
 
-<p>Six slips came in, three from <span class="role-buy">buyers</span> and three from <span class="role-sell">sellers</span>. For any price we can ask two questions: how many shares would buyers take at that price, and how many would sellers give up? A buyer willing to pay 50.02 is also happy to pay 50.00, so the buyers' total grows as the price falls. The sellers' total grows as it rises. Drag the price line and watch both totals:</p>
+<p>Three tickets come from <span class="role-buy">buyers</span> and three from <span class="role-sell">sellers</span>. As you drag the price down, more buyers can afford it. Some sellers drop out. Watch the totals on each side.</p>
 <figure class="demo" data-demo="auction-curves" data-ratio="16:9"></figure>
-<p>At most prices one side wants far more than the other, and only the smaller amount can change hands. At 50.00 the two meet: 700 shares wanted, 700 offered. That is more than at any other price. The price that lets the most shares trade is where the <span class="role-buy">buy curve</span> and the <span class="role-sell">sell curve</span> cross.</p>
+<p>At $50.01 the <span class="role-buy">buyers</span> want 400 shares. The <span class="role-sell">sellers</span> offer 700. Only 400 can trade. A cent lower, another buyer joins in for 300 and all 700 trade. Here the two totals happen to match. The rule also works when they never do.</p>
 
 <h3>The rule</h3>
 
-<p>An exchange does not eyeball a chart. It runs a fixed recipe that anyone can check with a pencil. It lists the candidate prices, here the prices from 50.02 down to 49.97, counts what could trade at each, and keeps the best. Step through it:</p>
+<p>Check each price from 50.02 down to 49.97. For each row, take the smaller of the two totals. Can any other row match 700?</p>
 <figure class="demo" data-demo="auction-table" data-ratio="16:9"></figure>
-<p>The last column holds what one side wanted and could not get at that price, the <strong>surplus</strong>. Only 50.00 survives the first cut, so the surplus never has to decide anything here. When several prices tie on shares, the one with the smallest surplus wins, because it leaves the fewest people unfilled.</p>
+<p>The last column counts the shares left over on the larger side. That difference is the <strong>surplus</strong>. Here 50.00 already wins because it lets the most shares trade. If two prices had allowed the same volume, the exchange would have preferred the one that left fewer shares unfilled.</p>
 
-<p>Ties can survive even that. Then the recipe leans toward the side that has the surplus. If buyers are left over at every tied price, demand is the stronger side, so it picks the highest of them; if sellers are left over, the lowest. If nobody is left over, or the leftover side differs from price to price, it falls back on a <strong>reference price</strong>, usually the last trade before the auction. Try the three small sets of orders below, and move the reference price:</p>
+<p>What if the surplus ties too? Look at who would still be waiting. If buyers are left over at every tied price, the exchange chooses the highest of those prices. If sellers are left over throughout, it chooses the lowest.</p>
+
+<p>Sometimes the two sides balance exactly. Sometimes the surplus switches sides as you move between tied prices. Then the exchange uses a <strong>reference price</strong>, usually the last trade before the auction. Try all three order sets. In which one does moving the reference price change the result?</p>
 <figure class="demo" data-demo="auction-tiebreak" data-ratio="16:9"></figure>
-<p>Whatever the book, the recipe names exactly one price. This is the recipe of Xetra, the Frankfurt exchange, whose rulebook spells it out in this order: most shares, smallest surplus, the side with the surplus, then the reference price. Nasdaq's version differs mainly in its last tie-breaks, which we meet at the opening bell in section 10.</p>
+<p>In the balanced example the reference price can move the result within the tied range. In the other two the surplus settles it first. These are the rules for our examples on Frankfurt’s Xetra exchange. We’ll see how Nasdaq breaks ties in section 10.</p>
 
 <h3>One price for all</h3>
 
-<p>Now the trades themselves. Every buyer at or above the price and every seller at or below it trades, and they all trade at that one price. Step through who gets what:</p>
+<p>At $50.00 all six tickets qualify. Step through the trades. How much does the buyer who offered $50.02 actually pay?</p>
 <figure class="demo" data-demo="auction-fill" data-ratio="16:9"></figure>
-<p>The buyer who wrote 50.02 pays 50.00 like everyone else, and saves 2¢ a share. This is a <strong>call auction</strong>: orders are collected, then crossed all at once at a <strong>uniform price</strong>. Now add <a class="act" data-act="auction-fill" data-set="late=true">a late buyer</a> at 50.00. At exactly that price there are now more buyers than shares, and the earlier order at that price goes first, so the late buyer goes without. Its 200 shares are the surplus, and they wait.</p>
+<p>Everyone trades at the same <strong>uniform price</strong> of $50.00. In this <strong>call auction</strong> your bid sets the most you’ll pay. It also helps decide whether you get any shares.</p>
+
+<p><a class="act" data-act="auction-fill" data-set="late=true,higher=false,step=3">Add a late buyer at $50.00</a>. Two higher bids take 400 shares. The first buyer at $50.00 gets the remaining 300. The late buyer gets zero.</p>
+
+<p>Now <a class="act" data-act="auction-fill" data-set="late=true,higher=true,step=3">raise only that last bid by one cent</a>. The late buyer gets all 200 shares and still pays $50.00. Look at the earlier ticket for 300. Only 100 of those shares are left for it. Price comes first, then time.</p>
 
 <h3>Waiting</h3>
 
 <p>An auction needs everyone in the room at once. Traders do not arrive at once. They turn up all day, whenever they have news or money. Below, about 400 of them arrive over one trading day, and each waits for the next auction. Change how many auctions there are in a day:</p>
 <figure class="demo" data-demo="auction-wait" data-ratio="16:9"></figure>
-<p>With two auctions a day, a trader who turns up at ten waits hours. The price also jumps a long way between auctions, because a lot has happened in between. Try <a class="act" data-act="auction-wait" data-set="per-day=390">one a minute</a> and both shrink, from about two hours to about nine minutes and from 6.6¢ to under a cent. Even then a trader waits minutes, because a buyer must wait for a seller to turn up, which is a long time to someone who wants to trade now.</p>
+<p>With only two auctions a day, someone arriving at ten can wait hours. News accumulates between auctions, so the next trade can be a long way from the last price. Try <a class="act" data-act="auction-wait" data-set="per-day=390">one auction a minute</a>. The average wait drops from about two hours to about nine minutes. The average price jump drops from 6.6¢ to less than a cent.</p>
+
+<p>How can anyone wait nine minutes for a one-minute auction? A buyer can sit through several auctions before a seller offers shares at a price the buyer will pay.</p>
 
 <p>The New York Stock Exchange called each stock twice a day until the 1870s. Then its members wanted to trade between the calls, and the exchange moved to trading at any moment. The next section builds that.</p>
 </section>
@@ -804,7 +812,9 @@ figure[data-demo=first-print] {
 <h2>The queue behind each price</h2>
 <p>Take away the bell. Every ticket now gets its turn as soon as it arrives. If two orders can trade, the exchange matches them. Otherwise the new ticket waits. Start with an empty book and follow twelve arrivals. Look for a single ticket that trades twice.</p>
 <figure class="demo" data-demo="book-build" data-ratio="16:9"></figure>
-<p>The waiting orders sort themselves. <span class="role-buy">Orders to buy</span> collect below, the highest price at the top; <span class="role-sell">orders to sell</span> collect above, the lowest at the bottom. A new order only ever meets the best of the other side, and each <span class="role-trade">trade</span> pairs it with an order that was waiting; <a class="act" data-act="book-build" data-set="step=9">step 9</a> is a buy that trades at two prices at once. On this page buying is always drawn in blue, selling in orange and trades in aqua.</p>
+<p>Read from the middle of the diagram. Just below the gap is the highest price anyone will pay. The other blue <span class="role-buy">orders to buy</span> sit below it. Just above the gap is the lowest price a seller will take. The other orange <span class="role-sell">orders to sell</span> sit above it.</p>
+
+<p>An incoming order meets the best available price on the opposite side. Each aqua <span class="role-trade">trade</span> connects it to one waiting order. Look at <a class="act" data-act="book-build" data-set="step=9">step 9</a>. A single buy takes all the shares it can at the cheapest price and then buys more at the next price. We’ll keep these colours throughout.</p>
 
 <p>This sorted list is an order book, and I will call it <strong>the book</strong>. A waiting order is a <strong>resting order</strong>; the one that has just arrived is the <strong>incoming order</strong>. A resting order to buy is a <strong>bid</strong>, a resting order to sell an <strong>ask</strong>. The highest bid is the <strong>best bid</strong>, the lowest ask the <strong>best ask</strong>, and the gap between them is the <strong>spread</strong>. All the orders at one price make a <strong>level</strong>. Prices move in steps of one cent, the <strong>tick</strong>; why a cent, and what that does, is section 09.</p>
 
@@ -816,7 +826,7 @@ figure[data-demo=first-print] {
 
 <p>Each level is not one big order but several small ones, kept in the order they arrived. Switch the view to see them, and tap a level to open it:</p>
 <figure class="demo" data-demo="book-queue" data-ratio="16:9"></figure>
-<p>The 50.00 level holds three bids: 100 shares, then 200, then 100. Together they form a <strong>queue</strong>, oldest first. Who in a queue gets filled first is the subject of section 04. For now, notice that the book is really a list of lists.</p>
+<p>At 50.00 three buyers are waiting. The first wants 100 shares, the next 200 and the last 100. Those orders form a <strong>queue</strong>, oldest first. When the diagram shows a total of 400 at one price, remember that there are three separate orders behind it. Section 04 looks at who gets served first.</p>
 
 <h3>A book that never sits still</h3>
 
@@ -834,9 +844,11 @@ figure[data-demo=first-print] {
 </section>
 <section id="03-market-orders">
 <h2>How far will your order reach?</h2>
-<p>Buy 700 shares of Kestrel as soon as possible. Give no price limit. That’s a <strong>market order</strong>. But only 300 shares are waiting at the lowest ask. Start with those 300, then add another hundred. Which price on your receipt changes first?</p>
+<p>A <strong>market order</strong> asks for an immediate trade without naming a price. Kestrel’s sellers offer 300 shares at $50.01 and another 500 at $50.02. Set the order to <a class="act" data-act="walk-book" data-set="size=300" data-call="reset">300 shares</a>. Compare the last price you’d pay with the price the next buyer would face.</p>
 <figure class="demo" data-demo="walk-book" data-ratio="16:9"></figure>
-<p>A market order walks up the asks, taking each level in turn. Your 700 shares come as 300 at 50.01 and 400 at 50.02, for an average of 50.0157. That is over half a cent a share more than the best ask you saw, a cost called <strong>slippage</strong>. Push the order to <a class="act" data-act="walk-book" data-set="size=3200">3,200 shares</a> and it empties every level, at an average of 50.0347, leaving no asks at all. The bigger the order, the worse its average price.</p>
+<p>At 300 you pay $50.01 for every share. The next buyer faces $50.02. Try <a class="act" data-act="walk-book" data-set="size=700" data-call="reset">700 shares</a>. You pay that extra cent on just 400 shares, or $4 in all. Spread $4 over 700 shares and you get about 0.57¢ a share above the first quote. We’ll measure <strong>slippage</strong> from that quote.</p>
+
+<p>Choose <a class="act" data-act="walk-book" data-set="size=800" data-call="reset">800 shares</a> and press Send. The last trade is at $50.02, your average is about $50.0163 and the next seller wants $50.03. Send again and you buy from that seller. To see the whole book disappear at once, <a class="act" data-act="walk-book" data-set="size=3200" data-call="reset">restore all 3,200 shares</a> and press Send.</p>
 
 <p>How far you slip depends on how many shares wait near the best price, the book's <strong>depth</strong>. Here is the same order in Kestrel's usual book and in a thin one, with about a quarter of the shares at each level:</p>
 <figure class="demo" data-demo="thin-book" data-ratio="16:9"></figure>
@@ -852,15 +864,19 @@ figure[data-demo=first-print] {
 
 <p>A market order trusts the book completely. In a book with gaps that trust is misplaced. Here is a thin moment in Kestrel's day: a few hundred shares offered between $50 and $52, then 500 at $53, then nothing until $75. Send a market order for 1,000 shares:</p>
 <figure class="demo" data-demo="collar" data-ratio="16:9"></figure>
-<p>With nothing to stop it, the order walks all the way: its last 100 shares cost $75.00, and its average is $54.245. Brokers guard against this with a <strong>collar</strong>. The order is sent as a limit order a few percent beyond the last price, a <strong>marketable limit order</strong>: priced to trade at once, but with a ceiling. Turn on <a class="act" data-act="collar" data-set="collar=true">the collar</a> and send again. It fills 400 shares, at an average of $50.6125, and cancels the other 600.</p>
+<p>Once the shares at $53 run out, the next seller wants $75.00. Your market order accepts that price for the last 100 shares. You pay an average of $54.245 for the whole order.</p>
+
+<p>Brokers can set a <strong>collar</strong> to limit that risk. For a purchase they put a ceiling a few percent above the last trade. The resulting <strong>marketable limit order</strong> can trade immediately at any available price up to the ceiling. Turn on <a class="act" data-act="collar" data-set="collar=true">the collar</a> and send it again. You buy 400 shares at an average of $50.6125. The remaining 600 are cancelled.</p>
 
 <p>The cost of that safety is sometimes getting nothing. In 2025 FINRA, the regulator of US brokers, ordered Robinhood to pay $3.75 million to customers whose collared orders were cancelled without proper warning and who then traded again at worse prices.</p>
 
 <h3>A big order, slowly</h3>
 
-<p>The fund that wants to sell 50,000 Kestrel shares would never send one market order. It splits the sale into many small pieces spread over the day. That hides the order, but not completely: every piece pushes the price the same way. Change the size of the sale:</p>
+<p>Suppose a fund wants to sell 50,000 Kestrel shares. It can spread the sale over several hours. New buyers can join between trades. Some may spot the pattern and lower their bids. How far might the price move over the whole sale?</p>
 <figure class="demo" data-demo="metaorder" data-ratio="16:9"></figure>
-<p>Studies of hundreds of thousands of such sales find a surprisingly simple rule. The price moves by roughly the stock's daily swing times the square root of the order's fraction of the day's trading. If Kestrel moves 2% on a typical day, selling 1% of a day's volume moves it about 0.2%, ten cents. Four times the shares give roughly twice the move; studies find powers between 0.4 and 0.7 rather than exactly a half, so "roughly" matters. The rule is for orders spread over hours; one market order sweeping the book is the different story above.</p>
+<p>Suppose Kestrel typically moves 2% a day and the fund wants to sell 1% of the stock’s daily volume. The square root of 0.01 is 0.1. Multiply that by the typical 2% move. The estimated impact is 0.2% of Kestrel’s price, about ten cents. Sell four times as many shares and the estimate only doubles.</p>
+
+<p>This rule comes from studies of hundreds of thousands of orders worked over several hours. It’s approximate. The studies find exponents between 0.4 and 0.7, with 0.5 corresponding to the square root. For a single market order you need to count the shares available at each price, as we did above.</p>
 
 <p>Everything in this section depended on what was waiting in the book, and in what order it would be taken. Often several orders wait at the same price. Which goes first?</p>
 </section>
@@ -878,13 +894,17 @@ figure[data-demo=first-print] {
 
 <p>Once you are in a queue, can you change your order without losing your place? It depends on the change. Make a guess, then try each edit:</p>
 <figure class="demo" data-demo="modify" data-ratio="2:1"></figure>
-<p>Lowering your size keeps your place: you are asking for less, which harms no one behind you. Raising it, or changing the price, sends you to the back, because the order is treated as new. Details differ by exchange. At Nasdaq even a size cut sent as a Replace message gets a new time; to keep your place there you send a Cancel message that says how many shares to keep.</p>
+<p>Suppose you’re behind me at the same price. If I reduce my order, fewer shares stand between you and a trade. I can keep my place. If I add shares, I’d be putting those extra shares ahead of you. Here an increase in size or a change in price sends the order to the back of the queue at its price.</p>
+
+<p>The message format matters too. At Nasdaq a Replace message assigns a new time even when the size falls. To keep the original time, a trader sends a Cancel message specifying how many shares to leave in the book.</p>
 
 <h3>Sharing instead of queueing</h3>
 
 <p>Not every market queues by time. Some futures markets, where contracts like the E-mini trade, share an incoming order among everyone at the best price, in proportion to their size, an allocation called <strong>pro-rata</strong>. Futures trade in contracts, not shares. Here six resting buys of 5, 9, 57, 4, 28 and 300 contracts meet a sell of 50, shared both ways:</p>
 <figure class="demo" data-demo="pro-rata" data-ratio="5:2"></figure>
-<p>By time, the first three orders get everything: 5, 9 and 36. By size, the 300-contract order gets 37 and the first order gets only 3, and those only from the leftovers, because any allocation under two contracts is rounded down to nothing. This is CME's own worked example. CME uses pro-rata on its SOFR interest-rate futures, a market whose spread rarely leaves one tick, where a pure queue would go to whoever was fastest (section 09 shows why a pinned spread makes the queue the prize).</p>
+<p>By arrival time, the first three orders get 5, 9 and 36 contracts. That accounts for all 50. By size, the order for 300 contracts gets 37. The first order gets 3. Its initial allocation was below the two-contract minimum and rounded down to zero. All 3 came from distributing the leftovers.</p>
+
+<p>This is CME’s own example. CME uses proportional allocation for SOFR interest-rate futures. The spread there rarely exceeds one tick, so there’s little room to offer a better price. Under a pure time rule, speed would decide who trades first. Section 09 explains why.</p>
 
 <p>Pro-rata rewards size. Can you game that? Here five traders each want 10 contracts, and a sell of 20 arrives. Post more than you want and see what you get:</p>
 <figure class="demo" data-demo="inflate" data-ratio="16:9"></figure>
@@ -904,9 +924,13 @@ figure[data-demo=first-print] {
 
 <h3>Only if it waits</h3>
 
-<p>A trader who wants to rest in the book, never to take, sends a <strong>post-only</strong> order. If it could trade on arrival, the exchange must do something else with it, and exchanges disagree about what. Exchanges pay a small rebate to an order that rests and charge a fee to one that takes, which section 09 explains; that is why resting can be worth something. Move your post-only buy and switch the exchange's rule:</p>
+<p>A trader who wants a buy order to wait in the book can mark it <strong>post-only</strong>. Why wait when someone is ready to sell? Some exchanges pay a small rebate when a resting order trades and charge a fee to the order that arrived and took it. We’ll do the sums in section 09.</p>
+
+<p>What should the exchange do if your order could trade the instant it arrives? Move your buy price up to the cheapest seller’s price, then switch between exchange rules.</p>
 <figure class="demo" data-demo="post-only" data-ratio="16:9"></figure>
-<p>Some exchanges reject such an order outright. Nasdaq, depending on a setting the sender chooses, moves it a tick away, to 50.00, where it rests, or cancels it; and it lets it trade anyway when trading is worth more than resting. A buy with a limit of 50.02 that trades at 50.01 pays a cent less than its limit, which beats the half cent or so of fees and rebates at stake, so it trades. One simple-sounding flag hides three different rules.</p>
+<p>Some exchanges reject the order. On Nasdaq the sender can choose a setting that lets the exchange move the bid one tick away to 50.00 or cancel it. But Nasdaq also compares what the trader would gain by trading immediately with the fees and rebate at stake.</p>
+
+<p>Take a bid with a limit of 50.02. Buying now at 50.01 saves a cent per share relative to the limit. That’s more than the roughly half-cent difference in fees and rebates. In this case Nasdaq lets the order trade immediately.</p>
 
 <h3>Showing a little</h3>
 
@@ -942,13 +966,17 @@ figure[data-demo=first-print] {
 
 <p>Why one door and one number? Why not let many threads match orders side by side, the way a web server handles requests? Run the same five messages through two threads with nothing ordering them, and through one sequenced thread:</p>
 <figure class="demo" data-demo="two-threads" data-ratio="16:9"></figure>
-<p>The two threads end differently from run to run. Sometimes the cancel wins, sometimes one buyer does, and sometimes both buyers are told they bought the same 300 shares. A book is shared state that every message reads and changes, so the result depends on order. Give every message one place in one sequence and let one thread apply them, and the result is <strong>deterministic</strong>: the same messages in the same order always give the same book.</p>
+<p>Suppose both threads read the same offer for 300 shares before either thread has removed it. Both can tell a different buyer that the shares are theirs. On another run only one buyer gets them. Sometimes the cancellation arrives first and neither buyer does.</p>
+
+<p>Each message can change the book that the next message sees. Put the messages in a single sequence and let one thread process them in that order. The result is <strong>deterministic</strong>. Replay those messages in the same order and you get the same book.</p>
 
 <p>The parallel work happens around the edges, in the gateways and in sending data out. The core can still be very fast. The exchange LMAX has described matching 6 million orders a second on a single thread this way.</p>
 
 <p>Inside the thread, the book must answer three questions fast. What is the best price? Where does a new order go? Where is the order someone just cancelled? Exchanges do not publish their code, but the usual design has three parts. Try the operations:</p>
 <figure class="demo" data-demo="structures" data-ratio="16:9"></figure>
-<p>An array with one slot per tick answers the first two: the best price is a pointer, and a new order is added to the end of its slot's queue. A map from order number to order answers the third, so a cancel goes straight to its order and unlinks it. Apart from moving the best-price pointer past levels that have emptied, none of the three operations searches the book, so each takes the same few steps however big the book is. Engineers at Jane Street who built an exchange said about 30% of its time went on one line: fetching an order from memory.</p>
+<p>Give each possible price its own slot in an array. A pointer marks the slot with the best price. A new order joins the end of the queue in its slot. For cancellations the engine keeps a separate table. Look up an order number and you can remove that order directly from its queue.</p>
+
+<p>These operations take a few steps even in a large book. The exception comes when the best level empties and the pointer must skip empty levels to find the next price. Even a direct lookup takes time. Engineers at Jane Street reported that one line fetching an order from memory accounted for about 30% of their exchange’s running time.</p>
 
 <h3>An order on the wire</h3>
 
@@ -980,13 +1008,15 @@ figure[data-demo=first-print] {
 
 <p>That picture is too kind. Some traders know something the market maker does not: a fund that has studied Kestrel's accounts, or a firm that saw a price move elsewhere first. Glosten and Milgrom worked out in 1985 what a market maker should do when it cannot tell such traders from the rest. In their model Kestrel is worth either 49.90 or 50.10, and some share of traders know which. Change that share and run the day:</p>
 <figure class="demo" data-demo="informed" data-ratio="16:9"></figure>
-<p>A buy is a little evidence that the true value is high, because informed traders buy only when it is. So the market maker sets its ask at the stock's average value over all the cases in which someone buys, and its bid at the average over the cases in which someone sells. With a fifth of traders informed, the spread opens at 4¢. Each buy nudges the market maker's belief up and each sell nudges it down, so the quotes drift toward the true value; show <a class="act" data-act="informed" data-set="reveal=true">the true value</a> to see it. Losing to better-informed traders is called <strong>adverse selection</strong>, and the spread is what pays for it.</p>
+<p>Imagine Kestrel is worth 49.90. An informed trader would sell. At 50.10 that trader would buy. So each purchase gives the market maker a little more reason to believe the higher value. A sale points the other way.</p>
+
+<p>To set the ask, the market maker averages Kestrel’s value over just the cases where a customer buys. For the bid it averages the cases where a customer sells. With one trader in five informed, the opening spread is 4¢. Reveal <a class="act" data-act="informed" data-set="reveal=true">the true value</a> and watch the quotes approach it. The spread covers losses to better-informed customers, a problem called <strong>adverse selection</strong>.</p>
 
 <p>What happens to a market maker that ignores this and keeps a tight 1¢ spread around the last trade? Run fifty days of each:</p>
 <figure class="demo" data-demo="fixed-loses" data-ratio="16:9"></figure>
 <p>The fixed spread bleeds money. Informed traders buy from it when it is too cheap and sell to it when it is too dear, and the pennies earned from everyone else do not cover that. With <a class="act" data-act="fixed-loses" data-set="mu=0">no informed traders</a> the same fixed spread makes money; the losses come entirely from the traders who know more.</p>
 
-<p>In the model a careful market maker only breaks even; real ones live on what is left over: the spread kept from uninformed traders, plus the rebates of section 09, minus what better-informed traders take. The market maker that quotes from its beliefs breaks even on average: in the model, what it earns from uninformed traders exactly pays for what it loses to the informed.</p>
+<p>In the model, a market maker who updates the quotes this way breaks even on average. The spread earned from ordinary customers exactly covers losses to informed ones. For a real market maker, add the rebates we’ll see in section 09. What’s left after those trading losses is the market maker’s income in this example.</p>
 
 <h3>Too many shares</h3>
 
@@ -1010,9 +1040,13 @@ figure[data-demo=first-print] {
 
 <h3>Counting the pressure</h3>
 
-<p>If queues move prices, watching the queues should predict the moves. Cont, Kukanov and Stoikov did just that in 2014. Count every share that joins the best bid or leaves the best ask as a plus, and every share that leaves the best bid or joins the best ask as a minus. The running total is the <strong>order-flow imbalance</strong>. Watch it against the mid:</p>
+<p>Two events can have the same effect on a queue. When a buyer takes 100 shares from the best ask, the offer shrinks by 100. If the seller cancels those shares, the offer shrinks just as much.</p>
+
+<p>In 2014 Cont, Kukanov and Stoikov studied how these changes relate to prices. Add shares that join the best bid or leave the best ask. Subtract shares that leave the best bid or join the best ask. This running total is the <strong>order-flow imbalance</strong>. Compare it with the mid.</p>
 <figure class="demo" data-demo="ofi" data-ratio="16:9"></figure>
-<p>The mid follows the imbalance. In a book with the same depth at every level, it moves by about the imbalance divided by twice the depth: 1,000 shares of net pressure on a book 500 deep moves Kestrel about one tick. Make the book <a class="act" data-act="ofi" data-set="depth=2000">deeper</a> and the same pressure moves it less. In the study this one number explained about 65% of price moves over ten-second intervals, and a cancelled bid counted exactly as much as a sale.</p>
+<p>Suppose each level holds 500 shares. To estimate how many ticks the mid will move, divide the imbalance by twice that depth. An imbalance of 1,000 shares divided by twice 500 gives one tick. Make the book <a class="act" data-act="ofi" data-set="depth=2000">deeper</a> and the same imbalance moves the mid less.</p>
+
+<p>In the study this measure explained about 65% of price changes over ten-second intervals. Cancelling a bid counted just as much as selling the same number of shares to that bidder.</p>
 
 <h3>Two queues</h3>
 
@@ -1022,7 +1056,9 @@ figure[data-demo=first-print] {
 
 <p>A tempting shortcut is to weight the mid by the two queues. It goes wrong in a way worth seeing. Step through it:</p>
 <figure class="demo" data-demo="weighted-mid" data-ratio="16:9"></figure>
-<p>When the lone 100-share ask leaves, the cheapest seller is gone and the plain mid rises. The weighted mid falls, from 50.009 to 50.005, only because the next ask happens to be large. Stoikov's microprice also leans toward the side with the shorter queue, but it is not computed from the two sizes alone: it is estimated from what actually happened next in many past books like this one, so it learns that a lone small ask is about to vanish.</p>
+<p>Remove the only ask for 100 shares. The next seller wants more, so the plain mid rises. Yet the weighted mid falls from 50.009 to 50.005. Why? The next seller offers so many shares that the weighting shifts towards the bid.</p>
+
+<p>Stoikov’s microprice also leans towards the shorter queue, but uses more information. It looks at many past books with similar queues and measures where the price went next. That history can capture how often a lone small ask disappears.</p>
 
 <h3>Mostly talk</h3>
 
@@ -1036,7 +1072,9 @@ figure[data-demo=first-print] {
 <h2>The cost of a smaller tick</h2>
 <p>Kestrel’s best buyers are stuck in a long queue. Raising a bid by half a cent would put a buyer in front, but our book accepts only whole cents. That smallest step is the tick. Change the stock price and tick separately. What happens to the queue?</p>
 <figure class="demo" data-demo="tick-queue" data-ratio="16:9"></figure>
-<p>At $50, a cent is 2 basis points, hundredths of a percent, of the price. Traders would happily quote inside it if they could. They can't, so everyone piles onto the two best levels and the spread sits at one tick: Kestrel is <strong>tick-constrained</strong>. At <a class="act" data-act="tick-queue" data-set="price=500">$500</a> the same cent is tiny, quotes spread over several ticks and the queues are short.</p>
+<p>At $50, a cent is 0.02% of the share price, or 2 basis points. A basis point is a hundredth of a percent. Suppose you want to improve the best bid by half a cent. The exchange won’t accept that price. Improving by a whole cent would put you at the ask. So everyone who wants to wait joins an existing queue. Kestrel is <strong>tick-constrained</strong>.</p>
+
+<p>At <a class="act" data-act="tick-queue" data-set="price=500">$500</a> a cent buys much less of a price improvement in percentage terms. The spread can span several ticks, and orders spread out into shorter queues.</p>
 
 <p>Real stocks show the same split. In June 2024 Apple, at around $200, averaged a spread of 1.8 ticks and Bank of America 1.16. The SEC, the US markets regulator, reckoned in 2024 that about 1,800 US stocks, with about two-thirds of all share volume, were tick-constrained. When the tick binds, traders cannot compete on price, so they compete for the front of the queue.</p>
 
@@ -1054,7 +1092,9 @@ figure[data-demo=first-print] {
 
 <p>The displayed price is not quite what you pay. Most US exchanges charge a fee to the order that takes from the book, the <strong>taker</strong>, and pay part of it as a <strong>rebate</strong> to the resting order it trades with, the <strong>maker</strong>. (A maker here is any resting order, not only a market maker's.) A few exchanges do the opposite. Compare buying Kestrel on each kind:</p>
 <figure class="demo" data-demo="fees" data-ratio="16:9"></figure>
-<p>With typical fees, a buy at 50.01 on a maker-taker exchange really costs 50.013, and a resting buy at 50.00 really pays 49.9975. On an <strong>inverted</strong> exchange the taker is paid about 0.2¢, so the same buy nets 50.008, and the maker pays instead. A broker's program hunting the best net price, which section 14 calls a router, goes to the inverted exchange first, so a resting order there is filled ahead of the long queue elsewhere. NYSE describes inverted venues as letting traders "pay for better queue position". By rule, a taker fee may not exceed 0.3¢ a share.</p>
+<p>At a maker-taker exchange, buying immediately at 50.01 costs 50.013 after the fee. If your bid waits at 50.00 and then trades, the rebate brings your cost down to 49.9975. At an <strong>inverted</strong> exchange the maker pays the fee and the taker receives about 0.2¢. Buying immediately at 50.01 there costs 50.008.</p>
+
+<p>A broker’s program looking for the lowest total cost tries the inverted exchange first. Section 14 calls this program a router. A seller waiting there can trade ahead of a long queue elsewhere. NYSE describes this as letting traders “pay for better queue position”. The rule here caps the taker fee at 0.3¢ a share.</p>
 
 <h3>The half cent that isn't</h3>
 
@@ -1072,9 +1112,13 @@ figure[data-demo=first-print] {
 
 <p>Nasdaq calls its auctions crosses. Before 9:30 the opening auction trades nothing: traders send orders marked for it, at any price or with a limit, and ordinary limit orders sent early wait in the book. The demo shows only the first kind. Step through Kestrel's <strong>opening auction</strong>:</p>
 <figure class="demo" data-demo="open-cross" data-ratio="16:9"></figure>
-<p>The recipe is section 01's, with Nasdaq's tie-breaks. Two prices, 50.00 and 50.01, both let 600 shares trade with nothing left over. Nasdaq then takes the price nearest the middle of the best bid and ask in its own book at 9:30, which is 50.01. It would also refuse any price outside a band around that quote, here 45.00 to 55.02, so the band does not bite. All 600 shares trade at once, reported as a single cross trade, and the stock opens.</p>
+<p>At either 50.00 or 50.01 the auction can match 600 shares with none left over. To break the tie, Nasdaq checks its own best bid and ask at 9:30. The candidate closest to their midpoint wins. Here that’s 50.01.</p>
 
-<p>From 9:25 Nasdaq publishes the auction's state as it forms: how many shares would pair off, and how many are left over and on which side, section 01's surplus, which Nasdaq calls the <strong>imbalance</strong> (no relation to section 08's). From 9:28 it adds two prices at which the auction would clear: the far price, from the auction's own orders alone, and the near price, which also counts orders resting in the book. Scrub the clock:</p>
+<p>Nasdaq also checks that the price lies within an allowed band around the quote. Here the band runs from 45.00 to 55.02, so 50.01 qualifies. All 600 shares change hands at once. The exchange reports a single cross trade and Kestrel opens for the day.</p>
+
+<p>From 9:25 Nasdaq reports how many shares would trade if it ran the auction now. It also reports how many shares would be left unmatched and on which side. Nasdaq calls this surplus the <strong>imbalance</strong>. It’s the leftover quantity from section 01. Section 08 used the same word to measure changes in the queues.</p>
+
+<p>At 9:28 two possible auction prices appear. The far price uses only auction orders. The near price includes orders waiting in the regular book too. Move the clock forward and compare them.</p>
 <figure class="demo" data-demo="noii" data-ratio="16:9"></figure>
 <p>The messages come every ten seconds, then every second. A buy imbalance is an invitation to sellers: each message draws orders from the other side, the imbalance shrinks, and the near price settles before the cross. Turn <a class="act" data-act="noii" data-set="respond=false">responses off</a> and the imbalance just sits there. Publishing the auction's state is how the exchange recruits the other side.</p>
 
@@ -1110,13 +1154,17 @@ figure[data-demo=first-print] {
 
 <p>To reach thousands of listeners at once, the feed goes out by UDP <strong>multicast</strong>: one packet leaves the exchange, and the network copies it to everyone who has joined. UDP promises nothing; a packet can simply vanish. Lose one:</p>
 <figure class="demo" data-demo="gap" data-ratio="16:9"></figure>
-<p>Every packet carries the <strong>sequence number</strong> of its first message, so a listener expecting, say, 1,042 that receives 1,043 knows at once that something is missing. Exchanges send every packet twice, on two separate lines, so a loss on one line is filled from the other. If both lines lose it, the listener asks a re-request server for it. Turn <a class="act" data-act="gap" data-set="noseq=true">the numbers off</a> and the same loss goes unnoticed: the copy is wrong, and nothing says so.</p>
+<p>You expect message 1,042. The next packet starts with 1,043. You can spot the gap because every packet carries the <strong>sequence number</strong> of its first message.</p>
+
+<p>Exchanges send each packet over two separate lines. If one copy goes missing, the other line can supply it. If neither copy arrives, the receiver asks a recovery server for the missing packet. <a class="act" data-act="gap" data-set="noseq=true">Turn off the numbers</a> and lose the same packet again. How can you tell that your copy of the book is now wrong?</p>
 
 <h3>Joining late</h3>
 
 <p>A program that starts at noon has missed every message since the morning. It takes a <strong>snapshot</strong> of the book and then catches up, and the order of the steps matters. Step through it:</p>
 <figure class="demo" data-demo="late-join" data-ratio="16:9"></figure>
-<p>It joins the live stream first and keeps what arrives in a buffer. Then it asks for a snapshot, which says which message number it is complete up to. Buffered messages the snapshot already covers are dropped; the rest are applied in order. Ask for the snapshot before joining the stream, and the messages sent while the snapshot was on its way are lost for good. Binance publishes the same recipe for its crypto feed, with its update numbers called U and u. Switch to <a class="act" data-act="late-join" data-set="venue=binance">Binance's names</a> to compare.</p>
+<p>Subscribe to the live feed first and save the incoming messages in a buffer. Now request a snapshot. It tells you the number of the last message it includes. Discard everything up to that number from the buffer, then apply the remaining messages in order.</p>
+
+<p>Why subscribe first? Trades continue while the snapshot travels to you. If you wait for it to arrive before subscribing, those updates will be missing. Binance uses the same approach for its crypto feed. Switch to <a class="act" data-act="late-join" data-set="venue=binance">Binance’s labels</a> to see where U and u appear.</p>
 
 <p>Why multicast at all, and not a reliable TCP connection to each listener? Add listeners:</p>
 <figure class="demo" data-demo="fanout" data-ratio="16:9"></figure>
@@ -1130,7 +1178,9 @@ figure[data-demo=first-print] {
 
 <p>Here is how US share trading was divided up in three recent months:</p>
 <figure class="demo" data-demo="venues" data-ratio="16:9"></figure>
-<p>In November 2026 eighteen exchanges traded US stocks. Most belong to three groups, NYSE's five, Nasdaq's three and Cboe's four, and six are independents such as IEX and MEMX. About half of all shares traded on none of them, off-exchange, which section 15 opens up. From here on I call any place that matches orders a <strong>venue</strong>, and the spreading of one stock's trading over many venues <strong>fragmentation</strong>.</p>
+<p>In November 2026 US stocks traded on eighteen exchanges. The NYSE group had five, Nasdaq three and Cboe four. Six exchanges, including IEX and MEMX, were independent. About half the shares that changed hands traded outside these exchanges altogether. We’ll follow those trades in section 15.</p>
+
+<p>We’ll call any place that matches orders a <strong>venue</strong>. When orders for a single stock are spread across many venues, we call that <strong>fragmentation</strong>.</p>
 
 <p>It was not always so. In January 2005 the New York Stock Exchange traded nearly four-fifths of the shares of the companies listed on it, those that chose it as their home exchange. Step through what changed:</p>
 <figure class="demo" data-demo="shares-history" data-ratio="5:2"></figure>
@@ -1138,7 +1188,7 @@ figure[data-demo=first-print] {
 
 <p>What does fragmentation do to the book? Spread Kestrel's resting orders over more venues:</p>
 <figure class="demo" data-demo="split-flow" data-ratio="16:9"></figure>
-<p>All the shares are still there, but each book holds only a part of them. A trader who sees one venue sees a thin book. The combined book, all venues added together, is what a buyer really faces, if something can see every book at once and send orders to all of them.</p>
+<p>Add up the shares still offered at each price across all the venues. You’ll find the same total as before the split. It’s easy to underestimate how many shares you could buy if you look at just one thin book. To reach the full amount you need to see all the books and be able to send orders to each of them.</p>
 
 <p>And if nobody looks at both, two books need not agree. Here two venues each have their own crowd, and nobody trades on both:</p>
 <figure class="demo" data-demo="drift" data-ratio="16:9"></figure>
@@ -1154,7 +1204,9 @@ figure[data-demo=first-print] {
 
 <p>In practice gaps rarely open that wide, because market makers quote on every venue at once and pull their quotes the moment one venue moves. Step through what happens when a buyer takes Kestrel's ask on Nasdaq:</p>
 <figure class="demo" data-demo="three-venues" data-ratio="16:9"></figure>
-<p>The market maker's 50.01 asks on Cboe and NYSE became mistakes the instant Nasdaq's ask moved to 50.02. They are <strong>stale quotes</strong>: prices that no longer match what is known. The market maker sends cancels, arbitrageurs send buys, and each venue handles whichever arrives first. Where an arbitrageur wins, it picks off the stale ask, and the market maker sells below value. Either way, moments later all three venues show 50.02.</p>
+<p>Nasdaq’s cheapest offer has risen to 50.02, but the market maker is still offering shares at 50.01 on Cboe and NYSE. These are <strong>stale quotes</strong>. The market maker wants to withdraw them. Arbitrageurs want to buy at the old price.</p>
+
+<p>Each exchange processes the first message it receives. If a buy arrives first, the market maker sells too cheaply. If the cancellation wins, the old price disappears without a trade. Either way, moments later all three exchanges show 50.02.</p>
 
 <p>Who wins these races? Line up a market maker's cancel against a few arbitrageurs' buys, all sent the moment the news arrives, and run a thousand of them:</p>
 <figure class="demo" data-demo="race" data-ratio="16:9"></figure>
@@ -1164,7 +1216,7 @@ figure[data-demo=first-print] {
 
 <p>How quickly does one venue's news reach the others? Three of Kestrel's venues sit in New Jersey data centres tens of kilometres apart. Scrub through the microseconds after a trade at Nasdaq in Carteret:</p>
 <figure class="demo" data-demo="converge" data-ratio="16:9"></figure>
-<p>The published delays from each exchange to Carteret, which section 14 explains, give a rough guide: news from Carteret reaches Cboe's engine in Secaucus after about 180 µs and NYSE's in Mahwah after about 340. Within about 0.35 ms every book has heard; moments later, every book has moved.</p>
+<p>Start a clock when the quote changes in Carteret. The news reaches Cboe’s matching engine in Secaucus after about 180 µs and NYSE’s engine in Mahwah after about 340 µs. Those are rough estimates based on the published delays to Carteret, which we’ll examine in section 14. Within about 0.35 ms every exchange has the news. The orders that change the books follow close behind.</p>
 
 <p>Races are not free. Each time a market maker loses one, it sold below value, and it covers those losses with a wider spread that everyone pays. The London study put a number on it:</p>
 <figure class="demo" data-demo="race-tax" data-ratio="16:9"></figure>
@@ -1178,7 +1230,9 @@ figure[data-demo=first-print] {
 
 <p>That best price is the national best bid and offer, the <strong>NBBO</strong>: the highest bid and the lowest ask over all exchanges. "Offer" is the rules' word for ask. Drag any exchange's quote and watch the NBBO:</p>
 <figure class="demo" data-demo="nbbo" data-ratio="16:9"></figure>
-<p>The calculation is trivial: a maximum and a minimum over a handful of quotes. Only quotes of at least a round lot count, 100 shares for a stock at Kestrel's price; show <a class="act" data-act="nbbo" data-set="odd=true">odd lots</a> and a better 50-share ask appears and is ignored. Two official processors compute the NBBO for everyone and publish it, one for stocks listed on NYSE and most other exchanges, one for Nasdaq-listed ones. Together they are called the <strong>SIP</strong>, the securities information processor, the consolidated feed.</p>
+<p>Take the highest eligible bid and the lowest eligible ask. To qualify here, a quote must be for at least one round lot. That’s 100 shares at Kestrel’s price. Show <a class="act" data-act="nbbo" data-set="odd=true">odd lots</a>. A seller is offering 50 shares for less, but that smaller order doesn’t count towards the NBBO.</p>
+
+<p>Two official processors calculate and publish these prices. One covers stocks listed on NYSE and most other exchanges. The other covers Nasdaq listings. We’ll refer to the consolidated feed they provide as the <strong>SIP</strong>, short for securities information processor.</p>
 
 <h3>No trading through</h3>
 
@@ -1198,7 +1252,9 @@ figure[data-demo=first-print] {
 
 <p>Every exchange also sells its own feed straight from its engine, a <strong>direct feed</strong>. Picture a trader at the NYSE data centre in Mahwah reading direct feeds, and the SIP for Nasdaq-listed stocks, which the published delays place near Carteret. Both compute the NBBO. They do not always get the same answer. Pick where the quote changes and scrub through the microseconds:</p>
 <figure class="demo" data-demo="sip-direct" data-ratio="16:9"></figure>
-<p>Whoever is nearer the change sees it first. The trader in Mahwah sees NYSE's change at once and Nasdaq's about 340 µs later; the SIP is the other way round. Processing inside the SIP takes only 11 to 18 µs now, so distance dominates. In 2015 the SIP was a millisecond or so behind the direct feeds, and traders who paid for speed built their own NBBO. There is no single national best price at any instant, only the one computed at a particular place.</p>
+<p>If the NYSE quote changes, a trader in Mahwah sees it almost immediately. News from Nasdaq takes about 340 µs to reach the same trader. Near Carteret the SIP has the opposite advantage. A Nasdaq update arrives first, while a change on NYSE has farther to travel.</p>
+
+<p>The SIP now takes only 11 to 18 µs to process a message. Geography accounts for most of the delay in this example. In 2015 the SIP lagged direct feeds by about a millisecond and traders willing to pay for speed calculated their own NBBO. Two observers can follow the same rule and still see different best prices while the messages travel.</p>
 
 <p>Your broker's job, then, is to send each order where it fills best. Its <strong>smart order router</strong> reads every venue's quotes and fees and splits orders among them. Set the size and the preference:</p>
 <figure class="demo" data-demo="router" data-ratio="16:9"></figure>
@@ -1222,11 +1278,15 @@ figure[data-demo=first-print] {
 
 <p>Your own order takes a different dark path. When you tap Buy in a US broker's app, your order usually goes to no exchange at all, but to a <strong>wholesaler</strong>, a kind of market maker that fills retail orders itself. Step through it:</p>
 <figure class="demo" data-demo="wholesaler" data-ratio="16:9"></figure>
-<p>The broker picks among several wholesalers by how well each filled past orders. The wholesaler sells you the shares itself, at the NBBO ask or a fraction of a cent better. It reports the trade, which reaches the SIP about 15 to 18 milliseconds later, a thousand times slower than the SIP's own processing, and buys shares on an exchange to replace what it sold. Retail orders are worth filling because, on average, they don't know where the price is going next: the market maker's ideal customer from section 07. So the wholesaler pays the broker for them, which is called <strong>payment for order flow</strong>.</p>
+<p>Your broker compares the prices several wholesalers have given customers on past orders. The chosen wholesaler sells you the shares itself, at the NBBO ask or a fraction of a cent below it. It reports the trade and buys shares on an exchange to replace the ones it sold. The report reaches the SIP in about 15 to 18 milliseconds, roughly a thousand times as long as the SIP takes to process it.</p>
+
+<p>Remember the market maker in section 07. A good customer was someone whose trade gave little warning of the next price move. Retail orders fit that description on average. Wholesalers value them enough to pay brokers to send them their way. This arrangement is called <strong>payment for order flow</strong>.</p>
 
 <p>How much? US brokers must publish it every quarter. Here is Robinhood's report for the second quarter of 2026:</p>
 <figure class="demo" data-demo="pfof" data-ratio="16:9"></figure>
-<p>For market orders in S&P 500 stocks, Virtu, Citadel Securities, G1, Jane Street and HRT paid between about 63 cents and $1.66 per 100 shares, more each month from April to June. For other stocks they paid between about 3 and 41 cents. Robinhood reports 80% of what it receives, so the wholesalers paid about a quarter more than these figures. Whether this costs customers is argued both ways. The fills are at the NBBO or better, but critics say open competition for these orders would improve them more. A 2022 SEC proposal to send retail orders to auctions first was withdrawn in 2025.</p>
+<p>For market orders in S&P 500 stocks, Robinhood reported payments of about 63 cents to $1.66 per 100 shares from Virtu, Citadel Securities, G1, Jane Street and HRT. The amounts rose each month from April to June. For other stocks the range was about 3 to 41 cents. The reported figures represent 80% of the total, so the full payments were about a quarter higher.</p>
+
+<p>Does the customer lose out? Wholesalers fill these orders at the NBBO or better. Critics argue that open competition could improve the price further. In 2022 the SEC proposed sending retail orders to auctions first. It withdrew that proposal in 2025.</p>
 
 <h3>Half the market</h3>
 
@@ -1258,7 +1318,7 @@ figure[data-demo=first-print] {
 
 <p>Budish, Cramton and Shim worked out in 2015 what section 13's race costs a market maker over many jumps. When the public price jumps, the market maker and every fast arbitrageur send messages at the same moment, and the exchange handles them one at a time. Add fast firms and run 200 jumps, watching the spread the market maker needs:</p>
 <figure class="demo" data-demo="snipe" data-ratio="16:9"></figure>
-<p>With N firms racing, the market maker gets its cancel in first only one time in N; the rest of the time it is picked off. Its only defence is a wider spread, which every ordinary investor then pays. Being faster does not help the market as a whole, because someone always wins the race.</p>
+<p>Only one message can come first. In this model, if N firms enter on equal terms, the market maker’s cancellation wins one race in N. In every other race a trader buys or sells at the outdated price. To cover those losses the market maker widens the spread, which ordinary investors pay. Speeding up all the firms equally leaves the odds unchanged.</p>
 
 <p>Did faster links make these chances go away? Compare 2005 with 2011:</p>
 <figure class="demo" data-demo="arms-race" data-ratio="16:9"></figure>
@@ -1268,7 +1328,9 @@ figure[data-demo=first-print] {
 
 <p>The race ends inside the exchange's own building. Firms rent space next to the engine, <strong>colocation</strong>, and then the length of cable from their rack matters. Turn on equal cables:</p>
 <figure class="demo" data-demo="colo" data-ratio="16:9"></figure>
-<p>A metre of fibre takes about 5 nanoseconds, billionths of a second. In NYSE's data centre in Mahwah, the fibre from the point where NYSE's fastest outside connections arrive to every customer cabinet is the same length, a rule the SEC approved in 2020, so that a spot nearer that point gains nothing on that link.</p>
+<p>Light takes about 5 nanoseconds to travel a metre in fibre. A nanosecond is a billionth of a second. Even the location of a customer’s equipment could matter in a close race.</p>
+
+<p>At NYSE’s data centre in Mahwah, start where the fastest outside links enter the building. From there the fibre runs to every customer’s cabinet have the same length. Under this rule, approved by the SEC in 2020, a cabinet closer to the entrance gives no advantage on that link.</p>
 
 <p>So some exchanges asked a different question: could the rules make microseconds stop mattering?</p>
 </section>
@@ -1276,11 +1338,17 @@ figure[data-demo=first-print] {
 <h2>Can a delay make a market fairer?</h2>
 <p>Put a coil of optical fibre in the path of an incoming order. IEX, an exchange the SEC approved in 2016, uses that extra distance to introduce a delay of 350 microseconds. The old price is still on the screen. Will it be there when the order emerges from the coil?</p>
 <figure class="demo" data-demo="bump" data-ratio="16:9"></figure>
-<p>IEX's own view of the other exchanges is not delayed. When the price moves on another exchange, a fast trader sitting next to that exchange learns of it almost at once. IEX, further away, needs about 300 µs to learn of it and reprice its pegged orders, but the fast trader's order is still in the coil. When the order reaches the engine there is nothing stale left to take. Turn <a class="act" data-act="bump" data-set="bump=false">the coil off</a> and the trader gets there first. The point of a <strong>speed bump</strong> is the asymmetry: everyone outside is slowed, and the exchange's own reaction is not.</p>
+<p>A fast trader next to another exchange spots a price change almost immediately. IEX is farther away. It takes IEX about 300 µs to learn of the move and adjust the prices of its pegged orders. By then the trader’s order is still travelling through the coil. When it reaches the engine, the old price is gone.</p>
+
+<p><a class="act" data-act="bump" data-set="bump=false">Switch off the coil</a> and the trader arrives first. The <strong>speed bump</strong> works because the two messages take different routes. Outside traders’ orders pass through the delay. The data IEX uses to adjust its own orders bypass it.</p>
 
 <p>The coil stops fast reaction, but not prediction. A price change spreads over about a millisecond as exchanges update one after another, so a trader who sees the first few move can guess the rest. IEX answered by predicting too. Its signal counts how many exchanges still show the best bid:</p>
 <figure class="demo" data-demo="cqi" data-ratio="2:1"></figure>
-<p>When several exchanges have just left the best bid, the bid is "crumbling" and likely to fall. Then, for 2 ms, IEX's discretionary pegged orders, which may trade at the mid, give up that right. The first version of the rule was right about 570,000 times and wrong about 860,000 times on 15 December 2016, about four times in ten. A 2023 version sees about half of all changes in the NBBO coming, up from a third with the version before it; that is a different measure, how many changes it catches rather than how often it is right.</p>
+<p>If several exchanges have just withdrawn their best bids, the national best bid may be about to fall. IEX calls this a “crumbling” quote. For 2 ms its discretionary pegged orders stop taking trades at the midpoint.</p>
+
+<p>There are two ways to judge the warning. First ask how often an alert proved right. On 15 December 2016 the first version of the rule was right about 570,000 times and wrong about 860,000 times. That’s roughly four correct alerts in ten.</p>
+
+<p>Now start with all the changes in the NBBO and ask how many the rule predicted. A 2023 version caught about half, up from a third for its predecessor. The two questions count different things, alerts in the first case and actual changes in the second.</p>
 
 <h3>Batches</h3>
 
@@ -1306,7 +1374,9 @@ figure[data-demo=first-print] {
 <figure class="demo" data-demo="two-venues" data-ratio="16:9"></figure>
 <p>Each site sees its own event at once and the other's about 245 µs later, over 50 km of fibre. (The measured delays between Kestrel's real venues in section 13 include equipment and the cables' detours, so they do not follow distance alone.) </p>
 
-<p>When the two events are closer together than that, the two signal lines cross in flight, and the two sites log the events in opposite orders. Each is right about what it saw. Relativity also blurs "at the same time" between distant places, but at these distances and speeds the effect is tens of nanoseconds, far below everything else here. The real limits are travel time and clocks.</p>
+<p>Suppose the second event happens before the signal from the first site reaches the second. Each site records its own event first. On the chart the signals cross on the way. The two logs disagree about the order even though both faithfully record what arrived.</p>
+
+<p>Relativity also affects what distant observers call simultaneous. At the distances and speeds in this example that effect amounts to tens of nanoseconds. Signal travel time and clock errors are much larger.</p>
 
 <h3>Clocks</h3>
 
@@ -1318,7 +1388,9 @@ figure[data-demo=first-print] {
 
 <p>Where the clock sits can change research results too. Here are the correlations from section 16, measured three ways: with trades stamped by New York's clocks, by Chicago's, or halfway between:</p>
 <figure class="demo" data-demo="whose-time" data-ratio="16:9"></figure>
-<p>Over a millisecond, the measured correlation is 0.020 in New York time and 0.002 in Chicago time, ten times apart, from nothing but where the clock was; section 16's 0.007 used the clock halfway between. A futures move stamped in Chicago reaches New York about 4 ms later, so whose clock you use decides what looks simultaneous. The 2015 paper behind these numbers cites Einstein's 1905 paper on simultaneity for the point.</p>
+<p>Measure the same two markets in one-millisecond intervals. Using arrival times in New York gives a correlation of 0.020. Measuring in Chicago gives 0.002, ten times smaller. The 0.007 in section 16 used a clock halfway between the two.</p>
+
+<p>The trades didn’t change. A futures price change recorded in Chicago takes about 4 ms to reach New York. That’s four of our measuring intervals. Moving the clock changes which trades appear to fall in the same interval. The 2015 study cites Einstein’s 1905 paper on simultaneity to explain this point.</p>
 
 <p>What do those legal tolerances mean as distances? Pick one:</p>
 <figure class="demo" data-demo="tolerance" data-ratio="5:2"></figure>
@@ -1344,7 +1416,9 @@ figure[data-demo=first-print] {
 
 <p>Harrow Mining, another made-up company, is listed in London at £20.00 a share. Americans can buy it in New York as an <strong>ADR</strong>, an American depositary receipt: a dollar-priced receipt for shares held in London, here two shares per receipt. Move the exchange rate and watch the receipt's price:</p>
 <figure class="demo" data-demo="adr" data-ratio="16:9"></figure>
-<p>The ADR's fair value, its <strong>parity</strong>, is two shares times £20.00 times the dollars per pound: $52.00 at $1.30. When the ADR trades above parity by more than the cost of converting, someone buys shares in London, has new ADRs issued against them, and sells those in New York. Below parity, the reverse. Conversion usually keeps such prices within 1% of parity. Turn <a class="act" data-act="adr" data-set="convert=false">conversion off</a> and nothing pulls them together.</p>
+<p>One ADR represents two London shares worth £20.00 each. That’s £40, or $52.00 at $1.30 per pound. We’ll call that amount the ADR’s <strong>parity</strong>.</p>
+
+<p>If the New York price exceeds $52 by more than conversion costs, a trader can buy the London shares, exchange them for new ADRs and sell the ADRs in New York. If the ADR is cheap enough, the trader buys it and converts it back into shares to sell in London. Conversion normally keeps the price within 1% of parity. <a class="act" data-act="adr" data-set="convert=false">Disable conversion</a> and try the same price change.</p>
 
 <p>That switch is not hypothetical. Some companies had two shares in two countries that could not be converted into each other, only a promise to pay both at a fixed ratio. Royal Dutch and Shell were one business with two such shares from 1907 to 2005:</p>
 <figure class="demo" data-demo="twins" data-ratio="16:9"></figure>
@@ -1354,7 +1428,9 @@ figure[data-demo=first-print] {
 
 <p>The same tool, conversion, keeps an <strong>ETF</strong>, a fund whose shares trade on an exchange, close to the value of what it holds. Step through what happens when an ETF trades above its basket of stocks:</p>
 <figure class="demo" data-demo="etf" data-ratio="2:1"></figure>
-<p>A large trading firm called an <strong>authorised participant</strong> buys the basket of stocks the fund holds, delivers it to the fund, and receives new ETF shares, often in a block of 50,000, which it sells. That supply pushes the ETF's price back toward the basket's value. At a discount the steps run backwards: it buys ETF shares, hands them back for the basket, and sells the stocks.</p>
+<p>If ETF shares trade above the value of the stocks they represent, a large trading firm called an <strong>authorised participant</strong> can supply more ETF shares. It buys the underlying stocks, hands that basket to the fund and receives new ETF shares, often 50,000 at a time. Selling them pushes the ETF price down towards the basket’s value.</p>
+
+<p>When ETF shares trade at a discount, the same firm can buy them and exchange them with the fund for the basket of stocks. It then sells those stocks. This time the firm’s purchases help lift the ETF price.</p>
 
 <p>What if the basket cannot be traded at all? In 2015 that happened to a whole country's stocks:</p>
 <figure class="demo" data-demo="closed-home" data-ratio="16:9"></figure>
@@ -1366,13 +1442,17 @@ figure[data-demo=first-print] {
 <h2>When the bids disappear</h2>
 <p>Go back to the buyer who asked for 700 shares. We counted on finding the next price just one step away. What if traders pull their tickets from several levels at once? Follow the next half hour of trading on 6 May 2010.</p>
 <figure class="demo" data-demo="flash-crash" data-ratio="16:9"></figure>
-<p>A large trader began selling 75,000 E-mini contracts, about $4.1 billion, through a program that aimed at 9% of the market's volume "without regard to price or time". As prices fell, buyers withdrew and fast traders passed contracts back and forth among themselves. Arbitrageurs carried the fall from Chicago to the stocks in the index, as in section 16, and US stock indices fell a further 5 to 6% within minutes, 9 to 10% below the morning at the low. CME's engine paused the E-mini for five seconds at 2:45:28. Prices turned, and by about 3:00 most had recovered.</p>
+<p>A large trader set a program to sell 75,000 E-mini contracts worth about $4.1 billion. The program aimed to account for 9% of market volume “without regard to price or time”. Buyers withdrew as prices fell. Fast traders passed the same contracts back and forth.</p>
+
+<p>Arbitrageurs linked the Chicago futures market to the shares in the index, as in section 16. Within minutes US stock indices fell a further 5 to 6%. At the low they were 9 to 10% below their morning levels. At 2:45:28 CME paused trading in the E-mini for five seconds. Prices turned and by about 3:00 most had recovered.</p>
 
 <h3>Placeholder quotes</h3>
 
 <p>In single stocks it was worse. Market makers registered with an exchange had a duty to keep a quote on both sides, but nothing said how near the price it had to be. When they stepped back, many left placeholder quotes at $0.01 and $99,999.99, <strong>stub quotes</strong>. See what a market sell meets:</p>
 <figure class="demo" data-demo="stubs" data-ratio="16:9"></figure>
-<p>With the real bids gone, the market order walks down to the placeholder: in this toy, 800 of its 1,000 shares sell at a penny, for an average of $9.80. On 6 May one company's bid went from $30 to $0.01 in seven seconds. More than 20,000 trades done over 60% away from earlier prices were cancelled afterwards. Since December 2010 a market maker's quote must stay within 8% of the NBBO for large stocks; turn on <a class="act" data-act="stubs" data-set="band=true">that rule</a> and the floor under Kestrel is $46.00.</p>
+<p>Once the regular bids disappear, the only buyer left is the placeholder at one cent. In this example it buys 800 of the 1,000 shares. The earlier sales at higher prices bring the average to $9.80.</p>
+
+<p>On 6 May the bid for one company’s shares fell from $30 to $0.01 in seven seconds. Afterwards, more than 20,000 trades at prices over 60% away from earlier levels were cancelled. Since December 2010 market makers in large stocks have had to quote within 8% of the NBBO. Apply <a class="act" data-act="stubs" data-set="band=true">that rule</a> here. The lowest bid allowed in this example is $46.00.</p>
 
 <h3>Bands</h3>
 
@@ -1406,7 +1486,9 @@ figure[data-demo=first-print] {
 
 <p>Arbitrage is harder here, because coins move between exchanges slowly. In 2017 and 2018 a bitcoin transfer took about an hour to register, and moving dollars took hours to days. So arbitrageurs do not move coins for each trade. Step through how they work:</p>
 <figure class="demo" data-demo="inventory-arb" data-ratio="16:9"></figure>
-<p>They keep coins and cash on both exchanges. When one is dearer than the other by more than the fees, they buy on one and sell on the other at the same moment, which closes the gap at once. It leaves their coins piling up on one side, and they move them back later, slowly. The slow transfer limits how much arbitrage they can do, not how fast each gap closes.</p>
+<p>An arbitrageur starts with cash and coins on both exchanges. When the price difference covers the fees, the trader buys where bitcoin is cheaper and sells where it’s dearer at the same instant. Both prices can respond immediately.</p>
+
+<p>After several trades the cheap exchange holds more of the trader’s coins and less of the cash. The opposite happens on the expensive exchange. Moving balances back can take hours. That delay limits how many trades the arbitrageur can repeat before running out of cash or coins on one side.</p>
 
 <p>When moving money is not just slow but blocked, gaps stop closing. Look at bitcoin's price in different countries in the winter of 2017–18:</p>
 <figure class="demo" data-demo="kimchi" data-ratio="16:9"></figure>
@@ -1426,7 +1508,27 @@ figure[data-demo=first-print] {
 
 <p>Crypto also has a kind of venue that stocks lack: automated pools like Uniswap's, described on <a href="../how-uniswap-works/index.html#09-arbitrage">the Uniswap page</a>, which price coins by a formula instead of a book: a pool holds coins and dollars and keeps their product fixed, x·y = k, so its price is its dollars divided by its coins. Who keeps a pool's price in line with the exchanges? Move the exchange's price:</p>
 <figure class="demo" data-demo="cex-dex" data-ratio="16:9"></figure>
-<p>An arbitrageur swaps in the pool until the pool's price, after its fee, matches the exchange's, and makes the opposite trade on the exchange. From September 2022 to October 2023, arbitrage of this kind, trading on a pool against a price somewhere else, was, by one study's estimate, more than a quarter of the volume on Ethereum's five largest decentralised exchanges, and two firms did nearly half of it. Even here the price is held in line by the same thing as everywhere on this page: someone paid to hold it.</p>
+<p>Suppose the pool sells a coin for less than an exchange will pay for it, even after the pool fee. An arbitrageur buys from the pool and sells on the exchange. Each purchase leaves the pool with fewer coins and more dollars, raising its price. The trades stop when the gap no longer covers the fee.</p>
+
+<p>One study estimated that between September 2022 and October 2023 these trades made up more than a quarter of the volume on Ethereum’s five largest decentralised exchanges. Two firms accounted for nearly half of that arbitrage. The formula uses only the balances in the pool. The traders bring news of prices elsewhere by changing those balances.</p>
+</section>
+<section id="23-final-words">
+<h2>One purchase across three books</h2>
+<p>Back at the ticker, Kestrel’s last trade was $50.01. The best seller wanted $50.02. This time you need 500 shares and you’ll pay up to $50.03. Will the whole order go through?</p>
+
+<p>Each ticket below offers 100 shares. Our fictional router starts with the cheapest offers. For ties it visits A, B, then C, taking the oldest ticket first within each queue. The books stay still apart from one possible cancellation. There are no fees. Any unfilled balance gets cancelled.</p>
+
+<p>Step through the fills. Now let <a class="act" data-act="closing-ticket" data-set="cancel=true">A1 cancel first</a>. Before you raise the limit, predict which ticket will replace it.</p>
+
+<figure class="demo" data-demo="closing-ticket" data-ratio="3:1"></figure>
+
+<p>With all five sellers present, you pay $25,012, or $50.024 a share. The tape says $50.03. That’s the price of the fifth trade. Compared with buying all 500 at the opening ask, you paid an extra cent on just 200 shares, or $2.</p>
+
+<p>Without A1 you get 400 shares. <a class="act" data-act="closing-ticket" data-set="size=500,cancel=true,cap=5004">Allow $50.04</a> and A3 supplies the missing hundred. You now pay $4 above the opening ask. The same $2 difference you saw at the ticker came from an entirely different place this time. A seller withdrew 100 shares and the replacement cost two cents more per share.</p>
+
+<p>The tape prints one price. To work out what your next purchase might cost, you now know what to ask. Who is waiting, how many shares do they have, and will they still be there when your order arrives?</p>
+
+<p class="aside"><a href="#00-intro">Return to the ticker</a> · <a href="#22-further-reading">Sources and further reading</a></p>
 </section>
 <section id="22-further-reading">
 <h2>Further reading</h2>
@@ -1444,24 +1546,6 @@ figure[data-demo=first-print] {
 <li><a href="https://www.sec.gov/news/studies/2010/marketevents-report.pdf">The SEC and CFTC report on 6 May 2010</a>. The Flash Crash minute by minute, with order books reconstructed.</li>
 <li><a href="https://www.fmg.ac.uk/sites/default/files/publications/DP782.pdf">Makarov and Schoar on crypto arbitrage</a> (2020). The kimchi premium, how crypto arbitrageurs work, and what blocks them.</li>
 </ul>
-</section>
-<section id="23-final-words">
-<h2>One purchase across three books</h2>
-<p>Back at the ticker, Kestrel’s last trade was $50.01. The best seller wanted $50.02. This time you need 500 shares and you’ll pay up to $50.03. Will the whole order go through?</p>
-
-<p>Each ticket below offers 100 shares. Our fictional router starts with the cheapest offers. For ties it visits A, B, then C, taking the oldest ticket first within each queue. The books stay still apart from one possible cancellation. There are no fees. Any unfilled balance gets cancelled.</p>
-
-<p>Step through the fills. Now let <a class="act" data-act="closing-ticket" data-set="cancel=true">A1 cancel first</a>. Before you raise the limit, predict which ticket will replace it.</p>
-
-<figure class="demo" data-demo="closing-ticket" data-ratio="3:1"></figure>
-
-<p>With all five sellers present, you pay $25,012, or $50.024 a share. The last print says $50.03. It reports just the fifth trade.</p>
-
-<p>Without A1 you get 400 shares. <a class="act" data-act="closing-ticket" data-set="size=500,cancel=true,cap=5004">Allow $50.04</a> and A3 supplies the missing hundred. The total rises by two dollars compared with the original purchase.</p>
-
-<p>The tape prints one price. To work out what your next purchase might cost, you now know what to ask. Who is waiting, how many shares do they have, and will they still be there when your order arrives?</p>
-
-<p class="aside"><a href="#00-intro">Return to the ticker</a> · <a href="#22-further-reading">Sources and further reading</a></p>
 </section>
 </main>
 <script>
@@ -2162,9 +2246,17 @@ figure[data-demo=first-print] {
       if (!d) return;
       try { applyAct(d, a.dataset.set, a.dataset.call); } catch (err) { warn(d.id, err.message); }
       const r = f.getBoundingClientRect();
-      if (r.top < 0 || r.bottom > innerHeight) f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (r.top < 56 || r.bottom > innerHeight) {
+        const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+        f.scrollIntoView({ behavior, block: r.height > innerHeight - 65 ? 'start' : 'center' });
+      }
     });
 
+    for (const f of figures) f.id ||= 'experiment-' + f.dataset.demo;
+    for (const a of document.querySelectorAll('a[data-act]')) {
+      const f = figureFor(a.dataset.act);
+      if (f && !a.hasAttribute('href')) a.href = '#' + f.id;
+    }
     pageSwitches();
   }
 
@@ -6243,34 +6335,45 @@ figure[data-demo=first-print] {
 
   Explainer.demo('auction-fill', (d) => {
     const late = d.toggle({ id: 'late', label: tr('Add a late buyer', 'Добавить позднего покупателя'), value: false });
-    const caption = (i) => {
-      const L = late.value;
-      const p = pr(5000), sh = kit.shares;
-      return [
-        L ? tr('With the late buyer the price is still ' + p + ': ' + sh(700) + ' can trade there, more than at any other price.',
-          'С поздним покупателем цена всё та же, ' + p + ': здесь можно исполнить ' + sh(700) + ', больше, чем при любой другой цене.')
-          : tr('The auction price is ' + p + ': ' + sh(700) + ' can trade there, more than at any other price.',
-            'Цена аукциона — ' + p + ': здесь можно исполнить ' + sh(700) + ', больше, чем при любой другой цене.'),
-        L ? tr('Every buyer at ' + p + ' or more and every seller at ' + p + ' or less can trade: ' + sh(900) + ' to buy, only ' + num(700) + ' to sell.',
-          'Торговать могут все покупатели по ' + p + ' и выше и все продавцы по ' + p + ' и ниже: купить хотят ' + sh(900) + ', продать — только ' + num(700) + '.')
-          : tr('Every buyer at ' + p + ' or more and every seller at ' + p + ' or less can trade: ' + sh(700) + ' on each side.',
-            'Торговать могут все покупатели по ' + p + ' и выше и все продавцы по ' + p + ' и ниже: по ' + sh(700) + ' с каждой стороны.'),
-        L ? tr('Buyers above ' + p + ' fill first. The ' + sh(300) + ' left go to the buyers at exactly ' + p + ' in arrival order: the earlier order gets them all.',
-          'Сначала исполняются покупатели выше ' + p + '. Оставшиеся ' + sh(300) + ' достаются покупателям ровно по ' + p + ' в порядке поступления: всё получает более ранняя заявка.')
-          : tr('All the trades happen at ' + p + ': ' + sh(700) + ' change hands.', 'Все сделки проходят по ' + p + ': из рук в руки переходят ' + sh(700) + '.'),
-        L ? tr('Everyone who traded paid or got ' + p + '. The late buyer\'s ' + sh(200) + ' are the surplus, left over for the trading that follows.',
-          'Все, кто торговал, заплатили или получили ' + p + '. ' + sh(200) + ' позднего покупателя — остаток: они переходят в торги, которые идут следом.')
-          : tr('Everyone paid or got ' + p + ', even the buyer who was ready to pay ' + pr(5002) + '.',
-            'Все заплатили или получили ' + p + ', даже покупатель, готовый платить ' + pr(5002) + '.'),
-      ][i];
+    const higher = d.toggle({ id: 'higher', label: tr('Raise late bid by 1¢', 'Повысить цену на 1 цент'), value: false });
+    const ticket = { ...LATE };
+    const BUYS = Z5.filter(o => o.side === 'buy').concat(ticket);
+    const SELLS = Z5.filter(o => o.side === 'sell');
+    const FAINT = 0.68;
+    function book() {
+      ticket.limit = higher.value ? 5001 : 5000;
+      const orders = late.value ? Z5.concat(ticket) : Z5;
+      const R = auction(orders, 5000);
+      return { R, F: fills(orders, R.price, R.volume), totals: at(orders, R.price) };
+    }
+    const caption = i => {
+      const { R, F, totals } = book();
+      const price = pr(R.price);
+      if (i === 0) return tr('At ' + price + ' the auction can match ' + kit.shares(R.volume) + '. Can every buyer get the full amount?',
+        'По ' + price + ' можно продать ' + kit.shares(R.volume) + '. Всем ли покупателям хватит акций?');
+      if (i === 1) return tr('At this price buyers want ' + kit.shares(totals.buyers) + '. Sellers offer ' + num(totals.sellers) + '.',
+        'По этой цене хотят купить ' + kit.shares(totals.buyers) + '. Продают ' + num(totals.sellers) + '.');
+      if (i === 2) {
+        const first = BUYS.reduce((n, o) => n + (o.limit > R.price ? F.get(o) || 0 : 0), 0);
+        return tr('Bids above ' + price + ' take ' + kit.shares(first) + ' first. That leaves ' + num(R.volume - first) + ' for bids at ' + price + ', in arrival order.',
+          'Покупатели, предложившие больше ' + price + ', получают ' + kit.shares(first) + '. Оставшиеся ' + num(R.volume - first) + ' распределяются по очереди между теми, кто предложил ровно ' + price + '.');
+      }
+      if (!late.value) return tr('Everyone trades at ' + price + '. The first buyer offered up to ' + pr(5002) + ' and saved 2¢ per share.',
+        'Все торгуют по ' + price + '. Первый покупатель предлагал до ' + pr(5002) + ' и сэкономил 2 цента на акции.');
+      return higher.value ? tr('The late buyer gets all ' + F.get(ticket) + ' at ' + price + '. The earlier order for 300 gets just ' + F.get(Z5[2]) + '.',
+        'Последний покупатель получает все ' + F.get(ticket) + ' по ' + price + '. Из прежней заявки на 300 исполняется только ' + F.get(Z5[2]) + '.')
+        : tr('At the same price the earlier bid takes all 300. The late buyer gets nothing. Try raising that last bid by one cent.',
+          'При равной цене первая заявка забирает все 300 акций. Последнему покупателю ничего не досталось. Поднимите его цену на цент.');
     };
     const step = d.stepper({ id: 'step', count: 4, caption });
-    late.onChange(() => step.set(step.value));
-
-    // an order not trading (yet): fainter than lit, still readable on the dark page
-    const FAINT = 0.5;
-    const BUYS = Z5.filter((o) => o.side === 'buy').concat([LATE]);
-    const SELLS = Z5.filter((o) => o.side === 'sell');
+    late.onChange(() => {
+      if (!late.value && higher.value) higher.set(false);
+      step.set(step.value);
+    });
+    higher.onChange(() => {
+      if (higher.value && !late.value) late.set(true);
+      step.set(step.value);
+    });
 
     d.draw((g) => {
       const Wd = d.w, H = d.h;
@@ -6278,20 +6381,17 @@ figure[data-demo=first-print] {
       const inner = Wd - 2 * m;
       const i = step.value;
       const L = late.value;
-      const orders = L ? Z5.concat([LATE]) : Z5;
-      const R = auction(orders, 5000);
-      const F = fills(orders, R.price, R.volume);
+      const { R, F } = book();
 
       // words, measured once for the layout
       const paid = tr('paid ', 'заплачено ') + pr(R.price), got = tr('got ', 'получено ') + pr(R.price);
       const saved = tr('saved ', 'экономия ') + kit.fmt.cents(2) + tr(' a share', ' на акции');
-      const waits = tr('waits for trading to open', 'ждёт начала торгов');
       const lastIn = tr('arrived last', 'пришла последней');
       const hubLabel = tr('auction price', 'цена аукциона'), hubPrice = pr(R.price);
       const hubW = Math.ceil(Math.max(kit.textW(g, d, hubPrice, 17, 700), kit.textW(g, d, hubLabel, 12, 400)) + 26);
       const hubH = 7 + 14 + 2 + 20 + 7;
       const labW = Math.max(kit.textW(g, d, paid, 13, 600), kit.textW(g, d, got, 13, 600), kit.textW(g, d, saved, 12, 400),
-        kit.textW(g, d, waits, 12, 400), kit.textW(g, d, lastIn, 12, 400));
+        kit.textW(g, d, tr('Earlier  300 / 300', 'Раньше  300 / 300'), 12, 700), kit.textW(g, d, lastIn, 12, 400));
 
       // chips at 13 px when the two columns leave room for wires between them, else 12, else 12
       // in a slimmer chip; the wires keep 9 px from the chips at the least
@@ -6364,7 +6464,7 @@ figure[data-demo=first-print] {
       });
 
       const placed = [];
-      BUYS.forEach((o, r) => { if (o !== LATE || L) placed.push({ o, x: xBuyR, y: rowY(r), align: 'right' }); });
+      BUYS.forEach((o, r) => { if (o !== ticket || L) placed.push({ o, x: xBuyR, y: rowY(r), align: 'right' }); });
       SELLS.forEach((o, r) => placed.push({ o, x: xSellL, y: rowY(r), align: 'left' }));
 
       // a wire from each filled order to the price
@@ -6399,10 +6499,14 @@ figure[data-demo=first-print] {
         const buy = o.side === 'buy';
         const can = buy ? o.limit >= R.price : o.limit <= R.price;
         const filled = F.get(o) > 0;
-        const waiting = o === LATE && i >= 3;
+        const waiting = o === ticket && !filled && i >= 3;
         const lit = waiting || (i === 1 ? can : i >= 2 && filled);
         const lines = [];
-        if (o === LATE) lines.push({ t: waiting ? waits : lastIn, px: 12, c: 'muted' });
+        if (buy && i >= 2 && L && (o === ticket || o === Z5[2])) {
+          const amount = num(F.get(o)) + ' / ' + num(o.size);
+          const name = o === ticket ? tr('Late', 'Позже') : tr('Earlier', 'Раньше');
+          lines.push({ t: name + '  ' + amount, px: 12, w: 700 });
+        } else if (o === ticket) lines.push({ t: lastIn, px: 12, c: 'muted' });
         else if (i >= 3 && filled) {
           lines.push({ t: buy ? paid : got, px: under ? 12 : 13, w: 600 });
           if (o.limit === 5002 && (beside || twoLines)) lines.push({ t: saved, px: 12, c: 'muted' });
@@ -6417,16 +6521,22 @@ figure[data-demo=first-print] {
         if (waiting && boxed) {
           let bx, by, bwid, bh;
           if (beside) {
-            const lw = kit.textW(g, d, waits, 12, 400);
+            const lw = kit.textW(g, d, tr('Earlier  300 / 300', 'Раньше  300 / 300'), 12, 700);
             bx = chipL - 12 - lw - PAD; by = pl.y - chipH / 2 - PAD; bwid = pl.x + PAD - bx; bh = chipH + 2 * PAD;
           } else {
-            const lw = Math.max(chipW, kit.textW(g, d, waits, 12, 400));
+            const lw = Math.max(chipW, kit.textW(g, d, tr('Earlier  300 / 300', 'Раньше  300 / 300'), 12, 700));
             wordsX = clamp(chipL + chipW / 2, m + lw / 2 + PAD, Wd - m - lw / 2 - PAD);
             bx = wordsX - lw / 2 - PAD; by = pl.y - chipH / 2 - PAD; bwid = lw + 2 * PAD; bh = chipH + below + 2 * PAD;
           }
           kit.sbox(g, d, { x: bx, y: by, w: bwid, h: bh, r: S.radius }, { ghost: true });
         }
         const b = kit.order(g, d, { x: pl.x, y: pl.y, align: pl.align, valign: 'middle' }, { ...chip(o, px), alpha: lit ? null : FAINT });
+        if (i >= 2 && L && buy && (o === ticket || o === Z5[2])) {
+          g.fillStyle = d.color('muted');
+          g.fillRect(b.x, b.y + b.h - 3, b.w, 3);
+          g.fillStyle = d.color('trade');
+          g.fillRect(b.x, b.y + b.h - 3, b.w * F.get(o) / o.size, 3);
+        }
         if (beside) {
           const tx = buy ? b.x - 12 : b.x + b.w + 12;
           lines.forEach((ln, j) => kit.text(g, d, ln.t, tx, pl.y + (j - (lines.length - 1) / 2) * 16 + 0.5,
@@ -8156,7 +8266,7 @@ figure[data-demo=first-print] {
     d.button({ id: 'send', label: tr('Send', 'Отправить') }, () => {
       if (phase === 'walk') return;
       const p = sweep(asks, size.value);
-      if (!p.fills.length) return;
+      if (!p.fills.length) { phase = 'idle'; return; }
       plan = p;
       t = 0;
       phase = 'walk';
@@ -8166,13 +8276,12 @@ figure[data-demo=first-print] {
     reset();
 
     function noteFor(p, past) {
-      if (!p.fills.length) return tr('The book has no asks left.', 'В стакане не осталось асков.');
+      if (!p.fills.length) return tr('There are no sellers left. Start again to restore the book.', 'Продавцов больше нет. Нажмите «Сначала», чтобы вернуть заявки.');
       const spent = usd(p.cost / 100), extra = usd((p.cost - p.before * p.filled) / 100);
-      let s = past
-        ? tr('Bought ', 'Куплено ') + kit.shares(p.filled) + tr(' for ', ' за ') + spent
-        : kit.shares(p.filled) + tr(' cost ', ' стоят ') + spent;
-      s += tr(': ', ': на ') + extra + tr(' more than at the best ask.', ' больше, чем по лучшему аску.');
-      if (p.left > 0) s += ' ' + tr('Only ', 'В стакане только ') + kit.shares(p.filled) + tr(' on offer.', '.');
+      const count = num(p.filled) + ' / ' + num(p.size);
+      let s = (past ? tr('Bought ', 'Куплено ') : tr('Preview ', 'Расчёт ')) + count + ' · ' + spent;
+      s += ' · ' + tr('Extra at higher prices ', 'Доплата на следующих уровнях ') + extra;
+      if (p.left > 0) s += ' · ' + tr('Unfilled ', 'Остаток ') + num(p.left);
       return s;
     }
 
@@ -8186,11 +8295,11 @@ figure[data-demo=first-print] {
       const levels = phase === 'done' ? askLevels(asks, null) : askLevels(asks, cur, w && w.eaten);
       const marks = fillMarks(cur, phase === 'done' ? cur.fills.length : walking ? w.reached : 0);
       const chip = chipState(cur, phase, w, null);
-      const slip = cur.avg != null ? (cur.avg * 100 - cur.before) : null;
+      const last = cur.fills.at(-1);
       const items = [
         { label: tr('average price', 'средняя цена'), value: cur.avg != null ? avgFmt(cur.avg) : DASH, role: 'yours', sample: '50.0000' },
         { label: tr('best ask before', 'лучший аск до'), value: cur.before != null ? px(cur.before) : NO_ASKS(), sample: NO_ASKS() },
-        { label: tr('paid above the best ask', 'сверх лучшего аска'), value: slip != null ? centsFmt(slip) + tr(' a share', ' на акцию') : DASH, sample: centsFmt(3.47) + tr(' a share', ' на акцию') },
+        { label: tr('last fill', 'последняя сделка'), value: last ? px(last.k) : DASH, sample: '50.00' },
         { label: tr('best ask after', 'лучший аск после'), value: cur.after != null ? px(cur.after) : NO_ASKS(), sample: NO_ASKS() },
       ];
 
@@ -17076,8 +17185,8 @@ figure[data-demo=first-print] {
           'Снимок пришёл с lastUpdateId ' + n50 + ': в нём все обновления по ' + n50 + ' включительно.'),
         tr('Step 3: drop every buffered event with u ≤ ' + n50 + '. The first one kept must straddle the snapshot: U ≤ ' + n51 + ' ≤ u.',
           'Шаг 3: выбросить из буфера события с u ≤ ' + n50 + '. Первое оставшееся должно перекрывать снимок: U ≤ ' + n51 + ' ≤ u.'),
-        tr('Step 4: apply the rest in order (if an event\'s U ever skips past the last update plus one, start again). The copy now matches the exchange\'s book.',
-          'Шаг 4: применить остальные по порядку (если U события перескочит последнее обновление плюс один, начать заново). Копия совпадает со стаканом биржи.'),
+        tr('Apply the remaining events in order. If the next event starts at U and U is greater than the previous u + 1, you missed an update. Start again with a fresh snapshot. Here there’s no gap, so your copy matches the exchange’s book.',
+          'Применяйте остальные события по порядку. Если первое обновление U в новом событии больше предыдущего u плюс 1, вы пропустили обновление. Начните заново со свежего снимка. Здесь пропуска нет, и копия совпадает со стаканом биржи.'),
       ];
       return C[i];
     }
@@ -18747,8 +18856,8 @@ figure[data-demo=first-print] {
         'Поток Nasdaq доносит сделку до маркетмейкера и арбитражёров. Теперь Kestrel стоит около 50,015, и аски по 50,01 на Cboe и NYSE стали устаревшими котировками.'),
       tr('The race: the market maker sends cancels, the arbitrageurs send buys at 50.01. Each venue handles whichever message arrives first.',
         'Гонка: маркетмейкер отправляет отмены, арбитражёры — покупки по 50,01. Каждая площадка обработает то сообщение, что придёт первым.'),
-      tr('On Cboe the cancel arrives first: the market maker escapes and posts again at 50.02, and the buy finds nothing. On NYSE the buy arrives first and picks off 300 shares at 50.01.',
-        'На Cboe первой приходит отмена: маркетмейкер успевает и снова выставляет аск по 50,02, а покупка ничего не находит. На NYSE первой приходит покупка и снимает 300 акций по 50,01.'),
+      tr('On Cboe the market maker cancels the offer before the buy arrives. The buyer misses the old price, and the new offer is 50.02. On NYSE the buy gets there first, so the buyer gets 300 shares at 50.01.',
+        'На Cboe маркетмейкер успевает отменить заявку до прихода покупателя. По старой цене купить уже нельзя, новая цена продажи составляет 50,02. На NYSE заявка на покупку приходит раньше отмены, и покупатель получает 300 акций по 50,01.'),
       tr('Moments later all three venues show 50.02. On NYSE the market maker sold 300 shares about half a cent below what they were worth.',
         'Через мгновение все три площадки показывают 50,02. На NYSE маркетмейкер продал 300 акций примерно на полцента дешевле их стоимости.'),
     ];
@@ -20502,8 +20611,8 @@ figure[data-demo=first-print] {
         g.restore();
       }
 
-      d.note(tr('Toy books and fees, not these exchanges’ real ones. No firm publishes its router, so this one does only the core: the best price first, then size or fee.',
-        'Стаканы и комиссии игрушечные, не настоящие для этих бирж. Маршрутизаторы фирмы не публикуют, поэтому здесь только суть: сначала лучшая цена, затем объём или комиссия.'));
+      d.note(tr('The prices, quantities and fees here are examples. This router checks the price first. If two exchanges tie, it uses either the available quantity or the fee to choose between them.',
+        'Цены, объёмы и комиссии здесь взяты для примера. Маршрутизатор сначала сравнивает цены. При равной цене он выбирает биржу по доступному объёму или по комиссии.'));
     });
   });
 })();
@@ -28576,7 +28685,9 @@ figure[data-demo=first-print] {
       const end = hits.length === eligible.length;
       const missing = qty.value - filled;
       const left = missing ? (end ? tr(' Unfilled shares cancelled — ', ' Отменён остаток — ') : tr(' Shares left to buy — ',' Осталось купить — ')) + num(missing) + '.' : tr(' Filled in full.', ' Исполнено полностью.');
-      d.note(tr('Last trade at ', 'Последняя сделка по ') + money(last[1]) + tr('. Average price ', '. Средняя цена ') + money(total / filled, 4) + '.' + left);
+      const excess = total - filled * 5002;
+      const gap = tr(' You paid ' + money(excess, 0) + ' above the opening ask on those shares.', ' Доплата к первому аску за купленные акции — ' + money(excess, 0) + '.');
+      d.note(tr('Last trade at ', 'Последняя сделка по ') + money(last[1]) + tr('. Average price ', '. Средняя цена ') + money(total / filled, 4) + '.' + left + gap);
     });
   });
 })();

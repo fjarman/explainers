@@ -514,9 +514,13 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 <section id="00-intro">
 <p><a class="act" data-act="hero-chain" data-call="ordinary">Send 1 ETH from Alice to Bob.</a> Bob’s balance jumps from 2 to 3. Can that extra ether still disappear?</p>
 <figure class="demo" data-demo="hero-chain" data-ratio="16:9"></figure>
-<p>Follow the <span class="role-tx">amber diamond</span> into a <span class="role-block">block</span>, a batch of transactions. Bob sees 3 ETH as soon as his computer applies the block. Wait for the lock beside the diamond. What happened between those two moments?</p>
-<p><a class="act" data-act="hero-chain" data-call="stall">Replay with five votes missing.</a> Each hexagon is a <span class="role-stake">validator</span>, a participant that puts ether at stake and votes on the chain’s history. The blocks keep coming. The lock never arrives. <a class="act" data-act="hero-chain" data-set="missing=false">Bring the votes back</a> and watch the chain catch up.</p>
-<p>Ethereum has two rhythms. Every 12 seconds a new <strong>slot</strong> gives someone a chance to propose a block. Alice may wait several slots for a place. Every 32 slots an <strong>epoch</strong> ends, and votes help settle which part of history is final. Our model speeds up the clock and uses four slots per epoch, twelve equal stakes and a threshold of eight votes. Muting affects future votes only. We leave out missed blocks and the penalties that can eventually restore finality.</p>
+<p>Follow the <span class="role-tx">amber diamond</span> into a <span class="role-block">block</span>, a batch of transactions. <a class="act" data-act="hero-chain" data-call="included">Pause when the payment arrives</a>. Bob sees 3 ETH. Alice has 8.999769 ETH. Where did the extra 0.000231 ETH go? That’s the fee for including the payment.</p>
+
+<p>Press <strong>Next slot</strong> a few times. Each slot is a chance to add a block. Each hexagon is a <span class="role-stake">validator</span>, a participant that puts ether at stake and votes on the chain’s history. Watch the vote count reset. Does Bob’s balance reset too?</p>
+<p>One round of voting takes an <strong>epoch</strong>. In this model that’s four slots. The twelve validators have equal stakes. Eight votes make up two thirds. Compare <a class="act" data-act="hero-chain" data-call="one-link">one completed round</a> with <a class="act" data-act="hero-chain" data-call="locked">two</a>. Look for the lock beside the diamond on block 12.</p>
+<p><a class="act" data-act="hero-chain" data-call="stall">Replay with five votes missing</a>. The blocks keep coming. The lock never reaches Bob’s payment. <a class="act" data-act="hero-chain" data-set="missing=false,run=true">Bring the votes back</a> and watch the chain catch up.</p>
+
+<p>On Ethereum each <strong>slot</strong> lasts 12 seconds and an epoch spans 32 slots. A transfer can wait several slots for a place. We’ve sped up the clock, shortened the epochs and left out missed blocks and penalties. Muting a validator suppresses only future votes.</p>
 <p>We’ll take the payment apart, down to the bytes Alice signs. Then we’ll put it back together and give Bob two conflicting versions of his balance. By the end you’ll be able to tell which one his computer should display and why.</p>
 <p>The examples assume a little programming knowledge. All the balances are simulated. Network figures are a snapshot from 17 November 2026.</p>
 </section>
@@ -525,26 +529,28 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 <p>Bob’s wallet says <strong>+1 ETH</strong>. Where did the extra ether come from? Look for two changes. Bob’s balance climbs from 2 to 3 and Alice’s falls from 10 to 9. Leave fees aside for now. Carol still has 5 and the three of them still have 17.</p>
 <p>Who keeps the books? A <strong>node</strong> is a computer running the rules. Each of the three nodes below starts with its own <span class="role-state">copy</span> of the same table, the <strong>ledger</strong>. Send a <span class="role-tx">payment</span> from Alice to Bob. Watch the short string of characters under each copy.</p>
 <figure class="demo" data-demo="ledger-copies" data-ratio="16:9"></figure>
-<p>Each string is part of a <strong>hash</strong>, a fingerprint calculated from the table. While the news travels, the fingerprints can differ. Once all three have applied the same payments in the same order, they match. Now see how little that guarantees.</p>
+<p>The string under a table is part of its <strong>hash</strong>, a fingerprint the node calculates from the contents of that table. While one node has credited Bob and another is still waiting for the payment, their fingerprints can differ. Once all three apply the same payments in the same order, the fingerprints match. Does that tell us whether Alice really sent the money?</p>
 <h3>Did Alice agree?</h3>
 <p>One node belongs to an <span class="role-bad">impostor</span>. <a class="act" data-act="ledger-forge" data-call="forge">Submit a made-up payment</a> in Alice’s name. All three copies agree on a lie. Now <a class="act" data-act="ledger-forge" data-set="signed=true" data-call="forge">require a signature and try again</a>.</p>
 <figure class="demo" data-demo="ledger-forge" data-ratio="16:9"></figure>
 <p>A <strong>signature</strong> binds the instruction to Alice’s key. Only someone with her private key should be able to produce it. Every node can check it independently with the corresponding public key.</p>
 <p>Bob now has a genuine signed instruction. What if he <a class="act" data-act="ledger-replay" data-call="replay">sends exactly the same bytes again</a>?</p>
 <figure class="demo" data-demo="ledger-replay" data-ratio="16:9"></figure>
-<p>The signature still checks out. <a class="act" data-act="ledger-replay" data-set="nonce=true" data-call="replay">Give Alice’s account a counter and repeat</a>. She signed payment number 0. Once it goes through, the account expects 1. This counter is the <strong>nonce</strong>. An old signature stays genuine even after its turn has passed.</p>
+<p>The signature is still valid. It tells a node that Alice approved the payment. How can the node tell whether it has already paid Bob? <a class="act" data-act="ledger-replay" data-set="nonce=true" data-call="replay">Give Alice’s account a counter and repeat</a>.</p>
+
+<p>Alice signed payment number 0. Once the node processes it, the counter on her account advances to 1. This counter is the <strong>nonce</strong>. When Bob sends the same instruction again, it still says 0, so the node rejects it.</p>
 <h3>Which payment came first?</h3>
 <p>Give Alice her original 10 ETH. She signs two payments numbered 0, one for 8 ETH to Bob and another for 8 ETH to Carol. <a class="act" data-act="ledger-order" data-call="send">Send both</a> from opposite ends of the network. Change which one reaches the middle node first.</p>
 <figure class="demo" data-demo="ledger-order" data-ratio="16:9"></figure>
-<p>Each node spends the money once. They <span class="role-bad">disagree</span> about who got it. Bob needs a common order that counts even when two computers hear different news first. Before we build one, let’s see what each computer can prove on its own.</p>
+<p>Each node accepts only the first payment numbered 0 that it sees. The nodes <span class="role-bad">disagree</span> because they saw different payments first. Bob needs them all to follow a single order, even when messages arrive in different orders. Before we tackle that, what can one node verify on its own?</p>
 </section>
 <section id="02-signature">
 <h2>Inside a signature</h2>
-<p>Alice can publish a way to check her signature while keeping the ability to sign to herself. The trick is a calculation that takes a few steps forward and an absurd amount of work backward. We’ll shrink it until you can do both.</p>
+<p>Alice wants Bob to be able to check her signature without giving him enough information to sign on her behalf. She can calculate a public key from her private key in a few steps. Going back from the public key to the private one would take an enormous amount of work. We’ll use numbers small enough to try both directions.</p>
 <h3>Division on a clock</h3>
 <p>Count around a clock with 17 positions, starting at zero. Set a to 2 and b to 9. Two steps of 9 land on 1 because 18 leaves remainder 1 on division by 17. We say 9 is the <strong>inverse</strong> of 2 modulo 17. Multiplying by 9 undoes multiplying by 2. <a class="act" data-act="mod-clock" data-set="mod=18,a=2">Try the same thing on an 18-position clock</a>.</p>
 <figure class="demo" data-demo="mod-clock" data-ratio="16:9"></figure>
-<p>On the second clock, steps of 2 reach only even numbers. On a clock with a prime number of positions every nonzero step eventually reaches 1. That gives us a small arithmetic system with division, a <strong>finite field</strong>.</p>
+<p>Starting at zero on the 18-position clock, steps of 2 only reach even numbers. You’ll never land on 1, so there’s no inverse for 2. If the number of positions is prime, every nonzero step eventually takes you to 1. That gives every nonzero number an inverse. We can divide by a number by multiplying by its inverse. This arithmetic is an example of a <strong>finite field</strong>.</p>
 <p>Now use 43 positions on each of two axes. Keep a point if y² and x³ + 7 land on the same mark. Pick an x and look for matching heights.</p>
 <figure class="demo" data-demo="curve-points" data-ratio="4:3"></figure>
 <p>There are 30 points. Each height y has a twin at 43 − y because their squares agree on the clock. <a class="act" data-act="curve-points" data-set="real=true">Lift the clock restriction</a> and you’ll recognize the smooth shape behind this <strong>elliptic curve</strong>.</p>
@@ -554,12 +560,16 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 <p><a class="act" data-act="curve-add" data-set="p=1,q=30">Choose mirror points</a>. Their vertical line gives a special result called O, the point at infinity. It plays the part of zero. Add O to any point and you get that point back.</p>
 <p>Start at O and keep adding G = (2, 12). Seven additions give Alice’s public point Q = (25, 18). Imagine you know only the final point. <a class="act" data-act="curve-multiply" data-call="find">Find the count from that point</a>.</p>
 <figure class="demo" data-demo="curve-multiply" data-ratio="4:3"></figure>
-<p>After 31 steps we return to O. Keep the two clocks separate. Coordinates wrap at 43, counts of G at 31. Alice’s <span class="role-tx">private key</span> is the count 7. Her public key is 7G.</p>
-<p>Ethereum uses a curve called secp256k1 with nearly 2²⁵⁶ possible counts. Doubling a point gives 2G, 4G, 8G and so on. About 256 doublings and selected additions build any public key. The best known general classical methods for going backward take on the order of 2¹²⁸ operations.</p>
+<p>How can we get back to O after 31 additions when our clock has 43 positions? The 43 tells us when each coordinate wraps around. The 31 tells us how many times to add the point G before the sequence of points repeats. Alice’s <span class="role-tx">private key</span> is the number of additions she chose, 7. Her public key is the point she reached, 7G.</p>
+<p>You can get to 7G without taking seven single steps. Double G to get 2G, then double again to get 4G. Add 4G, 2G and G. The same trick works for much larger numbers. Keep doubling to get 8G and so on, then add just the points you need.</p>
+
+<p>Ethereum uses a curve called secp256k1 with nearly 2²⁵⁶ possible counts. About 256 doublings plus selected additions suffice to calculate any public key. To recover the count from that point, the best known general methods on a classical computer take on the order of 2¹²⁸ operations.</p>
 <h3>A signature anyone can check</h3>
 <p>Represent the payment by its hash, here just 11. Alice picks a secret number k = 6 for this signature. The first part, r, comes from the x coordinate of kG. The second, s, is (11 + 7r) divided by k. Use the 31-position clock for both numbers.</p>
 <figure class="demo" data-demo="ecdsa-sign" data-ratio="16:9"></figure>
-<p>The node receives (29, 15). It adds (11/s)G to (r/s)Q. Substitute 7G for Q and the sum becomes ((11 + 7r)/s)G, exactly kG. The node checks whether its x coordinate gives r. <a class="act" data-act="ecdsa-sign" data-set="msg=12,step=8">Change the hash to 12</a> and that equality breaks. This is the idea behind <strong>ECDSA</strong>.</p>
+<p>The node receives the signature (29, 15), so it knows r and s. It also knows the hash 11 and Alice’s public point Q. With those public numbers it can add (11/s)G and (r/s)Q. Why should that tell us anything about Alice?</p>
+
+<p>We can check the algebra because we know her secret. Replace Q with 7G and the sum becomes ((11 + 7r)/s)G. Alice chose s so that dividing 11 + 7r by s gives k. The node has reconstructed kG without knowing k. It checks whether the x coordinate gives r. <a class="act" data-act="ecdsa-sign" data-set="msg=12,step=8">Change the hash to 12</a> and the check fails. That’s the idea behind <strong>ECDSA</strong>.</p>
 <p>There’s a surprise in Alice’s payment. She can leave out the public key entirely. Start with r and see which heights could go with it.</p>
 <figure class="demo" data-demo="ecdsa-recover" data-ratio="16:9"></figure>
 <p>Each possible point leads to a candidate public key. One extra bit tells us whether the signing point’s height was even or odd. That selects Alice’s key here. Ethereum uses this bit, called <strong>yParity</strong>, to recover the sender of a modern transaction.</p>
@@ -570,9 +580,13 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 <section id="03-hash">
 <h2>Inside a hash</h2>
 <p>What if Alice signed a payment to Bob and Carol found a payment to herself with the very same hash? One signature would fit both. Ethereum needs a <strong>digest</strong> small enough to sign and so hard to duplicate deliberately that nobody can pull off that substitution.</p>
-<p>Ethereum uses <strong>Keccak-256</strong>. Start with 200 zero bytes. Cut the message into chunks of 136 bytes, adding padding to mark the end. Mix each chunk into the first 136 bytes using XOR, which flips a bit wherever the input has a 1. Then stir all 200 bytes. Try a message long enough for a second chunk.</p>
+<p>Ethereum uses <strong>Keccak-256</strong>. Begin with a workspace of 200 bytes, all zero. Pad the message to mark its end and divide it into chunks of 136 bytes.</p>
+
+<p>Lay the first chunk over the first 136 bytes of the workspace. Wherever the message has a 1, flip the bit underneath. Wherever it has a 0, leave that bit alone. This operation is XOR. Now mix all 200 bytes. Try a longer message to see what happens when the next chunk arrives.</p>
 <figure class="demo" data-demo="sponge" data-ratio="16:9"></figure>
-<p>This design is called a sponge. The inner 64 bytes participate in every stir but never meet the input directly. Only the first 32 bytes come out as the digest. <a class="act" data-act="sponge" data-set="pad=sha3,step=7">Change the padding</a> to the later SHA3-256 standard. Even this small difference means a SHA3 library can give the wrong hash for Ethereum.</p>
+<p>The next chunk changes the first 136 bytes of the result left by the previous chunk. The other 64 bytes take part in every mixing step, but the message never touches them directly. This design is called a sponge. After the final mix, the first 32 bytes become the digest.</p>
+
+<p>Keep the message the same and <a class="act" data-act="sponge" data-set="pad=sha3,step=7">change the padding</a> to the later SHA3-256 standard. The digest changes. That’s why a library that computes SHA3-256 can give you the wrong hash for Ethereum.</p>
 <h3>Follow one bit</h3>
 <p>The 200 bytes hold 1,600 bits. Arrange them in 25 lanes, each 64 bits deep. Step through five moves and watch how a change travels across lanes.</p>
 <figure class="demo" data-demo="keccak-round" data-ratio="4:3"></figure>
@@ -583,17 +597,23 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 <h3>The sender’s address</h3>
 <p>Take the two coordinates of Alice’s public key, 32 bytes each. Join them, hash the 64 bytes and keep the last 20 bytes of the result.</p>
 <figure class="demo" data-demo="address" data-ratio="2:1"></figure>
-<p>That’s Alice’s <strong>address</strong>. <a class="act" data-act="address" data-call="new">Choose another key</a> and you have another address without registering it anywhere. A checksum uses another hash to choose capital letters, helping catch typing errors. A node can now go from signature to public key to address. Two payments can still pass every check and arrive in opposite orders.</p>
+<p>Those 20 bytes are Alice’s <strong>address</strong>. <a class="act" data-act="address" data-call="new">Choose another key</a> and you get a new address without registering it anywhere. If you’ve seen an address with a mixture of upper and lower case, the capitals form part of a checksum. Another hash determines which letters to capitalize, so a wallet can detect many typing errors.</p>
+
+<p>A node can now recover Alice’s public key from the signature and calculate her address from that key. We still have Bob’s problem. Two payments with valid signatures can reach two nodes in opposite orders.</p>
 </section>
 <section id="04-mining">
 <h2>A lottery for the next block</h2>
 <p>Imagine Bob asks three nodes for a receipt. Instead of reporting arrival times, each shows him a numbered batch of transactions, a <span class="role-block">block</span>. Each block names its parent by hash. <a class="act" data-act="chain-tamper" data-call="edit">Change a payment</a> a few blocks back and follow the broken links.</p>
 <figure class="demo" data-demo="chain-tamper" data-ratio="5:2"></figure>
-<p>A hash makes an edit visible. <a class="act" data-act="chain-tamper" data-call="rehash">Recompute the later hashes</a> and the edited history looks consistent again. Which history should count? From launch in 2015 until September 2022, Ethereum gave weight to a history by making its blocks expensive to produce. This historical experiment explains what today’s validators had to replace.</p>
+<p>After you change the payment, the next block still points to the old hash. <a class="act" data-act="chain-tamper" data-call="rehash">Recompute the later hashes</a> and the links in your edited history all work again. Bob could now be shown two histories, each with perfectly consistent links. Which one should he accept?</p>
+
+<p>From launch in 2015 until September 2022, Ethereum made blocks expensive to produce. That gave nodes a way to compare the work behind two histories. We’ll try it to see what today’s validators had to replace.</p>
 <h3>A lottery with a cheap check</h3>
 <p>A miner chose a batch and varied a number until the resulting hash fell below a target. A lower target meant fewer winning results. Raise the difficulty and watch the distribution of waiting times.</p>
 <figure class="demo" data-demo="mine-lottery" data-ratio="16:9"></figure>
-<p>A win proves that one try worked. It says nothing about how many tries that miner actually made. Over many blocks the average settles near the difficulty. By May 2022 the network was making roughly 1.1 quadrillion tries a second, spending about 13 seconds per block. The reward had fallen from 5 ETH at launch to 2 ETH.</p>
+<p>A miner might get lucky on the first try. Anyone can check the winning hash, but it reveals nothing about the number of failed attempts. Average the number of tries per block over many blocks and you’ll get close to the difficulty setting.</p>
+
+<p>By May 2022 the network was making roughly 1.1 quadrillion tries a second and finding a block about every 13 seconds. The reward had fallen from 5 ETH at launch to 2 ETH.</p>
 <p>Ethereum’s version of <strong>proof of work</strong>, Ethash, also made a miner consult a large table. Each lookup helped decide where to look next. Follow the small version below.</p>
 <figure class="demo" data-demo="ethash-dag" data-ratio="16:9"></figure>
 <p>A real try needed 64 such reads. The table grew from roughly 1 GB to over 5 GB. <a class="act" data-act="ethash-dag" data-set="verifier=true">Switch to the verifier</a>. Starting with a much smaller cache, initially about 16 MB, a node could rebuild the few entries it needed once per winning block. Memory requirements slowed the arrival of specialized mining chips. By April 2018 manufacturers were announcing them anyway.</p>
@@ -603,27 +623,37 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 <p><a class="act" data-act="difficulty-adjust" data-set="power=2">Double the computing power</a>. Blocks come faster at first. A gap under 10 seconds nudges difficulty up by roughly one part in 2,048. Gaps of 20 seconds or more push it down. Thousands of small corrections bring the pace back toward its old level.</p>
 <p>A winning block needs time to reach other miners. Two miners can win on the same parent before learning of each other. Follow the competing branches.</p>
 <figure class="demo" data-demo="stale-blocks" data-ratio="16:9"></figure>
-<p>With a deliberately long delay of 12 seconds, <a class="act" data-act="stale-blocks" data-set="interval=600">a ten-minute interval</a> leaves roughly 2% of blocks outside the winning branch. <a class="act" data-act="stale-blocks" data-set="interval=12">Shorten the interval to 12 seconds</a> and the loss jumps toward two in five in this simulation. These figures depend on our artificial delay. A large pool has an advantage because its own miners can build on a win immediately.</p>
+<p>In this simulation a block takes a full 12 seconds to reach other miners. With <a class="act" data-act="stale-blocks" data-set="interval=600">ten minutes between blocks</a>, miners rarely find a second block during that delay. About 2% of blocks end up outside the winning branch.</p>
+
+<p><a class="act" data-act="stale-blocks" data-set="interval=12">Shorten the interval to 12 seconds</a>. Now the news takes as long to travel as it takes to find another block on average. About two blocks in five miss the winning branch in this model. A large pool has an advantage here. Its own miners can start building on a win right away.</p>
 <p>Ethereum softened that advantage. A block could name up to two eligible relatives from losing branches, called <strong>uncles</strong>. Change how late a relative gets recognized.</p>
 <figure class="demo" data-demo="uncles" data-ratio="16:9"></figure>
 <p>An uncle named one block later earned seven eighths of a reward. Each further block cost another eighth, with no payment after six. The naming miner got a small bonus. Crucially for Bob, an uncle’s transactions never took effect just because it got paid.</p>
 <h3>How long should Bob wait?</h3>
 <p>Nodes followed the valid branch with the most accumulated difficulty. In this model every block has equal weight. Put Bob’s payment on one branch and leave it off the other. Change how many blocks Bob waits before handing over a purchase.</p>
 <figure class="demo" data-demo="heaviest-chain" data-ratio="16:9"></figure>
-<p>With a minority of computing power behind the competing branch, waiting usually helps. <a class="act" data-act="heaviest-chain" data-set="share=55">Give it a majority</a> and the odds change direction. This is <strong>probabilistic settlement</strong>. A lead could shrink even after several confirmations. Ethereum’s later solution adds an explicit vote on which history to keep. First, what must every node verify before a block deserves even one vote?</p>
+<p>Bob is waiting for the branch containing his payment to build up a lead. If the competing branch has less than half the computing power, waiting usually makes it less likely to catch up. <a class="act" data-act="heaviest-chain" data-set="share=55">Give it a majority</a> and the advantage shifts to that branch.</p>
+
+<p>Even after several confirmations Bob could lose the payment. His confidence depended on the odds of the other branch overtaking his. This is <strong>probabilistic settlement</strong>. Ethereum later added an explicit vote on which history to keep. What must a node check before it votes for a block?</p>
 </section>
 <section id="05-accounts">
 <h2>Accounts instead of coins</h2>
 <p>Alice pays Bob 1 ETH out of 10. Where do the remaining 9 live? Compare two designs using the same amounts and ignoring fees. Make a second payment to see what Alice has to spend next.</p>
 <figure class="demo" data-demo="utxo-vs-account" data-ratio="2:1"></figure>
-<p>Bitcoin tracks unspent transaction outputs. Alice consumes the entire 10 and creates two outputs, 1 for Bob and 9 in change. Next time she spends the change. Ethereum keeps an <strong>account</strong> at a stable address. Its balance drops and its nonce advances. That stable location gives a program somewhere to keep its own records.</p>
+<p>In Bitcoin’s design, Alice spends the whole 10 at once. Her transaction creates two new records, called outputs. Bob can spend the one worth 1. Alice can spend the other 9 as change. The network tracks which outputs are still unspent.</p>
+
+<p>In Ethereum a single <strong>account</strong> stays at the same address. Alice’s balance there drops from 10 to 9 and her nonce advances. A program can use an address of its own to keep records from one transaction to the next.</p>
 <p>Open Alice’s account. How much information does a node need to describe it?</p>
 <figure class="demo" data-demo="account-fields" data-ratio="2:1"></figure>
-<p>Two numbers and two hashes. Alongside the nonce sits a balance in whole wei. One ether contains 10¹⁸ wei, and one gwei contains a billion wei. The code hash identifies a program. The storage root commits to its saved data. Even empty code and empty storage have defined fingerprints. <a class="act" data-act="account-fields" data-set="who=counter">Inspect the counter</a> to see a program with data. All accounts together form the <span class="role-state">state</span>.</p>
+<p>Alice’s account has four fields. Two are numbers, her nonce and her balance in whole wei. One ether contains 10¹⁸ wei, and one gwei contains a billion wei.</p>
+
+<p>The other two fields are hashes. The code hash identifies the program at this address. The storage root lets a node check the program’s saved data. Even empty code and empty storage have defined fingerprints. <a class="act" data-act="account-fields" data-set="who=counter">Inspect the counter</a> to see an account with both code and data. All the accounts together form the <span class="role-state">state</span>.</p>
 <h3>What Alice actually sends</h3>
 <p>Here’s the whole <span class="role-tx">transaction</span> for Bob’s transfer. Pick a field and locate its bytes. Can you find Alice’s address?</p>
 <figure class="demo" data-demo="tx-anatomy" data-ratio="16:9"></figure>
-<p>The sender is implicit. Alice signs the Keccak hash of the type byte and the encoded unsigned fields. A node uses the attached signature to recover her address. The chain ID ties her instruction to a particular network. The nonce fixes its turn. The gas limit and two fee caps bound what it can cost her.</p>
+<p>You won’t find a sender field. Alice’s wallet takes the byte that identifies the transaction type, appends the encoded fields of the unsigned transaction and computes their Keccak hash. Alice signs that hash. From the signature and the hash a node can recover her address.</p>
+
+<p>The chain ID says which network Alice signed for. The nonce says where this payment belongs among her transactions. The gas limit and the two fee caps set a ceiling on what she can be charged.</p>
 <p>Now put those bytes next to the old state. Step through a node’s checks before it credits Bob.</p>
 <figure class="demo" data-demo="state-transition" data-ratio="16:9"></figure>
 <p>Try <a class="act" data-act="state-transition" data-set="case=nonce,step=7">a mismatched nonce</a> or <a class="act" data-act="state-transition" data-set="case=poor,step=7">an insufficient balance</a>. Alice must be able to cover the value plus the maximum gas bill. A transaction that fails either check cannot appear at this position in a valid block. A transaction that passes can still ask a program to do something impossible. The distinction will matter on Alice’s bill.</p>
@@ -636,11 +666,15 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 <p>Each of the three nodes ran the same eight bytes once per call. Each copy grew by one. A contract has no need to run between calls. Its saved number waits in the state until another call arrives.</p>
 <p>Where did the eight bytes come from? Rewind to the transaction that created this account.</p>
 <figure class="demo" data-demo="deploy" data-ratio="16:9"></figure>
-<p>The recipient field is empty. Instead Alice supplies 17 bytes of setup code. It runs once and returns the eight bytes the nodes will keep. For this form of creation, every node hashes the encoded pair of creator address and nonce and takes the last 20 bytes as the contract address.</p>
+<p>Notice the empty recipient field. This transaction creates a contract. Its 17 bytes of setup code run just once. The result is a shorter program, the eight bytes every node keeps to run when someone calls the counter.</p>
+
+<p>How do all the nodes agree on the new address? For this kind of transaction each node encodes Alice’s address together with her nonce, hashes the pair and takes the last 20 bytes of the result.</p>
 <h3>Two balances in one wallet</h3>
 <p>Suppose Bob’s wallet shows +100 tickets alongside +1 ETH. The tickets are <strong>tokens</strong>. Send some from Alice and find the record that actually changes.</p>
 <figure class="demo" data-demo="token-mapping" data-ratio="16:9"></figure>
-<p>The tokens live in two rows of a table inside one contract. Alice addresses her transaction to the contract. Its data names a function in four bytes, then specifies Bob and the amount. Alice’s own account pays the fee and advances its nonce. Bob’s ether balance stays put. <a class="act" data-act="token-mapping" data-set="amount=1500" data-call="send">Ask for more tokens than Alice holds</a> and the program refuses to edit the table.</p>
+<p>Bob is the person getting the tickets, so why is the transaction addressed to a contract? The contract keeps a table with a row for Alice and a row for Bob. The first four bytes of the transaction data tell the contract which function to run. The rest specify Bob’s address and how many tickets to transfer.</p>
+
+<p>Alice’s account pays the fee and its nonce advances. Bob’s token balance changes inside the contract while his ether balance stays the same. <a class="act" data-act="token-mapping" data-set="amount=1500" data-call="send">Ask for more tokens than Alice holds</a> and the program refuses to change either row.</p>
 <h3>When do the books have to balance?</h3>
 <p>Imagine six people have deposited 2 ETH each in a bank contract. Its promises total 12 ETH. It holds 12 ETH. One depositor withdraws 2. Before the bank finishes, the recipient’s own code can run. <a class="act" data-act="reentrancy" data-call="attack">Pause at that instant</a> and compare the two totals.</p>
 <figure class="demo" data-demo="reentrancy" data-ratio="16:9"></figure>
@@ -656,7 +690,9 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 <p>In hexadecimal, 60 means push the next byte and 01 means add. Five bytes make three instructions. <a class="act" data-act="stack-add" data-set="prog=mul">Add a multiplication</a> and watch which two numbers the machine combines first.</p>
 <p>The stack disappears at the end of a call. To remember the answer the counter needs two more instructions. Trace its eight bytes, starting with storage cell 0.</p>
 <figure class="demo" data-demo="evm-counter" data-ratio="16:9"></figure>
-<p><strong>SLOAD</strong> reads the cell. The machine adds 1 and <strong>SSTORE</strong> writes the result back. The price column measures work in <span class="role-gas">gas</span>. Adding costs 3. The first read of this cell costs 2,100. Writing into this empty cell costs another 20,000. <a class="act" data-act="evm-counter" data-call="again">Call the counter again</a>. Updating a nonzero value after the read costs just 2,900 here.</p>
+<p><strong>SLOAD</strong> reads the cell. The machine adds 1 and <strong>SSTORE</strong> writes the result back. Read the price column in units of <span class="role-gas">gas</span>, a measure of computational work. Adding 1 costs just 3. The first read of this cell costs 2,100. Writing the answer into the empty cell costs another 20,000.</p>
+
+<p><a class="act" data-act="evm-counter" data-call="again">Call the counter again</a>. The instructions are identical. The cell already holds a nonzero number this time, so updating it after the read costs only 2,900 here.</p>
 <p>There’s a third place for numbers. Write 7 to both <strong>memory</strong> and storage. Start a new transaction. Which 7 survives?</p>
 <figure class="demo" data-demo="memory-storage" data-ratio="16:9"></figure>
 <p>Memory is a temporary work area of bytes. Each call gets its own. The first word here costs only 6 gas to write, including space for it. A new storage entry costs 22,100 because every node must keep it available as part of the <span class="role-state">state</span>.</p>
@@ -670,11 +706,15 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 <h3>Whose storage changes?</h3>
 <p>When A calls B, A pauses. B gets a fresh stack and memory in a new <strong>call frame</strong>. Watch where the write lands.</p>
 <figure class="demo" data-demo="call-frames" data-ratio="2:1"></figure>
-<p>An ordinary call uses B’s storage and B sees A as the caller. If <a class="act" data-act="call-frames" data-set="kind=revert,step=5">B rolls back its changes</a>, A gets a zero on the stack and can decide how to respond. With <a class="act" data-act="call-frames" data-set="kind=delegatecall,step=5">a delegate call</a>, B’s code writes into A’s storage and keeps A’s original caller. That lets A borrow another program’s logic.</p>
+<p>Suppose Alice calls A and A calls B. With an ordinary call, B sees A as its caller and writes to B’s own storage. If <a class="act" data-act="call-frames" data-set="kind=revert,step=5">B rolls back its changes</a>, A gets a zero on its stack and can decide what to do next.</p>
+
+<p>Try <a class="act" data-act="call-frames" data-set="kind=delegatecall,step=5">a delegate call</a>. A borrows B’s code. That code now writes to A’s storage and sees Alice as the caller, just as A does.</p>
 <h3>Whose clock counts?</h3>
 <p>Suppose a ticket expires at noon. Three nodes run the same instruction to save the time. First let each consult its own clock.</p>
 <figure class="demo" data-demo="determinism" data-ratio="16:9"></figure>
-<p>Three times, three states. <a class="act" data-act="determinism" data-set="source=block" data-call="run">Read the timestamp in the block</a> and all three agree. Real EVM code can read shared inputs like that timestamp, with no direct access to local clocks, files or web requests. This property is called <strong>determinism</strong>. It guarantees the same result for the same inputs. But what if the machine never reaches a result?</p>
+<p>The three clocks show different times, so the nodes save different values. <a class="act" data-act="determinism" data-set="source=block" data-call="run">Read the timestamp in the block</a> and all three save the same value. EVM programs can use shared inputs like that timestamp. They have no direct access to the computer’s own clock, files or web requests.</p>
+
+<p>Running the same code on the same inputs always gives the same result. This property is called <strong>determinism</strong>. But what if a program never finishes?</p>
 </section>
 <section id="08-gas">
 <h2>Every step has a price</h2>
@@ -685,18 +725,22 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 <p>Gas measures work. The price per unit turns that work into a bill in ether. To separate the two, let’s count only gas for one call to our counter.</p>
 <figure class="demo" data-demo="gas-meter" data-ratio="16:9"></figure>
 <p>The first 21,000 covers the basic cost of a <span class="role-tx">transaction</span>. Then each instruction consumes its share. The counter finishes at 43,110. With a limit of 50,000, Alice leaves 6,890 unused and pays only for the work done.</p>
-<p><a class="act" data-act="gas-meter" data-set="limit=40000,step=8">Lower the limit to 40,000</a>. There’s too little left for the write. This top-level call runs <strong>out of gas</strong>. The storage change disappears, the nonce advances and Alice pays for all 40,000. A transaction with a bad nonce couldn’t enter this block. This one can appear in it with a receipt reporting failure.</p>
+<p><a class="act" data-act="gas-meter" data-set="limit=40000,step=8">Lower the limit to 40,000</a>. This time there’s too little gas left to write the answer. The top-level call runs <strong>out of gas</strong>. The counter stays where it was, yet Alice’s nonce advances and she pays for all 40,000 units.</p>
+
+<p>Remember the transaction with a bad nonce? A node would reject a block that put it in that position. Here the transaction passed the initial checks and failed during execution. It can appear in the block with a receipt that records the failure.</p>
 <h3>What takes the work?</h3>
 <p>Compare the cost of adding two numbers already on the stack with finding an account in a node’s database. Each equal step along this scale multiplies the price.</p>
 <figure class="demo" data-demo="gas-prices" data-ratio="16:9"></figure>
 <p>Simple arithmetic takes 3 to 5 gas. A short hash takes a few dozen. A first read of a storage cell takes 2,100. For <a class="act" data-act="gas-prices" data-set="tx=token">a token transfer</a> most of the roughly 48,900 gas in this example goes to the basic transaction charge and four storage operations.</p>
 <p>The danger of a price that’s too low became clear in September 2016. Nodes were taking 20 to 60 seconds to process some blocks while new blocks arrived roughly every 14 seconds. Compare the time available with the work that the old schedule allowed.</p>
 <figure class="demo" data-demo="underpriced" data-ratio="16:9"></figure>
-<p>A costly account lookup had been priced at just 20 gas. An upgrade <a class="act" data-act="underpriced" data-set="price=700">raised its cost to 700</a>. Later rules distinguish the first access to an account, normally <a class="act" data-act="underpriced" data-set="price=2600">2,600 gas</a>, from cheaper repeated access. Pricing is a way to keep ordinary computers able to check the chain in time.</p>
+<p>Finding an account in the database took time but cost just 20 gas. That let a single block contain more lookups than some nodes could finish before the next block arrived. An upgrade <a class="act" data-act="underpriced" data-set="price=700">raised the price to 700</a>. Later rules charge more for the first access to an account, normally <a class="act" data-act="underpriced" data-set="price=2600">2,600 gas</a>, than for returning to the same account. The aim is to let ordinary computers keep up.</p>
 <h3>How many payments fit?</h3>
 <p>The <strong>block gas limit</strong> bounds the total work in a <span class="role-block">block</span>. Move the limit and compare a block of plain transfers with one carrying a mix of programs.</p>
 <figure class="demo" data-demo="block-gas-limit" data-ratio="16:9"></figure>
-<p>At the 60 million limit in our November 2026 snapshot, 2,857 plain transfers would fit. With one block every 12 seconds that would be 238 transfers a second. The observed rate was closer to 22 transactions a second. The average transaction used about five and a half times as much gas, and blocks averaged around half full.</p>
+<p>Divide the November 2026 limit of 60 million gas by the 21,000 needed for a plain transfer. A full block could carry 2,857 of them. At one block every 12 seconds that would be 238 transfers a second.</p>
+
+<p>Why did the network average closer to 22 transactions a second? The average transaction used about five and a half times the gas of a plain transfer. And on average blocks used only about half the available gas.</p>
 <p>Raising the limit means every node must be ready to do more work, often storing more data too. Block producers can nudge it by roughly a thousandth per block. In 2025 those small moves took it from 30 to 60 million. But why leave half of that capacity unused?</p>
 </section>
 <section id="09-fees">
@@ -713,11 +757,15 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 <p>At target, the price holds steady. <a class="act" data-act="basefee-rule" data-set="used=30">A full block</a> raises it by an eighth. <a class="act" data-act="basefee-rule" data-set="used=0">An empty block</a> lowers it by an eighth. Between those extremes the change scales with the distance from target, subject to rounding in whole wei.</p>
 <p>Raise demand for several blocks. Watch which responds first, the amount of gas used or its price.</p>
 <figure class="demo" data-demo="basefee-run" data-ratio="16:9"></figure>
-<p>The unused half of a typical block lets a crowd in immediately. Six full blocks roughly double the price. As more senders reach their spending limits, demand falls back toward the target. A wallet knows the next base fee exactly. A long queue can still make a quick transfer expensive.</p>
+<p>When a rush of payments arrives, a block that would normally be half full can take twice as much work right away. The price responds one block later. Six full blocks in a row roughly double the base fee. At that price fewer senders can afford a place and gas use tends to fall back towards the target.</p>
+
+<p>Alice’s wallet knows the next base fee exactly. If many people are waiting, getting into the next block can still be expensive.</p>
 <h3>Where did Alice’s ether go?</h3>
 <p>Alice sets two ceilings per unit of gas. One caps the total price. The other caps a <strong>tip</strong> to the block producer, also called the priority fee. Raise the base fee until the tip starts to shrink.</p>
 <figure class="demo" data-demo="fee-split" data-ratio="2:1"></figure>
-<p>The producer receives as much of the tip as fits above the base fee and below the total cap. If the base fee alone exceeds the cap, Alice must wait. The base fee is <strong>burned</strong>. Those coins disappear, so a producer filling a block with its own transactions would still pay a real cost.</p>
+<p>Subtract the base fee from Alice’s total cap. What’s left is the most room she has for a tip. The producer gets that amount or Alice’s tip cap, whichever is smaller. If the base fee alone exceeds her total cap, Alice must wait.</p>
+
+<p>The base fee is <strong>burned</strong>. Those coins disappear. Even a producer filling a block with its own transactions would have to give up that ether.</p>
 <p>Here’s the missing line in Bob’s first receipt. At 10 gwei base plus 1 gwei tip, the 21,000 gas transfer burns 0.00021 ETH and pays the producer 0.000021 ETH. <strong>Alice loses 1.000231 ETH. Bob gains exactly 1 ETH.</strong></p>
 <p>Check the rule against three stretches of recorded blocks. Try predicting whether the next step goes up or down before moving ahead.</p>
 <figure class="demo" data-demo="replay-blocks" data-ratio="16:9"></figure>
@@ -725,7 +773,9 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 <h3>Can the supply shrink?</h3>
 <p>Ethereum also creates new ether to reward validators, the participants who put up ether to help secure the chain. Compare a year of <span class="role-stake">issuance</span> with a year of <span class="role-gas">burning</span> at the same scale. Change the base fee, then the amount of ether committed by validators.</p>
 <figure class="demo" data-demo="burn-issuance" data-ratio="16:9"></figure>
-<p>At the model’s November 2026 stake and target gas use, the two balance at about 14 gwei. Higher fees can shrink the supply. Between September 2022 and April 2024 it fell by about 458,000 ETH. In the November 2026 snapshot issuance was ahead again.</p>
+<p>In the model, set the stake to its November 2026 value and gas use to the target. At a base fee of about 14 gwei, Ethereum burns as much ether as it creates. Raise the fee further and more ether disappears than validators receive in new rewards.</p>
+
+<p>From September 2022 to April 2024 the supply fell by about 458,000 ETH. By the November 2026 snapshot the network was once again creating more ether than it burned.</p>
 <p>We’ve accounted for every fraction of Alice’s transfer. But Bob’s phone can hardly keep hundreds of millions of accounts just to check one balance. Can a node give him a small piece of evidence he can verify for himself?</p>
 </section>
 <section id="10-trie">
@@ -733,17 +783,23 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 <p>Bob’s phone shows 3 ETH. The last time he looked, he had 2. If the server sending him that number is wrong, how could his phone tell? Downloading every Ethereum account to check one balance would be quite a price for a receipt.</p>
 <p>Start with eight accounts. Hash each entry, put the hashes in pairs, then hash each pair. Keep going until one hash remains at the top, the <strong>root</strong>. <a class="act" data-act="merkle-root" data-call="bump">Add 1 ETH to Bob’s balance</a> and count how many hashes change.</p>
 <figure class="demo" data-demo="merkle-root" data-ratio="16:9"></figure>
-<p>Four out of fifteen. Bob’s entry changed, so the pair containing it changed, and so on up to the root. The other eleven hashes were still good. This is a <strong>Merkle tree</strong>. Its root depends on every entry, yet a single edit costs only one path of work.</p>
+<p>Only four of the fifteen hashes change. Start at Bob’s entry and follow the line up. First we recalculate the hash of his entry, then the hash of the pair that contains it, and so on up to the root. We can reuse all eleven hashes off that path. In this <strong>Merkle tree</strong> every account contributes to the root, yet changing one account takes just four calculations.</p>
 <p>Now start over. The phone knows the root for a particular block. Can you rebuild it from Bob’s entry and just three more hashes?</p>
 <figure class="demo" data-demo="merkle-proof" data-ratio="16:9"></figure>
-<p>At each turn, the server supplies the missing half of a pair. One hash stands in for a whole untouched branch. That short list is a <strong>proof</strong>. <a class="act" data-act="merkle-proof" data-set="tamper=true,step=4">Try a false balance</a> with the same neighbours. The rebuilt root gives it away.</p>
+<p>Bob’s phone hashes his entry. The server sends the hash of its neighbour so the phone can hash the pair. One level up, the server sends a single hash for the neighbouring pair. At the last step, one hash stands in for the other four accounts.</p>
+
+<p>The three hashes from the server form a <strong>proof</strong>. <a class="act" data-act="merkle-proof" data-set="tamper=true,step=4">Try a false balance</a> with the same neighbours. The root the phone calculates no longer matches the one it already trusts.</p>
 <h3>How the phone finds Bob</h3>
 <p>The phone still needs directions. Ethereum uses the digits of a key as the directions themselves. Insert the four keys below and watch where a second key forces the first path to split.</p>
 <figure class="demo" data-demo="trie-insert" data-ratio="16:9"></figure>
-<p>Each hex digit picks one of 16 exits. A connector skips a run of shared digits. This layout is called a <strong>trie</strong>. Ethereum’s <a href="https://ethereum.org/en/developers/docs/data-structures-and-encoding/patricia-merkle-trie/">Merkle Patricia trie</a> combines those directions with a check at each step. A parent contains a hash of each child, or the child itself if it fits in fewer than 32 bytes.</p>
+<p>Read the key one hexadecimal digit at a time. At a fork the next digit tells you which of 16 exits to take. Where several keys share a run of digits, one connector can stand for the whole run. This structure is called a <strong>trie</strong>.</p>
+
+<p>Ethereum’s <a href="https://ethereum.org/en/developers/docs/data-structures-and-encoding/patricia-merkle-trie/">Merkle Patricia trie</a> also lets you check that the server gave you the right branch. A parent stores a hash of each child, or the child itself when it takes fewer than 32 bytes.</p>
 <p>In the <span class="role-state">state</span> trie, Bob’s key is the Keccak hash of his address. Follow <a class="act" data-act="state-trie" data-call="transfer">Alice’s ether payment</a> up the tree. Then try <a class="act" data-act="state-trie" data-call="token">her token transfer</a>. Why does a second tree light up?</p>
 <figure class="demo" data-demo="state-trie" data-ratio="16:9"></figure>
-<p>The token contract keeps balances in its own storage trie. Its root is one of the four fields of the contract account. So even a change deep inside a contract reaches the same 32-byte <strong>state root</strong>. Every <span class="role-block">block</span> carries that root in its header, the short summary a phone can keep.</p>
+<p>Alice’s token transfer changes balances in the token contract’s own storage trie. That gives the trie a new root. The root is one of the four fields in the contract’s account, so the account changes too.</p>
+
+<p>Follow that account up the main tree and you reach the same 32-byte <strong>state root</strong> that reflects ether payments. Every <span class="role-block">block</span> records this root in its header, a summary small enough for Bob’s phone to keep.</p>
 <h3>What a proof leaves open</h3>
 <p>Give the phone a trusted header and ask a server about Alice’s balance. Step down from the root, checking the server’s answer against the reference at each fork.</p>
 <figure class="demo" data-demo="light-proof" data-ratio="16:9"></figure>
@@ -756,15 +812,19 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 <h2>Retiring the miners</h2>
 <p>Imagine two headers, both with perfectly good proofs. Only one history includes Alice’s transfer. For Ethereum’s first seven years, nodes settled cases like this by comparing the work behind the two histories. Keeping that contest running had a measurable cost.</p>
 <figure class="demo" data-demo="pow-cost" data-ratio="16:9"></figure>
-<p>Just before mining ended, Ethereum issued roughly 13,000 ETH a day to miners. A second group already earned about 1,700 ETH a day for securing a parallel chain. When mining stopped, only that second payment continued. That’s how <a href="https://ethereum.org/en/roadmap/merge/issuance/">daily issuance</a> fell from about 14,700 to 1,700 ETH, a drop of 88%.</p>
+<p>For a while Ethereum paid two groups at once. Just before mining ended, miners were receiving roughly 13,000 newly created ETH a day. The people securing a second chain running in parallel were already receiving about 1,700 ETH a day.</p>
+
+<p>When mining stopped, only the second group continued to earn new ether. That’s why <a href="https://ethereum.org/en/roadmap/merge/issuance/">daily issuance</a> fell from about 14,700 to 1,700 ETH, a drop of 88%.</p>
 <p>Compare <a class="act" data-act="pow-cost" data-set="what=energy">electricity use</a>. Estimates of the old network differ, but even the low end dwarfs the new one. The reduction exceeds 99.8%. <a class="act" data-act="pow-cost" data-set="what=attack">The third comparison</a> shows why a small network couldn’t simply use fewer mining machines for the same job. In 2020, on a separate network called Ethereum Classic, a reversal cost far less than the payments it erased.</p>
 <h3>A clock built into the rules</h3>
 <p>Ethereum’s developers wanted to retire mining. They built a <strong>difficulty bomb</strong> into the formula for how hard the next block should be to mine. One tiny term doubles every 100,000 blocks. <a class="act" data-act="bomb" data-set="blocks=43">Fast-forward the clock</a> and watch the time between blocks.</p>
 <figure class="demo" data-demo="bomb" data-ratio="16:9"></figure>
-<p>The normal adjustment lowers difficulty when blocks take too long. As the extra term grows, a longer and longer delay is needed to offset it. <a class="act" data-act="bomb" data-call="delay">Postpone the bomb</a> and the interval falls again. Between 2017 and 2022, the network adopted six such delays. Each bought time to get the replacement ready.</p>
+<p>Two parts of the formula pull in opposite directions. The bomb keeps raising the difficulty. The ordinary adjustment lowers it when blocks take too long. As the bomb grows, miners have to go longer between blocks before the downward adjustment is big enough to compensate.</p>
+
+<p><a class="act" data-act="bomb" data-call="delay">Postpone the bomb</a> and the interval falls again. The network adopted six such delays between 2017 and 2022 while developers worked on the replacement for mining.</p>
 <p>On 1 December 2020 the <strong>Beacon Chain</strong> started producing blocks alongside the miners. People who had locked up ether chose its history by voting. For almost two years, it carried no user transactions. Step through the moment that changed.</p>
 <figure class="demo" data-demo="merge-ttd" data-ratio="16:9"></figure>
-<p>The handover was triggered when the old chain’s total difficulty crossed a threshold. Counting accumulated work made it hard for a weak branch with many easy blocks to trigger the switch early.</p>
+<p>What told every node when to switch? Nodes added up the difficulties of the blocks on the old chain and switched when the sum crossed an agreed threshold. If they’d counted blocks alone, a branch with very little computing power might have reached the finish early by producing lots of easy blocks.</p>
 <p>On 15 September 2022 miners produced <span class="role-block">block 15,537,393</span>. Seventeen seconds later a Beacon block carried the transactions for block 15,537,394. The second block started with the exact balances and contracts the first had left behind. That handover was <strong>the Merge</strong>.</p>
 <p>Compare the last mined header with its successor. Which fields still have a job?</p>
 <figure class="demo" data-demo="after-merge" data-ratio="16:9"></figure>
@@ -776,12 +836,14 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 <p>Suppose a vote cost only a public key. One person could make a million keys over lunch. Ethereum gives a vote weight according to the ether locked behind the key. That deposit is the <strong>stake</strong>. A <span class="role-stake">validator</span> uses that key to sign its votes. One operator may run many of them.</p>
 <p>This is <strong>proof of stake</strong>. Time comes in 12-second <strong>slots</strong>. A group of 32 slots makes an <strong>epoch</strong> of 6.4 minutes. Follow a separate example in which Alice has saved up the 32 ETH needed to start a validator. Watch both queues.</p>
 <figure class="demo" data-demo="deposit" data-ratio="16:9"></figure>
-<p>The queues keep the voting population from changing overnight. In our November 2026 snapshot, up to 256 ETH can join per epoch, and exits have their own limit of 256 ETH. At that pace a line of 896,000 ETH takes about 15½ days to clear.</p>
+<p>The two queues limit how fast the voting population can change. In our November 2026 snapshot, up to 256 ETH can enter per epoch. Departures have a separate allowance of 256 ETH per epoch.</p>
+
+<p>How long would Alice wait behind 896,000 ETH? Divide by 256 to get 3,500 epochs. At 6.4 minutes each, that’s about 15½ days.</p>
 <h3>One proposal, many witnesses</h3>
 <p>Each slot gives one validator the chance to propose a block. The <strong>proposer</strong> might miss its turn. Watch validator 1. The violet arc measures its share of the stake, the green arc its share of blocks so far.</p>
 <figure class="demo" data-demo="proposer-draw" data-ratio="16:9"></figure>
 <p><a class="act" data-act="proposer-draw" data-set="balance=2048">Give validator 1 the maximum effective balance</a>. At 2,048 ETH it has the weight of 64 ordinary 32 ETH entries. Over many draws its share of proposals should approach its share of the stake. Over ten draws, luck shows.</p>
-<p>How do thousands of computers draw the same name? Each proposer signs the epoch number and mixes its contribution into a shared value called RANDAO. The draw uses an earlier mix that every node can reconstruct. The mix below helps pick proposers two epochs ahead. A missed block also means a missing contribution, so this source of randomness has limits.</p>
+<p>How can thousands of computers make a random choice and all get the same answer? They start with the same earlier value of RANDAO, which every node can reconstruct. Each proposer signs the epoch number and contributes to a new mix. The mix you see here helps choose proposers two epochs later. If a proposer misses a block, its contribution is missing too. That limits how much we can count on this randomness.</p>
 <p>Every active validator also gets a turn to vote each epoch. Shuffle the twelve here into four slots. Can a validator choose which slot to inspect?</p>
 <figure class="demo" data-demo="committees" data-ratio="2:1"></figure>
 <p>The shuffle assigns that duty. Each slot’s voters, or <strong>attesters</strong>, work in committees. On 17 November 2026, roughly 784,700 validators spread across 32 slots meant about 24,500 voters per slot in 64 committees. Splitting up the traffic makes the votes easier to collect.</p>
@@ -792,7 +854,7 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 <p>Now imagine two different blocks for one slot, both signed by validator 5. One might contain Bob’s payment while the other leaves it out. Those two signatures are evidence any node can check.</p>
 <figure class="demo" data-demo="slashing" data-ratio="16:9"></figure>
 <p>Once the evidence lands on chain, the validator faces a forced exit and a penalty called <strong>slashing</strong>. <a class="act" data-act="slashing" data-set="together=0" data-call="sign">In isolation</a>, the immediate fine on 32 ETH is 32 ÷ 4,096, about 0.008 ETH. A second fine depends on how much stake was implicated over roughly 36 days.</p>
-<p><a class="act" data-act="slashing" data-set="together=34" data-call="sign">Raise that share to 34%</a>. The <a href="https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/rewards-and-penalties/">correlation penalty</a> scales with three times that share, up to the validator’s full effective balance. Running the same faulty software as everyone else can be costly.</p>
+<p><a class="act" data-act="slashing" data-set="together=34" data-call="sign">Raise that share to 34%</a>. To calculate the <a href="https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/rewards-and-penalties/">correlation penalty</a>, triple the share of stake involved. Three times 34% is already more than 100%, so the penalty reaches its ceiling, the validator’s entire effective balance. A software bug is much more costly if many other validators run the same faulty code.</p>
 <p>Now compare stake with the number of validators over time. Why do the lines part company?</p>
 <figure class="demo" data-demo="stake-history" data-ratio="5:2"></figure>
 <p>Since May 2025 operators have been able to combine small validators into larger ones. The same stake can now speak with fewer signatures. To see why that matters, count the signatures in just twelve seconds.</p>
@@ -801,7 +863,9 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 <h2>Many signatures in one</h2>
 <p>One validator signs a vote about a block containing Bob’s payment. Another 24,500 or so might sign the same words in the same slot. At 96 bytes per signature, that’s about 2.35 MB just to say who agreed. What could a node keep instead?</p>
 <figure class="demo" data-demo="sig-load" data-ratio="16:9"></figure>
-<p><a class="act" data-act="sig-load" data-set="aggregate=true">Turn on aggregation</a>. For one shared message, the signatures collapse into one 96-byte signature. The long strip underneath still matters. Its bits tell the checker whose votes to count. The model leaves out the surrounding message and committee data. Different votes need separate groups.</p>
+<p><a class="act" data-act="sig-load" data-set="aggregate=true">Turn on aggregation</a>. If everyone signed the same message, a node can combine all their signatures into one 96-byte signature. But whose votes should count? Each position in the long strip belongs to a signer. Its bit says whether that signer took part.</p>
+
+<p>Different messages need separate groups of signatures. We’ve left the message itself and the committee data out of the size comparison.</p>
 <h3>How one signature can speak for many</h3>
 <p>Validators use <strong>BLS signatures</strong>. Remember how multiplying a point on a curve by a number meant adding copies of that point? A <strong>pairing</strong> takes two points, one from each of two groups. Slide a multiplier from one side to the other and watch the result.</p>
 <figure class="demo" data-demo="pairing-toy" data-ratio="2:1"></figure>
@@ -811,12 +875,16 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 <p>Pair P with the signature. Now pair the public key with H. The same multiplier a appears once on either side, so the results match. <a class="act" data-act="bls-verify" data-set="vote=other,step=5">Change the vote</a>. A different H breaks the equality.</p>
 <p>Choose any group of the eight signers below. See what happens to the two sums when one signer leaves.</p>
 <figure class="demo" data-demo="bls-aggregate" data-ratio="16:9"></figure>
-<p>Adding a × H and b × H gives (a + b) × H. Adding the public keys gives (a + b) × P. The checker can use the same two pairings on those sums. <a class="act" data-act="bls-aggregate" data-set="wrongbits=true">Flip one bit</a> and the wrong key goes into the sum. The check <span class="role-bad">fails</span>.</p>
+<p>Suppose two validators sign the same vote. They use different secret numbers a and b, but the same point H for the vote. So adding their signatures gives a × H + b × H = (a + b) × H. Adding their public keys gives (a + b) × P.</p>
+
+<p>The checker can now use the same two pairings as before, treating a + b as a single multiplier. <a class="act" data-act="bls-aggregate" data-set="wrongbits=true">Flip one bit</a> in the list of signers. The checker adds up the wrong set of public keys and the check <span class="role-bad">fails</span>.</p>
 <h3>Who owns each key?</h3>
 <p>There’s a hidden assumption. Two keys that add up correctly might only have one real signer between them. See what changes when the network checks ownership at registration.</p>
 <figure class="demo" data-demo="rogue-key" data-ratio="16:9"></figure>
 <p>In this toy, <a class="act" data-act="rogue-key" data-call="forge">the unchecked pair passes</a>. Now <a class="act" data-act="rogue-key" data-set="pop=true" data-call="forge">require proof of possession</a>. Ethereum requires a new validator to sign deposit data that includes its public key. The network checks that signature before counting the key.</p>
-<p>Back to Bob’s phone. Starting from a trusted recent checkpoint, a light client follows signed header updates from a special committee of 512 positions. The committee changes every 256 epochs, about 27 hours. Its aggregate signature lets the phone check support for a header. The state proof then checks the balance under that header.</p>
+<p>Bob’s phone has two questions to answer. Which header should it trust? Starting from a recent checkpoint it already trusts, the light client checks each new header update using an aggregate signature from a special committee. The committee has 512 positions and changes every 256 epochs, about 27 hours.</p>
+
+<p>What’s Bob’s balance under that header? Now the phone can use the state proof to check it against the root in the header.</p>
 <p>What if two honest validators see different blocks?</p>
 </section>
 <section id="14-fork-choice">
@@ -830,14 +898,22 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 <h3>How far does one vote reach?</h3>
 <p>Imagine voting for E. Since E was built on B, choosing E also supports B at the earlier fork. Each violet band below counts all the <span class="role-stake">stake</span> behind that path. Starting at J, follow the heavier band at every fork.</p>
 <figure class="demo" data-demo="ghost-weights" data-ratio="16:9"></figure>
-<p>B gets one direct vote, two through D and two through E. Five beats A’s four. Then D and E tie. Comparing their hashes breaks the tie in E’s favour. <a class="act" data-act="ghost-weights" data-call="move">Move E’s two votes to C</a>. Why did B lose weight even though its own voter stayed put?</p>
-<p>A validator’s latest eligible vote replaces its earlier one. This <strong>fork choice</strong> rule is called LMD-GHOST. Try choosing the next head yourself before revealing the result.</p>
+<p>First choose between the branches starting at A and B. Count the one vote for B itself, the two for D and the two for E. All five support B’s branch, so it beats A’s four. Only now do we choose between D and E. Each has two votes. The rule for comparing their hashes settles the tie in E’s favour.</p>
+
+<p><a class="act" data-act="ghost-weights" data-call="move">Move E’s two votes to C</a>. The validator who voted for B hasn’t changed its mind. Why does B’s branch now carry less weight?</p>
+<p>When a validator changes its vote, the node counts only that validator’s latest eligible vote. Moving a vote away from E removes its weight from E and from the path leading to E. This <strong>fork choice</strong> rule is called LMD-GHOST. Try choosing the new head before you reveal the result.</p>
 <figure class="demo" data-demo="longest-or-heaviest" data-ratio="16:9"></figure>
 <p>The shorter branch wins here. Count the stake supporting the entire branch at the fork. Extra blocks on a branch add no votes of their own.</p>
 <h3>When a payment disappears</h3>
-<p>Put Alice’s transfer in the block for slot 2. Step through four slots and watch the pending transactions when the block arrives late.</p>
+<p>Watch the diamond that marks Alice’s payment. In slot 2 the voters wait four seconds for the block. It arrives after 5.2 seconds. Step through four slots. When does Bob see 3 ETH? What does Alice have at that moment?</p>
 <figure class="demo" data-demo="late-block" data-ratio="16:9"></figure>
-<p>In certain narrow circumstances the next proposer can build on the parent of a late, poorly supported block. When the new branch wins, the former head is <span class="role-bad">dropped</span>. This change of history is a <strong>reorganization</strong>. Bob’s extra ether disappears from the current balance. If Alice’s transfer is still valid, it can go back into the pool and a later block can include it again.</p>
+<p><a class="act" data-act="late-block" data-set="wait=false,step=2">The late block</a> has no votes. Bob’s node still applies it because it’s the only child of block 1. The next proposer has a choice. Under certain timing and voting conditions it can build on the parent instead. Compare the weights in <a class="act" data-act="late-block" data-set="step=3">slot 3</a>. Six votes of 32 ETH each support block 1. None support block 2.</p>
+
+<p>When Bob’s node follows the new branch, block 2 is <span class="role-bad">dropped</span> from its history. The old block still contains the signed payment. That payment no longer counts towards either balance. Bob has 2 ETH again and Alice has all 10, even the part that went to fees.</p>
+
+<p>This switch is a <strong>reorganization</strong>. If the transactions are still valid, they can return to the pending pool. In slot 4, <a class="act" data-act="late-block" data-set="wait=true,step=5">leave them pending</a>, then <a class="act" data-act="late-block" data-set="wait=false,step=5">include them</a>. Alice pays once in the history Bob now follows.</p>
+
+<p class="aside">Here we wait for the votes in slot 3 and leave out temporary proposer weight. In a <a href="https://ethresear.ch/t/post-pectra-effects-on-ethereum-reorg-rate-propagation-and-block-size/23018">2025 study</a>, 903 of 805,546 slots after the Pectra upgrade saw a reorganization, about 0.11%. That count tells us how often blocks dropped out. It doesn’t tell us how long individual payments waited to get back in.</p>
 <p>There’s a timing problem even for a punctual block. For a moment it has almost no votes. Compare the same disagreement <a class="act" data-act="proposer-boost" data-set="beta=10,boost=false" data-call="run">without protection</a> and <a class="act" data-act="proposer-boost" data-set="beta=10,boost=true" data-call="run">with proposer boost</a>.</p>
 <figure class="demo" data-demo="proposer-boost" data-ratio="16:9"></figure>
 <p>In this model a timely block gets temporary weight equal to 40% of an average slot’s stake. That head start lasts only for the slot. It gives votes time to arrive. Bob still needs to know when a change of head can no longer take his payment with it.</p>
@@ -847,23 +923,31 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 <p>Bob can now check that his balance is 3 ETH under a particular header. He can see the network building on that block. One question remains. How far back could the next change of head reach?</p>
 <p>Look again at the two checkpoints in each vote. The <strong>target</strong> marks the start of this epoch. If its first slot was empty, the latest earlier block stands in. The <strong>source</strong> is the latest checkpoint the validator sees as justified. Read the arrow as “I saw agreement here, and I vote to extend it there.”</p>
 <figure class="demo" data-demo="checkpoints" data-ratio="2:1"></figure>
-<p>Follow the common case. Votes carrying at least two thirds of all active <span class="role-stake">stake</span> link the same pair. That makes the target <strong>justified</strong>. In the next round, voters use that target as their source. When another two thirds link it to the next checkpoint, the earlier one becomes <strong>finalized</strong>. Every ancestor goes with it.</p>
+<p>Follow the arrows from checkpoint 0. In the first round, validators representing at least two thirds of all active <span class="role-stake">stake</span> vote for the link from 0 to 1. Checkpoint 1 is now <strong>justified</strong>.</p>
+
+<p>In the next round checkpoint 1 becomes the source. When two thirds of the stake supports the link from 1 to 2, look back at checkpoint 1. That earlier checkpoint is now <strong>finalized</strong>, along with every block leading up to it. That’s why the <a class="act" data-act="hero-chain" data-call="locked">opening lock</a> covers block 12 after the votes for block 16.</p>
 <p>That second link matters. It shows that a supermajority saw the result of the first vote. Nodes following the rules keep that finalized history even as they change their minds about the tip.</p>
-<p>For Bob, find the first checkpoint at or after his block that includes it in its history. Once that checkpoint is final, so is his transfer. Two real epochs take 12.8 minutes. Waiting for the checkpoint itself can add another 6.4. That gives roughly 13 to 19 minutes under normal conditions.</p>
+<p>Start at the block that paid Bob. If it’s a checkpoint, Bob can start counting from there. Otherwise he waits for the next checkpoint whose history includes his block. That wait can take up to one epoch, or 6.4 minutes.</p>
+
+<p>In the usual case it takes another two epochs, 12.8 minutes, to finalize that checkpoint and Bob’s transfer with it. Add the two waits and you get roughly 13 to 19 minutes.</p>
 <h3>What if the votes stop?</h3>
 <p>Our twelve validators have equal balances. Take four offline. Then <a class="act" data-act="two-thirds" data-set="online=7">leave only seven online</a>. Which part of the chain stops moving?</p>
 <figure class="demo" data-demo="two-thirds" data-ratio="2:1"></figure>
 <p>Eight votes still meet the threshold. Seven fall short. Blocks can keep arriving, with gaps where absent proposers missed their turn. Bob might see the payment for hours without seeing it become final. Ethereum briefly lost finality twice in May 2023 while blocks continued.</p>
 <p>What if the missing validators never return? Keep the number of online voters fixed and watch their share of the remaining stake.</p>
 <figure class="demo" data-demo="leak" data-ratio="16:9"></figure>
-<p>After several epochs without finality, the <strong>inactivity leak</strong> increases penalties for missing votes. As absent validators lose weight, the online share can climb back to two thirds. <a class="act" data-act="leak" data-set="offline=34">Start with 34% offline</a>. In this simplified model recovery takes about four and a half days. At 40% it takes about two weeks.</p>
+<p>How can the same online validators regain a two-thirds majority without anyone rejoining? After several epochs without finality, the <strong>inactivity leak</strong> increases penalties for missed votes. The absent validators lose stake. That makes the online validators’ share of what remains grow.</p>
+
+<p><a class="act" data-act="leak" data-set="offline=34">Start with 34% offline</a>. In this simplified model it takes about four and a half days to recover. With 40% offline it takes about two weeks.</p>
 <h3>The cost of two incompatible histories</h3>
 <p>Imagine two finalized histories. In one, Alice paid Bob. In the other, she spent that same ether elsewhere. What evidence would the signatures leave? Move the second vote from a single validator.</p>
 <figure class="demo" data-demo="slashable-votes" data-ratio="2:1"></figure>
 <p>Two different votes for the same target epoch are a <strong>double vote</strong>. One link strictly enclosing the other is a <strong>surround vote</strong>. Try <a class="act" data-act="slashable-votes" data-set="src=1,tgt=6">1 to 6 around 2 to 5</a>. Both contradictions can be proved with the signed messages alone.</p>
 <p>Now try to give each history eight votes from the same twelve validators. How many validators must sign for both?</p>
 <figure class="demo" data-demo="accountable-safety" data-ratio="16:9"></figure>
-<p>Eight plus eight makes sixteen. With only twelve voters, at least four must appear twice. For a fixed set of stake, <a href="https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/gasper/">Ethereum’s finality rules</a> imply that conflicting finalizations expose at least one third of the stake to <span class="role-bad">slashing</span>. On 17 November 2026 that would have represented about 14.9 million ETH. Actual penalties depend on evidence reaching the chain.</p>
+<p>Put eight names on each of two lists. You need sixteen places and have only twelve names. Even if every validator signs once, at least four must sign for both histories.</p>
+
+<p>With a fixed distribution of stake, <a href="https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/gasper/">Ethereum’s finality rules</a> imply that finalizing conflicting histories leaves evidence that could subject at least one third of the stake to <span class="role-bad">slashing</span>. On 17 November 2026 that would have represented about 14.9 million ETH. The evidence has to reach the chain for penalties to apply.</p>
 <p>Move the stake slider and separate three powers. Who can stall finality, steer the head or finalize a valid branch alone?</p>
 <figure class="demo" data-demo="attack-shares" data-ratio="16:9"></figure>
 <p>Even unanimous votes cannot make a correct node accept a forged payment. Nodes check signatures and execution for themselves. Bob’s receipt rests on three checks together. The state proof matches the header, the block follows the rules, and the finalized history contains his transfer.</p>
@@ -873,14 +957,14 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 <h2>The order is worth money</h2>
 <p>Rewind to the moment Alice pressed Send. Bob saw a pending payment almost at once. Could someone else have seen it even sooner? <a class="act" data-act="mempool-gossip" data-call="send">Send another</a> and follow the lit paths out of Alice’s node.</p>
 <figure class="demo" data-demo="mempool-gossip" data-ratio="16:9"></figure>
-<p>Each node has its own waiting room, the <strong>mempool</strong>. Some neighbours hear about a <span class="role-tx">transaction</span> through its hash and then ask for the whole thing. Others get it in full straight away. Even honest nodes can disagree on who came first.</p>
+<p>Each node keeps its own list of pending transactions, the <strong>mempool</strong>. Some neighbours first hear about a <span class="role-tx">transaction</span> when they receive its hash. They have to ask for the rest. Others get the full transaction immediately. A second payment may arrive during that extra round trip. Two honest nodes can easily see the payments in opposite orders.</p>
 <p>One node belongs to a searcher, someone watching for profitable opportunities. Alice’s signature fixes Bob as the recipient of her ETH. What if a contract instead promised $12,000 in tokens to whoever claimed them first? Guess who gets paid.</p>
 <figure class="demo" data-demo="dark-forest" data-ratio="16:9"></figure>
 <p>In the 2020 incident behind this example, a stranger’s bot won. The contract had left the payee open. A sound way to protect an intended recipient is to make the contract check who is entitled to the money.</p>
 <h3>The price of going second</h3>
 <p>Even with the recipient fixed, the amount can change. Suppose Alice sells 5 ETH for dollar tokens in a pool like <a href="../how-uniswap-works/index.html">Uniswap</a>. The pool starts with 1,000 ETH and 2 million tokens. Ignore fees and keep their product constant. As ETH enters the pool, the price of the next ETH falls.</p>
 <figure class="demo" data-demo="swap-order" data-ratio="16:9"></figure>
-<p>Going first, Alice gets 9,950.25 tokens. <a class="act" data-act="swap-order" data-set="order=before">Move the other sale ahead of hers.</a> At 20 ETH it costs her 385.45 tokens. She signed exactly the same instructions both times. The pool she met had changed.</p>
+<p>Going first, Alice gets 9,950.25 tokens. <a class="act" data-act="swap-order" data-set="order=before">Move the other sale ahead of hers.</a> Suppose that seller adds 20 ETH to the pool and takes out dollar tokens. By the time Alice sells her 5 ETH, the pool has more ether and fewer dollar tokens to offer for it. She gets 385.45 fewer tokens even though the instructions she signed are identical.</p>
 <p>She can set a minimum. A 1% allowance for slippage means she will accept as few as 9,850.75 tokens. How much of that margin can disappear if two trades surround hers?</p>
 <figure class="demo" data-demo="sandwich" data-ratio="16:9"></figure>
 <p>In this <strong>sandwich</strong>, the <span class="role-bad">searcher</span> gets favourable prices on both sides of Alice’s trade. Raise the limit to <a class="act" data-act="sandwich" data-set="slip=3">3%</a> and watch her payout. A tighter limit protects the price, though a transaction that reverts still costs gas.</p>
@@ -890,14 +974,16 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 <figure class="demo" data-demo="gas-war" data-ratio="16:9"></figure>
 <p>The miner could collect fees from both competitors. Even the losing call consumed gas before it failed. In 2021 Flashbots popularized a different auction. Compare the two ways a trade could reach the miner.</p>
 <figure class="demo" data-demo="bundle" data-ratio="16:9"></figure>
-<p>A <strong>bundle</strong> carries transactions in a requested order through a private channel. Here only the winning bundle lands. Outsiders lose their advance look, but the people handling the bundle get to see it. Bob now has a reason to ask who puts the block together.</p>
+<p>A searcher can submit several transactions together in a <strong>bundle</strong>, specifying the order they should run in. The bundle travels through a private channel. Here only the winning bundle enters the block, so the loser has no failed call to pay for.</p>
+
+<p>People watching public transactions can no longer see the trades in advance. The people handling the bundle still can. Who actually puts the block together?</p>
 </section>
 <section id="17-builders">
 <h2>Who really builds the block</h2>
 <p>Imagine Bob gets picked to propose the next block. He can build it locally. Or he can let specialists compete to pay him for the slot. A specialist who can find more value in the order of trades can afford a higher bid.</p>
 <p>The <strong>builder</strong> wants to keep its trades private until Bob commits. Bob wants to know what he will earn before he signs. Watch which part of the block each side sees in a MEV-Boost auction.</p>
 <figure class="demo" data-demo="mev-boost-slot" data-ratio="16:9"></figure>
-<p>A <strong>relay</strong> receives the full contents and shows Bob a bid and a header. By signing the blinded block, Bob commits to those exact contents. Signing another block for the same slot could cost him part of his stake. Now the relay can release the <span class="role-block">block</span>.</p>
+<p>A <strong>relay</strong> sees the complete proposal. Bob sees the bid and a header that identifies the exact contents, even though the transactions are still hidden from him. Signing this blinded block commits Bob to that choice. If he signs a different block for the same slot, he risks losing part of his stake. The relay can now release the full <span class="role-block">block</span>.</p>
 <p>In a sample week in October 2026, about nine blocks in ten took this route. The median payment to the proposer was 0.0058 ETH. That arrangement needs a reliable intermediary. See what happened when a relay failed to check the handover on 3 April 2023.</p>
 <figure class="demo" data-demo="unblinding" data-ratio="16:9"></figure>
 <p>A relay <span class="role-bad">revealed the contents too early</span>. A conflicting block landed and traders lost an estimated $20–25 million. The proposer was slashed. Replay with <a class="act" data-act="unblinding" data-set="checks=true" data-call="run">verification enabled</a>. Checking the signed block and broadcasting it before disclosure protects the handover.</p>
@@ -907,11 +993,15 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 <p>The top three built 80%. Switch to <a class="act" data-act="builder-share" data-set="who=relays">relays</a> and three carried 86.4%. The ring measures shares of delivered blocks. The moving tick samples one block at a time using those shares.</p>
 <p>Suppose builders responsible for half the blocks leave out Alice’s payment. If each slot is an independent draw and every other builder would include her, how long does Bob wait?</p>
 <figure class="demo" data-demo="censorship" data-ratio="16:9"></figure>
-<p>With half filtering, it takes two slots on average. With nine tenths filtering, it takes ten. There is no fixed upper bound. Filtering has happened in practice. In November 2022 one study measured a 29-second average wait for transactions affected by sanctions, against 9 seconds for others.</p>
+<p>When half the blocks exclude Alice’s payment, each slot gives her a one-in-two chance. The average wait is two slots. If nine blocks in ten exclude her, her chance falls to one in ten and her average wait rises to ten slots. She could wait much longer. There’s no fixed upper bound.</p>
+
+<p>Filtering also happens in practice. In November 2022 one study found that transactions affected by sanctions waited an average of 29 seconds, compared with 9 seconds for others.</p>
 <h3>Two proposals, two problems</h3>
 <p>Consider two proposals as described in November 2026. <a href="https://eips.ethereum.org/EIPS/eip-7732">EIP-7732</a> would put the handover itself into Ethereum’s rules. Can Bob get paid if a builder disappears?</p>
 <figure class="demo" data-demo="epbs-slot" data-ratio="16:9"></figure>
-<p>Bob includes the builder’s signed bid. Funds are reserved from the builder’s deposit. In this model, once the block earns enough votes, Bob gets paid even if the <a class="act" data-act="epbs-slot" data-set="case=withhold,step=5">builder withholds the transactions</a>. A separate committee reports whether the data arrived on time. The slot can still go to waste.</p>
+<p>Bob includes the builder’s signed bid in his proposal. The promised payment is set aside from the builder’s deposit. Once the block gets enough votes, this model pays Bob even if the <a class="act" data-act="epbs-slot" data-set="case=withhold,step=5">builder withholds the transactions</a>.</p>
+
+<p>What about Alice? A separate committee reports whether the data arrived in time. Bob can get paid while the slot goes to waste and Alice is still waiting.</p>
 <p><a href="https://eips.ethereum.org/EIPS/eip-7805">EIP-7805</a> tackles exclusion. Give sixteen validators a say in what should go into a block. Turn on their lists and watch for Alice.</p>
 <figure class="demo" data-demo="inclusion-list" data-ratio="16:9"></figure>
 <p>An <strong>inclusion list</strong> can give voters a reason to reject a block that leaves out a valid transaction with room to spare. Even <a class="act" data-act="inclusion-list" data-set="lists=true,honest=1">one member</a> can help if they saw Alice’s payment and their list reached voters in time.</p>
@@ -922,15 +1012,21 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 <p>Send Alice’s 1 ETH again, this time on a <strong>rollup</strong>. This second ledger, or layer 2, uses Ethereum as its base layer, layer 1. Bob’s screen can show +1 ETH before an Ethereum block even exists for this payment. How?</p>
 <figure class="demo" data-demo="rollup-idea" data-ratio="16:9"></figure>
 <p>Watch a thousand separate transfers turn into one striped batch. Each stripe stands for 25 transfers. A <strong>sequencer</strong> orders them. Rollup nodes execute them. Anyone with the starting state and the batch data can replay the work and check the resulting state root.</p>
-<p>On layer 1, a thousand transfers would consume 21 million gas. In the simplified comparison, posting 110 bytes per transfer as ordinary transaction data costs about 4.4 million gas in total. Ethereum nodes still process the posting transaction. They skip the thousand individual transfers. Proofs and other overhead come separately.</p>
+<p>A thousand separate transfers on layer 1 would use 21 million gas. With a rollup, Ethereum nodes process the transaction that publishes the batch. The rollup nodes have already done the work of executing the thousand transfers.</p>
+
+<p>Here the batch carries 110 bytes per transfer. Posting that much ordinary transaction data costs about 4.4 million gas in our simplified comparison. Checking proofs and other expenses come on top of that.</p>
 <p>Follow the ETH. At which step could Bob spend it on the rollup? At which step does he have it on Ethereum?</p>
 <figure class="demo" data-demo="rollup-anatomy" data-ratio="16:9"></figure>
-<p>The original ETH sits in a bridge contract on Ethereum while the rollup records a claim on it. First Bob has the sequencer’s word. Later the batch lands on Ethereum. To pay out, the bridge needs an accepted root and a proof of Bob’s right to withdraw. A real bridge must also prevent the same withdrawal being claimed twice.</p>
+<p>When Bob sees the extra ETH on the rollup, the original ether is still in a bridge contract on Ethereum. What Bob has on the rollup is a claim on that ether. At first only the sequencer confirms the transfer. Later the batch is published on Ethereum.</p>
+
+<p>For the bridge to release the ether, it needs an accepted state root and a proof that Bob is entitled to withdraw under that root. A real bridge must also make sure the same withdrawal can’t be claimed twice.</p>
 <p>If the sequencer <a class="act" data-act="rollup-anatomy" data-set="case=censored,step=6">ignores Alice</a>, the rollup in this example lets her use an Ethereum queue. Its rules force inclusion after a day. The escape route and its delay depend on the rollup.</p>
 <h3>Which root should the bridge accept?</h3>
 <p>Imagine two computers start with identical balances and finish a batch with different ones. An <a href="https://ethereum.org/en/developers/docs/scaling/optimistic-rollups/">optimistic rollup</a> gives challengers time to dispute a proposed result. Try settling the dispute by comparing notes halfway through.</p>
 <figure class="demo" data-demo="bisection" data-ratio="16:9"></figure>
-<p>If both agree at halfway, look in the second half. Otherwise look in the first. Ten rounds reduce 1,024 steps to one disputed instruction. <a class="act" data-act="bisection" data-set="steps=30">Thirty rounds</a> handle over a billion. An Ethereum contract can run that single instruction and penalize the <span class="role-bad">wrong party</span>.</p>
+<p>Both computers agree on the starting balances and disagree at the end. Compare their results halfway through. If they agree there, keep the second half. If they disagree, keep the first. Either way the half you keep starts with agreement and ends in disagreement.</p>
+
+<p>Ten rounds narrow 1,024 steps down to one instruction. <a class="act" data-act="bisection" data-set="steps=30">Thirty rounds</a> handle over a billion steps. An Ethereum contract can execute the single disputed instruction and penalize the <span class="role-bad">wrong party</span>.</p>
 <p>This <strong>fraud proof</strong> relies on someone checking the batch and getting a challenge on chain in time. A second design requires a <strong>validity proof</strong> for every result. Increase the batch size and compare the cost of checking one proof per batch with the cost per payment.</p>
 <figure class="demo" data-demo="validity-cost" data-ratio="2:1"></figure>
 <p>At 270,000 <span class="role-gas">gas</span> per proof in this model, a batch of 10,000 pays just 27 gas per transaction for verification. Producing the proof takes substantial work elsewhere. The name “ZK rollup” comes from zero-knowledge cryptography. Transactions can still be public.</p>
@@ -951,18 +1047,24 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 <p>At the rates sampled on 17 November 2026, the comparison came to about 0.00066 ETH for nonzero call data against less than a millionth of an ETH in blob fees. The transaction carrying the blob reference still pays for execution separately.</p>
 <p>The blob market has its own gas accounting. Push demand above the target of 14 blobs per block in this snapshot, then drop it below.</p>
 <figure class="demo" data-demo="blob-fee" data-ratio="16:9"></figure>
-<p>With room for up to 21 blobs, a block can exceed the target. Sustained excess raises the <span class="role-gas">blob base fee</span>. Light use normally brings it down. Below a <a href="https://eips.ethereum.org/EIPS/eip-7918">reserve threshold</a> tied to the ordinary base fee, the calculation changes. In this example even a lightly used block can push the blob fee up.</p>
+<p>Why can the price rise before all the space is taken? The target is 14 blobs, but a block has room for 21. Regularly using more than 14 pushes up the <span class="role-gas">blob base fee</span>. Using less normally brings it down.</p>
+
+<p>There’s one more rule. Below a <a href="https://eips.ethereum.org/EIPS/eip-7918">reserve threshold</a> tied to the ordinary base fee, the calculation changes. In this example even a block with very few blobs can raise the price of the next one.</p>
 <p>What do those fees buy? Advance the clock past day 18 and see which record survives.</p>
 <figure class="demo" data-demo="blob-lifecycle" data-ratio="5:2"></figure>
-<p>The <span class="role-block">block</span> records a 48-byte <strong>commitment</strong> for each blob. Contracts can access a versioned hash of that commitment. The bytes travel separately. Nodes responsible for serving the data can prune it after 4,096 epochs, about 18 days. To replay an old batch, Bob may need an archive.</p>
+<p>For each blob the <span class="role-block">block</span> keeps a short record called a <strong>commitment</strong>. Its 48 bytes let Bob check data he gets later. Contracts can read a versioned hash of that record. The blob itself travels separately.</p>
+
+<p>After 4,096 epochs, about 18 days, the nodes responsible for serving the blob can delete their copies. The short record stays in the block, but Bob may have to find an archive to replay an old batch.</p>
 <h3>Can Bob check one piece?</h3>
 <p>Suppose the archive hands Bob one small piece. How could a 48-byte record tell him whether it belongs to the original blob? Start with four numbers and drag one up. Watch how the entire curve responds.</p>
 <figure class="demo" data-demo="poly-data" data-ratio="16:9"></figure>
 <p>At four distinct positions there is exactly one polynomial of degree at most three that passes through the four values. It works even when arithmetic wraps around <a class="act" data-act="poly-data" data-set="field=true">modulo 17</a>. A blob uses 4,096 values and a much larger prime.</p>
-<p>The archive says the value at position 2 is 10. If so, subtracting 10 gives a polynomial with a zero at 2. It must divide by x − 2 without a remainder. Step through the division.</p>
+<p>Call the polynomial f. The archive claims that f(2) = 10. Subtract 10 from f and the new curve should have a value of zero at x = 2. That’s exactly what happens when x − 2 is a factor, because that factor becomes zero at 2. Divide f(x) − 10 by x − 2 and watch for a remainder.</p>
 <figure class="demo" data-demo="kzg-open" data-ratio="16:9"></figure>
-<p>A proof represents the quotient. The verifier checks the multiplication in reverse at a secret point. Try <a class="act" data-act="kzg-open" data-set="claim=11,step=5">claiming 11</a>. The remainder exposes the <span class="role-bad">wrong answer</span>.</p>
-<p>The toy reveals the secret so we can see the arithmetic. Real <strong>KZG</strong> commitments encode a polynomial’s value at that secret as a point on an elliptic curve. Published points for powers of the secret let anyone compute a commitment or proof. A pairing checks the relation between them. Each takes 48 bytes.</p>
+<p>The proof represents the quotient from that division. Multiply the quotient by x − 2 and add 10. If the claim was correct, you should get the original polynomial back. The verifier checks that equality at a secret point. Try <a class="act" data-act="kzg-open" data-set="claim=11,step=5">claiming 11</a>. This time the division leaves a remainder, exposing the <span class="role-bad">wrong answer</span>.</p>
+<p>We show the secret number here so you can follow the arithmetic. In real <strong>KZG</strong> the commitment encodes the value of the original polynomial at that number as a point on an elliptic curve. The proof does the same for the quotient.</p>
+
+<p>Published curve points corresponding to powers of the secret let anyone calculate both records without knowing the secret itself. Each record takes 48 bytes. A pairing lets the verifier check the relation between them.</p>
 <p>A known secret would let someone make a false answer pass. How do you publish the points yet keep the secret from everyone, even the people who made them?</p>
 <figure class="demo" data-demo="trusted-setup" data-ratio="2:1"></figure>
 <p>Each contributor mixed private randomness into the result. <a class="act" data-act="trusted-setup" data-call="forge">Test the case where every secret leaks</a>, then let <a class="act" data-act="trusted-setup" data-set="honest=true" data-call="forge">one participant erase theirs</a>. One honest contribution kept secret is enough under the scheme’s assumptions. Ethereum’s 2023 <strong>trusted setup</strong> received 141,416 contributions.</p>
@@ -972,18 +1074,24 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 <h2>Checking data without downloading it</h2>
 <p>Put Bob in charge of checking the rollup’s new balance sheet. The sequencer publishes a root and a commitment. <a class="act" data-act="withhold" data-call="withhold">Withhold one piece</a> of the batch. Can Bob convince an Ethereum contract that a piece was missing yesterday?</p>
 <figure class="demo" data-demo="withhold" data-ratio="16:9"></figure>
-<p>A late reply can look perfectly valid. Meanwhile the <span class="role-bad">missing piece</span> may have stopped Bob from replaying the batch in time to challenge a false root. Nodes need evidence that people can get the data when they accept a block. This is the <strong>data availability</strong> problem.</p>
+<p>Suppose the sequencer finally sends Bob the right piece today. Its proof checks out. How can Bob show that yesterday’s <span class="role-bad">missing piece</span> kept him from replaying the batch in time to challenge a false root?</p>
+
+<p>Nodes need evidence that people can obtain the data at the time the nodes accept a block. This is the <strong>data availability</strong> problem.</p>
 <p>Downloading everything would let Bob check for himself, but every increase in capacity would demand more bandwidth from every node. Instead, return to the four numbers on the curve. What happens if we calculate four extra values and then erase some originals?</p>
 <figure class="demo" data-demo="erasure" data-ratio="2:1"></figure>
 <p>Leave any four of the eight and <a class="act" data-act="erasure" data-call="rebuild">rebuild the rest</a>. Four values still determine the whole polynomial. This <strong>erasure coding</strong> doubles the data and makes one missing piece harmless. To stop recovery, someone now has to hide more than half.</p>
 <p>That is a much easier gap to spot. Hide 65 pieces out of 128. Each square below represents a checker asking for a random sample. How often does someone see a complete sample and reach the wrong conclusion?</p>
 <figure class="demo" data-demo="sample-odds" data-ratio="16:9"></figure>
-<p>With 63 pieces available, the first request succeeds with probability 63/128. After a success the next distinct request has a 62/127 chance. Multiply eight such fractions and you get about one chance in 369 of missing every gap. With <a class="act" data-act="sample-odds" data-set="k=20">twenty requests</a> the chance is below one in a million.</p>
+<p>The checker picks one of 128 pieces at random. Only 63 are available, so its chance of getting the first one is 63/128. If that worked, the checker picks a different piece. Now 62 of the remaining 127 are available.</p>
+
+<p>Multiply eight such fractions. The chance of getting all eight pieces and missing the fact that recovery is impossible is about one in 369. With <a class="act" data-act="sample-odds" data-set="k=20">twenty requests</a> it falls below one in a million.</p>
 <h3>A network doing the checking</h3>
 <p>In Ethereum’s <a href="https://eips.ethereum.org/EIPS/eip-7594">PeerDAS</a> design, each row is a blob extended to twice its length. A column holds one slice of every row. Watch the same nodes request their assigned columns across several slots.</p>
 <figure class="demo" data-demo="peerdas" data-ratio="16:9"></figure>
 <p>Compare 64 published columns with <a class="act" data-act="peerdas" data-set="published=63">63</a>. At 64, a peer that collects them can reconstruct every row and share the missing columns. At 63, the network lacks enough information. A red check marks a node that got everything it requested even though the block’s data could not be rebuilt.</p>
-<p>Here each node checks eight columns, a sixteenth of the extended data, equivalent to an eighth of the original bytes before proof overhead. KZG proofs authenticate the pieces. Nodes with larger validator duties may keep more.</p>
+<p>Why does a node that checks eight columns out of 128 need an eighth of the original data? Eight columns are a sixteenth of the extended table. That table is twice the size of the original, so a sixteenth of it equals an eighth of the original bytes.</p>
+
+<p>The KZG proofs that authenticate the pieces take extra space. Nodes with more validator duties may also store more columns.</p>
 <p>The assignments depend on node identity and persist across slots. In this model the published subset changes at random. The odds above explain the intuition. Actual safety also depends on independent peers, good coverage and timely delivery.</p>
 <p>How much room did that open for rollup batches? Move along the timeline and compare the upper limit with actual use.</p>
 <figure class="demo" data-demo="blob-scaling" data-ratio="5:2"></figure>
@@ -995,17 +1103,34 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 <p>Imagine Bob runs his own node. A neighbour sends a block that gives him 3 ETH. What would persuade his computer to reject a block so much in his favour?</p>
 <p>Step through one slot. Watch the proposal leave one machine and arrive at another. Each machine runs two programs. Follow the messages across the gap between them.</p>
 <figure class="demo" data-demo="node-anatomy" data-ratio="16:9"></figure>
-<p>The <strong>consensus client</strong> checks who signed the proposal and where the block fits. The <strong>execution client</strong> applies the transactions to its own copy of the accounts. If Bob’s computer gets a different state root from the one in the header, the block fails. Even a valid signature from the right proposer can’t rescue it.</p>
+<p>The <strong>consensus client</strong> checks who signed the proposal and where the block fits in the chain. The <strong>execution client</strong> runs the proposed transactions against its own copy of the accounts. Bob’s computer now has two state roots to compare, the one it just calculated and the one the proposer put in the header.</p>
+
+<p>If they differ, Bob’s computer rejects the block. The right proposer could have signed it and Bob might even have gained ether by accepting it. Neither changes the result of the check.</p>
 <p>Here the proposer builds locally. In the following replay an outside builder supplies the transactions. The checks on Bob’s end stay the same.</p>
 <h3>When does the number change?</h3>
 <p>Follow the diamond along the twelve steps. Stop the first time Bob’s balance reaches 3 ETH. How many steps remain?</p>
 <figure class="demo" data-demo="life-of-transfer" data-ratio="16:9"></figure>
-<p>Half the journey. At <a class="act" data-act="life-of-transfer" data-set="step=5">step six</a>, Bob’s computer has calculated the balances for this candidate block. Alice has 8.999769 ETH. The missing 0.000231 ETH paid for 21,000 units of gas at 11 gwei each. Now <a class="act" data-act="life-of-transfer" data-set="step=11">jump to the last step</a>. The same balances sit under a finalized checkpoint.</p>
+<p>At <a class="act" data-act="life-of-transfer" data-set="step=5">step six</a> Bob already sees 3 ETH, with half the steps still to go. His computer has calculated the balances for this candidate block. Alice has 8.999769 ETH. Besides the 1 ETH she sent Bob, she spent 0.000231 ETH on 21,000 units of gas at 11 gwei each.</p>
+
+<p>Now <a class="act" data-act="life-of-transfer" data-set="step=11">jump to the last step</a>. The balances haven’t changed. What changed is that a finalized checkpoint now includes the payment in its history.</p>
 <h3>Who changes the rules?</h3>
 <p>Move the date across the Merge in September 2022. The two tracks meet. The accounts survived the switch from mining to proof of stake. Alice kept her key and Bob kept his balance.</p>
 <figure class="demo" data-demo="upgrades" data-ratio="5:2"></figure>
 <p>Each mark records a change that client teams implemented and node operators adopted. A scheduled block or time tells the software when the new rules apply. If enough participants keep incompatible rules, two networks can persist. That happened in 2016, when Ethereum and Ethereum Classic split.</p>
 <p>The timeline ends on 17 November 2026. The names beyond its edge are proposals. They carry no promise of a launch date.</p>
+</section>
+<section id="23-final">
+<h2>Can the payment disappear?</h2>
+<p>Back to Bob’s wallet. Two branches extend the same checkpoint S. In A, Alice has paid Bob. In B, she hasn’t. Each validator has the same stake. Seven favour A and five favour B. What balance should Bob see? Would you hand over the keys to a car on the strength of that number?</p>
+<figure class="demo" data-demo="fork-lab" data-ratio="16:9"></figure>
+<p><a class="act" data-act="fork-lab" data-set="votes=5,next=false">Give B the lead</a>. Bob sees 2 ETH again. No one signed a transfer back to Alice. His node is following a history that never credited him. As in the late block experiment, her transaction may still land later.</p>
+<p>Now <a class="act" data-act="fork-lab" data-set="votes=8,next=false">give A eight votes</a>. The white mark is two thirds of the stake. Those votes justify A. In the next epoch only the leading branch grows in this experiment. A′ is its next checkpoint. Everyone who votes backs A′. The rest stay silent.</p>
+
+<p>Try <a class="act" data-act="fork-lab" data-set="votes=8,next=true,child=7">eight votes followed by seven</a>. The second link falls short. What if we <a class="act" data-act="fork-lab" data-set="votes=7,next=true,child=8">swap the counts</a>? Now there are enough votes for A′. Look at the start of the arrow. The first round fell short, so the last justified checkpoint is still S. The new link goes straight from S to A′. It skips A.</p>
+<p>Give <a class="act" data-act="fork-lab" data-set="votes=8,next=true,child=8">eight votes in both rounds</a>. The link starts at A this time. It justifies the child and puts the lock on its <em>parent</em>. The payment is final.</p>
+
+<p class="aside">Each change compares a fresh history. We omit proposer boost, tie-breaking and the other finalization rules. In Ethereum, under the usual assumptions, conflicting final histories would leave evidence against validators controlling at least a third of the stake.</p>
+<p>Bob already saw 3 ETH with seven votes. He sees the same 3 ETH with the lock. To check a payment he needs both answers. Did the block credit him? Has that block become part of the finalized history?</p>
 </section>
 <section id="22-reading">
 <h2>A guide to the sources</h2>
@@ -1026,15 +1151,6 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 <li>Dan Robinson and Georgios Konstantopoulos recount an unexpected consequence of sharing a pending transaction in <a href="https://www.paradigm.xyz/2020/08/ethereum-is-a-dark-forest">Ethereum is a Dark Forest</a>.</li>
 <li><a href="https://eips.ethereum.org/EIPS/eip-4844">EIP-4844</a> introduced blob transactions. Dankrad Feist’s <a href="https://dankradfeist.de/ethereum/2020/06/16/kate-polynomial-commitments.html">guide to polynomial commitments</a> explains how a small proof can authenticate one value.</li>
 </ul>
-</section>
-<section id="23-final">
-<h2>Can the payment disappear?</h2>
-<p>Back to Bob’s wallet. Two blocks name the same parent. A includes Alice’s payment. B leaves it out. Seven equal votes favour A and five favour B. Before touching the slider, decide what Bob should see. Would you hand over the keys to a car on the strength of that number?</p>
-<figure class="demo" data-demo="fork-lab" data-ratio="16:9"></figure>
-<p><a class="act" data-act="fork-lab" data-set="votes=5,next=false">Give B the lead.</a> Bob sees 2 ETH again. His node has switched to a history that never credited him. Nobody signed a transfer from Bob back to Alice. Her original transaction could still land in a later block.</p>
-<p>Start again with <a class="act" data-act="fork-lab" data-set="votes=8,next=false">eight votes for A</a>. That reaches the white mark. Two thirds of the stake now backs a link from the shared checkpoint to A, making A <strong>justified</strong>. <a class="act" data-act="fork-lab" data-set="votes=8,next=true">Repeat that support for A’s child</a> in the next epoch. The lock appears on the <em>parent</em>. A is now <strong>final</strong>.</p>
-<p>Each slider setting is a separate history. Here the same votes determine both the leading branch and checkpoint support. We’ve left out the temporary proposer boost and the tie-break. In Ethereum, conflicting finality under the usual assumptions would leave evidence against at least a third of the stake.</p>
-<p>Look at Bob’s number one last time. It was 3 ETH with seven votes. It’s still 3 ETH with the lock. Execution answered “How much does Bob have on this branch?” Consensus answered “Which branch can he rely on?”</p>
 </section>
 </main>
 <script>
@@ -1144,7 +1260,7 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
     for (const d of active) {
       if (d._dead || !d.visible) { active.delete(d); continue; }
       d._step(dt);
-      if (!(d._tick && d.playing)) active.delete(d);
+      if (!(d._tick && d.playing && !d.motionPaused)) active.delete(d);
     }
     if (active.size) rafId = requestAnimationFrame(frame);
   }
@@ -1222,7 +1338,7 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
     _step(dt) {
       if (this._dead) return;
       try {
-        if (this._tick && this.playing && dt > 0) {
+        if (this._tick && this.playing && !this.motionPaused && dt > 0) {
           this.t += dt;
           this._tick(dt, this.t);
           this._dirty = true;
@@ -1561,6 +1677,7 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
     }
     const d = new Demo(figure, init);
     demos.set(id, d);
+    if (!TEST) window.ExplainerMotion?.attach(d);
     return d;
   }
 
@@ -2070,6 +2187,797 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
+})();
+
+;/* Generated by _3d/assemble.py */
+(function(){
+"use strict";
+const {sin,cos,sqrt,hypot,PI,abs,min,max,round}=Math, tau=2*PI, rad=PI/180;
+const add=([a,b,c],[x,y,z])=>[a+x,b+y,c+z], sub=([a,b,c],[x,y,z])=>[a-x,b-y,c-z], mul=([x,y,z],k)=>[x*k,y*k,z*k], dot=([a,b,c],[x,y,z])=>a*x+b*y+c*z;
+const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x], unit=v=>mul(v,1/(hypot(...v)||1)), mix=(a,b,t)=>add(mul(a,1-t),mul(b,t));
+const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)), curve=(n,f)=>seq(n+1,i=>f(i/n));
+const sat=x=>min(1,max(0,x)),ramp=(a,b,x)=>a===b?+(x>=b):sat((x-a)/(b-a)),smooth=(a,b,x)=>{const f=ramp(a,b,x);return f*f*(3-2*f)};
+const O=[0,0,0],X=[1,0,0],Y=[0,1,0],Z=[0,0,1];
+const ice=0xb5ccf0, blue=0x718dff, green=0x45d6bd, teal=0x198d90, gold=0xffb942, pink=0xff6292, purple=0xa988ff, red=0xee674d, white=0xf0f5ff, gun=0x475e86, dark=0x243656, copper=0xe88340;
+const movies=new Map();
+function movie(id,def) {
+  if(movies.has(id))throw Error('Duplicate scene '+id);
+  movies.set(id,def);
+}
+const organic={},assets={};
+function unpack([view,v,f]){
+  const bytes=s=>new DataView(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
+  const V=bytes(v),F=bytes(f);
+  const data=new Float32Array(V.byteLength/9*6),faces=new Uint32Array(F.byteLength/10*4);
+  for(let i=0;i<V.byteLength;i+=9)for(let j=0;j<3;j++){
+    data[i/9*6+j]=V.getInt16(i+j*2,true)/4000;
+    data[i/9*6+3+j]=V.getInt8(i+j+6)/126;
+  }
+  for(let i=0;i<F.byteLength;i+=10){
+    for(let j=0;j<3;j++)faces[i/10*4+j]=F.getUint16(i+j*2,true);
+    faces[i/10*4+3]=F.getUint32(i+6,true);
+  }
+  return {view,data,faces};
+}
+for(const id of Object.keys(assets)) {
+  let cached;
+  Object.defineProperty(organic,id,{enumerable:true,get:()=>cached||=unpack(assets[id])});
+}
+
+const spheres=new Map();
+function geometry(){
+  let data=new Float32Array(3072),faces=new Uint32Array(4096),vp=0,fp=0;
+  function reserve(v,f){
+    if(vp+v>data.length){const expanded=new Float32Array(max(data.length*2,vp+v));expanded.set(data);data=expanded}
+    if(fp+f>faces.length){const expanded=new Uint32Array(max(faces.length*2,fp+f));expanded.set(faces);faces=expanded}
+  }
+  function vertex(p,n){
+    if(vp+6>data.length)reserve(6,0);
+    data[vp++]=p[0];data[vp++]=p[1];data[vp++]=p[2];
+    data[vp++]=n[0];data[vp++]=n[1];data[vp++]=n[2];
+    return vp/6-1;
+  }
+  function face(a,b,c,col){
+    if(fp+4>faces.length)reserve(0,4);
+    faces[fp++]=a;faces[fp++]=b;faces[fp++]=c;faces[fp++]=col;
+  }
+  function mesh(m){
+    const offset=vp/6;
+    reserve(m.data.length,m.faces.length);
+    data.set(m.data,vp);vp+=m.data.length;
+    const f=m.faces;
+    for(let j=0;j<f.length;j+=4)face(f[j]+offset,f[j+1]+offset,f[j+2]+offset,f[j+3]);
+  }
+  function tri(a,b,c,color){
+    const n=unit(cross(sub(b,a),sub(c,a)));
+    face(vertex(a,n),vertex(b,n),vertex(c,n),color);
+  }
+  function quad(a,b,c,d,color){
+    const n=unit(cross(sub(b,a),sub(c,a)));
+    const i=vertex(a,n),j=vertex(b,n),k=vertex(c,n),l=vertex(d,n);
+    face(i,j,k,color);face(i,k,l,color);
+  }
+  function surface(n,m,at,color,normal){
+    const start=vp/6;
+    for(let i=0;i<=n;i++)for(let j=0;j<=m;j++){
+      const a=i/n,b=j/m;
+      const N=normal?normal(a,b):unit(cross(sub(at(a+.0001,b),at(a-.0001,b)),sub(at(a,b+.0001),at(a,b-.0001))));
+      vertex(at(a,b),N);
+    }
+    for(let i=0;i<n;i++)for(let j=0;j<m;j++){
+      const c=typeof color==='function'?color((i+.5)/n,(j+.5)/m):color;
+      if(c==null)continue;
+      const a=start+i*(m+1)+j,b=a+m+1;
+      face(a,b,a+1,c);face(a+1,b,b+1,c);
+    }
+  }
+  function ball(p,r,c,n=18){
+    const [x,y,z]=typeof r==='number'?[r,r,r]:r;
+    if(!(x>0&&y>0&&z>0))return;
+    n=max(4,round(n));
+    let sphere=spheres.get(n);
+    if(!sphere){
+      const g=geometry();
+      const pos=(a,b)=>[cos(tau*a)*sin(PI*b),cos(PI*b),sin(tau*a)*sin(PI*b)];
+      g.surface(n,Math.ceil(n*.65),pos,0,pos);
+      sphere=g.finish([0,0],O);
+      spheres.set(n,sphere);
+    }
+    const a=sphere.data,b=sphere.faces,offset=vp/6;
+    reserve(a.length,b.length);
+    for(let k=0;k<a.length;k+=6){
+      data[vp++]=p[0]+x*a[k];data[vp++]=p[1]+y*a[k+1];data[vp++]=p[2]+z*a[k+2];
+      const u=a[k]/x,v=a[k+1]/y,w=a[k+2]/z,h=1/sqrt(u*u+v*v+w*w);
+      data[vp++]=u*h;data[vp++]=v*h;data[vp++]=w*h;
+    }
+    for(let k=0;k<b.length;k+=4)face(offset+b[k],offset+b[k+1],offset+b[k+2],c);
+  }
+  function rod(a,b,r,c,n=12,r2=r,caps=true){
+    const ab=sub(b,a),len=hypot(...ab);
+    if(len<1e-7)return;
+    const dir=mul(ab,1/len),u=unit(cross(abs(dir[1])>.8?X:Y,dir)),v=cross(u,dir);
+    const start=vp/6,slope=mul(dir,(r-r2)/len),normal=mul(dir,-1);
+    for(let j=0;j<n;j++){
+      const N=add(mul(u,cos(tau*j/n)),mul(v,sin(tau*j/n))),k=r===r2?N:unit(add(N,slope));
+      const A=add(a,mul(N,r)),B=add(b,mul(N,r2));
+      vertex(A,k);vertex(B,k);
+      if(caps){vertex(A,normal);vertex(B,dir)}
+    }
+    for(let j=0;j<n;j++){
+      const k=start+(caps?4:2)*j,l=start+(caps?4:2)*((j+1)%n);
+      face(k,l,l+1,c);face(l+1,k+1,k,c);
+      if(caps&&j>0&&j<n-1){face(start+2,k+2,l+2,c);face(start+3,l+3,k+3,c)}
+    }
+  }
+  function pipe(path,r,c,n=10){
+    let u;
+    const rings=path.map((p,i)=>{
+      const dir=unit(sub(path[min(path.length-1,i+1)],path[max(0,i-1)]));
+      if(!u)u=unit(cross(dir,abs(dir[0])>.8?Y:X));
+      const v=unit(cross(dir,u));u=cross(v,dir);
+      return seq(n,j=>{
+        const N=add(mul(u,cos(j*tau/n)),mul(v,sin(j*tau/n)));
+        return vertex(add(p,mul(N,r)),N);
+      });
+    });
+    for(let i=1;i<rings.length;i++)for(let j=0;j<n;j++){
+      const k=(j+1)%n, a=rings[i-1],b=rings[i];
+      face(a[j],a[k],b[j],c);face(a[k],b[k],b[j],c);
+    }
+  }
+  function ring(p,r,w,c,axis=Y){
+    const u=axis===X?Y:X,v=cross(axis,u);
+    pipe(curve(64,t=>add(p,add(mul(u,r*cos(t*tau)),mul(v,r*sin(t*tau))))),w,c);
+  }
+  function box(p,size,c,w=0){
+    const pts=seq(8,i=>add(p,size.map((d,j)=>d*(i&(1<<j)?.5:-.5))));
+    if(w){for(let i=0;i<8;i++)for(const j of [1,2,4])if(!(i&j))rod(pts[i],pts[i+j],w,c,8);return}
+    for(const ids of [[0,1,3,2],[4,5,7,6],[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5]])quad(...ids.map(i=>pts[i]),c);
+  }
+  function finish(view=[-30,24],focus=null){
+    let mid=focus;
+    if(!mid){
+      const lo=[Infinity,Infinity,Infinity],hi=lo.map(v=>-v);
+      for(let i=0;i<vp;i+=6)for(let j=0;j<3;j++){lo[j]=min(lo[j],data[i+j]);hi[j]=max(hi[j],data[i+j])}
+      mid=mul(add(lo,hi),.5);
+    }
+    const copy=data.slice(0,vp);
+    if(mid!==O)for(let i=0;i<vp;i+=6)for(let j=0;j<3;j++)copy[i+j]-=mid[j];
+    return {data:copy,faces:faces.slice(0,fp),view};
+  }
+  function clear(){vp=fp=0}
+  function frame(){return {data:data.subarray(0,vp),faces:faces.subarray(0,fp)}}
+  return {tri,quad,surface,ball,rod,ring,box,pipe,finish,mesh,clear,frame};
+}
+
+function camera(size,center,angle,w,h,zoom){
+  const a=angle[0]*rad,b=angle[1]*rad,ca=cos(a),sa=sin(a),sb=sin(b),cb=cos(b);
+  const [x,y,z]=size;
+  const dx=abs(x*ca)+abs(z*sa),dz=abs(x*sa)+abs(z*ca);
+  const dy=y*abs(cb)+dz*abs(sb);
+  const scale=min(w/max(.001,dx),h/max(.001,dy))*.91*zoom;
+  return {ca,sa,cb,sb,scale,center,range:1.2*hypot(x,y,z)};
+}
+function shaderProgram(gl,vs,fs){
+  const program=gl.createProgram();
+  for(const [type,source] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
+    const sh=gl.createShader(type);
+    gl.shaderSource(sh,'#version 300 es\nprecision highp float;\n'+source);
+    gl.compileShader(sh);
+    if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));
+    gl.attachShader(program,sh);gl.deleteShader(sh);
+  }
+  gl.linkProgram(program);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+  return program;
+}
+function hardware(){
+  const buffer=document.createElement('canvas');
+  const gl=buffer.getContext('webgl2',{alpha:true,antialias:false,depth:false,stencil:false,premultipliedAlpha:true});
+  if(!gl)return null;
+  buffer.addEventListener('webglcontextlost',event=>{event.preventDefault();renderer=null});
+  buffer.addEventListener('webglcontextrestored',()=>{renderer=undefined});
+  const solid=shaderProgram(gl,`
+    layout(location=0) in vec3 pos;
+    layout(location=1) in vec3 normal;
+    layout(location=2) in vec4 tint;
+    uniform mat3 rot;
+    uniform vec3 origin, factor;
+    out vec3 n;
+    flat out vec3 base;
+    void main(){
+      n=rot*normal;
+      base=tint.bgr;
+      gl_Position=vec4((rot*(pos-origin))*factor,1.);
+    }`,`
+    in vec3 n;
+    flat in vec3 base;
+    out vec4 color;
+    void main(){
+      vec3 N=length(n)>.001?normalize(n):vec3(0.,0.,1.);
+      if(N.z<0.)N=-N;
+      vec3 L=normalize(vec3(-.55,.81,.68));
+      vec3 H=normalize(L+vec3(0.,0.,1.));
+      float diffuse=max(0.,dot(N,L));
+      float shine=pow(max(dot(N,H),0.),38.);
+      float rim=pow(1.-N.z,3.);
+      float side=max(dot(N,normalize(vec3(.85,.5,.4))),0.);
+      vec3 fill=mix(vec3(.39,.44,.55),vec3(.66,.69,.76),.5+.5*N.y);
+      vec3 c=base*(fill+diffuse*vec3(.59,.56,.52)+.19*side);
+      c+=vec3(.92,.96,1.)*(.21*shine+.16*rim)+.065*pow(side,12.);
+      color=vec4(c,1.);
+    }`);
+  const pass=shaderProgram(gl,`
+    out vec2 uv;
+    void main(){
+      uv=vec2((gl_VertexID<<1)&2,gl_VertexID&2);
+      gl_Position=vec4(uv*2.-1.,0.,1.);
+    }`,`
+    precision highp sampler2D;
+    uniform sampler2D picture,zmap;
+    uniform vec2 pixel;
+    uniform float span, radius;
+    in vec2 uv;
+    out vec4 color;
+    void main(){
+      vec4 c=texture(picture,uv);
+      if(c.a==0.){color=vec4(0.);return;}
+      float z=texture(zmap,uv).x;
+      float ao=0.;
+      vec2 dir=vec2(1.,0.);
+      for(int i=0;i<12;i++){
+        float r=1.55+radius*float(i*i)*.006;
+        vec2 ds=pixel*round(dir*r);
+        float a=(z-texture(zmap,uv+ds).x)*span/r;
+        float b=(z-texture(zmap,uv-ds).x)*span/r;
+        float v=max(a+b-.035,0.);
+        ao+=min(v,1.)/(1.+.074*(abs(a)+abs(b)));
+        dir=mat2(-.737,.676,-.676,-.737)*dir;
+      }
+      color=vec4(c.rgb*(1.-ao*.046),1.);
+    }`);
+  const colors=gl.createTexture(),depth=gl.createTexture(),target=gl.createFramebuffer();
+  function allocate(tex,w,h,internal,type,format,slot){
+    gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D,0,internal,w,h,0,format,type,null);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER,slot,gl.TEXTURE_2D,tex,0);
+  }
+  const vbo=gl.createBuffer(),vao=gl.createVertexArray();
+  gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
+  gl.vertexAttribPointer(0,3,gl.FLOAT,false,28,0);
+  gl.vertexAttribPointer(1,3,gl.FLOAT,false,28,12);
+  gl.vertexAttribPointer(2,4,gl.UNSIGNED_BYTE,true,28,24);
+  for(let i=0;i<3;i++)gl.enableVertexAttribArray(i);
+  const location=(p,k)=>gl.getUniformLocation(p,k);
+  const uniforms=Object.fromEntries(['rot','origin','factor'].map(k=>[k,location(solid,k)]));
+  const post=Object.fromEntries(['picture','zmap','pixel','span','radius'].map(k=>[k,location(pass,k)]));
+  gl.useProgram(pass);gl.uniform1i(post.picture,0);gl.uniform1i(post.zmap,1);
+  let positions,packed,allocated=0;
+  return function draw(canvas,{data,faces},{ca,sa,cb,sb,center,range,scale}){
+    const w=canvas.width,h=canvas.height;
+    if(gl.isContextLost())throw Error('Lost 3D context');
+    gl.bindFramebuffer(gl.FRAMEBUFFER,target);
+    if(buffer.width!==w||buffer.height!==h||!allocated){
+      buffer.width=w;buffer.height=h;
+      allocate(colors,w,h,gl.RGBA8,gl.UNSIGNED_BYTE,gl.RGBA,gl.COLOR_ATTACHMENT0);
+      allocate(depth,w,h,gl.DEPTH_COMPONENT24,gl.UNSIGNED_INT,gl.DEPTH_COMPONENT,gl.DEPTH_ATTACHMENT);
+      if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Incomplete 3D target');
+    }
+    gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
+    const count=faces.length/4*3;
+    if(count>allocated||!positions){
+      allocated=max(12288,count*2);
+      positions=new Float32Array(allocated*7);packed=new Uint32Array(positions.buffer);
+      gl.bufferData(gl.ARRAY_BUFFER,positions.byteLength,gl.DYNAMIC_DRAW);
+    }
+    let n=0;
+    for(let i=0;i<faces.length;i+=4){
+      const c=faces[i+3];
+      for(let k=0;k<3;k++){
+        const j=faces[i+k]*6;
+        positions[n++]=data[j];positions[n++]=data[j+1];positions[n++]=data[j+2];
+        positions[n++]=data[j+3];positions[n++]=data[j+4];positions[n++]=data[j+5];
+        packed[n++]=c;
+      }
+    }
+    if(n)gl.bufferSubData(gl.ARRAY_BUFFER,0,positions,0,n);
+    gl.viewport(0,0,w,h);
+    gl.enable(gl.DEPTH_TEST);
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(solid);
+    gl.uniformMatrix3fv(uniforms.rot,false,[ca,sa*sb,-sa*cb,0,cb,sb,sa,-ca*sb,ca*cb]);
+    gl.uniform3fv(uniforms.origin,center);
+    gl.uniform3f(uniforms.factor,2*scale/w,2*scale/h,-2/range);
+    gl.drawArrays(gl.TRIANGLES,0,count);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+    gl.bindVertexArray(null);
+    gl.disable(gl.DEPTH_TEST);
+    gl.useProgram(pass);
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,colors);
+    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,depth);
+    gl.uniform2f(post.pixel,1/w,1/h);gl.uniform1f(post.span,range*scale);
+    gl.uniform1f(post.radius,min(w,h)*.038);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    const ctx=canvas.getContext('2d');
+    ctx.globalCompositeOperation='copy';ctx.drawImage(buffer,0,0);ctx.globalCompositeOperation='source-over';
+  };
+}
+let renderer;
+function paint(canvas,mesh,angle,size,center,zoom,fast,gutter=0){
+  const W=canvas.clientWidth,H=canvas.clientHeight;
+  if(!W||!H)return;
+  if(renderer===undefined){
+    try{renderer=hardware()}catch(err){console.warn('Using software 3D',err);renderer=null}
+  }
+  const scale=max(1.5,window.devicePixelRatio||1);
+  const ratio=renderer?min(2,scale,(fast?1190:1920)/max(W,H)):fast?min(1.2,590/max(W,H)):min(2,1400/max(W,H));
+  const w=round(W*ratio),h=round(H*ratio);
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  const cam=camera(size,center,angle,w,h-gutter*ratio,zoom);
+  if(renderer){
+    try{renderer(canvas,mesh,cam);return cam}catch(err){console.warn('Using software 3D',err);renderer=null}
+  }
+  software(canvas,mesh,cam,fast);return cam;
+}
+let depthBuffer=new Float32Array(0), project=new Float32Array(0);
+function software(canvas,{data,faces},{ca,sa,cb,sb,scale,center},fast){
+  const w=canvas.width,h=canvas.height;
+  const ctx=canvas.getContext('2d'),frame=ctx.createImageData(w,h),out=frame.data,size=w*h;
+  const ratio=w/canvas.clientWidth;
+  if(depthBuffer.length<size)depthBuffer=new Float32Array(size);
+  if(project.length<data.length)project=new Float32Array(data.length);
+  const depth=depthBuffer,P=project;
+  depth.fill(-1e5,0,size);
+
+  for(let i=0;i<data.length;i+=6){
+    for(let k=i;k<=i+3;k+=3){
+      const x=data[k]-(i===k?center[0]:0),y=data[k+1]-(i===k?center[1]:0),z=data[k+2]-(i===k?center[2]:0),d=ca*z-sa*x;
+      P[k]=ca*x+sa*z;P[k+1]=cb*y-sb*d;P[k+2]=sb*y+cb*d;
+    }
+  }
+  const ox=w/2,oy=h/2;
+  for(let i=0;i<data.length;i+=6){
+    P[i]=ox+scale*P[i];P[i+1]=oy-scale*P[i+1];P[i+2]*=scale;
+    const s=P[i+5]<0?-1:1,x=P[i+3]*s,y=P[i+4]*s,z=P[i+5]*s;
+    const light=max(0,-.47*x+.72*y+.50*z),rim=(1-z)**3,highlight=max(0,-.28*x+.42*y+.862*z)**32;
+    P[i+3]=.53+.53*light+.09*y+.13*max(0,x)+.1*rim;
+    P[i+4]=48*highlight+19*rim;
+  }
+  for(let t=0;t<faces.length;t+=4){
+    const i=6*faces[t],j=6*faces[t+1],k=6*faces[t+2],c=faces[t+3];
+    const x=P[i],y=P[i+1],z=P[i+2],dx=P[j]-x,dy=P[j+1]-y,ex=P[k]-x,ey=P[k+1]-y;
+    const det=dx*ey-dy*ex;
+    if(abs(det)<1e-6)continue;
+    const x0=max(0,Math.ceil(min(x,P[j],P[k]))),x1=min(w-1,Math.floor(max(x,P[j],P[k]))),
+      y0=max(0,Math.ceil(min(y,P[j+1],P[k+1]))),y1=min(h-1,Math.floor(max(y,P[j+1],P[k+1])));
+    const ux=ey/det,vx=-dy/det,uy=-ex/det,vy=dx/det,dz=P[j+2]-z,ez=P[k+2]-z;
+    const l=P[i+3],dl=P[j+3]-l,el=P[k+3]-l,f=P[i+4],df=P[j+4]-f,ef=P[k+4]-f;
+    const R=c>>16,G=c>>8&255,B=c&255;
+    for(let r=y0;r<=y1;r++){
+      let u=(x0-x)*ux+(r-y)*uy,v=(x0-x)*vx+(r-y)*vy,q=r*w+x0;
+      for(let col=x0;col<=x1;col++,q++,u+=ux,v+=vx){
+        if(u<-.00001||v<-.00001||u+v>1.00001)continue;
+        const d=z+u*dz+v*ez;
+        if(d<=depth[q])continue;
+        depth[q]=d;
+        const m=l+dl*u+el*v,s=f+df*u+ef*v;
+        out[q*4]=R*m+s;out[q*4+1]=G*m+s;out[q*4+2]=B*m+s;out[q*4+3]=255;
+      }
+    }
+  }
+  if(!fast){
+    const offsets=[1,3,8,17].flatMap((n,i)=>seq(8,j=>{
+      const t=(j%2)*PI+Math.floor(j/2)*PI/4+i*.32,d=n*ratio;
+      return [round(cos(t)*d)+w*round(sin(t)*d),1/d];
+    }));
+    for(let q=0;q<size;q++){
+      const z=depth[q];if(z<-9e4)continue;
+      let occlusion=0;
+      for(let j=0;j<offsets.length;j+=2){
+        const dx=offsets[j][0],dz=(depth[q+dx]-z)*offsets[j][1],ez=(depth[q+offsets[j+1][0]]-z)*offsets[j][1];
+        if(dz+ez>0)occlusion+=min(1,(dz+ez)*.45)/(1+.05*(abs(dz)+abs(ez)));
+      }
+      const m=1-.038*occlusion;
+      out[q*4]*=m;out[q*4+1]*=m;out[q*4+2]*=m;
+    }
+  }
+  ctx.putImageData(frame,0,0);
+}
+
+(() => {
+  const height = z => (z - 31.5) * .061;
+  const lane = (x, y, z) => [(2 - x) * .91, height(z), (2 - y) * .91];
+  function deck(g, x, y, z, side, w, tint) {
+    g.box([x,y,z], [side,w,side], tint);
+  }
+  function slice(g, index) {
+    const h = height(index);
+    for (const sign of [-1,1]) {
+      g.box([sign * 2.285,h,0], [.052,.052,4.6], gold);
+      g.box([0,h,sign * 2.285], [4.6,.052,.052], gold);
+    }
+  }
+  const moves = [
+    ['θ mixes neighbouring column parities into each bit.', 'θ смешивает каждый бит с чётностями соседних столбцов.'],
+    ['ρ shifts bits up each lane by a fixed offset. They wrap from top to bottom.', 'ρ сдвигает биты вверх, на своё число позиций в каждой дорожке. Сверху биты возвращаются вниз.'],
+    ['π moves all 64 bits of each lane together.', 'π переносит все 64 бита каждой дорожки вместе.'],
+    ['χ combines each bit with two neighbours in its row.', 'χ смешивает каждый бит с двумя соседями по строке.'],
+    ['ι flips the lowest bit in the first lane with the first round constant.', 'ι меняет младший бит первой дорожки по XOR с константой первого раунда.']
+  ];
+  movie('keccak-round', {
+    track: (s,t) => s.live.all ? null : min(5,Math.floor(t*5)+1),
+    duration: s => s.cycle || 14, view: [-28,22], size: [4.72,4.72,4.72], center: [0,.15,0], thumb: .74,
+    draw(g, s, t, e) {
+      const {B, RB, rot, all} = s.live;
+      const single = e.manualStep && s.step;
+      s.cycle = all ? 10 : e.manualStep ? 4 : 14;
+      const ready = e.manualStep && !s.step && !all;
+      const n = all ? 24 : e.manualStep ? 1 : 5, phase = min(n - 1, Math.floor(t * n));
+      const u = n * t - phase, step = all || ready ? 0 : single || phase + 1;
+      s.roundsDone = all ? phase + Number(u >= .5) : null;
+      const before = all ? RB[s.roundsDone] : B[max(0,step-1)], after = all ? before : B[step];
+      const p = smooth(.09,.88,u), rotating = step === 2, moving = step === 3;
+      const sliceZ = step === 5 ? 0 : all ? round(t * 63) : round(31.5 * (1 - cos((phase + u) * PI)));
+      const hotIndex = rotating ? 2 : moving ? 1 : step === 1 ? min(4,Math.floor(5*p)) :
+        step === 4 ? 5*min(4,Math.floor(5*p)) : 0;
+      g.box([0,-2.115,0], [4.65,.164,4.65], dark);
+      for (let i = 0; i < 25; i++) {
+        const x = i % 5, y = Math.floor(i / 5);
+        const destination = (2*x + 3*y) % 5;
+        const shift = moving ? p : 0;
+        const [a,b,c] = mix(lane(x,y,0), lane(y,destination,0), shift);
+        const lift = i && moving ? (.175 + .021 * i) * sin(PI * p) : 0;
+        const position = b + lift;
+        const stagger = step === 1 ? x / 5 : step === 4 ? y / 5 : 0;
+        const f = step === 5 ? p : step ? smooth(stagger,stagger + .2,p) : p;
+        const focused = !step ? false : step === 5 ? i === 0 : moving ? i === 1 : rotating ? i === 2 : f > 0 && f < 1;
+        const hot = focused ? pink : gun;
+        const width = moving ? .539 - .233 * sin(p*PI) : .539;
+        deck(g, ...lane(x,y,-1), .67,.078, step === 5 && !i ? pink : gun);
+        g.box([a,lift,c],[.11,3.92,.11],hot);
+        deck(g,a,height(64) + lift,c,width,.063,hot);
+        if (i === hotIndex) {
+          e.label?.([a,height(64)+lift,c],focused ? pink : ice,
+            ['64-bit lane','θ Column parity','ρ Shift by ' + rot[i],'π Lane transfer','χ Row mixing','ι First lane'][step],
+            ['64 бита в дорожке','θ Чётность столбца','ρ Сдвиг на ' + rot[i],'π Перенос дорожки','χ Смешивание строки','ι Первая дорожка'][step]);
+        }
+        let atSlice = false;
+        for (let z = 0; z < 64; z++) {
+          const k = 64*i + z, start = before[k], end = after[k];
+          const bit = (moving || rotating || (step === 5 ? p < .5 : z + .5 > 64*f)) ? start : end;
+          if (!bit) continue;
+          const row = (z + (rotating ? rot[i]*p : 0)) % 64;
+          if (round(row) % 64 === sliceZ) atSlice = true;
+          const tint = focused ? pink : (i % 2 ? green : blue);
+          deck(g,a,position + row*.061,c,width,.042,tint);
+        }
+        if (!moving || p === 0 || p === 1) {
+          const h = height(sliceZ);
+          deck(g,a,h,c,.735,.048,0xb06729);
+          if (atSlice) deck(g,a,h,c,.621,.058,0xffdf6f);
+        }
+        if (step === 5 && !i) {
+          const center = lane(0,0,0);
+          g.ring(center,.48 + .12*sin(tau*u),.039,pink);
+          g.ball(add(center,[.29,.40*(1-p),.29]),.15,pink);
+        }
+      }
+      if (!moving || p === 0 || p === 1) {
+        slice(g,sliceZ);
+        e.label?.([0,height(sliceZ),2.285],gold,'Slice at bit ' + sliceZ,'Срез по биту ' + sliceZ);
+      } else {
+        e.label?.(lane(0,2,-1),ice,'Destination','Целевая ячейка');
+      }
+      if (ready) return [
+        'The gold slice crosses all 25 lanes at bit ' + sliceZ + '. The brighter gold tiles mark ones.',
+        'Золотой срез пересекает все 25 дорожек на бите ' + sliceZ + '. Светло-золотые плитки отмечают единицы.'
+      ];
+      if (all) {
+        const count = after.reduce((a,b) => a+b,0);
+        return [
+          'Completed ' + s.roundsDone + ' of 24 rounds. ' + count + ' of 1,600 bits are set. Bright gold marks ones in the slice.',
+          'Завершено раундов — ' + s.roundsDone + ' из 24. Единице равны ' + count + ' из 1600 битов. Яркое золото отмечает единицы в срезе.'
+        ];
+      }
+      if (step === 1) return [
+        moves[0][0] + ' The gold slice takes one bit from each of the 25 lanes.',
+        moves[0][1] + ' Золотой срез берёт по биту из каждой из 25 дорожек.'
+      ];
+      return moves[step-1];
+    }
+  });
+})();
+
+
+const icons={
+  play:'M6 4l14 8L6 20Z', pause:'M5 4h5v16H5ZM14 4h5v16h-5Z',
+  restart:'M3 4v6h6M3 10a9 9 0 1 1 2 8',
+  cube:'M12 2l10 5v10l-10 5-10-5V7ZM2 7l10 5 10-5M12 12v10',
+  split:'M3 4h18v16H3ZM12 4v16', diagram:'M3 3v18h18M7 14l4-6 4 3 5-7',
+  home:'M4 11l8-8 8 8v9h-5v-6H9v6H4Z',plus:'M5 12h14M12 5v14',minus:'M5 12h14',
+  tag:'M3 3h9l9 9-9 9-9-9ZM8 8h.3v.3H8Z',
+  expand:'M3 10V3h7M14 3h7v7M3 14v7h7M14 21h7v-7',
+  close:'M5 5l14 14M5 19 19 5',turn:'M6 16c-7-2-6-9 6-9 13 0 14 9 1 10M16 13l-4 4 4 4M12 3v8'
+};
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>';
+const tr=(a,b)=>document.documentElement.lang.startsWith('ru')?b:a;
+const commonStyle=":host{display:block;container-name:motion;container-type:inline-size;min-width:0;max-width:100%;--accent3d:#83ebce;--hair:#ffffff20;--ink3d:#edf3ff;--sub3d:#b3c0d6;--space:#101829;color:var(--ink);font:14px/1.42 system-ui,-apple-system,sans-serif;letter-spacing:0}\n*{box-sizing:border-box}\n[hidden]{display:none!important}\nheader,.group,.transport,.toolbar,.views,.tabs{display:flex;align-items:center}\nheader{gap:10px;justify-content:space-between;margin:0;padding:9px 11px;background:color-mix(in srgb,var(--bg) 90%,var(--ink));border-radius:9px 9px 0 0}\nbutton,input{font:inherit;color:inherit;cursor:pointer}\nbutton{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;min-height:33px;min-width:33px;white-space:nowrap;padding:6px 9px;border:0;border-radius:6px;background:none;font-size:13px;line-height:1.25;font-weight:550;letter-spacing:0}\nbutton:focus-visible,canvas:focus-visible,input:focus-visible{outline:2px solid #38bb92;outline-offset:-2px}\nbutton:hover{background:color-mix(in srgb,currentColor 8%,transparent)}\nbutton:disabled{opacity:.35}\nheader button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px #0001}\nheader button{color:var(--ink-2)}\n.tabs{gap:2px}\nsvg{display:block;width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}\n.panels{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:center}\n.panels.both{gap:15px}\n.panels.model .graph{position:absolute;inset:0 0 auto;visibility:hidden;overflow:hidden;height:100%;pointer-events:none}\n.panels.diagram .film{display:none}\n.graph{min-width:0;width:100%}\n::slotted(div){display:block;position:relative;min-width:0}\n.film{min-width:0;align-self:stretch;display:flex;flex-direction:column;background:var(--space);color:var(--ink3d);border:1px solid #303f58;border-radius:0 0 9px 9px;overflow:hidden}\n.board{position:relative;display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:258px;background:radial-gradient(circle at 50% 45%,#22304b 0%,#152036 65%,#111a2c 100%)}\n.board::before{position:absolute;content:'';inset:0;background-image:radial-gradient(#abcaff21 1px,transparent 1px);background-size:22px 22px}\ncanvas{display:block;width:100%;height:clamp(275px,55cqw,475px);position:relative;cursor:grab;touch-action:none}\ncanvas:active{cursor:grabbing}\n.toolbar{justify-content:space-between;gap:3px;padding:5px 9px;background:#172339;color:#cad7ed;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}\n.views,.group{gap:2px}\n.toolbar button:hover,.transport button:hover{color:white;background:#ffffff14}\n.toolbar button[aria-pressed=true]{color:var(--accent3d);background:#62ddbe18}\n.toolbar button{font-size:12px}\n.toolbar .tool{padding:4px}\n.tool svg{width:16px}\n.transport{padding:8px 13px 5px 11px;gap:9px;min-height:49px}\n.play{width:34px;height:34px;min-width:34px;border-radius:50%;background:var(--accent3d);color:#0c2425}\n.transport .play:hover{background:#c2ffec;color:#0e3335}\n.play svg{fill:currentColor;stroke-width:1.15;width:16px;height:16px}\n.transport .restart{color:var(--sub3d);padding:5px;min-width:26px}\ninput{margin:0;width:0;min-width:55px;flex:1;height:32px;accent-color:var(--accent3d);background:transparent;appearance:none;-webkit-appearance:none}\ninput::-webkit-slider-runnable-track{height:5px;border-radius:10px;background:linear-gradient(90deg,var(--accent3d) var(--progress),#40516d var(--progress))}\ninput::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;margin-top:-4.5px;width:14px;height:14px;border-radius:50%;background:var(--accent3d);box-shadow:0 0 0 2px #102335}\ninput::-moz-range-track{height:5px;border-radius:10px;background:#40516d}\ninput::-moz-range-progress{height:5px;background:var(--accent3d)}\ninput::-moz-range-thumb{background:var(--accent3d);border-color:#102335}\n.time{font:12px ui-monospace,Menlo,monospace;white-space:nowrap;color:var(--sub3d);font-variant-numeric:tabular-nums;min-width:7.2em;text-align:right}\n.note{padding:4px 16px 12px;margin:0;color:#e5ebf9;font-size:14px;line-height:1.45;letter-spacing:0;min-height:62px;text-align:left;text-wrap:pretty}\n.hint{display:flex;align-items:center;color:var(--muted);font-size:12px;margin-left:auto;gap:7px}\ndialog{width:min(1200px,97vw);max-width:none;max-height:96dvh;padding:0;border:none;border-radius:13px;background:var(--space);color:var(--ink3d);margin:auto}\ndialog::backdrop{background:#020611de;backdrop-filter:blur(5px)}\ndialog .board{min-height:180px}\ndialog canvas{height:clamp(180px,calc(95dvh - 190px),830px)}\ndialog .note{font-size:16px}\ndialog .exit{position:absolute;z-index:5;right:12px;top:12px;color:white;background:#111b2ccc;border:1px solid var(--hair)}\n@container motion (min-width:745px){\n  .panels.both{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-right:7px}\n  .both canvas{height:clamp(285px,35cqw,470px)}\n  .both .film{border-radius:0 0 9px 9px}\n}\n@container motion (max-width:600px){\n  header{padding:6px;gap:6px}\n  .hint{display:none}\n  .note{font-size:13.5px;padding:5px 12px 12px}\n  .transport{gap:6px;padding:8px}\n  .time{font-size:11px}\n  .toolbar{padding:3px 6px}\n  button{padding:6px 8px;min-height:36px}\n}\n@container motion (max-width:370px){\n  .tabs button{padding:6px;font-size:12px}\n  .toolbar button{padding:5px 6px;min-width:28px}\n  .tabs svg{display:none}\n  .views,.group{gap:0}\n}\n.view3{width:100%;position:relative}\n.guide,.guide svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}\n.guide path{stroke:#061021bb;stroke-width:3px}\n.guide path+path{stroke:#c7dbf2;stroke-width:1.15px}\n.guide circle{stroke:#f3f7ff;stroke-width:1.3px}\n.guide span{position:absolute;transform:translateX(-50%);display:flex;align-items:center;gap:7px;border-radius:6px;border:1px solid #42536d;color:#f3f7ff;background:#0c1629ed;padding:4px 9px;white-space:nowrap;font-size:12px;line-height:16px;font-weight:550}\n.guide span:first-of-type{top:7px}\n.guide span:last-of-type{bottom:7px}\n.guide span:before{content:'';display:block;width:8px;height:8px;background:var(--mark);border-radius:50%}\n@container motion (max-width:720px){.hint{display:none}.labels{margin-left:auto}}\n@container motion (max-width:475px){.labels span{display:none}.guide span{font-size:11px;gap:5px;padding:3px 7px}}\n@container motion (max-width:320px){header{gap:1px;padding:5px 3px}.tabs button{padding:5px 4px}}\n.readout{font-size:12px;line-height:1.3;padding:9px 14px 10px;border-top:1px solid var(--hair);background:#111c30;color:#d0dcef}\n.readout .summary{display:flex;align-items:center;gap:5px;justify-content:space-between;font-weight:600;color:#edf3ff;flex-wrap:wrap}\n.summary b{font-variant-numeric:tabular-nums;color:#bdcbe2;font-size:11.5px;font-weight:500}\n.summary [data-hit=true]{color:#72f1ab}\n.summary [data-hit=false]{color:#ff90b0}\n.rails{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 10px;margin-top:5px;font-size:11.5px}\n.rails div{height:6px;border-radius:2px;background:#2b3c58;position:relative;grid-column:2}\n.rails div:nth-child(2){grid-row:1;color:#85a7ff}\n.rails div:nth-child(4){grid-row:2;color:#5ad9bf}\n.rails div:nth-child(6){grid-row:3;color:#ba9fff}\n.rails i{display:block;position:absolute;height:100%;background:currentColor;border-radius:2px}\n.rails aside{grid-column:2;grid-row:1/4;align-self:stretch;position:relative}\n.rails em,.rails strong{position:absolute;top:0;bottom:0}\n.rails em{background:#effaff3d;border:1px solid white;border-radius:2px}\n.rails strong{border-left:2px solid #ffca5c}\n.treeBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(132px,39%);padding-top:6px;align-items:center;gap:9px}\n.treeBody svg{width:100%;height:104px;stroke:none}\n.fork{text-align:center;font-size:11px;font-variant-numeric:tabular-nums}\n.parent{background:#263753;color:white;border:1px solid #bcd2ed;padding:3px 8px;border-radius:4px;display:inline-block;font-weight:600}\n.branches{display:grid;grid-template-columns:1fr 1fr;gap:6px;position:relative;padding-top:12px}\n.branches:before{content:'';position:absolute;top:0;left:50%;height:6px;border-left:1px solid #8597b7}\n.branches:after{content:'';position:absolute;top:6px;left:24%;right:24%;height:6px;border:1px solid #8597b7;border-bottom:none}\n.branches div{border:1px solid;border-radius:4px;padding:2px 0}\n.branches b{display:block}\n.saved{color:#c6adff;margin-top:5px}\n.outcome{padding:10px 0;color:#d9e9ff}\ndialog .illustrated canvas{height:clamp(165px,calc(95dvh - 333px),695px)}\n@container motion (max-width:490px){.readout{padding:8px;font-size:11px}.summary b{font-size:10.5px}.treeBody{gap:5px}.fork{font-size:10.5px}}\n.tiles{display:flex;align-items:center;justify-content:space-between;gap:5px;max-width:630px;margin:7px auto 0;font-size:11px;text-align:center}\n.tiles>div{flex:1;max-width:80px}\n.tile{position:relative;border:1px solid #54617d;border-radius:3px;margin-bottom:3px}\n.tile.chosen{border-color:#ffd06b;box-shadow:0 0 0 1px #ffd06b}\n.tile canvas,dialog .tile canvas,.both .tile canvas{width:100%;height:auto;aspect-ratio:1;image-rendering:pixelated;pointer-events:none}\n.tile i{display:block;position:absolute;width:12%;aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid white;box-shadow:0 0 0 1px #161d33;background:#ffc453}\n.pixelPanel,.depthPanel{display:flex;justify-content:center;align-items:center;gap:clamp(8px,3cqw,38px);font-variant-numeric:tabular-nums}\n.pixelPanel{text-align:center;font-size:11.5px}\n.pixelPanel canvas,.depthPanel canvas,dialog .pixelPanel canvas,dialog .depthPanel canvas,.both .pixelPanel canvas,.both .depthPanel canvas{width:100%;height:auto;image-rendering:pixelated;cursor:auto;background:#0a1223;pointer-events:none}\n.pixelPanel>div{width:clamp(72px,21cqw,111px)}\n.pixelPanel canvas{border:1px solid #475c80;margin-top:4px}\n.pixelPanel b{line-height:1.6;font-weight:550;white-space:pre-line}\n.depthPanel .map{position:relative;width:92px;border:1px solid #52668a;flex:none}\n.depthPanel i{position:absolute;transform:translate(-50%,-50%);width:9px;height:9px;border:2px solid #ffca5c;box-shadow:0 0 0 1px #142033;border-radius:50%}\n.depthPanel .steps{margin:7px 0}\n";
+const players=new Map(),errors=[],reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const clockText=v=>Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0');
+const variable=(v,s)=>typeof v==='function'?v(s):v;
+const art=geometry();
+function attach(d){
+  const spec=movies.get(d.id);
+  if(!spec||players.has(d.id)||d._dead)return;
+  const host=document.createElement('div');
+  host.className='motion-host';
+  if(!d.el.id)d.el.id='experiment-'+d.id;
+  const root=host.attachShadow({mode:'open'}),$=q=>root.querySelector(q);
+  const tab=(id,svg,title)=>'<button type="button" data-tab="'+id+'">'+icon(svg)+title+'</button>';
+  const btn=(name,svg,title)=>'<button type="button" class="'+name+'" title="'+title+'" aria-label="'+title+'">'+icon(svg)+'</button>';
+  root.innerHTML=`<style>${commonStyle}</style>
+    <header><div class="tabs">${tab('model','cube','3D')}${tab('diagram','diagram',tr('Diagram','Схема'))}${tab('both','split',tr('Compare','Сравнить'))}</div>
+    <span class="hint">${icon('turn')}${tr('Drag to rotate','Потяните, чтобы повернуть')}</span>
+    <button type="button" class="labels" aria-label="${tr('Labels','Подписи')}" title="${tr('Labels','Подписи')}">${icon('tag')}<span>${tr('Labels','Подписи')}</span></button>
+    ${btn('expand','expand',tr('Enlarge animation','Развернуть анимацию'))}</header>
+    <div class="panels">
+      <div class="film">
+        <div class="board"><div class="view3"><canvas tabindex="0" aria-label="${tr('Rotate with the arrow keys. Home restores the view.','Стрелки поворачивают модель. Home возвращает исходный вид.')}"></canvas>
+          <div class="guide"><svg aria-hidden="true">${'<g><path/><path/><circle r="3.6"/></g>'.repeat(2)}</svg><span></span><span></span></div>
+        </div></div>
+        <div class="toolbar">
+          <div class="views"><button type="button" data-view="0,0">${tr('Front','Спереди')}</button>
+          <button type="button" data-view="0,90">${tr('Top','Сверху')}</button>
+          <button type="button" data-view="-90,0">${tr('Side','Сбоку')}</button></div>
+          <div class="group">${btn('tool minus','minus',tr('Zoom out','Отдалить'))}${btn('tool plus','plus',tr('Zoom in','Приблизить'))}${btn('tool home','home',tr('Reset view','Исходный вид'))}</div>
+        </div>
+        <div class="transport">
+          ${btn('play','play',tr('Play','Пуск'))}${btn('restart','restart',tr('Replay sequence','Повторить с начала'))}
+          <input type="range" min="0" max="1000" value="0" aria-label="${tr('Animation timeline','Время анимации')}"><span class="time"></span>
+        </div>
+        <div class="note"></div>
+      </div>
+      <div class="graph"><slot name="graph"></slot></div>
+    </div>
+    <dialog>${btn('exit','close',tr('Close','Закрыть'))}</dialog>`;
+  const graph=document.createElement('div');
+  graph.slot='graph';
+  d.el.insertBefore(host,d.stage);
+  graph.append(d.stage,d._note);host.appendChild(graph);
+  const film=$('.film'),panels=$('.panels'),canvas=$('canvas'),note=$('.note'),timeline=$('input'),time=$('.time'),dialog=$('dialog');
+  const controls=[...d.controls.values()],stepper=controls.find(c=>spec.drive?c.id===spec.drive:c.kind==='stepper');
+  let state={},follow=true,silent=false,manual=false,mode='',seen=false,raf=0,progress=0,prevTime=0;
+  let running=!reduced.matches,drag=null,dirty=true,zoom=1,lastKey,preferred,version=0;
+  const e={prev:null,change:'',version:0,tr,angle:[],cut:true,manualStep:false};
+  const labels=[],toggle=$('.labels'),guide=$('.guide');
+  const leaders=[...guide.querySelectorAll('g')].map((group,i)=>({
+    group,tag:guide.querySelectorAll('span')[i],dot:group.querySelector('circle'),paths:group.querySelectorAll('path')
+  }));
+  e.label=(point,color,en,ru)=>labels.push([point,color,tr(en,ru)]);
+  toggle.setAttribute('aria-pressed','true');
+  toggle.onclick=()=>{
+    guide.hidden=!guide.hidden;
+    toggle.setAttribute('aria-pressed',String(!guide.hidden));
+    wake();
+  };
+  function annotate({ca,sa,cb,sb,scale,center},w,h){
+    if(guide.hidden)return;
+    for(const [i,{tag,group,dot,paths}] of leaders.entries()){
+      const item=labels[i];
+      let px,py;
+      if(item){
+        const [x,y,z]=sub(item[0],center);
+        px=w*(.5+scale*(ca*x+sa*z)/canvas.width);
+        py=h*(.5-scale*(cb*y-sb*(ca*z-sa*x))/canvas.height);
+      }
+      const show=px>=0&&px<=w&&py>=0&&py<=h;
+      if(show===tag.hidden){
+        tag.hidden=!show;
+        group.style.display=show?'':'none';
+      }
+      if(!show)continue;
+      const [,color,text]=item;
+      if(tag.textContent!==text)tag.textContent=text;
+      const ink='#'+color.toString(16).padStart(6,'0');
+      if(tag.style.getPropertyValue('--mark')!==ink){
+        tag.style.setProperty('--mark',ink);dot.setAttribute('fill',ink);
+      }
+      const inset=min(w*.43,101),x=max(inset,min(w-inset-(dialog.open&&!i?36:0),px*.57+w*(i?.32:.11)));
+      tag.style.left=x.toFixed(1)+'px';
+      const points='M'+x.toFixed(1)+' '+(i?h-26:26)+'V'+(i?h-36:36)+'L'+px.toFixed(1)+' '+py.toFixed(1);
+      for(const p of paths)p.setAttribute('d',points);
+      dot.setAttribute('cx',px.toFixed(1));dot.setAttribute('cy',py.toFixed(1));
+    }
+  }
+  if(spec.instrument)spec.instrument(film,e,tr);
+  const clicks=Object.create(null);
+  let button='';
+  function read(){
+    const s={button,clicks:{...clicks}};
+    for(const c of controls)s[c.id]=c.value;
+    return s;
+  }
+  state=read();
+  state.live={};
+  function home(){
+    preferred=spec.autoAngle?.(state)||spec.view||[-32,22];
+    e.angle=[...preferred];manual=false;zoom=1;
+    updateView();
+  }
+  function updateView(){
+    for(const b of root.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',String(e.angle.join(',')===b.dataset.view));
+    $('.minus').disabled=zoom<=.65;$('.plus').disabled=zoom>=2.35;
+    wake();
+  }
+  function changeView(a,b){
+    e.angle=[a,max(-90,min(90,b))];manual=true;updateView();
+  }
+  function play(on){
+    running=!!on;if(running)e.seeking=false;d.motionPaused=!running&&mode!=='diagram';
+    const b=$('.play');
+    b.innerHTML=icon(on?'pause':'play');
+    b.title=on?tr('Pause','Пауза'):tr('Play','Пуск');
+    b.setAttribute('aria-label',b.title);
+    prevTime=0;
+    if(on)d.invalidate();
+    wake();
+  }
+  function layout(next){
+    mode=next;
+    panels.className='panels '+mode;
+    for(const b of root.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',String(b.dataset.tab===mode));
+    graph.inert=mode==='model';
+    $('.hint').hidden=mode==='diagram';
+    toggle.hidden=$('.expand').hidden=mode==='diagram';
+    d.motionPaused=!running&&mode!=='diagram';
+    prevTime=0;d.invalidate();wake();
+  }
+  function changed(id,byKey=false){
+    e.prev=state;e.change=id;e.version=++version;
+    const next=read();
+    next.live=state.live;
+    state=next;
+    if(!byKey)lastKey=undefined;
+    if(id===stepper?.id){follow=false;e.manualStep=true}
+    if(spec.resume?.includes(id)){follow=true;e.manualStep=false}
+    if(!manual&&spec.autoAngle)home();
+    const restart=spec.restart!==false&&(typeof spec.restart!=='function'||spec.restart(id,state,e.prev));
+    if(!restart){wake();return}
+    progress=0;
+    if(!reduced.matches)play(true);else{progress=spec.thumb??.65;wake()}
+  }
+  for(const c of controls)c.onChange(()=>{
+    if(silent)return;
+    if(c.kind==='button'){button=c.id;clicks[button]=(clicks[button]||0)+1}
+    changed(c.id);
+  });
+  function wake(){
+    dirty=true;
+    if(!raf&&(seen||dialog.open)&&!document.hidden&&mode!=='diagram')raf=requestAnimationFrame(tick);
+  }
+  function cycleLength(){
+    const length=variable(spec.duration,state)||8;
+    return e.manualStep&&stepper.kind==='stepper'&&typeof spec.duration==='number'?min(4,length):length;
+  }
+  function tick(now){
+    raf=0;
+    if((!seen&&!dialog.open)||document.hidden||mode==='diagram')return;
+    const elapsed=prevTime?now-prevTime:0;
+    if(dirty||!prevTime||elapsed>=(renderer===null?30:14)){
+      if(running&&prevTime)progress+=min(elapsed,100)/1000/cycleLength();
+      if(progress>1)progress%=1;
+      prevTime=now;
+      dirty=false;
+      try{draw()}catch(err){
+        console.error('3D animation failed',d.id,err);
+        errors.push({id:d.id,error:String(err)});layout('diagram');return;
+      }
+    }
+    if(running&&!raf)raf=requestAnimationFrame(tick);
+  }
+  function draw(){
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    if(!w||!h)return;
+    const live=d.motion?.()||{};
+    if(live.key!==undefined&&lastKey!==undefined&&!Object.is(lastKey,live.key))changed('live',true);
+    lastKey=live.key;
+    state.live=live;
+    if(follow&&stepper&&spec.track){
+      const k=spec.track(state,progress,e);
+      if(Number.isInteger(k)&&k!==stepper.value){
+        silent=true;
+        try{stepper.set(k)}finally{silent=false}
+        state[stepper.id]=stepper.value;
+        if(d.motion)state.live=d.motion();
+      }
+    }
+    art.clear();labels.length=0;
+    const copy=spec.draw(art,state,progress,e);
+    if(d.motionSync)d.motionSync(state,progress);
+    const frame=art.frame();
+    const size=variable(spec.size,state),center=variable(spec.center,state)||O;
+    const cam=paint(canvas,frame,e.angle,size,center,zoom,running||drag,guide.hidden?0:44);
+    annotate(cam,w,h);
+    const sentence=Array.isArray(copy)?tr(...copy):copy;
+    if(sentence!==note.textContent)note.textContent=sentence||'';
+    timeline.value=round(progress*1000);
+    timeline.style.setProperty('--progress',(progress*100).toFixed(2)+'%');
+    const duration=cycleLength();
+    const now=clockText(duration*progress)+' / '+clockText(duration);
+    if(time.textContent!==now){time.textContent=now;timeline.setAttribute('aria-valuetext',now)}
+    api.frames++;api.triangles=frame.faces.length/4;
+  }
+  function seek(t){progress=sat(t);e.seeking=true;play(false)}
+  $('.play').onclick=()=>{if(progress>=1)progress=0;play(!running)};
+  $('.restart').onclick=()=>{
+    if(stepper){follow=true;e.manualStep=false;e.change='';e.prev=null;e.version=++version}
+    progress=0;play(true);
+  };
+  timeline.oninput=()=>seek(+timeline.value/1000);
+  root.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{automatic=false;layout(b.dataset.tab)});
+  root.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>changeView(...b.dataset.view.split(',').map(Number)));
+  $('.home').onclick=home;
+  function resize(k){zoom=max(.65,min(2.35,zoom*k));updateView()}
+  $('.plus').onclick=()=>resize(1.22);$('.minus').onclick=()=>resize(1/1.22);
+  if(spec.cutaway){
+    const cut=document.createElement('button');
+    cut.type='button';cut.className='cut';cut.textContent=tr('Cut','Разрез');cut.setAttribute('aria-pressed','true');
+    cut.onclick=()=>{e.cut=!e.cut;cut.setAttribute('aria-pressed',String(e.cut));wake()};
+    $('.views').appendChild(cut);
+  }
+  canvas.onpointerdown=ev=>{
+    if(drag||ev.button!==0)return;
+    drag=[ev.clientX,ev.clientY,...e.angle,ev.pointerId];canvas.setPointerCapture(ev.pointerId);
+  };
+  canvas.onpointermove=ev=>{
+    if(drag&&drag[4]===ev.pointerId)changeView(drag[2]+.48*(ev.clientX-drag[0]),drag[3]+.43*(ev.clientY-drag[1]));
+  };
+  canvas.onlostpointercapture=()=>{drag=null;wake()};
+  canvas.ondblclick=home;
+  canvas.onkeydown=ev=>{
+    const delta={ArrowRight:[10,0],ArrowLeft:[-10,0],ArrowDown:[0,-10],ArrowUp:[0,10]}[ev.key];
+    if(delta)changeView(e.angle[0]+delta[0],e.angle[1]+delta[1]);
+    else if(ev.key==='Home')home();
+    else if(ev.key===' ')play(!running);
+    else if(ev.key==='+'||ev.key==='=')resize(1.22);
+    else if(ev.key==='-')resize(1/1.22);
+    else return;
+    ev.preventDefault();
+  };
+  $('.expand').onclick=()=>{
+    if(window.motionEnlarge)window.motionEnlarge(true);
+    dialog.appendChild(film);dialog.showModal();prevTime=0;wake();
+  };
+  $('.exit').onclick=()=>dialog.close();
+  dialog.onclose=()=>{
+    panels.prepend(film);if(window.motionEnlarge)window.motionEnlarge(false);
+    $('.expand').focus({preventScroll:true});prevTime=0;wake();
+  };
+  const api={id:d.id,host,canvas,frames:0,triangles:0,seek,play,layout,home,draw,get state(){return state},get running(){return running},get progress(){return progress},get mode(){return mode},spec};
+  players.set(d.id,api);
+  if(reduced.matches)progress=spec.thumb??.65;
+  let automatic=true;
+  const initialLayout=()=>layout(host.clientWidth>=745?'both':'model');
+  initialLayout();home();play(running);
+  new ResizeObserver(()=>{if(automatic&&mode!==(host.clientWidth>=745?'both':'model'))initialLayout()}).observe(host);
+  new ResizeObserver(wake).observe(canvas);
+  new IntersectionObserver(entries=>{
+    seen=entries.at(-1).isIntersecting;prevTime=0;
+    if(seen)wake();
+    else if(!dialog.open){canvas.width=0;canvas.height=0}
+  },{threshold:0}).observe(host);
+  document.addEventListener('visibilitychange',()=>{prevTime=0;wake()});
+  if(d.motion){
+    const inspect=()=>{if(!running)wake()};
+    for(const name of ['click','pointerup','pointermove'])graph.addEventListener(name,inspect);
+  }
+}
+window.ExplainerMotion={attach,players,errors,ids:()=>[...movies.keys()],get hardware(){return !!renderer}};
+
 })();
 
 </script>
@@ -4574,6 +5482,13 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
     }
     const poolOrder = () => S.pool.filter((x) => x.mine).concat(S.pool.filter((x) => !x.mine));
     function makeBlock(s) {
+      if (s > 0 && s % SPE === 0) {
+        const e = s / SPE - 1;
+        if (S.cp.get(e) >= C.twoThirds) {
+          S.just.add(e);
+          if (S.just.has(e - 1)) S.fin = e - 1;
+        }
+      }
       const bg = S.pool.filter((x) => !x.mine);
       const pick = S.pool.slice().sort((a, b) => b.tip - a.tip || a.id - b.id).slice(0, CAP);
       const taken = new Set(pick.map((x) => x.id));
@@ -4600,12 +5515,6 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
       S.voters.set(e,set);
       S.cp.set(e,set.size);
       if(e>8){S.cp.delete(e-8);S.voters.delete(e-8);S.just.delete(e-8);shuffles.delete(e-8)}
-      // G44, simplified: two thirds of the stake justify a checkpoint; a justified checkpoint whose
-      // successor is justified is final.
-      if (S.cp.get(e) >= C.twoThirds && !S.just.has(e)) {
-        S.just.add(e);
-        if (S.just.has(e - 1)) S.fin = Math.max(S.fin, e - 1);
-      }
       S.nextVote = Infinity;
     }
     function advance(to) {
@@ -4643,6 +5552,15 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
     }
     d.action('ordinary',()=>replay(false));
     d.action('stall',()=>replay(true));
+    function pauseAt(t){
+      run.set(false);
+      advance(t);
+      setNote();
+    }
+    d.action('included',()=>{replay(false);pauseAt(12.85)});
+    d.action('one-link',()=>{replay(false);pauseAt(16.1)});
+    d.action('locked',()=>{replay(false);pauseAt(20.1)});
+    d.button({id:'slot',label:tr('Next slot','Следующий слот')},()=>pauseAt(S.nextSlot+.85));
     d.button({id:'reset',label:tr('Reset','Сбросить')},()=>{reset();run.set(true);speed.set(.75);missing.set(false);setNote()});
     run.onChange(on=>{d.play(on);setNote()});
     missing.onChange(v=>{offline=v;setNote()});
@@ -4652,10 +5570,15 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
       if(S.t-S.refusedAt<2.5)t=tr('Alice needs at least ','Алисе нужно не менее ')+kit.eth(NEED)+tr(' including the fee cap.',' с учётом предельной комиссии.');
       else if(!m)t=tr('Send 1 ETH. Watch Bob’s balance, then the votes.','Отправьте 1 ETH. Следите за балансом Боба, а затем за голосами.');
       else if(m.slot==null)t=tr('Pending. The signed transfer is waiting for a block.','Ожидание. Подписанный перевод ждёт включения в блок.');
-      else if(isFinal(m.slot))t=tr('Final. A finalized checkpoint now covers block ','Перевод окончательный. Финализация охватывает блок ')+num(m.slot)+'.';
-      else t=(tr('In block ','В блоке ')+num(m.slot)+tr('. Bob sees ','. Боб видит ')+kit.eth(S.bob))+(missing.value?
-        tr('. With five muted, only seven can vote next epoch. Blocks can still arrive.','. В следующей эпохе останется семь голосов. Блоки продолжат поступать.'):
-        tr('. The payment is still reversible.','. Платёж ещё может исчезнуть.'));
+      else if(isFinal(m.slot))t=tr('Final. The lock covers block ','Перевод окончательный. Замок охватывает блок ')+num(m.slot)+tr('. The balances did not change again.','. Балансы остались прежними.');
+      else {
+        const last=Math.floor((S.nextSlot-1)/SPE)-1;
+        const ready=S.just.has(last)&&last*SPE>=m.slot;
+        t=tr('Block ','Блок ')+num(m.slot)+tr('. Bob sees ','. Боб видит ')+kit.eth(S.bob);
+        if(ready)t+=tr('. One round passed. This round needs eight votes too.','. Первый раунд пройден. В этом раунде тоже нужно восемь голосов.');
+        else if(missing.value)t+=tr('. Only seven can vote next epoch. The threshold stays at eight.','. В следующей эпохе смогут голосовать семеро. По-прежнему нужно восемь.');
+        else t+=tr('. The payment is still reversible.','. Платёж ещё может исчезнуть.');
+      }
       if(!run.value)t=tr('Paused · ','Пауза · ')+t;
       d.note(t);
     }
@@ -4752,7 +5675,7 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
       satellites(true);
       const track=small?H-128:H-126,top=track-46;
       const online=missing.value?7:12;
-      const left=tr('Votes ','Голоса ')+num(votes)+' / 12';
+      const left=tr('Epoch ','Эпоха ')+num(epoch)+' · '+num(votes)+' / 12';
       const right=tr('Need 8','Нужно 8');
       const bw=small?W-2*pad:Math.min(W*.48,411),bx=cx-bw/2;
       text(left,bx,top,13,votes>=8?'ion':'moon','left',bw*.6,650);
@@ -4788,7 +5711,9 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
         g.restore();
       }
       const legend=tr('Mint · final   /   Violet · checkpoint','Зелёный · итог   /   Сиреневый · начало эпохи');
-      text(status>=2?tr('Your block ','Ваш блок ')+num(m.slot)+'  ·  '+phaseName:legend,cx,H-12,12,status>=2?cs:'haze','center',W-2*pad,570);
+      const previous=tr('Previous epoch ','Прошлая эпоха ')+num(epoch-1)+' · '+num(S.cp.get(epoch-1)||0)+' / 12';
+      const coverage=S.fin>=0?tr('Final through block ','Финальны блоки до ')+num(S.fin*SPE):tr('No lock yet','Замка пока нет');
+      text(status>=2?previous+'   ·   '+coverage:legend,cx,H-12,12,status>=2?cs:'haze','center',W-2*pad,570);
       g.restore();
     });
   });
@@ -6935,9 +7860,15 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
     let all = false, guard = false, shown = 0, prevStep = 0, prevView = null, slide = false;
     const mo = motion(d);
     // All 24 rounds: the first few slowly, so the spreading shows, then the rest quickly.
+    d.motion = () => ({ B, RB, all, rot: K.R });
     const T_ALL = [0];
     for (let r = 1; r <= 24; r++) T_ALL.push(T_ALL[r - 1] + (r <= 3 ? 0.3 : 0.045));
     const ALL_DUR = T_ALL[24] + 0.1;
+    d.motionSync = ({ roundsDone }) => {
+      if (!all || roundsDone == null) return;
+      const p = (T_ALL[roundsDone] + 0.001) / ALL_DUR;
+      if (mo.p !== p) { mo.p = p; d.invalidate(); }
+    };
 
     function caption(i) {
       if (i === 5 && all) {
@@ -13690,10 +14621,10 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
     const CAP = [
       tr('Insert do (6 4 6 f). Alone, it is a single leaf that holds the whole key and the value.',
         'Вставляем do (6 4 6 f). Пока он один, это один лист, в котором весь ключ и значение.'),
-      tr('Insert dog (6 4 6 f 6 7). The two keys share 6 4 6 f: one connector holds those digits, and a junction parts them. do ends at the junction; dog goes on in place 6.',
-        'Вставляем dog (6 4 6 f 6 7). У двух ключей общее начало 6 4 6 f: его держит одна перемычка, а развилка их разводит. do кончается в развилке, dog идёт дальше через место 6.'),
-      tr('Insert doge (6 4 6 f 6 7 6 5). It follows dog to the end, so dog’s leaf becomes a connector (7) and a junction that holds dog’s value; doge goes on in place 6.',
-        'Вставляем doge (6 4 6 f 6 7 6 5). Он проходит весь путь dog, поэтому лист dog становится перемычкой (7) и развилкой со значением dog; doge идёт дальше через место 6.'),
+      tr('Add dog (6 4 6 f 6 7). Both keys start with 6 4 6 f, so they share one connector. At the junction, do ends. The next digit of dog is 6, so follow branch 6.',
+        'Добавим dog (6 4 6 f 6 7). Оба ключа начинаются с 6 4 6 f, поэтому у них общая перемычка. На развилке ключ do заканчивается. Следующая цифра в ключе dog равна 6, поэтому идём по ветке 6.'),
+      tr('Add doge (6 4 6 f 6 7 6 5). Follow the path for dog. Its old leaf splits into a connector for 7 and a junction. Store the value for dog at that junction, then follow branch 6 for doge.',
+        'Добавим doge (6 4 6 f 6 7 6 5). Пройдём по пути dog. На месте бывшего листа теперь перемычка для цифры 7 и развилка. На развилке сохраняем значение для dog, а для doge идём дальше по ветке 6.'),
       tr('Insert horse (6 8 6 f 7 2 7 3 6 5). It parts from the others after the first digit: a junction near the top sends do, dog and doge to place 4 and horse to place 8.',
         'Вставляем horse (6 8 6 f 7 2 7 3 6 5). Он расходится с остальными после первой цифры: развилка наверху отправляет do, dog и doge в место 4, а horse в место 8.'),
       tr('Every part of ' + num(32) + ' bytes or more is stored under its hash, and its parent holds that hash; smaller parts sit inside their parent. The hash of the top part stands for the whole trie.',
@@ -17616,25 +18547,27 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
     const POOL = 5, BACK = TXS[2], V = kit.our.chain.validators, SLOT_W = kit.our.chain.attestersPerSlot * STAKE;
     const T = 1.4;
 
+    const wait = d.toggle({id:'wait',label:tr('Leave the ten pending','Оставить десять в очереди'),value:false});
     const CAPTIONS = [
       () => tr('Slot 1. Its block arrives in under two seconds, and the slot’s three attesters vote for it.',
         'Слот 1. Блок приходит меньше чем за две секунды, и трое голосующих слота голосуют за него.'),
       () => tr('Slot 2. Four seconds in, its block still has not arrived, so the slot’s attesters vote for the newest block they have: the block of slot 1.',
         'Слот 2. Прошло четыре секунды, а блока всё нет, и голосующие слота голосуют за самый новый блок, который у них есть: блок слота 1.'),
-      () => tr('The block of slot 2 arrives at five seconds. It ends the chain with no votes at all.',
-        'Блок слота 2 приходит на пятой секунде. Он стоит в конце цепи без единого голоса.'),
-      () => tr('Slot 3. Its proposer sees a head that came late with under a fifth of a slot’s votes (', 'Слот 3. Предлагающий видит голову, которая опоздала и набрала меньше пятой части голосов слота (')
-        + kit.eth(0.2 * SLOT_W, 1) + tr('), on a parent with over ', '), а у её родителя больше ') + num(1.6, 1) + tr(' slots’ worth (', ' слота (')
-        + kit.eth(1.6 * SLOT_W, 1) + tr('). It builds on the block of slot 1.', '). Он строит на блоке слота 1.'),
-      () => tr('Slot 3’s attesters vote for the new block. The block of slot 2 is dropped, and its transactions go back to the pool.',
-        'Голосующие слота 3 голосуют за новый блок. Блок слота 2 выброшен, а его транзакции возвращаются в пул.'),
-      () => tr('Slot 4 builds on and includes the returned transactions. In 2025 this happened in about ', 'Слот 4 строит дальше и включает вернувшиеся транзакции. В 2025 году так случалось примерно в ')
-        + pct(0.11, 2) + tr(' of slots, some ', ' слотов, около ') + num(8) + tr(' blocks a day.', ' блоков в день.'),
+      () => tr('The block arrives after 5.2 seconds. Bob’s node applies Alice’s payment. Nobody voted for this block.',
+        'Блок приходит через 5,2 секунды. Узел Боба учитывает перевод Алисы. За блок никто не проголосовал.'),
+      () => tr('The next proposer sees 192 ETH behind the parent and zero behind the late block. The new block extends slot 1.',
+        'За родительским блоком стоит 192 ETH стейка, за опоздавшим — ноль. Следующий предлагающий продолжает блок слота 1.'),
+      () => tr('The votes favour slot 3. Its history omits slot 2. Bob loses the credit and Alice’s payment returns to the pending pool.',
+        'Голоса за блок слота 3. В его истории нет блока слота 2. Зачисление у Боба исчезает, а перевод Алисы возвращается в очередь.'),
+      () => wait.value ? tr('Slot 4 leaves all ten transactions pending. Bob still has 2 ETH. Alice has paid no fee on this branch.',
+        'В слоте 4 все десять транзакций остаются в очереди. У Боба по-прежнему 2 ETH. В этой ветви Алиса ещё не платила комиссию.')
+        : tr('Slot 4 includes the same ten transactions. Bob has 3 ETH again. This history charged Alice once.',
+        'В блок слота 4 вошли те же десять транзакций. У Боба снова 3 ETH. В этой истории деньги у Алисы списались один раз.'),
     ];
     const step = d.stepper({ id: 'step', count: 6, caption: (i) => CAPTIONS[i]() });
 
     function scene(i) {
-      const S = { blocks: {}, clock: null, prop: null, att: null, to: null, weights: false, pool: POOL, back: 'none', stat: 0 };
+      const S = { blocks: {}, clock: null, prop: null, att: null, to: null, weights: false, pool: POOL, back: 'none' };
       const B = (id, o) => { S.blocks[id] = Object.assign({ col: id, lane: 0, parent: id - 1, votes: 0, state: null, ghost: false, dim: false, txs: TXS[id], back: false }, o); };
       B(0, { parent: null, dim: true });
       // Before the first step: the chain as slot 1 begins, so the figure opens with slot 1 playing out.
@@ -17643,13 +18576,13 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
       if (i === 0) Object.assign(S, { clock: { slot: 1, t: 4.6, arr: 1.8 }, prop: PROP[1], att: ATT[1], to: 1 });
       if (i === 1) { B(2, { ghost: true, txs: 0 }); Object.assign(S, { clock: { slot: 2, t: 4.6, arr: null }, prop: PROP[2], att: ATT[2], to: 1 }); }
       if (i === 2) { B(2, { state: 'new' }); Object.assign(S, { clock: { slot: 2, t: 5.8, arr: 5.2 }, prop: PROP[2] }); }
-      if (i >= 3) B(2, { lane: -1, state: i >= 4 ? 'dropped' : null, txs: i >= 4 ? 0 : TXS[2] });
+      if (i >= 3) B(2, { lane: -1, state: i >= 4 ? 'dropped' : null, txs: TXS[2], dim:i>=4 });
       if (i === 3) { B(3, { parent: 1, state: 'new' }); Object.assign(S, { clock: { slot: 3, t: 1.2, arr: 0.9 }, prop: PROP[3], weights: true }); }
       if (i >= 4) B(3, { parent: 1, votes: 3, state: i === 4 ? 'new' : null });
       if (i === 4) Object.assign(S, { clock: { slot: 3, t: 4.6, arr: 0.9 }, prop: PROP[3], att: ATT[3], to: 3, back: 'pool' });
       if (i === 5) {
-        B(4, { parent: 3, state: 'new', votes: 3, txs: BACK, back: true });
-        Object.assign(S, { clock: { slot: 4, t: 4.6, arr: 1.5 }, prop: PROP[4], att: ATT[4], to: 4, back: 'block', stat: 1 });
+        B(4, { parent: 3, state: 'new', votes: 3, txs: wait.value ? 0 : BACK, back: !wait.value });
+        Object.assign(S, { clock: { slot: 4, t: 4.6, arr: 1.5 }, prop: PROP[4], att: ATT[4], to: 4, back: wait.value ? 'pool' : 'block' });
       }
       return S;
     }
@@ -17659,6 +18592,7 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
       if (Math.abs(v - shown) === 1) { from = shown; p = 0; } else { from = v; p = 1; }
       shown = v;
     });
+    wait.onChange(()=>step.set(5));
     d.animate((dt) => { p = Math.min(1, p + dt / T); });
 
     function layout(g, A, narrow) {
@@ -17709,8 +18643,9 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
       // The pool.
       kit.box(g, d, L.poolR, { role: 'ink-2', alpha: 0.05, line: ST.thin, stroke: 'axis' });
       kit.text(g, d, tr('Pool', 'Пул'), L.poolR.x + 8, L.poolR.y + 11, { size: ST.small, max: L.poolR.w - 16 });
-      const backN = (S) => (S.back === 'pool' ? BACK : 0);
-      const nPool0 = POOL + backN(S0), nPool1 = POOL + backN(S1);
+      const source = (i,S) => i<2 ? null : S.back==='pool' ? 'pool' : S.back==='block' ? 4 : 2;
+      const start=source(from,S0),end=source(to,S1);
+      const inFlight=moving && start && end && start!==end;
       const cells = poolCells(L, narrow, POOL + BACK);
       for (let k = 0; k < POOL; k++) kit.tx(g, d, cells[k], {});
 
@@ -17741,11 +18676,10 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
       const chipsOf = {};
       for (const id of ids) {
         const b = cur(id), a = alphaOf(id);
-        if (a <= 0) continue;
+        // The destination cells must exist before the new block fades in.
         g.save();
         g.globalAlpha *= a;
-        const flying = moving && ((id === 2 && S1.back === 'pool' && S0.back !== 'pool') || (id === 4 && S1.back === 'block' && S0.back !== 'block'));
-        const txs = b.txs ? Array.from({ length: flying ? 0 : b.txs }, () => ({ emph: b.back })) : null;
+        const txs = b.txs ? Array.from({ length: inFlight && id===4 ? 0 : b.txs }, (_,j) => ({ emph: !j && (id===2 || b.back) })) : null;
         const out = kit.block(g, d, rects[id], {
           label: tr('slot ', 'слот ') + num(id), short: num(id), state: b.ghost ? 'ghost' : b.state, dim: b.dim, txs, cap: 30,
         });
@@ -17772,23 +18706,47 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
         tg(2, 0, true);
       }
 
-      // Transactions going back to the pool, and from the pool into slot 4's block.
-      if (moving && S1.back === 'pool' && S0.back !== 'pool') {
-        const src = chipsOf[2] || [];
-        for (let k = 0; k < BACK; k++) {
-          const q = kit.phase(p, 0.2 + (k / BACK) * 0.25, 0.75 + (k / BACK) * 0.25);
-          kit.tx(g, d, lerpRect(src[k] || cells[POOL + k], cells[POOL + k], q), { emph: true });
-        }
-      } else if (moving && S1.back === 'block' && S0.back === 'pool') {
-        const dst = chipsOf[4] || [];
-        for (let k = 0; k < BACK; k++) {
-          const q = kit.phase(p, 0.3 + (k / BACK) * 0.25, 0.75 + (k / BACK) * 0.25);
-          kit.tx(g, d, lerpRect(cells[POOL + k], dst[k] || cells[POOL + k], q), { emph: true });
-        }
-      } else {
-        const n = moving && p < 0.5 ? nPool0 : nPool1;
-        for (let k = POOL; k < n; k++) kit.tx(g, d, cells[k], { emph: true });
+      const pos=(where,k)=>where==='pool'?cells[POOL+k]:chipsOf[where][k];
+      const diamond=(box)=>{
+        const x=box.x+box.w/2,y=box.y+box.h/2,r=narrow?4.5:6.5;
+        g.beginPath();g.moveTo(x,y-r);g.lineTo(x+r,y);g.lineTo(x,y+r);g.lineTo(x-r,y);g.closePath();
+        g.fillStyle=d.color('tx');g.fill();g.lineWidth=1.5;g.strokeStyle=d.color('ink');g.stroke();
+      };
+      function transit(k,u){
+        const block=start==='pool'?end:start, back=start!=='pool';
+        const poolCell=pos('pool',k),target=pos(block,k);
+        const x=block===4?d.w-(narrow?12:24):rects[2].x+rects[2].w+(narrow?6:12);
+        const high={...poolCell,x,y:L.poolR.y+L.poolR.h-1};
+        const low={...target,x,y:target.y};
+        const v=back?1-u:u;
+        if(v<.3)return lerpRect(poolCell,high,v/.3);
+        if(v<.7)return lerpRect(high,low,(v-.3)/.4);
+        return lerpRect(low,target,(v-.7)/.3);
       }
+      for(let k=BACK-1;k>=0;k--){
+        if(inFlight){
+          const u=kit.phase(p,.15+k*.024,.7+k*.024);
+          const box=transit(k,u);
+          kit.tx(g,d,box,{emph:!k});
+          if(!k)diamond(box);
+        }else if(end==='pool'){
+          kit.tx(g,d,pos(end,k),{emph:!k});
+          if(!k)diamond(pos(end,k));
+        }else if(!k && end && (!moving || p>=.5))diamond(pos(end,k));
+      }
+      const current = moving && p<.5 ? start : end;
+      const paid=current===2||current===4;
+      const balances=[kit.our.bob.balance+(paid?kit.our.transfer.value:0),kit.our.alice.balance-(paid?kit.our.transfer.value+kit.our.transfer.fee:0)];
+      const cash=balances.map(v=>kit.eth(+v.toFixed(6)));
+      const owners=[kit.our.bob.name,kit.our.alice.name];
+      for(let j=0;j<2;j++){
+        const x=j?L.rect({col:3,lane:-1}).x:A.x;
+        const width=j?A.x+A.w-x-6:L.rect({col:2,lane:-1}).x-A.x-14;
+        const y=L.stubY+3;
+        kit.text(g,d,owners[j],x+width/2,y+(narrow?6:14),{align:'center',size:narrow?13:16,weight:570,color:'ink-2'});
+        kit.text(g,d,cash[j],x+width/2,y+(narrow?27:43),{align:'center',size:narrow?16:22,weight:740,max:width,color:paid?'block':'ink'});
+      }
+      g.canvas.setAttribute('aria-label',owners[0]+' '+cash[0]+', '+owners[1]+' '+cash[1]);
 
       // Validators: the slot's proposer ringed, its attesters voting.
       const grow = moving ? kit.phase(p, 0.15, 0.7) : 1;
@@ -17804,18 +18762,6 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
         kit.validator(g, d, Object.assign({ r: L.vr }, L.vpos(v)), { index: v, state: st });
       }
 
-      // The measured rate, on the last step.
-      const sa = S1.stat ? (moving ? kit.phase(p, 0.4, 1) : 1) : 0;
-      if (sa > 0) {
-        const r3 = L.rect({ col: 3, lane: -1 });
-        const x = r3.x, y = L.stubY + 4;
-        g.save();
-        g.globalAlpha *= sa;
-        kit.text(g, d, '≈ ' + pct(0.11, 2), x, y + 8, { size: narrow ? ST.big : 18, weight: 600, color: 'red', max: A.x + A.w - x });
-        kit.text(g, d, tr('of slots in 2025', 'слотов в 2025 году'), x, y + (narrow ? 25 : 29), { size: ST.small, max: A.x + A.w - x });
-        kit.text(g, d, '≈ ' + num(8) + tr(' blocks a day', ' блоков в день'), x, y + (narrow ? 40 : 46), { size: ST.small, max: A.x + A.w - x });
-        g.restore();
-      }
     });
   });
 
@@ -18239,8 +19185,8 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
         ', черта пройдена. Две трети стейка связали контрольную точку 0 с контрольной точкой 1, и контрольная точка 1 обоснована.'),
       () => tr('Epoch 2. Now the votes name checkpoint 1 as their source and checkpoint 2 as their target.',
         'Эпоха 2. Теперь голоса называют исходной точкой контрольную точку 1, а целевой — контрольную точку 2.'),
-      () => tr('Two thirds again, and checkpoint 2 is justified. Checkpoint 1 is justified, and so is the very next checkpoint, with checkpoint 1 as its source: checkpoint 1 is final, and so is every block before it.',
-        'Снова две трети, и контрольная точка 2 обоснована. Обоснована контрольная точка 1, и обоснована следующая за ней, причём от неё как от исходной: контрольная точка 1 финализирована, а с ней и все блоки до неё.'),
+      () => tr('At least two thirds of the stake now backs the link from checkpoint 1 to checkpoint 2. That makes 2 justified. Look back at 1. It was already justified, and the very next checkpoint now has enough votes linking it to 1. That makes 1 and all the blocks before it final.',
+        'За переход от точки 1 к точке 2 проголосовали владельцы как минимум двух третей стейка. Теперь точка 2 обоснована. А что с точкой 1? Она уже была обоснована. Теперь прямо за ней идёт ещё одна обоснованная точка, причём голоса связали её именно с точкой 1. Поэтому точка 1 и все блоки до неё финализированы.'),
       () => tr('On Ethereum an epoch is ', 'В Ethereum эпоха — ') + num(32) + tr(' slots, ', ' слота, ') + num(6.4, 1) + tr(' minutes', ' минуты')
         + tr(', so a checkpoint is final ', ', поэтому контрольная точка финализирована через ') + num(12.8, 1) + tr(' minutes', ' минуты')
         + tr(' after it appears, and a transaction waits ', ' после своего появления, а транзакция ждёт от ') + num(13) + tr(' to ', ' до ') + num(19)
@@ -24114,8 +25060,8 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
       { node: 1, req: [tr('this block is now the head', 'теперь этот блок — голова'), 'engine_forkchoiceUpdated'] },
     ];
     const CAPTIONS = [
-      () => T('A few seconds before slot {0}, on the node of the validator drawn to propose. The consensus client tells the execution client which block is the head and asks it to start building on it. The execution client answers with an id and fills a block from its pool, running each transaction as it adds it.',
-        'За несколько секунд до слота {0}, на узле валидатора, которому выпало предлагать блок. Клиент консенсуса сообщает клиенту исполнения, какой блок — голова цепи, и просит начать строить на нём. Клиент исполнения отвечает номером и наполняет блок из своего пула, выполняя каждую транзакцию, которую добавляет.', SLOT),
+      () => T('A validator has been chosen to propose a block for slot {0}. A few seconds before the slot starts, its consensus client tells the execution client which block to build on. The execution client returns an ID, then picks transactions from its pool and runs each one as it adds it to the new block.',
+        'Этому валидатору выпало предложить блок для слота {0}. За несколько секунд до начала слота клиент консенсуса сообщает клиенту исполнения, какой блок взять за основу. Клиент исполнения возвращает идентификатор, затем выбирает транзакции из своего пула и выполняет каждую по мере добавления в новый блок.', SLOT),
       () => T('{0} s: slot {1} begins. The consensus client asks for the best block built so far and gets it at once.',
         '{0} с: начался слот {1}. Клиент консенсуса просит лучший блок из собранных к этому моменту и сразу получает его.', 0, SLOT),
       () => tr('The consensus client packages the execution payload in a beacon block. The validator signs it and the node shares it with peers.',
@@ -25331,12 +26277,20 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
   const {kit:K,num,tr}=Explainer;
   Explainer.demo('fork-lab',d=>{
     const yes=d.slider({id:'votes',min:0,max:12,value:7,step:1,label:tr('Votes for A','Голоса за A'),role:'stake',format:v=>num(v)+' / 12'});
-    const next=d.toggle({id:'next',label:tr('Repeat next epoch','Повторить в следующей эпохе'),value:false});
-    d.button({id:'reset',label:tr('Reset','Сбросить')},()=>{yes.set(7);next.set(false)});
+    const next=d.toggle({id:'next',label:tr('Next epoch','Следующая эпоха'),value:false});
+    const child=d.slider({id:'child',min:0,max:12,value:8,step:1,label:tr('Votes for the child','Голоса за потомка'),role:'stake',format:v=>num(v)+' / 12'});
+    child.el.style.display='none';
+    next.onChange(on=>{child.el.style.display=on?'':'none'});
+    child.onChange(()=>{if(!next.value)next.set(true)});
+    d.button({id:'reset',label:tr('Reset','Сбросить')},()=>{yes.set(7);child.set(8);next.set(false)});
     d.draw(g=>{
       const W=d.w,H=d.h,n=W<680,a=yes.value,b=12-a,leader=a===b?-1:a>b?0:1;
-      const count=Math.max(a,b),just=count>=8,final=just&&next.value;
-      const state=leader<0?tr('Equal weight','Поровну'):final?tr('Final checkpoint','Финализация'):just?tr('Justified','Обоснована'):tr('Leading branch','Ведущая ветвь');
+      const branch=leader===0?'A':'B',target=branch+'′',just=Math.max(a,b)>=8;
+      const linked=leader>=0&&next.value, childJust=linked&&child.value>=8, final=just&&childJust;
+      const source=just?branch:'S';
+      const state=leader<0?tr('Equal weight','Поровну'):final?tr('Final checkpoint ','Финализирована точка ')+branch:
+        childJust?tr('Justified child ','Обоснован потомок ')+target:
+        just?tr('Justified checkpoint ','Обоснована точка ')+branch:tr('Leading branch','Ведущая ветвь');
       const text=(s,x,y,sz,col='moon',width=W-30,weight=570,align='center')=>K.text(g,d,s,x,y,{size:sz,weight,align,color:col,max:width});
       const line=(pts,color,lw=1,alpha=1,dash=false)=>{
         g.beginPath();g.strokeStyle=d.color(color,alpha);g.lineWidth=lw;g.setLineDash(dash?[4,4]:[]);
@@ -25349,12 +26303,12 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
       K.starfield(g,d,W,H,5,128);
       const x=W/2,left=W*.255,right=W*.745;
       const crown=53,base=148,leaf=H-145;
-      text(tr('Last shared block','Последний общий блок'),x,19,13,'haze');
+      text(tr('S · Shared checkpoint','S · Общая контрольная точка'),x,19,13,'haze');
       for(let i=0;i<2;i++){
         const xx=i?right:left,on=leader===i,role=i?'pulse':'spark',votes=i?b:a;
         const lit=on?'ion':'haze',p=on?1:.5;
         line([[x,crown+10],[x,crown+43],[xx,base-31],[xx,base]],lit,on?2.4:1.15,p);
-        line([[xx,base+10],[xx,leaf]],role,on?2.2:1.5,next.value?p:.32,!next.value);
+        if(!linked||on)line([[xx,base+10],[xx,leaf]],role,on?2.2:1.5,linked?p:.32,!linked);
         const radius=n?38:52;
         K.lens(g,d,xx,base,radius,radius*.42,10,role,on);
         if(i===0)K.crystal(g,d,xx,base-18,22,'spark');
@@ -25364,7 +26318,7 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
         const sign=i?1:-1;
         const by=base+51;
         const span=Math.min(W*.375,216),step=span/12;
-        const meter=(y,filled)=>{
+        const meter=(y,filled,votes)=>{
           g.fillStyle=d.color('night',.94);g.fillRect(xx-span*.51,y-11,span*1.02,24);
           for(let j=0;j<12;j++){
             const q=xx-span/2+j*step;
@@ -25376,17 +26330,22 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
           const value=(filled?num(votes):'–')+' / 12';
           text(value,xx+sign*(n?32:48),y+23,13,filled?role:'haze',W*.24,670);
         };
-        meter(by,true);
-        meter(leaf-57,next.value);
-        if(next.value){
-          K.lens(g,d,xx,leaf,radius*.77,radius*.31,8,role,on);
-          if(on&&final)K.lock(g,d,{x:xx+radius*.86,y:base-16,size:17},{color:'ion'});
+        meter(by,true,votes);
+        if(!linked||on)meter(leaf-57,linked,child.value);
+        if(linked&&on){
+          K.lens(g,d,xx,leaf,radius*.77,radius*.31,8,role,childJust);
+          text(target,xx+radius*1.23,leaf,16,'moon',36,760);
+          if(final)K.lock(g,d,{x:xx+radius*.86,y:base-16,size:17},{color:'ion'});
+        }else if(linked){
+          text(tr('Vote for link','Голос за связь'),xx,leaf-54,13,'haze',W*.43);
+          text(source+' → '+target,xx,leaf-24,22,childJust?'ion':'moon',W*.43,750);
+          text(tr('Silent ','Без голоса ')+num(12-child.value),xx,leaf+3,13,'haze',W*.4);
         }else{
           line([[xx-radius*.75,leaf],[xx,leaf-12],[xx+radius*.75,leaf],[xx,leaf+12],[xx-radius*.75,leaf]],'haze',1.5,.54,true);
         }
         text(i?'2 ETH':'3 ETH',xx,leaf+40,20,on?'ion':'haze',W*.4,720);
       }
-      text(tr('Next epoch','Новая эпоха'),x,leaf-84,13,next.value?'moon':'haze',W*.43,660);
+      text(tr('Next epoch','Новая эпоха'),x,leaf-84,13,linked?'moon':'haze',W*.43,660);
       K.lens(g,d,x,crown,34,14,9,'ion',true);
       line([[20,H-81],[W-20,H-81]],'haze',1,.4);
       text(state,x,H-59,13,'haze',W-30,600);
@@ -25394,11 +26353,15 @@ figure.demo{position:relative;background:var(--surface);margin:2.6em calc(50% - 
       const outcome=leader<0?tr('Tie-break needed','Нужно выбрать ветвь'):tr('Bob sees ','Боб видит ')+balance+'  ·  '+(leader?'B':'A');
       text(outcome,x,H-29,n?23:27,'moon',W-30,750);
       g.restore();
-      g.canvas.setAttribute('aria-label','A '+num(a)+' / 12, B '+num(b)+' / 12. '+state+'. '+outcome);
-      d.note(leader<0?tr('We omit Ethereum’s tie-break. Move one vote to give a branch more weight.','Правило выбора при равных весах опущено. Перенесите один голос в любую сторону.'):
-        final?(leader===0?tr('The payment is in the finalized history. Bob keeps the extra 1 ETH.','Перевод в финализированной истории. У Боба остаётся дополнительный 1 ETH.'):tr('The finalized history leaves out the payment. Alice could still send it later.','В финализированной истории нет перевода. Алиса может отправить его позже.')):
-        just?tr('Eight votes suffice for one link. Repeat the vote for the next checkpoint.','Для одной связи достаточно восьми голосов. Повторите голосование за следующую контрольную точку.'):
-        tr('A lead chooses a head. Fewer than eight votes cannot justify either checkpoint.','Перевес определяет голову цепи. Меньше восьми голосов недостаточно для обоснования контрольной точки.'));
+      const second=linked?source+' → '+target+' '+num(child.value)+' / 12. ':'';
+      g.canvas.setAttribute('aria-label','A '+num(a)+' / 12, B '+num(b)+' / 12. '+second+state+'. '+outcome);
+      if(leader<0)d.note(tr('We omit the tie-break. Give one branch a lead before extending it.','При равенстве мы не выбираем ветвь. Дайте одной из них перевес.'));
+      else if(final)d.note(leader===0?tr('Eight or more votes on both links. The lock on A covers the payment to Bob.','Обе связи получили не меньше восьми голосов. Замок на A теперь защищает перевод Бобу.'):
+        tr('B is final. This history omits the payment, though a later block might include it.','Точка B финализирована. Перевода в этой истории нет, но он может попасть в более поздний блок.'));
+      else if(childJust)d.note(tr('The link starts at S. It justifies ','Связь начинается в S. Она обосновывает ')+target+tr(' but skips the parent, so the payment history is still open.',' и пропускает родителя. Эта история ещё может измениться.'));
+      else if(linked)d.note(tr('The new link has ','У второй связи ')+num(child.value)+tr(' of the eight votes it needs. The first round’s votes do not carry over.',' из восьми нужных голосов. Голоса из первой эпохи сюда не переносятся.'));
+      else d.note(just?tr('The leading checkpoint is justified. Try seven votes for its child.','Ведущая точка обоснована. Попробуйте дать её потомку семь голосов.'):
+        tr('The lead chooses the branch. Neither checkpoint has the eight votes needed for justification.','Перевес определил ветвь. Для обоснования точки нужны восемь голосов. Их нет ни у одной ветви.'));
     });
   });
 })();
